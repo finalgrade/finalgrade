@@ -1,0 +1,27 @@
+{
+	"name": "@repo/license-token",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"type": "module",
+	"exports": {
+		"./*.js": "./src/*.ts"
+	},
+	"scripts": {
+		"lint": "nubx @biomejs/biome check --apply ./src",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"fs-extra": "^11.4.1",
+		"remeda": "^2.61.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/repo-utils": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@types/fs-extra": "^11.0.3",
+		"@types/lodash-es": "^4.17.12",
+		"@types/node": "^26.6.6"
+	}
+}

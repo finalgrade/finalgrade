@@ -1,0 +1,45 @@
+{
+	"name": "@repo/priv-helper",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"type": "module",
+	"imports": {
+		"#priv-helper/*.js": "./src/*.ts"
+	},
+	"exports": {
+		"./*.js": "./src/*.ts"
+	},
+	"bin": {
+		"priv-helper": "dist/cli.mjs"
+	},
+	"scripts": {
+		"build": "tsup --config scripts/cli.tsup.config.ts",
+		"db:codegen": "nub ./src/data-sources/store/sqlite/kysely/generate-db-types.ts",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@repo/app-contracts": "workspace:*",
+		"@repo/license-token": "workspace:*",
+		"@repo/logger": "workspace:*",
+		"@repo/release-manifest": "workspace:*",
+		"@repo/repo-utils": "workspace:*",
+		"age-encryption": "^0.3.0",
+		"better-sqlite3": "^13.1.1",
+		"chalk": "^6.0.1",
+		"date-fns": "^4.1.0",
+		"fs-extra": "^11.4.1",
+		"jsdom": "^31.0.1",
+		"kysely": "^0.29.9",
+		"remeda": "^2.61.0",
+		"youch": "4.1.1",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@types/fs-extra": "^11.0.3",
+		"@types/node": "^26.6.6",
+		"kysely-codegen": "^0.20.0"
+	}
+}

@@ -1,0 +1,103 @@
+import type { ImageOptionValue } from '@repo/api/library/contracts/document-data/v1/types.js'
+import type { OptionDefinitionUnion } from '@repo/api/library/entites/templates/options/definitions/index.js'
+import type { SubjectSelectOptionTypeValue } from '@repo/api/library/entites/templates/options/definitions/subject.js'
+import type { TemplateV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/manifest.js'
+import type { OptionDefinitionV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/options.js'
+import type { Validation } from '@repo/document-validation'
+
+type AnyDocumentData = Record<string, unknown>
+
+type VInput = NonNullable<OptionDefinitionV1Input['visibility']>
+
+interface VisibilityInput<D extends AnyDocumentData> {
+  educationTracks?: VInput['educationTracks']
+  gradeLevels?: VInput['gradeLevels']
+  semesterIndex?: VInput['semesterIndex']
+  rules?: Validation<D>[]
+}
+
+type OptionBase<D extends AnyDocumentData> = {
+  label: string
+  description: string
+  visibility?: VisibilityInput<D>
+}
+
+export type StyleOptionInput<D extends AnyDocumentData> =
+  OptionDefinitionUnion & OptionBase<D>
+
+export type SemesterOptionInput<D extends AnyDocumentData> =
+  OptionDefinitionUnion &
+    OptionBase<D> & {
+      persistence?: OptionDefinitionV1Input['persistence']
+    }
+
+export type StylePresetInput<T extends Record<string, unknown>> = Omit<
+  TemplateV1Input['stylePresets'][number],
+  'name' | 'styleOptions'
+> & {
+  styleOptions: Partial<T>
+}
+
+export interface StudioTemplateBaseInput {
+  name: string
+  description: TemplateV1Input['description']
+  displayName: TemplateV1Input['displayName']
+  pages: TemplateV1Input['pages']
+  documentType: TemplateV1Input['documentType']
+  germanState: TemplateV1Input['state']
+  size?: TemplateV1Input['size']
+  orientation?: TemplateV1Input['orientation']
+  overflow?: TemplateV1Input['overflow']
+}
+
+export type ValidatorBaseInput = {
+  title: string
+  description: string
+  level?: 'error' | 'warning'
+}
+
+export type SubjectOptionValue = SubjectSelectOptionTypeValue
+
+export type GetOptionType<T extends OptionDefinitionUnion> = T extends {
+  type: 'boolean'
+}
+  ? boolean
+  : T extends { type: 'text' }
+    ? string
+    : T extends { type: 'number' }
+      ? number
+      : T extends { type: 'single-select' }
+        ? T['options'][number]['value']
+        : T extends { type: 'multi-select' }
+          ? T['options'][number]['value'][]
+          : T extends { type: 'font' }
+            ? string
+            : T extends { type: 'image' }
+              ? ImageOptionValue
+              : T extends { type: 'subjects' }
+                ? SubjectOptionValue
+                : unknown
+
+export type OptionDefinitionInputTypeToOption<
+  T extends Record<string, OptionDefinitionUnion>,
+> = {
+  [K in keyof T]: GetOptionType<T[K]>
+}
+
+// Keys that belong to the specific union member matching S's `type` discriminant, e.g. `defaultValue` for `boolean`.
+type OptionOwnKeys<S extends OptionDefinitionUnion> = keyof Extract<
+  OptionDefinitionUnion,
+  { type: S['type'] }
+>
+
+// Rejects properties on S that are neither part of its own option-type shape nor of OptionBase, by requiring them to be `never`.
+export type StrictStyleOption<
+  S extends StyleOptionInput<D>,
+  D extends Record<string, unknown>,
+> = S & Record<Exclude<keyof S, OptionOwnKeys<S> | keyof OptionBase<D>>, never>
+
+export type StrictSemesterOption<S extends SemesterOptionInput<any>> = S &
+  Record<
+    Exclude<keyof S, OptionOwnKeys<S> | keyof OptionBase<any> | 'persistence'>,
+    never
+  >

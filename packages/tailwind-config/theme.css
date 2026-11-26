@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+html,
+body {
+	/* @apply bg-white dark:bg-gray-950;
+
+  @media (prefers-color-scheme: dark) {
+    color-scheme: dark;
+  } */
+
+	scroll-behavior: smooth;
+}
+
+@theme {
+	--font-sans:
+		"Geist Variable", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+	--font-mono:
+		"Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco,
+		Consolas, "Liberation Mono", "Courier New", monospace;
+
+	--breakpoint-xs: 30rem;
+
+	/* Colors */
+	/* grays */
+	--color-gray-50: var(--color-mauve-50);
+	--color-gray-100: var(--color-mauve-100);
+	--color-gray-200: var(--color-mauve-200);
+	--color-gray-300: var(--color-mauve-300);
+	--color-gray-400: var(--color-mauve-400);
+	--color-gray-500: var(--color-mauve-500);
+	--color-gray-600: var(--color-mauve-600);
+	--color-gray-700: var(--color-mauve-700);
+	--color-gray-800: var(--color-mauve-800);
+	--color-gray-900: var(--color-mauve-900);
+	--color-gray-950: var(--color-mauve-950);
+
+	/* jungle green */
+	--color-jungle-green-50: #edfcf6;
+	--color-jungle-green-100: #d4f7e8;
+	--color-jungle-green-200: #adedd5;
+	--color-jungle-green-300: #77debd;
+	--color-jungle-green-400: #40c7a0;
+	--color-jungle-green-500: #1caa86;
+	--color-jungle-green-600: #108b6e;
+	--color-jungle-green-700: #0d6f5b;
+	--color-jungle-green-800: #0d5849;
+	--color-jungle-green-900: #0b493d;
+	--color-jungle-green-950: #052923;
+	/* jungle green */
+
+	/*  green */
+	--color-green-50: var(--color-jungle-green-50);
+	--color-green-100: var(--color-jungle-green-100);
+	--color-green-200: var(--color-jungle-green-200);
+	--color-green-300: var(--color-jungle-green-300);
+	--color-green-400: var(--color-jungle-green-400);
+	--color-green-500: var(--color-jungle-green-500);
+	--color-green-600: var(--color-jungle-green-600);
+	--color-green-700: var(--color-jungle-green-700);
+	--color-green-800: var(--color-jungle-green-800);
+	--color-green-900: var(--color-jungle-green-900);
+	--color-green-950: var(--color-jungle-green-950);
+
+	/* brand */
+	--color-brand-50: var(--color-jungle-green-50);
+	--color-brand-100: var(--color-jungle-green-100);
+	--color-brand-200: var(--color-jungle-green-200);
+	--color-brand-300: var(--color-jungle-green-300);
+	--color-brand-400: var(--color-jungle-green-400);
+	--color-brand-500: var(--color-jungle-green-500);
+	--color-brand-600: var(--color-jungle-green-600);
+	--color-brand-700: var(--color-jungle-green-700);
+	--color-brand-800: var(--color-jungle-green-800);
+	--color-brand-900: var(--color-jungle-green-900);
+	--color-brand-950: var(--color-jungle-green-950);
+
+	/* animation */
+	--animate-slide-in-left: slide-in-left 0.15s ease-in-out;
+	--animate-slide-out-left: slide-out-left 0.15s ease-in-out;
+	--animate-slide-in-right: slide-in-right 0.15s ease-in-out;
+	--animate-slide-out-right: slide-out-right 0.15s ease-in-out;
+
+	--animate-slide-in-top: slide-in-top 0.15s ease-in-out;
+	--animate-slide-out-top: slide-out-top 0.15s ease-in-out;
+	--animate-slide-in-bottom: slide-in-bottom 0.15s ease-in-out;
+	--animate-slide-out-bottom: slide-out-bottom 0.15s ease-in-out;
+
+	--animate-fade-in: fade-in 0.1s ease-in-out;
+	--animate-fade-out: fade-out 0.1s ease-in-out;
+
+	--animate-flash: flash 0.2s ease-in-out;
+
+	--animate-dialog-in: dialog-in 0.15s ease-out;
+	--animate-dialog-out: dialog-out 0.1s ease-in;
+
+	@keyframes slide-in-left {
+		0% {
+			transform: translateX(-100%);
+		}
+		100% {
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes slide-out-left {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(-100%);
+		}
+	}
+
+	@keyframes slide-in-right {
+		0% {
+			transform: translateX(100%);
+		}
+		100% {
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes slide-out-right {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(100%);
+		}
+	}
+
+	@keyframes slide-in-top {
+		0% {
+			transform: translateY(-100%);
+		}
+		100% {
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes slide-out-top {
+		0% {
+			transform: translateY(0);
+		}
+		100% {
+			transform: translateY(-100%);
+		}
+	}
+
+	@keyframes slide-in-bottom {
+		0% {
+			transform: translateY(100%);
+		}
+		100% {
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes slide-out-bottom {
+		0% {
+			transform: translateY(0);
+		}
+		100% {
+			transform: translateY(100%);
+		}
+	}
+
+	@keyframes fade-in {
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes fade-out {
+		0% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes flash {
+		0% {
+			opacity: 1;
+			scale: 1;
+		}
+		50% {
+			opacity: 0.5;
+			scale: 1.05;
+		}
+		100% {
+			opacity: 1;
+			scale: 1;
+		}
+	}
+
+	@keyframes dialog-in {
+		0% {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes dialog-out {
+		0% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
+	}
+}

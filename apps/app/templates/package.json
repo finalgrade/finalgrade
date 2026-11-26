@@ -1,0 +1,31 @@
+{
+	"name": "@repo/templates",
+	"version": "0.0.1",
+	"private": "true",
+	"license": "AGPL-3.0-only",
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "nub ../../studio/src/server/cli/cli.ts build",
+		"dev:templates": "nub ../../studio/src/server/cli/cli.ts",
+		"dev:tw": "tailwindcss -i ./tailwind.css -o src/style.css --watch",
+		"develop": "nub run \"/^dev:/\"",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/studio": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@tailwindcss/cli": "^4.3.5",
+		"@types/react": "^19.2.18",
+		"@types/react-dom": "^19.2.4",
+		"tailwindcss": "^4.3.5"
+	}
+}

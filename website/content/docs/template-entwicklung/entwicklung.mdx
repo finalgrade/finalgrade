@@ -1,0 +1,113 @@
+---
+title: Entwicklung
+description: Ein Template mit FinalGrade Studio erstellen, testen und bauen.
+---
+
+## Voraussetzungen
+
+Templates werden mit HTML, CSS und JavaScript (Typescript) erstellt. HTML und JavaScript wird dabei gemeinsam als JSX (bzw. TSX) geschrieben, wie es beispielsweise für React üblich ist.
+
+Für eine bessere Devloper-Experience wurde **FinalGrade Studio** entiwckelt. Das Paket liefert eine Webanwendung, um Templates während der Entwicklung anzusehen, sowie eine Bibiliothek, um Templates zu erstellen und zu builden. 
+
+Diese Anleitung zeigt die ersten Schritte, um ein Template zu erstellen, zu testen und zu bauen. Erfahrungen in der Webentwicklung mit React und CSS sind hilfreich.
+
+## Struktur
+
+Zunächst sollte eine `package.json`-Datei erstellt werden und `finalgrade/studio` als Abhängigkeit ergänzt werden. Außerdem sollten die CLI-Tools zum Entwickeln und Builden untter `scripts` ergänzt werden. Ein Beispiel für eine package.json:
+
+```json
+{
+  "name": "my-template-package",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "finalgrade-studio develop",
+    "build": "finalgrade-studio build"
+  },
+  "dependencies": {
+    "finalgrade/studio": "^1.0.0"
+  }
+}
+```
+
+Die Templates eines Pakets nutzen ein gemeinsames Stylesheet, das in `src/style.css` liegen muss.
+
+Um ein Template zu erstellen, legen Sie in einem Verzeichnis unter `src` eine `template.config.ts` und eine `page1.tsx` an. Beispiel:
+
+```text
+my-template/
+  package.json
+  src/
+    style.css
+    example/
+      template.config.ts
+      page1.tsx
+```
+
+## Ein einfaches Template
+
+Legen Sie beispielsweise unter `src/example/template.config.ts` an:
+
+```ts
+import { createTemplate } from 'finalgrade/studio'
+
+export default createTemplate({
+  name: 'example.mv.example-report',
+  displayName: 'Beispiel-Zeugnis',
+  description: 'Ein Beispiel-Zeugnis für Mecklenburg-Vorpommern',
+  documentType: 'report_card',
+  germanState: 'MV',
+  pages: ['page1.tsx'],
+  size: 'A4',
+  orientation: 'portrait',
+})
+```
+
+Der Wert unter `name` ist der Identifier des Templates. Er muss weltweit eindeutig und über einen langen Zeitraum stabil sein.
+
+Die Seiten-Pfade unter `pages` sind relativ zum Verzeichnis der `template.config.ts`. 
+
+Die Seite `src/example/page1.tsx` exportiert eine mit dem Builder erstellte Komponente:
+
+```tsx
+import template from './template.config.js'
+
+export default template.createPage(({ school, student }) => (
+  <main className="report">
+    <h1>Zeugnis</h1>
+    <p>{school.displayName}</p>
+    <p>{student.firstName} {student.lastName}</p>
+  </main>
+))
+```
+
+Jede Page-Componente erhält einen standardisierten Datensatz, der Daten über die Schule, den Schüler und die Template-Einstellungen enthält.
+
+In der `src/style.css` können die Styles für das Template definiert werden. Beispiel:
+
+```css
+.report {
+  padding: 20mm;
+  font-family: sans-serif;
+}
+```
+
+## Vorschau und Build
+
+Starten Sie die Vorschau des Templates mit dem dev-Befehl:
+
+```bash
+npm run dev
+```
+
+Studio startet standardmäßig auf `http://localhost:3001`. Der CLI-Unterbefehl heißt `develop`; `finalgrade-studio develop --port 3002` wählt einen anderen Port.
+
+Der Befehl erzeugt außerdem die Datei `src/templates.manifest.json`, die alle Templates des Pakets enthält.
+
+Um die Daten für die Hauptanwendung zu bauen, führen Sie den Build-Befehl aus:
+
+```bash
+npm run build
+```
+
+Der Build speichert die erforderlichen Dateien im Verzeichnis `dist`. Nur dieser Ordner ist für die Hauptanwendung relevant und kann in den `templates`-Ordner kopiert werden.

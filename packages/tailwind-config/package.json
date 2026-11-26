@@ -1,0 +1,13 @@
+{
+	"name": "@repo/tailwind-config",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"exports": "./theme.css",
+	"scripts": {},
+	"dependencies": {
+		"tailwindcss": "^4.3.5"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*"
+	}
+}

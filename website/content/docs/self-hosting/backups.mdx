@@ -1,0 +1,89 @@
+---
+title: Backups
+description: Verschlüsselte Sicherungen für Agent und Schulen einrichten und wiederherstellen.
+---
+
+Backups können manuell und automatisch erstellt werden. Agent und Mandanten haben **getrennte Sicherungen**. Die Mandanten-Backups werden entsprechend der Konfiguration für ein paar Tage lokal auf dem Server gehalten und können optional in einen S3-kompatiblen Objektspeicher hochgeladen werden. 
+
+Agent-Backups werden ausschließlich in einen S3-kompatiblen Speicher hochgeladen. Sie dienen der Wiederherstellung eines Server nach Schaden oder Verlust.
+
+Alle Backups werder mit `age` verschlüsselt.
+
+## Master-Schlüssel erzeugen
+
+Bevor Backups erstellt werden können, muss ein Master-Schlüssel erzeugt werden. Der Master-Schlüssel ist ein universeller Schlüssel, der für die Verschlüsselung und Entschlüsselung aller Backups verwendet werden kann und für die Wiederherstellung von Backups nach Verlust der Verschlüsselungs-Keys benötigt wird.
+
+Dazu muss ein age-Schlüssel-Paar außerhalb des Servers erzeugt werden, beispielsweise auf [https://finalgrade.de/age](https://finalgrade.de/age).
+FinalGrade nutzt das hybride Post-Quantum-Format. Der private Schlüssel wird bei age als *Identity* bezeichnet und beginnt mit `AGE-SECRET-KEY-PQ-1`. 
+
+**WICHTIG**: Bewahren Sie diesen Schlüssel offline, geschützt und an mehreren getrennten Orten auf. Ohne ihn ist eine Notfallwiederherstellung verschlüsselter Sicherungen unmöglich!
+
+Der öffentliche Schlüssel wird als *Recipient* bezeichnet und beginnt mit `age1`. Dieser muss als Master-Schlüssel auf dem Server hinterlegt werden.
+
+Rufen Sie dazu den folgenden Befehl auf dem Server auf und geben Sie den **öffentlichen** Master-Schlüssel ein:
+
+```bash
+sudo finalgrade set-backup-master-key
+```
+
+## Schlüssel für Mandanten-Backups erzeugen
+
+Für die Verschlüsselung der Mandanten-Backups werden Schlüsselpaare genutzt, die auf dem Server erzeugt und gespeichert werden. Sollte der Bedarf bestehen, neue Schlüsselpaare für zukünftige Backups zu nutzen, kann über den folgenden Befehl ein neues Schlüsselpaar erzeugt werden.
+
+```bash
+sudo finalgrade backup generate-age-keys
+```
+
+ Die alten Schlüssel bleiben für die Entschlüsselung der alten Backups erhalten.
+
+## S3-Speicher konfigurieren
+
+Neben der Speicherung auf dem Server können Tenant-Backups in einen S3-kompatiblen Objektspeicher hochgeladen werden. Dies kann ein Cloud-Dienstleister wie **Amazon S3** oder **Hetzner Storage Box** sein, oder ein eigener S3-kompatibler Speicher.
+
+```bash
+sudo finalgrade backup s3-config
+```
+
+Die Anwendung löscht nicht selbständig alte Backups im S3-Speicher. Die Aufbewahrungsdauer muss im S3-Dienst konfiguriert werden.
+
+Für das Backup des Agents ist ein S3-kompatibler Speicher zwingend erforderlich. Die Konfiguration erfolgt über den folgenden Befehl:
+
+```bash
+sudo finalgrade agent-backup s3-config
+```
+
+## Erstellen und kontrollieren
+
+Backups werden automatisch erstellt, wenn die Agent- und Mandanten-Backups aktiviert sind. Sie können auch manuell erstellt werden.
+
+```bash
+sudo finalgrade enable
+sudo finalgrade backup create
+sudo finalgrade backup list
+sudo finalgrade agent-backup create
+sudo finalgrade agent-backup list
+```
+
+## Wiederherstellen
+
+Für einen bestehenden Mandanten zeigt `backup list` lokale und gegebenenfalls S3-Sicherungen. Eine S3-Sicherung wird zunächst mit `backup download` lokal abgelegt und danach mit `backup restore` ausgewählt:
+
+```bash
+sudo finalgrade backup list
+sudo finalgrade backup download
+sudo finalgrade backup restore
+```
+
+Die Wiederherstellung überschreibt den betreffenden Datenstand. Stimmen Sie den Vorgang ab und sichern Sie gegebenenfalls den aktuellen Stand. Dieser lokale Wiederherstellungsbefehl verwendet die auf dem Server vorhandenen Mandanten-Schlüssel; er fragt nicht nach dem privaten Master-Schlüssel. Testen Sie den Vorgang zunächst in einer geeigneten isolierten Umgebung.
+
+
+## Notfallwiederherstellung
+
+Für einen Serverausfall installieren Sie einen kompatiblen Agenten auf einem vorbereiteten, leeren Server und konfigurieren zunächst den S3-Zugang für Agent-Backups. Die Agent-Wiederherstellung setzt voraus, dass keine Mandanten, Mandantenverzeichnisse oder registrierten Mandanten-Backups vorhanden sind. Danach:
+
+```bash
+sudo finalgrade agent-backup list
+sudo finalgrade agent-backup restore
+```
+
+Wählen Sie das Backup und geben Sie den **privaten Master-Schlüssel** vertraulich im Dialog ein. Der Agent stellt die Mandanten bereit und kann optional deren jeweils neueste S3-Sicherung laden; falls nötig, fragt er nach den S3-Zugangsdaten für Mandanten. Die Agent-Version darf nicht älter als die Version der gewählten Agent-Sicherung sein. Die Mandanten werden zunächst mit gestopptem Sollzustand angelegt; bei der Wiederherstellung ihrer Daten werden ihre Dienste gestartet.

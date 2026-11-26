@@ -1,0 +1,28 @@
+{
+	"name": "@repo/logger",
+	"private": "true",
+	"license": "MIT",
+	"type": "module",
+	"imports": {
+		"#/*.js": "./src/*.ts"
+	},
+	"exports": {
+		"./*.js": "./src/*.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"chalk": "^6.0.1",
+		"pino": "^10.4.0",
+		"pino-abstract-transport": "^3.0.0",
+		"youch": "4.1.1",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@types/node": "^26.6.6"
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"name": "finalgrade-monorepo",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"agent": "nub run --filter @finalgrade/agent",
+		"agent-cli": "cd apps/agent && nub run dev-start",
+		"api": "nub run --filter @repo/api",
+		"app": "nub run --filter @finalgrade/app",
+		"build:agent": "turbo run @finalgrade/agent#build",
+		"build:app": "turbo run @finalgrade/app#build",
+		"clean": "nubx rimraf --glob \"**/node_modules\" --glob \"**/.turbo\"",
+		"dev": "turbo run dev",
+		"document-validation": "nub run --filter @repo/document-validation",
+		"document-view": "nub run --filter @repo/document-view",
+		"eslint-config": "nub run --filter @repo/eslint-config",
+		"fonts": "nub run --filter @repo/template-fonts",
+		"format": "biome check --write ./packages/utils/src/",
+		"frontend": "nub run --filter @repo/frontend",
+		"kill": "taskkill /f /im node.exe",
+		"kill-biome": "taskkill /f /im biome.exe",
+		"license-token": "nub run --filter @repo/license-token",
+		"lint": "turbo run lint",
+		"priv": "nub run --filter @repo/priv-helper",
+		"release": "cd release-tools && nub run release",
+		"release-manifest": "nub run --filter @repo/release-manifest",
+		"studio": "nub run --filter @repo/studio",
+		"templates": "nub run --filter @repo/templates",
+		"tsc-v": "tsc -v",
+		"typecheck": "turbo run typecheck",
+		"ui": "nub run --filter @repo/ui",
+		"update-all": "pnpm update --interactive --recursive --latest",
+		"utils": "nub run --filter @repo/utils",
+		"website": "nub run --filter @repo/website"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.6",
+		"@playwright/test": "^1.65.1",
+		"@types/node": "^26.6.6",
+		"eslint": "^10.15.0",
+		"tailwindcss": "^4.3.5",
+		"tsup": "^9.0.0",
+		"turbo": "2.11.11",
+		"typescript": "^6.0.3",
+		"typescript-7": "npm:typescript@^7.0.2",
+		"vitest": "^5.1.0"
+	},
+	"packageManager": "pnpm@12.23.0",
+	"engines": {
+		"node": ">=26"
+	}
+}

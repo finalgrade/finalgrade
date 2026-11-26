@@ -1,0 +1,31 @@
+---
+title: Installation
+description: Den FinalGrade Server Agent mit dem Installationsskript einrichten.
+---
+
+Diese Anleitung setzt einen vorbereiteten Server und administrative Kenntnisse voraus. Beachten Sie zuerst die [Voraussetzungen](/docs/self-hosting/voraussetzungen). Die folgenden Befehle laufen auf dem Linux-Server, nicht auf dem eigenen Rechner.
+
+## Installationsskript
+
+Zur Installation steht ein Installationsskript zur Verfügung, das die notwendigen Schritte automatisiert.
+
+```bash
+curl -fsSL https://finalgrade.de/install.sh | sh -
+```
+
+Das Skript führt die folgenden Schritte aus:
+
+- Prüfen der Systemvoraussetzungen
+- Installation der nötigen Linux-Basispakete
+- Anlegen eines Benutzerkontos für FinalGrade
+- Installation von Caddy und Nodejs
+- Download und Installation der FinalGrade-Anwendung von npmjs.org
+
+
+## Installation prüfen
+
+```bash
+sudo finalgrade --version
+sudo finalgrade check
+```
+

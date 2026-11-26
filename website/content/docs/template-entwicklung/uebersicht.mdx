@@ -1,0 +1,18 @@
+---
+title: Übersicht
+description: Was Templates und Template-Pakete in FinalGrade leisten.
+---
+
+Ein Template ist eine programmierte Vorlage für ein Dokument, etwa ein Zeugnis oder eine Empfangsbestätigung. Es bestimmt Seiten, Layout und Darstellung der Daten. Templates werden mit React und JSX beziehungsweise TSX sowie CSS umgesetzt. Sie können zusätzliche [Eingabefelder](/docs/template-entwicklung/eingabefelder) und [Hinweise](/docs/template-entwicklung/fehlermeldungen) definieren.
+
+Templates werden in Paketen organisiert. Ein Package beinhaltet 
+- ein oder mehrere Templates,
+- ein gemeinsames Stylesheet (style.css),
+- ein gemeinsames Manifest (templates.manifest.json)
+- ein gemeinsames Paketmanifest (package.json)
+
+Das Manifest beschreibt, welche Vorlagen und Seiten zum Paket gehören. Die package.json beschreibt das Paket selbst, etwa Name, Version und Abhängigkeiten, wie es für npm-Pakete üblich ist.
+
+Template-Packete können im FinalGrade-Template-Ordner (/templates) abgelegt werden, damit sie in der Anwendung genutzt werden können. Offizielle Vorlagen können auch in das interne `@repo/templates` von FinalGrade aufgenommen werden.
+
+**FinalGrade Studio** unterstützt beim Entwickeln von Templates.

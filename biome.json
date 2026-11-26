@@ -1,0 +1,159 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": ["**", "!:STYLE:"],
+						"sortBareImports": true
+					}
+				},
+				"useSortedEnumMembers": "on",
+				"useSortedKeys": "on",
+				"useSortedPackageJson": "on"
+			}
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"files": {
+		"includes": ["**", "!**/dist/*.js"]
+	},
+	"formatter": {
+		"formatWithErrors": false
+	},
+	"javascript": {
+		"formatter": {
+			"arrowParentheses": "always",
+			"indentStyle": "space",
+			"jsxQuoteStyle": "double",
+			"quoteStyle": "single",
+			"semicolons": "asNeeded",
+			"trailingCommas": "es5"
+		},
+		"jsxRuntime": "reactClassic"
+	},
+	"json": {
+		"formatter": {
+			"enabled": true
+		},
+		"parser": {
+			"allowComments": true,
+			"allowTrailingCommas": true
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"a11y": {
+				"useAltText": "off"
+			},
+			"complexity": {
+				"noArguments": "error",
+				"noCommaOperator": "error",
+				"noForEach": "off",
+				"useLiteralKeys": {
+					"fix": "safe",
+					"level": "warn"
+				},
+				"useNumericLiterals": "error"
+			},
+			"correctness": {
+				"noInvalidUseBeforeDeclaration": "warn",
+				"noUndeclaredDependencies": "warn",
+				"noUnreachable": "off",
+				"noUnusedImports": {
+					"fix": "safe",
+					"level": "warn"
+				},
+				"useExhaustiveDependencies": "off",
+				"useImportExtensions": {
+					"level": "warn",
+					"options": {
+						"extensionMappings": {
+							"ts": "js",
+							"tsx": "js"
+						},
+						"forceJsExtensions": false
+					}
+				}
+			},
+			"preset": "recommended",
+			"style": {
+				"noInferrableTypes": "error",
+				"noNonNullAssertion": "warn",
+				"noParameterAssign": "off",
+				"noUnusedTemplateLiteral": "warn",
+				"noUselessElse": "error",
+				"noYodaExpression": "error",
+				"useAsConstAssertion": "error",
+				"useBlockStatements": {
+					"fix": "safe",
+					"level": "warn"
+				},
+				"useConsistentMemberAccessibility": {
+					"level": "warn",
+					"options": {
+						"accessibility": "explicit"
+					}
+				},
+				"useConsistentObjectDefinitions": {
+					"level": "warn",
+					"options": {
+						"syntax": "shorthand"
+					}
+				},
+				"useConst": "warn",
+				"useDefaultParameterLast": "error",
+				"useEnumInitializers": "error",
+				"useExponentiationOperator": "error",
+				"useExportType": "error",
+				"useFilenamingConvention": {
+					"level": "warn",
+					"options": {
+						"filenameCases": ["kebab-case"],
+						"requireAscii": true
+					}
+				},
+				"useImportType": "error",
+				"useLiteralEnumMembers": "error",
+				"useNodejsImportProtocol": "error",
+				"useNumberNamespace": "error",
+				"useSelfClosingElements": "warn",
+				"useShorthandFunctionType": "error",
+				"useSingleVarDeclarator": "error",
+				"useTemplate": {
+					"fix": "safe",
+					"level": "warn"
+				}
+			},
+			"suspicious": {
+				"noExplicitAny": "off",
+				"noShadow": "warn"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"assist": {
+				"actions": {
+					"source": {
+						"useSortedKeys": "off"
+					}
+				}
+			},
+			"includes": [
+				"./**/package.json",
+				"./**/tsconfig.json",
+				"./tooling/typescript-config/*.json",
+				"./**/tsconfig.tsbuildinfo",
+				"turbo.json"
+			]
+		}
+	]
+}

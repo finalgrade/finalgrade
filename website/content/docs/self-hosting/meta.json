@@ -1,0 +1,10 @@
+{
+	"pages": [
+		"voraussetzungen",
+		"installation",
+		"konfiguration",
+		"updates",
+		"backups"
+	],
+	"title": "Self-Hosting"
+}

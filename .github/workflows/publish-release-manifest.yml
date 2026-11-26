@@ -1,0 +1,36 @@
+name: Publish release manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - packages/release-manifest/src/trusted-releases.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-manifest-production
+  cancel-in-progress: false
+
+jobs:
+  publish-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: nubjs/setup-nub@v0
+
+      - name: Install
+        run: nub install --frozen-lockfile
+
+      - name: Generate and sign manifest
+        run: nub packages/release-tools/scripts/generate-signed-release-manifest.ts
+        env:
+          GITHUB_RELEASE_SIGNING_PRIVATE_KEY: >-
+            ${{ secrets.RELEASE_SIGNING_PRIVATE_KEY }}
+
+      - name: Build website
+        run: |
+          nub run website build

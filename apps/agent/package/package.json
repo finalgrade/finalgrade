@@ -1,0 +1,44 @@
+{
+	"name": "@finalgrade/agent",
+	"version": "2026.9.0",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"type": "module",
+	"imports": {
+		"#agent/*.js": "./src/*.ts"
+	},
+	"exports": {
+		"./*.js": "./src/*.ts"
+	},
+	"bin": {
+		"fg-agent": "dist/agent.mjs"
+	},
+	"scripts": {
+		"build": "nub run build-cli && nub run bundle",
+		"build-cli": "tsup --config scripts/cli.tsup.config.ts",
+		"bundle": "nub scripts/bundle.ts",
+		"dev-start": "nub src/bootstrap/main.ts",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@aws-sdk/client-s3": "^3.1169.0",
+		"@aws-sdk/lib-storage": "^3.1169.0",
+		"@inquirer/prompts": "^8.8.0",
+		"@repo/priv-helper": "workspace:*",
+		"@repo/repo-utils": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"chalk": "^6.0.1",
+		"commander": "^15.1.0",
+		"date-fns": "^4.1.0",
+		"fs-extra": "^11.4.1",
+		"remeda": "^2.61.0",
+		"youch": "4.1.1",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@types/fs-extra": "^11.0.3",
+		"@types/node": "^26.6.6"
+	}
+}

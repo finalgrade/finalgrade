@@ -1,0 +1,18 @@
+{
+	"name": "@repo/repo-utils",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./*.js": "./src/*.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@types/node": "^26.6.6"
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"name": "@repo/release-manifest",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"type": "module",
+	"exports": "./src/index.ts",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"gen-keys": "nub ./scripts/generate-keys.ts",
+		"lint": "nubx @biomejs/biome check --apply ./src",
+		"typecheck": "tsc --noEmit",
+		"update-trusted-releases": "nub ./scripts/update-trusted-releases.ts"
+	},
+	"dependencies": {
+		"@inquirer/prompts": "^8.8.0",
+		"commander": "^15.1.0",
+		"fs-extra": "^11.4.1",
+		"remeda": "^2.61.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/repo-utils": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@types/fs-extra": "^11.0.3",
+		"@types/lodash-es": "^4.17.12",
+		"@types/node": "^26.6.6"
+	}
+}

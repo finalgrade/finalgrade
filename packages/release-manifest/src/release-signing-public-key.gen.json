@@ -1,0 +1,9 @@
+{
+  "keys": {
+    "2026.09.14": {
+      "algorithm": "ed25519",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAbzI0xSQw1r6ukQDE+AU11PnCWTBCGRzpZHm4gcicdN4=\n-----END PUBLIC KEY-----\n"
+    }
+  },
+  "schemaVersion": 1
+}

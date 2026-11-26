@@ -1,0 +1,35 @@
+---
+title: Updates
+description: Server Agent und Schulinstanzen getrennt aktualisieren.
+---
+
+Agent und Schulinstanzen sind unterschiedliche Komponenten. Ein Update der einen aktualisiert nicht automatisch die andere. Lesen Sie die jeweiligen Release-Hinweise, planen Sie ein Wartungsfenster und prüfen Sie vorher Sicherung und Wiederherstellung.
+
+## Server Agent
+
+Der Agent aktualisiert seine eigene Installation nicht selbst. Verwenden Sie das zur gewünschten Agent-Version gehörende, geprüfte `install.sh` mit root-Rechten wie bei der [Installation](/docs/self-hosting/installation). Die Version ist im Skript festgelegt; ein Versionsargument wird vom aktuellen Skript nicht unterstützt. Ein erneuter Aufruf desselben Skripts installiert daher nicht automatisch eine neuere Agent-Version.
+
+```bash
+sudo sh install.sh
+sudo finalgrade --version
+sudo finalgrade check
+```
+
+## Schulinstanzen
+
+Für einen einzelnen Mandanten:
+
+```bash
+sudo finalgrade update-releases
+sudo finalgrade tenant update
+```
+
+Wählen Sie den Mandanten und eine neuere angebotene App-Version.
+
+Für alle Mandanten aktualisiert folgender Befehl zuerst das Release-Verzeichnis und dann die Apps auf die neueste verfügbare Version:
+
+```bash
+sudo finalgrade update
+```
+
+Apps können nur auf eine neuere Version aktualisiert werden. Ein Downgrade ist nicht vorgesehen. Fehler müssen mit einer neuen Version behoben werden. Ein Downgrade kann nur über eine Wiederherstellung aus einer Sicherung erfolgen.

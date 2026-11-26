@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="71" viewBox="0 0 54 71" fill="none"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><mask id="mask0_9_19" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="54" height="71">
+<path d="M2.70472e-05 61L1.71913e-05 10C1.6124e-05 4.47716 4.47716 7.70326e-06 10 6.82958e-06L21.2028 5.05739e-06C23.6491 4.67041e-06 26.0105 0.896669 27.8402 2.52033L49.81 22.016C51.9487 23.9139 53.1727 26.6364 53.1727 29.4957L53.1727 61C53.1727 66.5228 48.6955 71 43.1727 71L10 71C4.47718 71 2.81145e-05 66.5228 2.70472e-05 61Z" fill="#141414"></path>
+</mask><g mask="url(#mask0_9_19)">
+<path d="M2.70472e-05 61L1.71913e-05 10C1.6124e-05 4.47716 4.47716 7.70326e-06 10 6.82958e-06L21.2028 5.05739e-06C23.6491 4.67041e-06 26.0105 0.896669 27.8402 2.52033L49.81 22.016C51.9487 23.9139 53.1727 26.6364 53.1727 29.4957L53.1727 61C53.1727 66.5228 48.6955 71 43.1727 71L10 71C4.47718 71 2.81145e-05 66.5228 2.70472e-05 61Z" fill="url(#paint0_linear_9_19)"></path>
+<rect x="9" y="22" width="31" height="4" rx="2" fill="white" fill-opacity="0.7"></rect>
+<rect x="9" y="32" width="22" height="4" rx="2" fill="white" fill-opacity="0.5"></rect>
+<rect x="9" y="43" width="11" height="4" rx="2" fill="white" fill-opacity="0.3"></rect>
+<rect width="49.7263" height="50.1176" rx="8" transform="matrix(-1 1.648e-07 1.85504e-07 1 76.236 -26.0915)" fill="url(#paint1_linear_9_19)"></rect>
+<path d="M34.0489 42.9271C34.3483 42.0057 35.6517 42.0057 35.9511 42.9271L37.4697 47.6008C37.6035 48.0128 37.9875 48.2918 38.4207 48.2918H43.335C44.3037 48.2918 44.7065 49.5314 43.9228 50.1008L39.947 52.9894C39.5966 53.244 39.4499 53.6954 39.5838 54.1074L41.1024 58.7812C41.4017 59.7025 40.3472 60.4686 39.5635 59.8992L35.5878 57.0106C35.2373 56.756 34.7627 56.756 34.4122 57.0106L30.4365 59.8992C29.6528 60.4686 28.5983 59.7025 28.8976 58.7812L30.4162 54.1074C30.5501 53.6954 30.4034 53.244 30.053 52.9894L26.0772 50.1008C25.2935 49.5314 25.6963 48.2918 26.665 48.2918H31.5793C32.0125 48.2918 32.3965 48.0128 32.5303 47.6008L34.0489 42.9271Z" fill="white"></path>
+</g><defs>
+<linearGradient id="paint0_linear_9_19" x1="26.5863" y1="4.20575e-06" x2="26.5864" y2="71" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0B4436"></stop>
+<stop offset="0.995192" stop-color="#1CAA86"></stop>
+</linearGradient>
+<linearGradient id="paint1_linear_9_19" x1="36.1646" y1="36.7717" x2="50.1435" y2="49.6653" gradientUnits="userSpaceOnUse">
+<stop stop-color="#75D0B9"></stop>
+<stop offset="1" stop-color="#238E73"></stop>
+</linearGradient>
+</defs></svg>

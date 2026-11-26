@@ -1,0 +1,15 @@
+import { createTemplate } from 'finalgrade/studio'
+
+export default createTemplate({
+  description:
+    'Dieses Template dient als Empfangsbestätigung für das Zeugnis. Es enthält keine Noten, sondern nur die Bestätigung, dass das Zeugnis ausgehändigt wurde.',
+  displayName: 'Zeugnis-Empfangsbestätigung',
+  documentType: 'report_card_acknowledgement',
+  germanState: 'MV',
+  label: 'Empfangsbestätigung fürs Zeugnis',
+  name: 'builtin.mv.report-card-acknowledgement',
+  orientation: 'portrait',
+  pages: ['page1.tsx'],
+  size: 'A4',
+  templateVersion: '1.0.0',
+})

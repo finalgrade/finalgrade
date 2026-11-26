@@ -1,0 +1,31 @@
+---
+title: Konfiguration
+description: Agent und erste Schulinstanz interaktiv einrichten.
+---
+
+## Agent konfigurieren
+
+```bash
+sudo finalgrade config
+```
+
+Anschließend können Sie den Agent-Dienst aktivieren und prüfen, ob er korrekt läuft:
+
+```bash
+sudo finalgrade enable
+sudo finalgrade check
+```
+
+Das Aktivieren des Agent-Dienstes ist für die regelmäßigen Hintergrundaufgaben wichtig. `disable` deaktiviert ihn wieder. 
+
+## Erste Schule anlegen
+
+Aktualisieren Sie zunächst die verfügbaren Release-Informationen und erstellen Sie den Mandanten:
+
+```bash
+sudo finalgrade update-releases
+sudo finalgrade tenant create
+sudo finalgrade tenant start
+```
+
+Wählen Sie interaktiv eine verfügbare App-Version und vergeben Sie Anzeigenamen und sowie Slug. Der Slug wird der Domain als Subdomain vorangestellt. Die ausgegebene Adresse hat die Form `https://<slug>.example.org`. Richten Sie die Schule anschließend in der Weboberfläche ein.

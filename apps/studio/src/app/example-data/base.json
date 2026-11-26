@@ -1,0 +1,1835 @@
+{
+  "activeSemesterId": "S55W58JRB1Ad",
+  "school": {
+    "address": {
+      "city": "Admannshagen-Bargeshagen",
+      "country": "Deutschland",
+      "postalCode": "18211",
+      "state": "MV",
+      "street": "An der Schulstraße 123a"
+    },
+    "displayName": "Evangelische Gesamtschule \"Johann Heinrich von Thünen\"",
+    "educationTracks": [
+      "PRIMARY"
+    ],
+    "principale": {
+      "displayName": "Dr. Martina Hoffmann",
+      "salutation": "ms"
+    }
+  },
+  "semesters": [
+    {
+      "absence": {
+        "semesterExcused": 3,
+        "semesterUnexcused": 0
+      },
+      "classGroup": {
+        "classGroupTeachers": [
+          {
+            "firstName": "Dorothee",
+            "id": "KwR4JGdHux9Q",
+            "lastName": "Müller",
+            "salutation": "ms"
+          },
+          {
+            "firstName": "Tobias",
+            "id": "OXd7QzUpNp6D",
+            "lastName": "Schneider",
+            "salutation": "mr"
+          }
+        ],
+        "comments": {
+          "performance": {
+            "additionalComment": "Die Klasse hat im Rahmen eines Pilotprojekts mit Tablets gearbeitet.",
+            "selectedTemplates": []
+          },
+          "student": {
+            "additionalComment": "",
+            "selectedTemplates": []
+          }
+        },
+        "displayName": "3b",
+        "gradeLevel": 3,
+        "id": "i9DP2QZ1lOKr",
+        "index": 1,
+        "selectedStylePreset": null,
+        "semesterOptions": {}
+      },
+      "comments": {
+        "performance": {
+          "additionalComment": "Sie hat ein Betriebspraktikum im Umfang von 10 Tagen im Bereich Elektrotechnik absolviert.",
+          "selectedTemplates": []
+        },
+        "student": {
+          "additionalComment": "",
+          "selectedTemplates": []
+        }
+      },
+      "curriculumItems": [
+        {
+          "category": "major",
+          "description": "",
+          "displayName": "",
+          "id": "sxXnOixtjYjn",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": "basic",
+            "assessments": [
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "7rFaGxh56rq1"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "77iZ0voCdnE5"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "WXsimt3DwBB6"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "dWQMotrmwEoC"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 5",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "opBZdAWUCMii"
+              }
+            ],
+            "displayName": "Deutsch",
+            "enabledAchievementLevel": true,
+            "id": "naPuq8IJ099z",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "1"
+            }
+          }
+        },
+        {
+          "category": "major",
+          "description": "",
+          "displayName": "",
+          "id": "H3wTjSp8jWTj",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": "basic",
+            "assessments": [
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "CDYsVv8GxmT9"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "3ZcGjmDOLNo1"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "amOOoFrGE0XL"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "b6SBc7AD3ojP"
+              }
+            ],
+            "displayName": "Mathematik",
+            "enabledAchievementLevel": true,
+            "id": "pgmk9E5QL9BR",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "2"
+            }
+          }
+        },
+        {
+          "category": "major",
+          "description": "",
+          "displayName": "",
+          "id": "EycGT0Q1HyJo",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": "extended",
+            "assessments": [
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "vLa9SZu86W9t"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "2W5n4hQv4YUR"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "FESuMcFM9ewW"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "ryO5CIR76ECr"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 5",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "ETgRizHJqcbR"
+              }
+            ],
+            "displayName": "Englisch",
+            "enabledAchievementLevel": true,
+            "id": "EDRop5nqqRpl",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "F872wglIlkoQ",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "xN6rKEtdY1U6"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "i3jURTOMfJ9r"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "DbpItsNrspEI"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "vZiabgCMnbSO"
+              }
+            ],
+            "displayName": "Französisch",
+            "enabledAchievementLevel": false,
+            "id": "UW5EHTcpRjBK",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "Qaw8z0BmTcZg",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Biologie Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "SNmgzGCzYSRN"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Biologie Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "CGDtZMtBeELi"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Biologie Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "IlCPhDfIYeN3"
+              }
+            ],
+            "displayName": "Biologie",
+            "enabledAchievementLevel": false,
+            "id": "jBIov7ZcjGEr",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "6"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "ABgoKgMw8EfD",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "HiTLkyLM1eSE"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "qH6qUsBiSZqv"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "8dUGvLrDR0C0"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "iGbdZXWEwx2y"
+              }
+            ],
+            "displayName": "Chemie",
+            "enabledAchievementLevel": false,
+            "id": "tVZaslno2DLl",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "5"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "OtoZQ8eadJly",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "quBRwAmjxHME"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "LAtQpRYIgrYb"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "q8vzIfp0BIpG"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "zaLgHeaQsvTK"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 5",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "l6lYniZpwMXB"
+              }
+            ],
+            "displayName": "Physik",
+            "enabledAchievementLevel": false,
+            "id": "dFvLWgLNdZrs",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "ZyFq6qHKjQw7",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geschichte Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "yeFpX0wiluMc"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geschichte Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "B8NWbarD7tPb"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geschichte Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "gsM57QTu7KR6"
+              }
+            ],
+            "displayName": "Geschichte",
+            "enabledAchievementLevel": false,
+            "id": "2AwNRjYfnagA",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "cguP1ovclHIb",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "WKYZuky2Kq8P"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "KVJ2WSEXeQf1"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "NLB8ObAh2aWE"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "62yNl7D4WjIA"
+              }
+            ],
+            "displayName": "Geografie",
+            "enabledAchievementLevel": false,
+            "id": "oqxAe8IRNit9",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "7bh2JctFb6Qz",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "Z0cRvs9s9WNh"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "81ZmOmemnnwW"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "54BFpmsMV25t"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "Rhm7KZt8cLJj"
+              }
+            ],
+            "displayName": "Musik",
+            "enabledAchievementLevel": false,
+            "id": "FisBROxTGMaZ",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "2"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "oRErjaTi5W84",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Kunst und Gestaltung Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "2UvYhtxMaSuj"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Kunst und Gestaltung Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "a8s6e4HnzIxG"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Kunst und Gestaltung Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "6O9bhy59MQji"
+              }
+            ],
+            "displayName": "Kunst und Gestaltung",
+            "enabledAchievementLevel": false,
+            "id": "OtVzicvQUGTi",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "1"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "7g863PMMdkkv",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Informatik und Medienbildung Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "VgVK4XARC7SU"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Informatik und Medienbildung Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "h4FEmbChKdRB"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Informatik und Medienbildung Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "c4d4aH447Ww2"
+              }
+            ],
+            "displayName": "Informatik und Medienbildung",
+            "enabledAchievementLevel": false,
+            "id": "DgyIwGbVoYZk",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "1"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "aXxhAdEQfJH7",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "mUHYRRkIEpGF"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "KeciMp7SSg5s"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "45AsHjwT8rP3"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "nqN1HQtXoIWg"
+              }
+            ],
+            "displayName": "Sport",
+            "enabledAchievementLevel": false,
+            "id": "pfbhrAoBwDTW",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "1"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "Ov9rHRV57pw5",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "1"
+                },
+                "id": "a2l6PbzCiY7B"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "B1gNIJtttswv"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "QMvRIFJNxL3H"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "A1Xdc2apjMmD"
+              }
+            ],
+            "displayName": "Philosophieren mit Kindern",
+            "enabledAchievementLevel": false,
+            "id": "oNq1XISWNeMn",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "6"
+            }
+          }
+        }
+      ],
+      "dateOfConferenceDecision": "2027-02-19T23:00:00.000Z",
+      "dateOfReportIssue": "2027-02-14T23:00:00.000Z",
+      "educationTrack": "PRIMARY",
+      "hasPromotionRisk": true,
+      "isPromoted": false,
+      "narrativeEvaluation": "Emma arbeitet im Unterricht engagiert mit und zeigt eine positive Lernhaltung.",
+      "semester": {
+        "displayName": "1. Halbjahr 2026/2027",
+        "endDate": "2027-01-30T23:00:00.000Z",
+        "id": "T5hnR4bOWO0M",
+        "index": 0,
+        "schoolYearId": 2026,
+        "startDate": "2026-07-31T22:00:00.000Z"
+      },
+      "semesterOptions": {}
+    },
+    {
+      "absence": {
+        "semesterExcused": 4,
+        "semesterUnexcused": 1
+      },
+      "classGroup": {
+        "classGroupTeachers": [
+          {
+            "firstName": "Dorothee",
+            "id": "sxQD0yMFpT6E",
+            "lastName": "Müller",
+            "salutation": "ms"
+          },
+          {
+            "firstName": "Tobias",
+            "id": "hksFYpM8ezfB",
+            "lastName": "Schneider",
+            "salutation": "mr"
+          }
+        ],
+        "comments": {
+          "performance": {
+            "additionalComment": "Die Klasse hat im Rahmen eines Pilotprojekts mit Tablets gearbeitet.",
+            "selectedTemplates": []
+          },
+          "student": {
+            "additionalComment": "",
+            "selectedTemplates": []
+          }
+        },
+        "displayName": "3b",
+        "gradeLevel": 3,
+        "id": "i9DP2QZ1lOKr",
+        "index": 1,
+        "selectedStylePreset": null,
+        "semesterOptions": {}
+      },
+      "comments": {
+        "performance": {
+          "additionalComment": "Sie hat ein Betriebspraktikum im Umfang von 12 Tagen bei der Firma \"Müller & Söhne\" absolviert.",
+          "selectedTemplates": []
+        },
+        "student": {
+          "additionalComment": "",
+          "selectedTemplates": []
+        }
+      },
+      "curriculumItems": [
+        {
+          "category": "major",
+          "description": "",
+          "displayName": "",
+          "id": "cM5s4ZoVhRk0",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": "extended",
+            "assessments": [
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "yhUMcH2zdbfg"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "D12zSfSznGtC"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "KO3cJTnuAD80"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "TFGaJFzFsNoL"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Deutsch KA 5",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "6"
+                },
+                "id": "xfrq2uOxElFc"
+              }
+            ],
+            "displayName": "Deutsch",
+            "enabledAchievementLevel": true,
+            "id": "Ya3qFrEBlYWU",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "major",
+          "description": "",
+          "displayName": "",
+          "id": "6wBICHQ0MXY1",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": "basic",
+            "assessments": [
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "wz1OofPCSa3y"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "hIJqbMrHCYsQ"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "ScVuTE3ZUTlE"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Mathematik KA 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "A6KtHxoq8luM"
+              }
+            ],
+            "displayName": "Mathematik",
+            "enabledAchievementLevel": true,
+            "id": "qLNRdvRHu8DR",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "major",
+          "description": "",
+          "displayName": "",
+          "id": "VTQEF9O9Qg62",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": "basic",
+            "assessments": [
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "4udttonFxizw"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "7UsSZ3Jbzo2N"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "x3HUdcaEmALr"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "3vlwtSOC4ze4"
+              },
+              {
+                "categoryDisplayName": "Klassenarbeiten",
+                "displayName": "Englisch KA 5",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "6"
+                },
+                "id": "MgE3aoouELkt"
+              }
+            ],
+            "displayName": "Englisch",
+            "enabledAchievementLevel": true,
+            "id": "ccUEax0j3L0x",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "AAACVXja3laP",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "5b2a4M4cdwpG"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "J4N6qETuRsOE"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "tIKPC5e3y6nA"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Französisch Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "eBNW6dnpvksu"
+              }
+            ],
+            "displayName": "Französisch",
+            "enabledAchievementLevel": false,
+            "id": "9ix2KRp9SMMz",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "f2L9dYcUdTTw",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Biologie Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "kGVr3v2HLVZ9"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Biologie Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "JuvVbLUNIh9g"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Biologie Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "rJdwfyWbpbLD"
+              }
+            ],
+            "displayName": "Biologie",
+            "enabledAchievementLevel": false,
+            "id": "vSwUBXc1Y9U2",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "aPXGgIErqykz",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "J1PGGzX7AfHK"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "v6LKLgK74a8K"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "JbPwQV3WhhyX"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Chemie Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "zZppn8gnB9VV"
+              }
+            ],
+            "displayName": "Chemie",
+            "enabledAchievementLevel": false,
+            "id": "sHVKbOQqbFEX",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "1nYV62Tyao6f",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "6UlOze23qmlc"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "W6IqrzRVP4sZ"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "9iL3GFhmzu8w"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "UF5UC61DlvER"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Physik Leistung 5",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "6"
+                },
+                "id": "Tix54CQWwvFe"
+              }
+            ],
+            "displayName": "Physik",
+            "enabledAchievementLevel": false,
+            "id": "IDfyHtZSWaz1",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "uYiabGB5yU78",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geschichte Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "ZfWzDatRN6DV"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geschichte Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "sDAqgUFW3usq"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geschichte Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "7SVx8ymyvd6y"
+              }
+            ],
+            "displayName": "Geschichte",
+            "enabledAchievementLevel": false,
+            "id": "W6ZDngXRLl6n",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "x9NbyrPOZc8f",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "zTzLf92hvo0Q"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "Pis9tzkApIv8"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "9OdbdVrKWX6i"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Geografie Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "5"
+                },
+                "id": "9tlfZdaGkJxo"
+              }
+            ],
+            "displayName": "Geografie",
+            "enabledAchievementLevel": false,
+            "id": "nOsxfUfLMq3L",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "4"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "n10jYRnOOv6B",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "6FkqOnn8qX7W"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "qws0LIik1MYn"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "O4ilunL63aCT"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Musik Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "aPyJ8yTe4PBj"
+              }
+            ],
+            "displayName": "Musik",
+            "enabledAchievementLevel": false,
+            "id": "lli20RzEkzCL",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "8BYyjQaQyL6w",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Informatik und Medienbildung Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "8WpT0tys7aZi"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Informatik und Medienbildung Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "oGelgQKnj1X0"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Informatik und Medienbildung Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "D31eA8xwz7Pr"
+              }
+            ],
+            "displayName": "Informatik und Medienbildung",
+            "enabledAchievementLevel": false,
+            "id": "adrNAcD6JD53",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "IIiKPZFRBBB4",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "fgapgqG986t9"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "oojo6XBYUGzJ"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "bCqjhP1N72Uh"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Sport Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "duog4vKKLudf"
+              }
+            ],
+            "displayName": "Sport",
+            "enabledAchievementLevel": false,
+            "id": "eE04copRFPar",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        },
+        {
+          "category": "minor",
+          "description": "",
+          "displayName": "",
+          "id": "ntmKjhxBs9nu",
+          "isMandatory": true,
+          "subject": {
+            "achievementLevel": null,
+            "assessments": [
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 1",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "2"
+                },
+                "id": "3XatJjJS2225"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 2",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "qEscHtyJL9Id"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 3",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "3"
+                },
+                "id": "6hz1O78hRQxs"
+              },
+              {
+                "categoryDisplayName": "sonstige Noten",
+                "displayName": "Philosophieren mit Kindern Leistung 4",
+                "grade": {
+                  "suffix": null,
+                  "type": "REGULAR",
+                  "value": "4"
+                },
+                "id": "MOyHaBR23yPf"
+              }
+            ],
+            "displayName": "Philosophieren mit Kindern",
+            "enabledAchievementLevel": false,
+            "id": "1F47ynd85LiB",
+            "isCancelled": false,
+            "isEpochal": false,
+            "isEpochalActive": false,
+            "reportGrade": {
+              "type": "REGULAR",
+              "value": "3"
+            }
+          }
+        }
+      ],
+      "dateOfConferenceDecision": "2027-07-29T22:00:00.000Z",
+      "dateOfReportIssue": "2027-08-14T22:00:00.000Z",
+      "educationTrack": "PRIMARY",
+      "hasPromotionRisk": null,
+      "isPromoted": true,
+      "narrativeEvaluation": "Maxima arbeitet im Unterricht überwiegend konzentriert und zeigt Interesse an den behandelten Themen. Neue Inhalte erschließt sie sich zunehmend selbstständig und beteiligt sich angemessen am Unterrichtsgeschehen. Arbeitsaufträge setzt sie in der Regel sorgfältig um und zeigt dabei Ausdauer sowie Lernbereitschaft.\n\nIm Umgang mit Mitschülerinnen und Mitschülern verhält sich Maxima freundlich, respektvoll und kooperativ. Sie arbeitet sowohl in Partner- als auch in Gruppenphasen zuverlässig mit und bringt eigene Ideen ein. Vereinbarte Regeln hält sie überwiegend ein und trägt zu einer positiven Lernatmosphäre bei.\n\nFür ihre weitere Lernentwicklung ist es sinnvoll, dass Maxima ihre Arbeitsergebnisse weiterhin kritisch überprüft und ihre Selbstständigkeit konsequent ausbaut. Mit ihrer positiven Grundeinstellung und ihrer Bereitschaft, sich neuen Herausforderungen zu stellen, verfügt sie über gute Voraussetzungen, ihre Fähigkeiten weiterzuentwickeln und ihre Lernziele erfolgreich zu erreichen.",
+      "semester": {
+        "displayName": "2. Halbjahr 2026/2027",
+        "endDate": "2027-07-29T22:00:00.000Z",
+        "id": "S55W58JRB1Ad",
+        "index": 1,
+        "schoolYearId": 2026,
+        "startDate": "2027-01-31T23:00:00.000Z"
+      },
+      "semesterOptions": {}
+    }
+  ],
+  "student": {
+    "dateOfBirth": "2011-06-19T22:00:00.000Z",
+    "firstName": "Maximilia Emma Dorothea",
+    "firstNameShort": "Maximilia ",
+    "id": "D5YHfLRhlT8h",
+    "lastName": "von Krusenhagen",
+    "placeOfBirth": "Admannshagen-Bargeshagen"
+  },
+  "template": {
+    "id": "defaultTemplate",
+    "overrides": {
+      "defaultPresetsByGradeLevel": {},
+      "semesterOptions": {},
+      "styleOptions": {}
+    },
+    "presets": {},
+    "semesterOptionDefinitions": [],
+    "styleOptionDefinitions": []
+  }
+}

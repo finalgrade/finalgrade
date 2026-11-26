@@ -1,0 +1,51 @@
+---
+title: Fehlermeldungen und Hinweise
+description: Bedingungen für Warnungen und Fehler im Template definieren.
+---
+
+Hinweise helfen, fehlende oder unplausible Dokumentdaten zu erkennen, bevor Zeugnisse ausgegeben werden. Ein Template definiert sie mit `.addValidator(...)` in seiner `template.config.ts`. Die Bedingung `when` beschreibt dabei, **wann die Meldung erscheinen soll**, nicht wann die Daten gültig sind.
+
+```ts
+.addValidator({
+  title: 'Tag der Ausgabe fehlt',
+  description: 'Das Datum der Zeugnis-Ausgabe muss angegeben werden.',
+  level: 'error',
+  when: {
+    path: 'activeSemester.dateOfIssue.formatted',
+    empty: true,
+  },
+})
+.addValidator({
+  title: 'Bemerkung ist leer',
+  description: 'Prüfen Sie, ob eine Bemerkung erforderlich ist.',
+  level: 'warning',
+  when: {
+    path: 'activeSemester.semesterOptions.remark',
+    empty: true,
+  },
+})
+```
+
+Das zweite Beispiel setzt die Semester-Option `remark` aus dem Kapitel [Eingabefelder](/docs/template-entwicklung/eingabefelder) voraus. `error` kennzeichnet einen Fehler, `warning` eine Warnung. Beschreiben Sie in `title` das Problem und in `description`, was die bearbeitende Person tun soll.
+
+## Regeln kombinieren
+
+`path` bezeichnet einen verschachtelten Wert aus den Dokumentdaten. `eq` prüft Gleichheit, `empty` prüft auf leere Werte, `lt` und `gt` vergleichen Zahlen beziehungsweise die Länge von Texten. Leere Zeichenketten, nur aus Leerzeichen bestehende Texte, leere Listen und fehlende Werte gelten als leer.
+
+Mit `and`, `or` und `not` lassen sich Regeln verschachteln:
+
+```ts
+.addValidator({
+  title: 'Next school is missing',
+  description: 'Enter the next school for a leaving report.',
+  level: 'error',
+  when: {
+    and: [
+      { path: 'activeSemester.semesterOptions.reportType', eq: 'leaving' },
+      { path: 'activeSemester.semesterOptions.nextSchool', empty: true },
+    ],
+  },
+})
+```
+
+Auch hier müssen die verwendeten Optionen zuvor definiert werden.

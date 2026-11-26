@@ -1,0 +1,160 @@
+import { NameSchema, SalutationSchema } from '@repo/utils'
+import { z } from 'zod'
+import { AssessmentIdSchema } from '#api/library/entites/assessment/assessment.js'
+import { ClassGroupIdSchema } from '#api/library/entites/class-group/class-group.js'
+import { CurriculumItemIdSchema } from '#api/library/entites/curriculum-item/curriculum-item.js'
+import { SubjectCategorySchema } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
+import { FontIdSchema } from '#api/library/entites/font/font-id.js'
+import { GradeSuffixSchema } from '#api/library/entites/grade/grade.js'
+import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
+import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id.js'
+import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
+import { GermanStateSchema } from '#api/library/entites/settings/german-states.js'
+import { StudentIdSchema } from '#api/library/entites/student/student.js'
+import { SubjectIdSchema } from '#api/library/entites/subject/subject.js'
+import { TeacherIdSchema } from '#api/library/entites/teacher/teacher.js'
+import { OptionIdSchema } from '#api/library/entites/templates/options/option-id.js'
+import { IsoDateSchema } from '#api/library/helper/schema.js'
+
+// convenient data for Documents
+// can include some calculated fields
+
+export const RichDateSchema = z.object({
+  date: IsoDateSchema.nullable(),
+  formatted: z.string(),
+})
+
+export type RichDate = z.infer<typeof RichDateSchema>
+
+export const SemesterDataV1 = z.object({
+  absence: z.object({
+    semesterExcused: z.number().nullable(),
+    semesterUnexcused: z.number().nullable(),
+    total: z.number().nullable(),
+    totalExcused: z.number().nullable(),
+    totalUnexcused: z.number().nullable(),
+  }),
+  classGroup: z
+    .object({
+      classGroupTeachers: z.array(
+        z.object({
+          firstName: NameSchema,
+          id: TeacherIdSchema,
+          lastName: NameSchema,
+          salutation: SalutationSchema,
+        })
+      ),
+      displayName: NameSchema,
+      gradeLevel: GradeLevelSchema,
+      id: ClassGroupIdSchema,
+      index: z.number(),
+    })
+    .nullable(),
+  comments: z.object({
+    performance: z.string(),
+    student: z.string(),
+  }),
+  curriculumItems: z
+    .object({
+      category: SubjectCategorySchema,
+      description: z.string(),
+      displayName: NameSchema,
+      id: CurriculumItemIdSchema,
+      isMandatory: z.boolean(),
+      subject: z
+        .object({
+          achievementLevel: z.enum(['basic', 'extended']).nullable(),
+          assessments: z.array(
+            z.object({
+              displayName: NameSchema,
+              grade: z.object({
+                suffix: GradeSuffixSchema,
+                type: z.enum(['REGULAR', 'NOT_PARTICIPATED', 'EXEMPTED']),
+                value: z.string(),
+              }),
+              id: AssessmentIdSchema,
+            })
+          ),
+          displayName: NameSchema,
+          enabledAchievementLevel: z.boolean(),
+          id: SubjectIdSchema,
+          isCancelled: z.boolean(),
+          isEpochal: z.boolean(),
+          isEpochalActive: z.boolean(),
+          reportGrade: z.object({
+            type: z.enum(['REGULAR', 'NOT_ASSESSABLE']),
+            value: z.string(),
+          }),
+        })
+        .nullable(),
+    })
+    .array(),
+  dateOfClassConferenceDecision: RichDateSchema,
+  dateOfIssue: RichDateSchema,
+  educationTrack: z.enum([
+    'PRIMARY',
+    'LOWER_SECONDARY',
+    'INTERMEDIATE_SECONDARY',
+    'GYMNASIAL',
+  ]),
+  fontSlots: z.array(
+    z.object({
+      fontId: FontIdSchema,
+      fontVarNames: z.array(z.string()),
+    })
+  ),
+  hasPromotionRisk: z.boolean().nullable(),
+  isPromoted: z.boolean().nullable(),
+  narrativeEvaluation: z.string(),
+  semester: z.object({
+    displayName: NameSchema,
+    endDate: RichDateSchema,
+    id: SemesterIdSchema,
+    index: z.number(),
+    schoolYearDisplayName: NameSchema,
+    schoolYearId: SchoolYearIdSchema,
+    startDate: RichDateSchema,
+  }),
+  semesterOptions: z.record(OptionIdSchema, z.unknown()),
+  styleOptions: z.record(OptionIdSchema, z.unknown()),
+})
+
+export type SemesterDataV1 = z.infer<typeof SemesterDataV1>
+
+export const DocumentDataV1Schema = z.object({
+  activeSemester: SemesterDataV1.nullable(),
+  school: z.object({
+    address: z.object({
+      city: NameSchema,
+      country: NameSchema,
+      postalCode: z.string(),
+      state: GermanStateSchema,
+      stateDisplayName: NameSchema,
+      street: NameSchema,
+    }),
+    displayName: NameSchema,
+    educationTracks: z
+      .enum([
+        'PRIMARY',
+        'LOWER_SECONDARY',
+        'INTERMEDIATE_SECONDARY',
+        'GYMNASIAL',
+      ])
+      .array(),
+    principale: z.object({
+      displayName: NameSchema,
+      salutation: SalutationSchema,
+    }),
+  }),
+  semesters: z.array(SemesterDataV1),
+  student: z.object({
+    dateOfBirth: RichDateSchema,
+    firstName: NameSchema,
+    firstNameShort: NameSchema,
+    id: StudentIdSchema,
+    lastName: NameSchema,
+  }),
+  version: z.enum(['v1']),
+})
+
+export type DocumentDataV1 = z.infer<typeof DocumentDataV1Schema>

@@ -1,0 +1,19 @@
+import { NameSchema } from '@repo/utils'
+import { z } from 'zod'
+import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
+import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id.js'
+import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
+import { SemesterGradeLevelConfigSchema } from '#api/library/entites/semester/semester-config.js'
+import { IsoDateSchema } from '#api/library/helper/schema.js'
+
+export const UpsertSemesterInputSchema = z.object({
+  dateOfReportIssue: IsoDateSchema.nullable(),
+  displayName: NameSchema,
+  endsAt: IsoDateSchema,
+  gradeLevelConfig: z.record(GradeLevelSchema, SemesterGradeLevelConfigSchema),
+  id: SemesterIdSchema,
+  schoolYearId: SchoolYearIdSchema,
+  startsAt: IsoDateSchema,
+})
+
+export type UpsertSemesterInput = z.infer<typeof UpsertSemesterInputSchema>

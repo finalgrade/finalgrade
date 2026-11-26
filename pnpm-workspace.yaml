@@ -1,0 +1,59 @@
+packages:
+  - apps/**/*
+  - packages/*
+  - tooling/*
+  - website
+  - release-tools
+
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  argon2: true
+  better-sqlite3: true
+  esbuild: true
+  puppeteer: true
+  sharp: true
+
+minimumReleaseAgeExclude:
+  - "@biomejs/biome@2.5.0"
+  - "@biomejs/cli-darwin-arm64@2.5.0"
+  - "@biomejs/cli-darwin-x64@2.5.0"
+  - "@biomejs/cli-linux-arm64-musl@2.5.0"
+  - "@biomejs/cli-linux-arm64@2.5.0"
+  - "@biomejs/cli-linux-x64-musl@2.5.0"
+  - "@biomejs/cli-linux-x64@2.5.0"
+  - "@biomejs/cli-win32-arm64@2.5.0"
+  - "@biomejs/cli-win32-x64@2.5.0"
+  - "@turbo/darwin-64@2.9.19-canary.10"
+  - "@turbo/darwin-arm64@2.9.19-canary.10"
+  - "@turbo/linux-64@2.9.19-canary.10"
+  - "@turbo/linux-arm64@2.9.19-canary.10"
+  - "@turbo/windows-64@2.9.19-canary.10"
+  - "@turbo/windows-arm64@2.9.19-canary.10"
+  - turbo@2.9.19-canary.10
+
+permissions:
+  '@tanstack/db':
+    skills: [db-core]
+  "@tanstack/match-sorter-utils":
+    skills: true
+  "@tanstack/react-db":
+    skills: true
+  '@tanstack/react-hotkeys':
+    skills: true
+  '@tanstack/react-router':
+    skills: [react-router, router-query]
+  "@tanstack/react-start":
+    skills: true
+  '@tanstack/react-table':
+    skills: [getting-started, table-state]
+  "@tanstack/router-plugin":
+    skills: true
+  "@trpc/client":
+    skills: true
+  "@trpc/server":
+    skills: true
+
+skills:
+  dirs:
+    - .skills

@@ -1,0 +1,84 @@
+import { join } from 'node:path'
+import { REPO_ROOT_DIR } from '@repo/repo-utils/paths.js'
+import { findOnlyFile, runCommand } from '@repo/utils/node'
+import { ensureDir } from 'fs-extra/esm'
+import { setGithubOutput } from '../../helper/github-ci.js'
+import type { RepoPackage } from '../types.js'
+
+export const publishPackage = async (pck: RepoPackage) => {
+  // build
+  if (pck.name === '@finalgrade/app') {
+    await runCommand({
+      args: ['run', 'build:app'],
+      command: 'turbo',
+      options: {
+        cwd: REPO_ROOT_DIR,
+      },
+    })
+  } else if (pck.name === '@finalgrade/agent') {
+    await runCommand({
+      args: ['run', 'build:agent'],
+      command: 'turbo',
+      options: {
+        cwd: REPO_ROOT_DIR,
+      },
+    })
+  } else if (pck.name === '@finalgrade/studio') {
+    await runCommand({
+      args: ['run', 'build:studio'],
+      command: 'turbo',
+      options: {
+        cwd: REPO_ROOT_DIR,
+      },
+    })
+  } else {
+    throw new Error(`Unknown app name: ${pck.name}`)
+  }
+
+  // pack dry run
+  await runCommand({
+    args: ['pack', '--dry-run'],
+    command: 'npm',
+    options: {
+      cwd: pck.rootDir,
+    },
+  })
+
+  // pack
+  await runCommand({
+    args: ['pack'],
+    command: 'npm',
+    options: {
+      cwd: pck.rootDir,
+    },
+  })
+
+  const npmArtifactsDir = join(pck.rootDir, 'npm-artifacts')
+
+  await ensureDir(npmArtifactsDir)
+
+  const tarballFile = await findOnlyFile(npmArtifactsDir)
+
+  if (!tarballFile) {
+    throw new Error(`No tarball file found in ${npmArtifactsDir}`)
+  }
+
+  const tarballFilePath = join(npmArtifactsDir, tarballFile)
+
+  // publish
+  await runCommand({
+    args: ['publish', tarballFilePath, '--provenance', '--access', 'public'],
+    command: 'npm',
+    options: {
+      cwd: npmArtifactsDir,
+    },
+  })
+
+  const releaseNoteFile = join(
+    pck.rootDir,
+    'release-notes',
+    `${pck.version}.md`
+  )
+
+  setGithubOutput('release_note_file', releaseNoteFile)
+}

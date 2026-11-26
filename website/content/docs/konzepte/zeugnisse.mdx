@@ -1,0 +1,43 @@
+---
+title: Zeugnisse
+description: Vorlagen konfigurieren, Zeugnisse bearbeiten und als PDF ausgeben.
+---
+
+Ein **Template** (Vorlagen) bestimmt Aufbau, Gestaltung und zusätzliche Felder eines Dokuments. Die Daten werden über FinalGrade erhoben und dem Template als umfassenden Datensatz pro Schüler zur Verfügung gestellt. Eine Schule kann die verfügbaren Templates und deren Einstellungen im Dokumentenbereich verwalten.
+
+## Daten
+
+FinalGrade ist in erster Linie ein Tool zum Ausfüllen von externen Vorlagen. Diese Vorlagen kann man als eigene kleine Programme verstehen, denen die Daten aus der Anwendung übergeben werden.
+
+FinalGrade stellt die Benutzer-Oberfläche bereit, mit der die Daten für die Vorlage erfasst werden können. Ein Template kann zusätzliche Eingabefelder definieren, die in der Anwendung angezeigt werden. Das macht das Template-System von FinalGrade außerordentlich flexibel: Theoretisch kann auf diese Weise jedes beliebige Dokument erstellt werden, ohne an der Hauptanwendung Änderungen vornehmen zu müssen.
+
+In der Theorie könnten alle nötien Daten über diese Template-Eingabefelder erfasst werden. Das wäre in der Praxis aber nicht besonders nutzerfreundlich.
+
+FinalGrade erfasst daher auch ohne explizte Eingabefelder viele Daten, die ohnehin relevant sind:
+
+- grundlegende Daten, wie z.B. Stammdaten der Schule, Lehrkräfte und Schüler
+- Daten, für die es eine besondere Benutzeroberfläche geben muss, wie die Eingabe von Leistungsbewertungen mit den jeweiligen Einzel- und Endjahresnoten
+- Daten, die für den Betrieb der Anwendung relevant sind, wie z.B. die Konfiguration von Stundentafel, Kursen und Unterrichtsgruppen
+
+Alle Daten, die nicht in diese Kategorie gehören, können dann Template-Eingabefelder erfasst werden.
+
+## Vorbereiten
+
+Templates können in den Einstellungen grundlegend konfiguriert werden. Die Konfiguration kann sich auf die gesamte Schule, auf Jahrgänge oder auf einzelne Klassen beziehen. Für viele Templates ist eine solche Konfiguration einmalig nötig, da sinnvolle Standardwerte für die Schule festgelegt werden müssen.
+
+## Bearbeiten und prüfen
+
+Wählen Sie eine Klasse und eine Person aus. Die Live-Vorschau zeigt das Dokument mit den aktuellen Daten. Ergänzen Sie erforderliche Eingaben und beachten Sie die angezeigten Hinweise und Fehler.
+
+## Abschließen und PDF erzeugen
+
+Lehrkräfte können ein fertiges Zeugnis über den Schalter **abschließen** als fertig markieren. Das ist ein Signal für den weiteren Arbeitsablauf und sperrt die Bearbeitung entsprechender Felder. Ein von einer Lehrkraft abgeschlossener Eintrag kann innerhalb von wenigen Minuten wieder geöffnet werden; danach ist dafür eine administrative Freigabe nötig.
+
+Im Druckdialog werden abgeschlossene Zeugnisse zur Auswahl angeboten. Wählen Sie Template, Klasse und Personen und starten Sie den Druck. FinalGrade erzeugt eine PDF und öffnet es in einem neuen Browserfenster; dort können Sie es speichern oder drucken. Erlauben Sie bei Bedarf Pop-ups.
+
+
+## Archivieren
+
+Auch wenn es möglich ist, in den einzelnen Schuljahren umherzuschalten und Zeugnisse zu bearbeiten und zu erstellen, wird nicht garantiert, dass Zeugnisse aus vergangenen Schuljahren noch exakt so erstellt werden können, wie sie damals waren. 
+
+Daher ist es sinnvoll und die einfachste Lösung, erstellte PDFs zu archivieren. Für eine solche Archivierung bedarf es keine besondere Funktionalität, eine Ordner-Struktur auf einer Festplatte genügt. FinalGrade bietet aktuell keine spezielle Funktion an, um Zeugnisse zu archivieren.

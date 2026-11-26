@@ -1,0 +1,229 @@
+import {
+  EDUCATION_TRACK_DISPLAY_NAMES,
+  type EducationTrack,
+} from '@repo/api/library/entites/settings/education-tracks.js'
+import type { GermanState } from '@repo/api/library/entites/settings/german-states.js'
+import type { SettingsOutput } from '@repo/api/library/services/settings/output/settings.js'
+import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
+import { Section } from '@repo/ui/components/section.js'
+import { useCallback } from 'react'
+import { updateSettings, useSettings } from '@/api/db/settings.js'
+import { useAppForm } from '@/components/forms/form.js'
+import { salutationOptions } from '@/features/teachers/sheets/edit-teacher-sheet/index.jsx'
+import { Line, Page } from '../components/page-components.js'
+import { useGermanStateOptions } from '../hooks/use-german-states.js'
+
+export const EDUCATION_TRACK_OPTIONS = Object.entries(
+  EDUCATION_TRACK_DISPLAY_NAMES
+)
+  .map(([educationTrack, label]) => ({
+    label,
+    value: educationTrack as EducationTrack,
+  }))
+  .sort((a, b) => a.label.localeCompare(b.label))
+
+export const BasicSettingsPage = () => {
+  const settings = useSettings()
+
+  const get = useCallback(
+    <K extends keyof SettingsOutput>(key: K): SettingsOutput[K] | undefined => {
+      return settings?.[key]
+    },
+    [settings]
+  )
+
+  const form = useAppForm({
+    defaultValues: {
+      city: get('school_address_city') || '',
+      displayName: get('school_displayName') || '',
+
+      educationTracks: get('educationTracks') || [],
+      email: get('school_contact_email') || '',
+
+      phone: get('school_contact_phone') || '',
+      postalCode: get('school_address_postalCode') || '',
+
+      principal_displayName: get('school_principal_displayName') || '',
+      principal_salutation: get('school_principal_salutation') ?? 'ms',
+
+      state: get('school_address_state') || 'MV',
+
+      street: get('school_address_street') || '',
+      web: get('school_contact_website') || '',
+    },
+    onSubmit: async ({ value }) => {
+      updateSettings({
+        educationTracks: value.educationTracks,
+        school_address_city: value.city,
+        school_address_postalCode: value.postalCode,
+        school_address_state: value.state,
+
+        school_address_street: value.street,
+        school_contact_email: value.email,
+
+        school_contact_phone: value.phone,
+        school_contact_website: value.web,
+        school_displayName: value.displayName,
+
+        school_principal_displayName: value.principal_displayName,
+        school_principal_salutation: value.principal_salutation,
+      })
+
+      form.reset()
+    },
+  })
+
+  const germanStateOptions = useGermanStateOptions()
+
+  return (
+    <Page.Root>
+      <Page.Header
+        title="Grunddaten"
+        description="Kontakt- und Adressdaten der Schule"
+      />
+      <Page.Content>
+        <Section.Root>
+          <Section.Header title="Adresse" />
+
+          <Section.Body>
+            <form.AppField name="displayName">
+              {(field) => (
+                <field.TextInput
+                  label="Name der Schule"
+                  placeholder="Name der Schule"
+                />
+              )}
+            </form.AppField>
+
+            <form.AppField name="street">
+              {(field) => (
+                <field.TextInput label="Straße" placeholder="Straße" />
+              )}
+            </form.AppField>
+
+            <Line>
+              <form.AppField name="postalCode">
+                {(field) => (
+                  <field.TextInput
+                    label="Postleitzahl"
+                    placeholder="Postleitzahl"
+                    className="w-1/3"
+                  />
+                )}
+              </form.AppField>
+
+              <form.AppField name="city">
+                {(field) => (
+                  <field.TextInput label="Stadt" placeholder="Stadt" />
+                )}
+              </form.AppField>
+
+              <form.AppField name="state">
+                {(field) => (
+                  <SelectField
+                    label="Bundesland"
+                    placeholder="Bundesland auswählen"
+                    options={germanStateOptions}
+                    orientation="vertical"
+                    id="german-state-select"
+                    value={field.state.value}
+                    onChange={([next]) => {
+                      field.setValue(next as GermanState)
+
+                      const selectedEducationTracks =
+                        form.getFieldValue('educationTracks')
+
+                      const filteredEducationTracks =
+                        selectedEducationTracks.filter((educationTrack) =>
+                          EDUCATION_TRACK_OPTIONS.some(
+                            (option) => option.value === educationTrack
+                          )
+                        )
+
+                      form.setFieldValue(
+                        'educationTracks',
+                        filteredEducationTracks
+                      )
+                    }}
+                    required
+                  />
+                )}
+              </form.AppField>
+            </Line>
+
+            <Line>
+              <form.AppField name="educationTracks">
+                {(field) => (
+                  <field.MultiSelect
+                    label="Schultypen"
+                    options={EDUCATION_TRACK_OPTIONS}
+                    placeholder="Schultypen"
+                    className="w-full"
+                  />
+                )}
+              </form.AppField>
+            </Line>
+          </Section.Body>
+        </Section.Root>
+
+        <Section.Root>
+          <Section.Header title="Kontakt-Daten" />
+          <Section.Body>
+            <Line>
+              <form.AppField name="phone">
+                {(field) => (
+                  <field.TextInput
+                    label="Telefonnummer"
+                    placeholder="Telefonnummer"
+                  />
+                )}
+              </form.AppField>
+
+              <form.AppField name="email">
+                {(field) => (
+                  <field.TextInput label="E-Mail" placeholder="E-Mail" />
+                )}
+              </form.AppField>
+            </Line>
+
+            <form.AppField name="web">
+              {(field) => (
+                <field.TextInput label="Webseite" placeholder="Webseite" />
+              )}
+            </form.AppField>
+          </Section.Body>
+        </Section.Root>
+
+        <Section.Root>
+          <Section.Header title="Schulleitung" />
+          <Section.Body>
+            <Line>
+              <form.AppField name="principal_salutation">
+                {(field) => (
+                  <field.Select
+                    label="Anrede"
+                    options={salutationOptions}
+                    orientation="vertical"
+                    placeholder="Anrede"
+                    required
+                    className="w-30"
+                  />
+                )}
+              </form.AppField>
+              <form.AppField name="principal_displayName">
+                {(field) => (
+                  <field.TextInput
+                    label="Name der Schulleitung"
+                    placeholder="Herr/Frau ..."
+                    className="w-full"
+                  />
+                )}
+              </form.AppField>
+            </Line>
+          </Section.Body>
+        </Section.Root>
+      </Page.Content>
+      <Page.Footer form={form as any} />
+    </Page.Root>
+  )
+}

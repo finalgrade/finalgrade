@@ -1,0 +1,12 @@
+@import "@repo/tailwind-config";
+@source "../../packages/ui/**/*.{ts,tsx}";
+
+html,
+body {
+	/* disable swipe to back gesture */
+	overscroll-behavior-x: none;
+}
+
+.dark {
+	color-scheme: dark;
+}

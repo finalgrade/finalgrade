@@ -1,0 +1,31 @@
+{
+	"$schema": "https://v2-11-10.turborepo.dev/schema.json",
+	"ui": "tui",
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"env": ["DEV"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["build/**", "dist/**"]
+		},
+		"@finalgrade/app#build": {
+			"dependsOn": ["@repo/frontend#build"],
+			"env": ["DEV"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**"]
+		},
+		"@finalgrade/agent#build": {
+			"dependsOn": ["@repo/priv-helper#build"],
+			"env": ["DEV"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**"]
+		},
+		"typecheck": {
+			"dependsOn": ["^typecheck"]
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

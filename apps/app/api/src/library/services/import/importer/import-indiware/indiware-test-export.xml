@@ -1,0 +1,1725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<upsp version="2.0" datum="05.09.2025" uhrzeit="09:02">
+  <kopf>
+    <schulname>Geothe Schule</schulname>
+    <schulort>Musterstadt</schulort>
+    <upname>Indiware Unterrichtsplaner</upname>
+    <upmodul>Stundenplan</upmodul>
+    <upversion>7.0.1</upversion>
+  </kopf>
+   <grunddaten>
+    <g_schuljahr>2025/2026</g_schuljahr>
+    <g_schuljahr_beginn>01.08.2025</g_schuljahr_beginn>
+    <g_schuljahr_ende>31.07.2026</g_schuljahr_ende>
+    <g_halbjahr2_beginn>01.02.2026</g_halbjahr2_beginn>
+    <g_dauerstunde>45</g_dauerstunde>
+    <g_freietage>
+      <g_ft>250801</g_ft>
+      <g_ft>250804</g_ft>
+      <g_ft>250805</g_ft>
+      <g_ft>250806</g_ft>
+      <g_ft>250807</g_ft>
+      <g_ft>250808</g_ft>
+      <g_ft>250811</g_ft>
+      <g_ft>250812</g_ft>
+      <g_ft>250813</g_ft>
+      <g_ft>250814</g_ft>
+      <g_ft>250815</g_ft>
+      <g_ft>250818</g_ft>
+      <g_ft>250819</g_ft>
+      <g_ft>250820</g_ft>
+      <g_ft>250821</g_ft>
+      <g_ft>250822</g_ft>
+      <g_ft>250825</g_ft>
+      <g_ft>250826</g_ft>
+      <g_ft>250827</g_ft>
+      <g_ft>250828</g_ft>
+      <g_ft>250829</g_ft>
+      <g_ft>250901</g_ft>
+      <g_ft>250902</g_ft>
+      <g_ft>250903</g_ft>
+      <g_ft>250904</g_ft>
+      <g_ft>250905</g_ft>
+      <g_ft>251002</g_ft>
+      <g_ft>251003</g_ft>
+      <g_ft>251020</g_ft>
+      <g_ft>251021</g_ft>
+      <g_ft>251022</g_ft>
+      <g_ft>251023</g_ft>
+      <g_ft>251024</g_ft>
+      <g_ft>251031</g_ft>
+      <g_ft>251103</g_ft>
+      <g_ft>251222</g_ft>
+      <g_ft>251223</g_ft>
+      <g_ft>251224</g_ft>
+      <g_ft>251225</g_ft>
+      <g_ft>251226</g_ft>
+      <g_ft>251229</g_ft>
+      <g_ft>251230</g_ft>
+      <g_ft>251231</g_ft>
+      <g_ft>260101</g_ft>
+      <g_ft>260102</g_ft>
+      <g_ft>260105</g_ft>
+      <g_ft>260209</g_ft>
+      <g_ft>260210</g_ft>
+      <g_ft>260211</g_ft>
+      <g_ft>260212</g_ft>
+      <g_ft>260213</g_ft>
+      <g_ft>260216</g_ft>
+      <g_ft>260217</g_ft>
+      <g_ft>260218</g_ft>
+      <g_ft>260219</g_ft>
+      <g_ft>260220</g_ft>
+      <g_ft>260330</g_ft>
+      <g_ft>260331</g_ft>
+      <g_ft>260401</g_ft>
+      <g_ft>260402</g_ft>
+      <g_ft>260403</g_ft>
+      <g_ft>260406</g_ft>
+      <g_ft>260407</g_ft>
+      <g_ft>260408</g_ft>
+      <g_ft>260501</g_ft>
+      <g_ft>260514</g_ft>
+      <g_ft>260515</g_ft>
+      <g_ft>260522</g_ft>
+      <g_ft>260525</g_ft>
+      <g_ft>260526</g_ft>
+      <g_ft>260713</g_ft>
+      <g_ft>260714</g_ft>
+      <g_ft>260715</g_ft>
+      <g_ft>260716</g_ft>
+      <g_ft>260717</g_ft>
+      <g_ft>260720</g_ft>
+      <g_ft>260721</g_ft>
+      <g_ft>260722</g_ft>
+      <g_ft>260723</g_ft>
+      <g_ft>260724</g_ft>
+      <g_ft>260727</g_ft>
+      <g_ft>260728</g_ft>
+      <g_ft>260729</g_ft>
+      <g_ft>260730</g_ft>
+      <g_ft>260731</g_ft>
+    </g_freietage>
+    <g_schulwochen>
+      <g_sw g_sw_nr="1" g_sw_wo="2">08.09.2025</g_sw>
+      <g_sw g_sw_nr="2" g_sw_wo="1">15.09.2025</g_sw>
+      <g_sw g_sw_nr="3" g_sw_wo="2">22.09.2025</g_sw>
+      <g_sw g_sw_nr="4" g_sw_wo="1">29.09.2025</g_sw>
+      <g_sw g_sw_nr="5" g_sw_wo="2">06.10.2025</g_sw>
+      <g_sw g_sw_nr="6" g_sw_wo="1">13.10.2025</g_sw>
+      <g_sw g_sw_nr="7" g_sw_wo="2">27.10.2025</g_sw>
+      <g_sw g_sw_nr="8" g_sw_wo="1">03.11.2025</g_sw>
+      <g_sw g_sw_nr="9" g_sw_wo="2">10.11.2025</g_sw>
+      <g_sw g_sw_nr="10" g_sw_wo="1">17.11.2025</g_sw>
+      <g_sw g_sw_nr="11" g_sw_wo="2">24.11.2025</g_sw>
+      <g_sw g_sw_nr="12" g_sw_wo="1">01.12.2025</g_sw>
+      <g_sw g_sw_nr="13" g_sw_wo="2">08.12.2025</g_sw>
+      <g_sw g_sw_nr="14" g_sw_wo="1">15.12.2025</g_sw>
+      <g_sw g_sw_nr="15" g_sw_wo="2">05.01.2026</g_sw>
+      <g_sw g_sw_nr="16" g_sw_wo="1">12.01.2026</g_sw>
+      <g_sw g_sw_nr="17" g_sw_wo="2">19.01.2026</g_sw>
+      <g_sw g_sw_nr="18" g_sw_wo="1">26.01.2026</g_sw>
+      <g_sw g_sw_nr="19" g_sw_wo="2">02.02.2026</g_sw>
+      <g_sw g_sw_nr="20" g_sw_wo="1">23.02.2026</g_sw>
+      <g_sw g_sw_nr="21" g_sw_wo="2">02.03.2026</g_sw>
+      <g_sw g_sw_nr="22" g_sw_wo="1">09.03.2026</g_sw>
+      <g_sw g_sw_nr="23" g_sw_wo="2">16.03.2026</g_sw>
+      <g_sw g_sw_nr="24" g_sw_wo="1">23.03.2026</g_sw>
+      <g_sw g_sw_nr="25" g_sw_wo="2">06.04.2026</g_sw>
+      <g_sw g_sw_nr="26" g_sw_wo="1">13.04.2026</g_sw>
+      <g_sw g_sw_nr="27" g_sw_wo="2">20.04.2026</g_sw>
+      <g_sw g_sw_nr="28" g_sw_wo="1">27.04.2026</g_sw>
+      <g_sw g_sw_nr="29" g_sw_wo="2">04.05.2026</g_sw>
+      <g_sw g_sw_nr="30" g_sw_wo="1">11.05.2026</g_sw>
+      <g_sw g_sw_nr="31" g_sw_wo="2">18.05.2026</g_sw>
+      <g_sw g_sw_nr="32" g_sw_wo="1">25.05.2026</g_sw>
+      <g_sw g_sw_nr="33" g_sw_wo="2">01.06.2026</g_sw>
+      <g_sw g_sw_nr="34" g_sw_wo="1">08.06.2026</g_sw>
+      <g_sw g_sw_nr="35" g_sw_wo="2">15.06.2026</g_sw>
+      <g_sw g_sw_nr="36" g_sw_wo="1">22.06.2026</g_sw>
+      <g_sw g_sw_nr="37" g_sw_wo="2">29.06.2026</g_sw>
+      <g_sw g_sw_nr="38" g_sw_wo="1">06.07.2026</g_sw>
+    </g_schulwochen>
+    <g_schulzeitraster>
+      <gszr_zeiten>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="1" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="2" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="3" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="4" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="1" gszr_geb="5" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="1" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="2" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="3" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="4" gszr_stunde="10">16:20</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="0">07:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="1">08:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="2">09:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="3">10:00</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="4">10:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="5">11:45</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="6">12:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="7">13:30</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="8">14:15</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="9">15:35</gszr_zeit>
+        <gszr_zeit gszr_woche="2" gszr_geb="5" gszr_stunde="10">16:20</gszr_zeit>
+      </gszr_zeiten>
+      <gszr_sperrungen>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="1" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="2" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="3" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="4" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="1" sperr_tag="5" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="1" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="2" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="3" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="4" sperr_stunde="10">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="1">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="2">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="3">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="4">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="5">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="6">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="7">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="8">1</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="9">3</gszr_sperrung>
+        <gszr_sperrung sperr_woche="2" sperr_tag="5" sperr_stunde="10">1</gszr_sperrung>
+      </gszr_sperrungen>
+    </g_schulzeitraster>
+    <g_altzeitraster>
+      <azr_zeiten>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="0" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="1" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="2" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="3" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="4" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="5" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="6" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="1" azr_tag="7" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="0" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="1" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="2" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="3" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="4" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="5" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="6" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="2" azr_tag="7" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="0" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="1" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="2" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="3" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="4" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="5" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="6" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="7">14:00</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="8">14:45</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="3" azr_tag="7" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="0" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="1" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="2" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="3" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="4" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="5" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="6" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="9">15:15</azr_zeit>
+        <azr_zeit azr_nr="4" azr_tag="7" azr_stunde="10">16:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="0" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="1" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="2" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="3" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="4" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="5" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="6" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="5">11:40</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="5" azr_tag="7" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="0" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="6">12:10</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="1" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="2" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="3" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="4" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="5" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="6" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="6" azr_tag="7" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="0" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="1" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="2" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="3" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="4" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="5" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="6" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="5">11:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="9">15:30</azr_zeit>
+        <azr_zeit azr_nr="7" azr_tag="7" azr_stunde="10">16:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="0" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="1" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="2" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="3" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="4" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="5" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="6" azr_stunde="10">16:20</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="0">07:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="1">08:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="2">09:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="3">10:00</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="4">10:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="5">11:45</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="6">12:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="7">13:30</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="8">14:15</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="9">15:35</azr_zeit>
+        <azr_zeit azr_nr="8" azr_tag="7" azr_stunde="10">16:20</azr_zeit>
+      </azr_zeiten>
+      <azr_rhythmen>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="1" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="1" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="1" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="1" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="1" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="1" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="2" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="2" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="2" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="2" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="2" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="3" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="3" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="3" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="3" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="3" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="4" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="4" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="4" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="4" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="4" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="5" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="5" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="5" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="5" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="5" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="2" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="1" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="1" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="1" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="1" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="1" arh_stunde="10">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="2" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="2" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="2" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="2" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="2" arh_stunde="10">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="3" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="3" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="3" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="3" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="3" arh_stunde="10">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="4" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="4" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="4" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="4" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="4" arh_stunde="10">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="5" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="5" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="5" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="5" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="3" arh_tag="5" arh_stunde="10">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="4" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="5">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="5">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="5">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="5">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="5">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="6">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="5" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="2">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="4">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="5">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="6">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="8">1</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="6" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="1">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="2">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="3">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="4">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="7">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="7" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="1" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="1" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="1" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="2" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="2" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="2" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="3" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="3" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="3" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="4" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="4" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="4" arh_stunde="10">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="5" arh_stunde="8">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="5" arh_stunde="9">0</azr_rhythmus>
+        <azr_rhythmus arh_nr="8" arh_tag="5" arh_stunde="10">0</azr_rhythmus>
+      </azr_rhythmen>
+    </g_altzeitraster>
+  </grunddaten>
+  <klassen>
+    <kl>
+      <kl_kurzform>08a</kl_kurzform>
+      <kl_klassenstufe>8</kl_klassenstufe>
+      <kl_jahrgangsstufe>8</kl_jahrgangsstufe>
+      <kl_schueler>22</kl_schueler>
+      <kl_schuelerm>12</kl_schuelerm>
+      <kl_lehrer>Alb</kl_lehrer>
+      <kl_raum>OS5R</kl_raum>
+      <grundraster1>3</grundraster1>
+    </kl>
+    <kl>
+      <kl_kurzform>08b</kl_kurzform>
+      <kl_klassenstufe>8</kl_klassenstufe>
+      <kl_jahrgangsstufe>8</kl_jahrgangsstufe>
+      <kl_schueler>22</kl_schueler>
+      <kl_schuelerm>6</kl_schuelerm>
+      <kl_lehrer>Bel</kl_lehrer>
+      <kl_raum>OS4R</kl_raum>
+      <grundraster1>3</grundraster1>
+    </kl>
+  </klassen>
+  <lehrer>
+    <le>
+      <le_kurzform>Alb</le_kurzform>
+      <le_nachname>Albert</le_nachname>
+      <le_vorname>Tina</le_vorname>
+      <le_geschlecht>w</le_geschlecht>
+      <le_teilzeit>1</le_teilzeit>
+      <le_pflichstunden>26,55</le_pflichstunden>
+      <le_ermaessigungen>
+        <le_ermaessigung>
+          <leer_grund>div</leer_grund>
+          <leer_stunden>3</leer_stunden>
+          <leer_bem>Kl 08a</leer_bem>
+        </le_ermaessigung>
+      </le_ermaessigungen>
+      <le_faecher>
+        <lefa_fach>De</lefa_fach>
+        <lefa_fach>Rel</lefa_fach>
+      </le_faecher>
+      <le_tagstmax>8</le_tagstmax>
+      <le_tagstmaxmuss>1</le_tagstmaxmuss>
+    </le>
+    <le>
+      <le_kurzform>Bel</le_kurzform>
+      <le_nachname>Belingheim</le_nachname>
+      <le_vorname>Saskia</le_vorname>
+      <le_geschlecht>w</le_geschlecht>
+      <le_pflichstunden>26,55</le_pflichstunden>
+      <le_ermaessigungen>
+        <le_ermaessigung>
+          <leer_grund>div</leer_grund>
+          <leer_stunden>3</leer_stunden>
+          <leer_bem>Kl 08b</leer_bem>
+        </le_ermaessigung>
+      </le_ermaessigungen>
+      <le_faecher>
+        <lefa_fach>Inf</lefa_fach>
+        <lefa_fach>Rel</lefa_fach>
+      </le_faecher>
+      <le_tagstmax>8</le_tagstmax>
+      <le_tagstmaxmuss>1</le_tagstmaxmuss>
+      <le_freistmax>6</le_freistmax>
+    </le>
+    <le>
+      <le_kurzform>Smi</le_kurzform>
+      <le_nachname>Schmidt</le_nachname>
+      <le_vorname>Friedrich</le_vorname>
+      <le_geschlecht>m</le_geschlecht>
+      <le_teilzeit>1</le_teilzeit>
+      <le_pflichstunden>26,55</le_pflichstunden>
+      <le_ermaessigungen>
+        <le_ermaessigung>
+          <leer_grund>div</leer_grund>
+          <leer_stunden>2</leer_stunden>
+          <leer_bem>-</leer_bem>
+        </le_ermaessigung>
+      </le_ermaessigungen>
+      <le_faecher>
+        <lefa_fach>De</lefa_fach>
+        <lefa_fach>Phil</lefa_fach>
+      </le_faecher>
+      <le_tagstmax>8</le_tagstmax>
+      <le_tagstmaxmuss>1</le_tagstmaxmuss>
+      <le_freietage>1</le_freietage>
+      <le_freietagemuss>1</le_freietagemuss>
+    </le>
+    <le>
+      <le_kurzform>Scu</le_kurzform>
+      <le_nachname>Schulz</le_nachname>
+      <le_vorname>Tobias</le_vorname>
+      <le_geschlecht>m</le_geschlecht>
+      <le_teilzeit>1</le_teilzeit>
+      <le_pflichstunden>26,55</le_pflichstunden>
+      <le_ermaessigungen>
+        <le_ermaessigung>
+          <leer_grund>div</leer_grund>
+          <leer_stunden>2</leer_stunden>
+          <leer_bem>-</leer_bem>
+        </le_ermaessigung>
+      </le_ermaessigungen>
+      <le_faecher>
+        <lefa_fach>Inf</lefa_fach>
+        <lefa_fach>Phil</lefa_fach>
+      </le_faecher>
+      <le_tagstmax>8</le_tagstmax>
+      <le_tagstmaxmuss>1</le_tagstmaxmuss>
+      <le_freietage>1</le_freietage>
+      <le_freietagemuss>1</le_freietagemuss>
+    </le>
+  </lehrer>
+  <raeume>
+    <ra>
+      <ra_kurzform>08aR</ra_kurzform>
+      <ra_maxsc>24</ra_maxsc>
+    </ra>
+    <ra>
+      <ra_kurzform>08bR</ra_kurzform>
+      <ra_maxsc>24</ra_maxsc>
+    </ra>
+  </raeume>
+  <faecher>
+    <fa>
+      <fa_kurzform>De</fa_kurzform>
+      <fa_langform>Deutsch</fa_langform>
+    </fa>
+    <fa>
+      <fa_kurzform>Inf</fa_kurzform>
+      <fa_langform>Informatik</fa_langform>
+    </fa>
+    <fa>
+      <fa_kurzform>Rel</fa_kurzform>
+      <fa_langform>evangelische Religion</fa_langform>
+    </fa>
+    <fa>
+      <fa_kurzform>Phil</fa_kurzform>
+      <fa_langform>Philosophie</fa_langform>
+    </fa>
+  </faecher>
+  <gruppen>
+    <gr>
+      <gr_kurzform>rel1</gr_kurzform>
+      <gr_langform>Evangelische Religion Kurs 1</gr_langform>
+    </gr>
+    <gr>
+      <gr_kurzform>rel2</gr_kurzform>
+      <gr_langform>Evangelische Religion Kurs 2</gr_langform>
+    </gr>
+    <gr>
+      <gr_kurzform>phil1</gr_kurzform>
+      <gr_langform>Philosophie Kurs 1</gr_langform>
+    </gr>
+    <gr>
+      <gr_kurzform>phil2</gr_kurzform>
+      <gr_langform>Philosophie Kurs 2</gr_langform>
+    </gr>
+  </gruppen>
+  <kopplungen>
+    <ko>
+      <ko_kurzform>12S16</ko_kurzform>
+    </ko>
+  </kopplungen>
+  <unterricht>
+    <un>
+      <un_nummer>100</un_nummer>
+      <un_fach>De</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Alb</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08a</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>101</un_nummer>
+      <un_fach>De</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Bel</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08b</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>110</un_nummer>
+      <un_fach>Inf</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Scu</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08a</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>111</un_nummer>
+      <un_fach>Inf</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Bel</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08b</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>200</un_nummer>
+      <un_fach>Rel</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Alb</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08a</un_kl>
+        <un_kl>08b</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_gruppe>Rel1</un_gruppe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>201</un_nummer>
+      <un_fach>Rel</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Bel</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08a</un_kl>
+        <un_kl>08b</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_gruppe>Rel2</un_gruppe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>210</un_nummer>
+      <un_fach>Phil</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Smi</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08a</un_kl>
+        <un_kl>08b</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_gruppe>Phil1</un_gruppe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+    <un>
+      <un_nummer>211</un_nummer>
+      <un_fach>Phil</un_fach>
+      <un_stunden>3</un_stunden>
+      <un_lehrer>
+        <un_le>Scu</un_le>
+      </un_lehrer>
+      <un_klassen>
+        <un_kl>08a</un_kl>
+        <un_kl>08b</un_kl>
+      </un_klassen>
+      <un_stufe>8</un_stufe>
+      <un_gruppe>Phil2</un_gruppe>
+      <un_kopplung>12S16</un_kopplung>
+      <un_schueler>24</un_schueler>
+      <un_doppelstunden>22</un_doppelstunden>
+      <un_zeitraum_von>08.09.2025</un_zeitraum_von>
+      <un_zeitraum_bis>24.04.2026</un_zeitraum_bis>
+    </un>
+  </unterricht>
+  <plan>
+    <p_bezeichnung>SJ25_26_Sw1</p_bezeichnung>
+    <p_schuljahr>2025</p_schuljahr>
+    <p_gueltigab>08.09.2025</p_gueltigab>
+    <p_gueltigbis>13.12.2025</p_gueltigbis>
+    <pl>
+      <pl_nummer>1</pl_nummer>
+      <pl_tag>2</pl_tag>
+      <pl_stunde>4</pl_stunde>
+      <pl_raum>05aR</pl_raum>
+    </pl>
+    <pl>
+      <pl_nummer>1</pl_nummer>
+      <pl_tag>2</pl_tag>
+      <pl_stunde>5</pl_stunde>
+      <pl_raum>05aR</pl_raum>
+    </pl>
+    <pl>
+      <pl_nummer>1</pl_nummer>
+      <pl_tag>4</pl_tag>
+      <pl_stunde>2</pl_stunde>
+      <pl_raum>05aR</pl_raum>
+    </pl>
+  </plan>
+  <pausenzeiten>
+    <pausenzeit>
+      <pz_kurzform>Früh</pz_kurzform>
+      <pz_langform>07:00 - 07:30</pz_langform>
+      <pz_vorstunde>1</pz_vorstunde>
+      <pz_beginn>07:00</pz_beginn>
+    </pausenzeit>
+    <pausenzeit>
+      <pz_kurzform>FSP</pz_kurzform>
+      <pz_langform>09:15 - 09:30</pz_langform>
+      <pz_vorstunde>3</pz_vorstunde>
+      <pz_beginn>09:15</pz_beginn>
+    </pausenzeit>
+    <pausenzeit>
+      <pz_kurzform>Mi</pz_kurzform>
+      <pz_langform>12:00 - 13:00</pz_langform>
+      <pz_vorstunde>7</pz_vorstunde>
+      <pz_beginn>13:30</pz_beginn>
+    </pausenzeit>
+    <pausenzeit>
+      <pz_kurzform>SPÄT</pz_kurzform>
+      <pz_langform>15:00 - 15.45</pz_langform>
+      <pz_vorstunde>9</pz_vorstunde>
+      <pz_beginn>15:00</pz_beginn>
+    </pausenzeit>
+  </pausenzeiten>
+  <pausenorte>
+  </pausenorte>
+  <schueler>
+    <su>
+      <su_nachname>Albert</su_nachname>
+      <su_vorname>Mirko</su_vorname>
+      <su_geschlecht>m</su_geschlecht>
+      <su_klasse>08a</su_klasse>
+      <su_stufe>8</su_stufe>
+      <su_unterricht>
+        <suun_nr pos="1">100</suun_nr>
+        <suun_nr pos="2">110</suun_nr>
+        <suun_nr pos="4">200</suun_nr>
+      </su_unterricht>
+    </su>
+    <su>
+      <su_nachname>Alster</su_nachname>
+      <su_vorname>Peter</su_vorname>
+      <su_geschlecht>m</su_geschlecht>
+      <su_klasse>08a</su_klasse>
+      <su_stufe>8</su_stufe>
+      <su_unterricht>
+        <suun_nr pos="1">100</suun_nr>
+        <suun_nr pos="2">110</suun_nr>
+        <suun_nr pos="4">210</suun_nr>
+      </su_unterricht>
+    </su>
+    <su>
+      <su_nachname>Braun</su_nachname>
+      <su_vorname>Martha</su_vorname>
+      <su_geschlecht>w</su_geschlecht>
+      <su_klasse>08b</su_klasse>
+      <su_stufe>8</su_stufe>
+      <su_unterricht>
+        <suun_nr pos="1">101</suun_nr>
+        <suun_nr pos="2">111</suun_nr>
+        <suun_nr pos="4">201</suun_nr>
+      </su_unterricht>
+    </su>
+    <su>
+      <su_nachname>Carter</su_nachname>
+      <su_vorname>Tina</su_vorname>
+      <su_geschlecht>w</su_geschlecht>
+      <su_klasse>08b</su_klasse>
+      <su_stufe>8</su_stufe>
+      <su_unterricht>
+        <suun_nr pos="1">101</suun_nr>
+        <suun_nr pos="2">111</suun_nr>
+        <suun_nr pos="4">211</suun_nr>
+      </su_unterricht>
+    </su>
+  </schueler>
+</upsp>

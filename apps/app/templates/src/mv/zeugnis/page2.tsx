@@ -1,0 +1,24 @@
+import { ReportMV } from '../components/mv-report/index.jsx'
+import template from './template.config.js'
+
+export default template.createPage((props) => {
+  return (
+    <ReportMV.Root data={props}>
+      <ReportMV.HeaderPage2 />
+
+      <ReportMV.IntegratedComprehensiveSchoolBanner />
+
+      <div className="flex-1">
+        <ReportMV.MainGradeTable />
+      </div>
+
+      <div className="mt-auto mb-6 space-y-10">
+        <ReportMV.Attendance />
+        <ReportMV.Signature />
+        <ReportMV.Confirmation />
+      </div>
+
+      <ReportMV.Page2Footer />
+    </ReportMV.Root>
+  )
+})

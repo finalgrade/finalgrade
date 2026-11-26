@@ -1,0 +1,68 @@
+import { tryCatch } from '@repo/utils'
+import { runCommand } from '@repo/utils/node'
+import type { RepoPackage } from '../commands/types.js'
+import { verifyReleaseNote, versionReleaseNotePath } from './release-notes.js'
+import { readPackageJson } from './repo.js'
+
+export const ensurePackageNotExists = async (
+  pck: RepoPackage
+): Promise<void> => {
+  const result = await runCommand({
+    args: ['view', `${pck.name}@${pck.version}`, '--json', '--silent'],
+    command: 'npm',
+  })
+
+  const packageInfo = await tryCatch(() => JSON.parse(result))
+
+  const exists = packageInfo.value && !packageInfo.value.error
+
+  if (exists) {
+    throw new Error(
+      `Package ${pck.name}@${pck.version} already exists in npm registry`
+    )
+  }
+}
+
+export const ensureCorrectPackage = async (pck: RepoPackage): Promise<void> => {
+  const pckJson = await readPackageJson(pck.rootDir)
+
+  if (pckJson.name !== pck.name) {
+    throw new Error(
+      `Package name ${pckJson.name} does not match the provided app name ${pck.name}`
+    )
+  }
+
+  if (pckJson.version !== pck.version) {
+    throw new Error(
+      `Package version ${pckJson.version} does not match the provided version ${pck.version}`
+    )
+  }
+}
+
+export const ensureTagPointsToLastCommit = async (
+  tag: string
+): Promise<void> => {
+  const tagCommit = await runCommand({
+    args: ['rev-list', '-n', '1', tag],
+    command: 'git',
+  })
+
+  const lastCommit = await runCommand({
+    args: ['rev-parse', 'HEAD'],
+    command: 'git',
+  })
+
+  if (tagCommit.trim() !== lastCommit.trim()) {
+    throw new Error(
+      `Tag ${tag} does not point to the last commit ${lastCommit.trim()}`
+    )
+  }
+}
+
+export const ensurePropperReleaseNote = async (
+  pck: RepoPackage
+): Promise<void> => {
+  const noteFile = versionReleaseNotePath(pck.rootDir, pck.version)
+
+  await verifyReleaseNote(noteFile)
+}

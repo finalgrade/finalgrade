@@ -1,0 +1,25 @@
+---
+title: Architektur
+description: Zusammenspiel von Browser, App, Server Agent und Betriebssystem.
+---
+
+## Die Bausteine
+
+Der Browser spricht mit **Caddy**, einem Webserver, der Anfragen an die passende Schulinstanz weiterleitet. Die Instanzen hören jeweils auf einem eigenen lokalen Port. Caddy stellt das SSL-Zertifikat bereit.
+
+```text
+Browser → Caddy → Schulinstanz A → SQLite und Dateien A
+                → Schulinstanz B → SQLite und Dateien B
+                       ↑
+                 Server Agent
+                       ↓
+               privilegierter Helper
+```
+
+Eine Schulinstanz besteht aus Weboberfläche und Serveranwendung. Sie verwaltet ihre Daten in einer eigenen **SQLite-Datenbank** und speichert beispielsweise hochgeladene Dateien separat. SQLite ist eine dateibasierte Datenbank; ein eigener Datenbankserver ist dafür nicht nötig. Der Agent verwaltet seinen Zustand in einer eigenen Sqlite-Datenbank.
+
+## Agent und Linux-Benutzer
+
+Der Agent verwaltet Mandanten, App-Versionen und Sicherungen. Für Betriebssystemaktionen wie das Einrichten von Diensten und Benutzern verwendet er einen gesonderten privilegierten Helper. Die Agent-Installation ist unter `/opt/finalgrade`, Betriebsdaten liegen unter `/var/lib/finalgrade`.
+
+Jeder Mandant läuft als eigener Linux-Systembenutzer mit eigenem Datenverzeichnis und systemd-Dienst. Diese Trennung soll verhindern, dass eine Schulinstanz auf die Daten einer anderen zugreift. Der Agent und der Build-Prozess haben ebenfalls eigene Systemkonten. Die Trennung ersetzt keine sichere Serverkonfiguration, Rechteverwaltung oder Datenschutzprüfung.

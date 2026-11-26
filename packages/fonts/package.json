@@ -1,0 +1,31 @@
+{
+	"name": "@repo/template-fonts",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"type": "module",
+	"exports": "./src/index.ts",
+	"scripts": {
+		"gen": "nub ./scripts/gen-font-assets-dir.ts",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+		"@fontsource-variable/ibm-plex-sans": "^5.3.0",
+		"@fontsource-variable/inter": "^5.3.0",
+		"@fontsource-variable/merriweather": "^5.3.0",
+		"@fontsource-variable/noto-sans": "^5.3.0",
+		"@fontsource-variable/open-sans": "^5.3.0",
+		"@fontsource-variable/roboto-slab": "^5.3.0",
+		"@fontsource-variable/source-serif-4": "^5.3.1",
+		"fs-extra": "^11.4.1",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/repo-utils": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@types/fs-extra": "^11.0.3",
+		"@types/node": "^26.6.6"
+	}
+}

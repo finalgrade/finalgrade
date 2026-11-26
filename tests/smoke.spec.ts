@@ -1,0 +1,27 @@
+import { test } from '@playwright/test'
+
+test('check login and navigation', async ({ page }) => {
+  await page.goto('http://localhost:8000/')
+  await page.goto('http://localhost:8000/login?redirect=%2F')
+  await page.getByRole('textbox', { name: 'Benutzername' }).click()
+  await page.getByRole('textbox', { name: 'Benutzername' }).fill('admin')
+  await page.getByRole('textbox', { name: 'Benutzername' }).press('Tab')
+  await page.getByRole('textbox', { name: 'Password' }).fill('admin')
+  await page.getByRole('button', { name: 'Anmelden' }).click()
+  await page.getByRole('link', { name: 'Kurse' }).click()
+  await page.getByRole('link', { name: 'Dokumente' }).click()
+  await page.getByRole('link', { name: 'Lehrplan' }).click()
+  await page.getByRole('link', { name: 'Schüler' }).click()
+  await page.getByRole('link', { name: 'Lehrkräfte' }).click()
+  await page.getByRole('link', { name: 'Klassen' }).click()
+  await page.getByRole('link', { name: 'Benutzer' }).click()
+  await page.getByRole('link', { name: 'Audit' }).click()
+  await page.getByRole('button', { name: 'Einstellungen' }).click()
+  await page.getByRole('tab', { name: 'Basisdaten' }).click()
+  await page.getByRole('tab', { name: 'Halbjahre' }).click()
+  await page
+    .locator('div')
+    .filter({ hasText: 'EinstellungenMein' })
+    .first()
+    .click()
+})

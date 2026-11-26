@@ -1,0 +1,140 @@
+---
+title: Eingabefelder
+description: Template-Optionen definieren und in Seiten verwenden.
+---
+
+Eingabefelder erlauben einer Schule, ein Template ohne Codeänderung anzupassen: etwa Varianten, eine Textangabe oder den Zeugnistyp. Sie werden an den Template-Builder angehängt. Eine eindeutige ID wird im Code für den späteren Zugriff verwendet; `label` und `description` erklären das Feld in der Oberfläche.
+
+## Zwei Arten von Optionen
+
+- **Style-Optionen** betreffen die Gestaltung beziehungsweise allgemeine Template-Einstellungen. Sie können durch Template-Einstellungen und Voreinstellungen für Jahrgang oder Klasse beeinflusst werden.
+- **Semester-Optionen** erfassen Angaben für eine Person und ein Halbjahr. Je nach `persistence` können Werte beim Halbjahres- oder Schuljahreswechsel zurückgesetzt oder dauerhaft übernommen werden.
+
+Das folgende Beispiel ergänzt die Konfiguration aus der [Entwicklungsanleitung](/docs/template-entwicklung/entwicklung). Die Methodenaufrufe gehören unmittelbar hinter `createTemplate(...)`:
+
+```ts
+.addStyleOption('showLogo', {
+  type: 'boolean',
+  label: 'Logo anzeigen',
+  description: 'Das Schullogo anzeigen.',
+  defaultValue: false,
+})
+.addSemesterOption('remark', {
+  type: 'text',
+  label: 'Bemerkung',
+  description: 'Geben Sie eine Bemerkung ein.',
+  defaultValue: '',
+  required: true,
+  persistence: 'reset-semester',
+})
+```
+
+In einer mit `template.createPage` definierten Seite stehen die aufgelösten Werte unter `activeSemester.styleOptions` und `activeSemester.semesterOptions` bereit:
+
+```tsx
+import template from './template.config.js'
+
+export default template.createPage(({ activeSemester }) => (
+  <main>
+    {activeSemester.styleOptions.showLogo && <p>School logo</p>}
+    <p>{activeSemester.semesterOptions.remark}</p>
+  </main>
+))
+```
+
+## Unterstützte Feldtypen
+
+| `type` | Zweck | Wichtige Eigenschaften |
+| --- | --- | --- |
+| `boolean` | Ja/Nein | `defaultValue`: Boolean |
+| `text` | Text | `defaultValue`: Zeichenkette, optional `required` |
+| `number` | Zahl | `defaultValue`: Zahl, optional `min`, `max`, `step`, `required` |
+| `single-select` | Eine Auswahl | `options` und `defaultValue` als Zeichenkette |
+| `multi-select` | Mehrere Auswahlen | `options` und `defaultValue` als Array von Zeichenketten |
+| `subjects` | Stundentafel-Einträge und zugehörige Fächer auswählen | optional `required` |
+| `image` | Bild auswählen | Im Dokument `{ src: string }` oder `null` |
+| `font` | Registrierte Schrift auswählen | `defaultValue`, `displayName`, optional `fontVarName` |
+
+Die auswählbaren Werte bestehen jeweils aus `label` und `value`. Beispiel:
+
+```ts
+.addSemesterOption('reportType', {
+  type: 'single-select',
+  label: 'Report type',
+  description: 'Choose the report type.',
+  defaultValue: 'standard',
+  options: [
+    { label: 'Standard', value: 'standard' },
+    { label: 'Leaving', value: 'leaving' },
+  ],
+})
+.addSemesterOption('activities', {
+  type: 'multi-select',
+  label: 'Activities',
+  description: 'Choose activities.',
+  defaultValue: [],
+  options: [
+    { label: 'Music', value: 'music' },
+    { label: 'Sports', value: 'sports' },
+  ],
+})
+```
+
+Bei `font` muss der Standardwert eine im System registrierte Schrift sein, zum Beispiel `source-serif-4`; `subjects` liefert eine Liste mit `curriculumItemId` und `subjectIds`, nicht einfach einen Fachnamen.
+
+Weitere Beispiele für Gestaltung und Zahlen:
+
+```ts
+.addStyleOption('logo', {
+  type: 'image',
+  label: 'Logo',
+  description: 'Choose a school logo.',
+})
+.addStyleOption('bodyFont', {
+  type: 'font',
+  label: 'Font',
+  description: 'Choose the body font.',
+  displayName: 'Body text',
+  defaultValue: 'source-serif-4',
+  fontVarName: '--body-font',
+})
+.addStyleOption('languages', {
+  type: 'subjects',
+  label: 'Languages',
+  description: 'Choose language subjects.',
+})
+.addSemesterOption('extraLessons', {
+  type: 'number',
+  label: 'Extra lessons',
+  description: 'Enter the number of extra lessons.',
+  defaultValue: 0,
+  min: 0,
+  step: 1,
+})
+```
+
+## Sichtbarkeit und Übernahme
+
+Mit `visibility` beschränken Sie die Anzeige der Optionen auf Bildungsgänge, Jahrgänge oder Halbjahre; `semesterIndex` ist nullbasiert. Regeln können weitere Bedingungen an Dokumentdaten stellen:
+
+```ts
+.addSemesterOption('nextSchool', {
+  type: 'text',
+  label: 'Next school',
+  description: 'Enter the next school.',
+  defaultValue: '',
+  required: true,
+  visibility: {
+    gradeLevels: [6], // nur in Jahrgang 6 anzeigen
+    semesterIndex: 1, // nur im 2. Halbjahr anzeigen
+    rules: [{
+      when: {
+        path: 'activeSemester.semesterOptions.reportType',
+        eq: 'leaving', // nur anzeigen, wenn Halbjahresoption reportType den Wert leaving hat
+      },
+    }],
+  },
+})
+```
+
+Für Semester-Optionen bedeutet `reset-semester`, dass kein früherer Halbjahreswert übernommen wird; `reset-schoolyear` übernimmt Werte innerhalb des Schuljahres und `permanent` auch in das nächste Schuljahr.

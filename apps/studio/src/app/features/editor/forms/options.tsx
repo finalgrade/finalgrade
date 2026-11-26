@@ -1,0 +1,112 @@
+import { getDefaultTemplateOptionValues } from '@repo/api/library/contracts/document-data/v1/helper.js'
+import { OptionDefinitionValueSchema } from '@repo/api/library/entites/templates/options/definitions/index.js'
+import type { OptionDefinitionV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/options.js'
+import { IconButton } from '@repo/ui/components/icon-button.js'
+import { getByKey } from '@repo/utils'
+import type { FC } from 'react'
+import { PiArrowClockwise } from 'react-icons/pi'
+import { useShallow } from 'zustand/shallow'
+import { Field } from '../../../components/forms/field.js'
+import { OptionDefinitionValueInput } from '../../../components/forms/input/option-definition-value.js'
+import { useSetTemplateOption } from '../store/actions.js'
+import { useTemplate } from '../store/hooks.js'
+import { type OptionType, useStudioStore } from '../store/store.js'
+
+const OptionField = ({
+  option,
+  type,
+}: {
+  option: OptionDefinitionV1Input
+  type: OptionType
+}) => {
+  const id = `option-${option.id}`
+
+  const value = useStudioStore(
+    useShallow((state) => {
+      if (!state.selectedTemplateName) {
+        return undefined
+      }
+      const templateOptions = getByKey(
+        state.options,
+        state.selectedTemplateName
+      )
+      const typeOptions = getByKey(templateOptions, type) || {}
+
+      const defaultValues = getDefaultTemplateOptionValues({
+        optionDefinitions: [option],
+      })
+
+      const defaultValue = getByKey(defaultValues, option.id)?.value
+      const val = getByKey(typeOptions, option.id)?.value ?? defaultValue
+
+      const OptionValueSchema = getByKey(
+        OptionDefinitionValueSchema,
+        option.type
+      )
+
+      if (!OptionValueSchema) {
+        return undefined
+      }
+
+      const parsedValue = OptionValueSchema.safeParse(val)
+
+      return parsedValue.success ? parsedValue.data : undefined
+    })
+  )
+
+  const setTemplateOption = useSetTemplateOption()
+
+  const orientation: 'horizontal' | 'vertical' = 'horizontal'
+
+  const canReset = value !== undefined
+
+  return (
+    <Field
+      label={option.label}
+      id={id}
+      description={option.description}
+      orientation={orientation}
+    >
+      <OptionDefinitionValueInput
+        id={id}
+        optionDefinition={option}
+        value={value}
+        onChange={(val) => {
+          setTemplateOption(type, option.id, val)
+        }}
+      />
+
+      <IconButton
+        label="reset"
+        onClick={() => {
+          setTemplateOption(type, option.id, undefined)
+        }}
+        size="sm"
+        disabled={!canReset}
+      >
+        <PiArrowClockwise />
+      </IconButton>
+    </Field>
+  )
+}
+
+export const TemplateOptions: FC<{
+  type: OptionType
+}> = ({ type }) => {
+  const template = useTemplate()
+
+  if (!template) {
+    return null
+  }
+
+  const options =
+    type === 'layout' ? template.styleOptions : template.semesterOptions
+
+  return (
+    <ul className="space-y-6">
+      {options.map((option) => {
+        return <OptionField key={option.id} option={option} type={type} />
+      })}
+    </ul>
+  )
+}

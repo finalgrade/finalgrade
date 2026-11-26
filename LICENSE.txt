@@ -1,0 +1,11 @@
+This repository contains components distributed under
+different licenses.
+
+See the individual package licenses and /licenses directory
+for details.
+
+Licenses used in this repository:
+
+- AGPLv3
+- Elastic License 2.0
+- MIT

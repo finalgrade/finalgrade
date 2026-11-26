@@ -1,0 +1,1 @@
+export const DISK_SPACE_PER_TENANT_MB = 100 // 100MB
