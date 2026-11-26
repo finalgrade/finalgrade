@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"fs-extra": "^11.4.1",
-		"remeda": "^2.61.0",
+		"remeda": "^2.62.4",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
@@ -22,6 +22,6 @@
 		"@repo/utils": "workspace:*",
 		"@types/fs-extra": "^11.0.3",
 		"@types/lodash-es": "^4.17.12",
-		"@types/node": "^26.6.6"
+		"@types/node": "^26.6.10"
 	}
 }

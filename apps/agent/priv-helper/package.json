@@ -24,13 +24,13 @@
 		"@repo/release-manifest": "workspace:*",
 		"@repo/repo-utils": "workspace:*",
 		"age-encryption": "^0.3.0",
-		"better-sqlite3": "^13.1.1",
+		"better-sqlite3": "^13.2.0",
 		"chalk": "^6.0.1",
 		"date-fns": "^4.1.0",
 		"fs-extra": "^11.4.1",
 		"jsdom": "^31.0.1",
 		"kysely": "^0.29.9",
-		"remeda": "^2.61.0",
+		"remeda": "^2.62.4",
 		"youch": "4.1.1",
 		"zod": "^4.6.7"
 	},
@@ -39,7 +39,7 @@
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"@types/fs-extra": "^11.0.3",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.10",
 		"kysely-codegen": "^0.20.0"
 	}
 }
