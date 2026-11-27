@@ -13,6 +13,7 @@ export const publishPackage = async (pck: RepoPackage) => {
       command: 'turbo',
       options: {
         cwd: REPO_ROOT_DIR,
+        env: process.env,
       },
     })
   } else if (pck.name === '@finalgrade/agent') {
@@ -21,6 +22,7 @@ export const publishPackage = async (pck: RepoPackage) => {
       command: 'turbo',
       options: {
         cwd: REPO_ROOT_DIR,
+        env: process.env,
       },
     })
   } else if (pck.name === '@finalgrade/studio') {
@@ -29,6 +31,7 @@ export const publishPackage = async (pck: RepoPackage) => {
       command: 'turbo',
       options: {
         cwd: REPO_ROOT_DIR,
+        env: process.env,
       },
     })
   } else {
