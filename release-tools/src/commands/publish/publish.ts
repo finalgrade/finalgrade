@@ -9,26 +9,27 @@ export const publishPackage = async (pck: RepoPackage) => {
   // build
   if (pck.name === '@finalgrade/app') {
     await runCommand({
-      args: ['turbo','run', 'build:app'],
+      args: ['turbo', 'run', 'build:app'],
       command: 'nubx',
+      keepEnv: true,
       options: {
         cwd: REPO_ROOT_DIR,
-        env: process.env,
       },
     })
   } else if (pck.name === '@finalgrade/agent') {
     await runCommand({
-      args: ['turbo','run', 'build:agent'],
+      args: ['turbo', 'run', 'build:agent'],
       command: 'nubx',
+      keepEnv: true,
       options: {
         cwd: REPO_ROOT_DIR,
-        env: process.env,
       },
     })
   } else if (pck.name === '@finalgrade/studio') {
     await runCommand({
-      args: ['turbo','run', 'build:studio'],
+      args: ['turbo', 'run', 'build:studio'],
       command: 'nubx',
+      keepEnv: true,
       options: {
         cwd: REPO_ROOT_DIR,
         env: process.env,
@@ -45,6 +46,7 @@ export const publishPackage = async (pck: RepoPackage) => {
   await runCommand({
     args: ['pack', '--dry-run'],
     command: 'npm',
+    keepEnv: true,
     options: {
       cwd: pck.rootDir,
     },
@@ -54,6 +56,7 @@ export const publishPackage = async (pck: RepoPackage) => {
   await runCommand({
     args: ['pack', '--pack-destination', npmArtifactsDir],
     command: 'npm',
+    keepEnv: true,
     options: {
       cwd: pck.rootDir,
     },
@@ -71,6 +74,7 @@ export const publishPackage = async (pck: RepoPackage) => {
   await runCommand({
     args: ['publish', tarballFilePath, '--access', 'public'],
     command: 'npm',
+    keepEnv: true,
     options: {
       cwd: npmArtifactsDir,
     },

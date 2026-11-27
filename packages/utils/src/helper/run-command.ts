@@ -4,6 +4,7 @@ interface RunCommandOptions {
   args: string[]
   command: string
   options?: SpawnOptionsWithoutStdio
+  keepEnv?: boolean
   timeoutMs?: number
   // written to stdin of the child process
   stdin?: string
@@ -15,14 +16,17 @@ export const runCommand = ({
   options,
   stdin,
   timeoutMs,
+  keepEnv,
 }: RunCommandOptions): Promise<string> => {
   // capture the real call site before spawning
   const callSite = new Error()
 
+  const env = options?.env ?? keepEnv ? undefined : {} // prevent child process from accessing env variables of the server-agent by default
+
   return new Promise<string>((resolve, reject) => {
     const child = spawn(command, args, {
       ...options,
-      env: options?.env ?? {}, // prevent child process from accessing env variables of the server-agent by default
+      env,
       shell: false,
       stdio: 'pipe',
       timeout: timeoutMs,

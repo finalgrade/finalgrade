@@ -37,6 +37,7 @@ export const releaseAppCommand = async () => {
   await runCommand({
     args: ['add', '.'],
     command: 'git',
+    keepEnv: true,
     options: {
       cwd: REPO_ROOT_DIR,
     },
@@ -45,6 +46,7 @@ export const releaseAppCommand = async () => {
   await runCommand({
     args: ['commit', '-m', `release(${name}): ${nextVersion}`],
     command: 'git',
+    keepEnv: true,
     options: {
       cwd: REPO_ROOT_DIR,
     },
@@ -55,6 +57,7 @@ export const releaseAppCommand = async () => {
   await runCommand({
     args: ['tag', '-a', tagName, '-m', `${name} ${nextVersion}`],
     command: 'git',
+    keepEnv: true,
     options: {
       cwd: REPO_ROOT_DIR,
     },
@@ -63,6 +66,7 @@ export const releaseAppCommand = async () => {
   await runCommand({
     args: ['push', 'origin', tagName],
     command: 'git',
+    keepEnv: true,
     options: {
       cwd: REPO_ROOT_DIR,
     },

@@ -12,6 +12,7 @@ const main = async () => {
   const gitStatus = await runCommand({
     args: ['status', '--porcelain'],
     command: 'git',
+    keepEnv: true,
   })
 
   // if (gitStatus.trim() !== '') {
@@ -26,9 +27,9 @@ const main = async () => {
   await runCommand({
     args: ['run', 'typecheck'],
     command: 'nub',
+    keepEnv: true,
     options: {
       cwd: REPO_ROOT_DIR,
-      env: process.env,
     },
   })
 

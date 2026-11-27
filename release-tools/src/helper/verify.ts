@@ -46,13 +46,13 @@ export const ensureTagPointsToLastCommit = async (
   const tagCommit = await runCommand({
     args: ['rev-list', '-n', '1', tag],
     command: 'git',
-    options: { env: process.env },
+    keepEnv: true,
   })
 
   const lastCommit = await runCommand({
     args: ['rev-parse', 'HEAD'],
     command: 'git',
-    options: { env: process.env },
+    keepEnv: true,
   })
 
   if (tagCommit.trim() !== lastCommit.trim()) {
