@@ -8,13 +8,13 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["build/**", "dist/**"]
 		},
-		"@finalgrade/app#build": {
+		"build:app": {
 			"dependsOn": ["@repo/frontend#build", "@repo/templates#build"],
 			"env": ["DEV"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]
 		},
-		"@finalgrade/agent#build": {
+		"build:agent": {
 			"dependsOn": ["@repo/priv-helper#build"],
 			"env": ["DEV"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
