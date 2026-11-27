@@ -714,6 +714,9 @@ importers:
       css-tree:
         specifier: ^3.2.1
         version: 3.2.1
+      fontkit:
+        specifier: ^3.0.0
+        version: 3.0.0
       fs-extra:
         specifier: ^11.4.1
         version: 11.4.1

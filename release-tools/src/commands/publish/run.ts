@@ -1,11 +1,9 @@
-import {
-  AGENT_ROOT_DIR,
-  APP_ROOT_DIR,
-  STUDIO_ROOT_DIR,
-} from '@repo/repo-utils/paths.js'
+import { APP_ROOT_DIR } from '@repo/repo-utils/paths.js'
 import { parseGitTag } from '../../helper/git-tag.js'
 import {
+  ensureCorrectPackage,
   ensurePackageNotExists,
+  ensurePropperReleaseNote,
   ensureTagPointsToLastCommit,
 } from '../../helper/verify.js'
 import type { RepoPackage } from '../types.js'
@@ -19,22 +17,25 @@ if (!GIT_TAG) {
 
 const { packageName, version } = parseGitTag(GIT_TAG)
 
-const packageRootDir =
-  packageName === '@finalgrade/app'
-    ? APP_ROOT_DIR
-    : packageName === '@finalgrade/agent'
-      ? AGENT_ROOT_DIR
-      : STUDIO_ROOT_DIR
+if (packageName !== '@finalgrade/app') {
+  throw new Error(`Publishing ${packageName} is not implemented`)
+}
+
+if (!process.env.GITHUB_OUTPUT) {
+  throw new Error('GITHUB_OUTPUT environment variable is not set')
+}
 
 const repoPck: RepoPackage = {
   name: packageName,
-  rootDir: packageRootDir,
+  rootDir: APP_ROOT_DIR,
   version,
 }
 
 console.log('verify requirements for publishing app package')
 
 await ensureTagPointsToLastCommit(GIT_TAG)
+await ensureCorrectPackage(repoPck)
+await ensurePropperReleaseNote(repoPck)
 await ensurePackageNotExists(repoPck)
 
 console.log('requirements verified, publishing app package')

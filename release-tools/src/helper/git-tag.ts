@@ -18,7 +18,7 @@ export const parseGitTag = (
 ): { packageName: PackageName; version: string } => {
   const [shortName, version] = tag.split('@')
 
-  if (!shortName || !version) {
+  if (!shortName || !version || tag !== `${shortName}@${version}`) {
     throw new Error(`Invalid git tag: ${tag}`)
   }
 

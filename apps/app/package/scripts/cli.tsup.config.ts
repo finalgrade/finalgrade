@@ -28,6 +28,7 @@ export default defineConfig({
     'puppeteer',
     'jsdom',
     'css-tree',
+    'fontkit',
   ],
   format: 'cjs',
   noExternal: [/^@repo\//],

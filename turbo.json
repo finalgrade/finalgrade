@@ -9,7 +9,7 @@
 			"outputs": ["build/**", "dist/**"]
 		},
 		"@finalgrade/app#build": {
-			"dependsOn": ["@repo/frontend#build"],
+			"dependsOn": ["@repo/frontend#build", "@repo/templates#build"],
 			"env": ["DEV"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]

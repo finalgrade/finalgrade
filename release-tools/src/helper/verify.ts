@@ -1,4 +1,3 @@
-import { tryCatch } from '@repo/utils'
 import { runCommand } from '@repo/utils/node'
 import type { RepoPackage } from '../commands/types.js'
 import { verifyReleaseNote, versionReleaseNotePath } from './release-notes.js'
@@ -7,20 +6,22 @@ import { readPackageJson } from './repo.js'
 export const ensurePackageNotExists = async (
   pck: RepoPackage
 ): Promise<void> => {
-  const result = await runCommand({
-    args: ['view', `${pck.name}@${pck.version}`, '--json', '--silent'],
-    command: 'npm',
-  })
+  const url = `https://registry.npmjs.org/${encodeURIComponent(pck.name)}/${encodeURIComponent(pck.version)}`
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) })
 
-  const packageInfo = await tryCatch(() => JSON.parse(result))
+  if (response.status === 404) {
+    return
+  }
 
-  const exists = packageInfo.value && !packageInfo.value.error
-
-  if (exists) {
+  if (!response.ok) {
     throw new Error(
-      `Package ${pck.name}@${pck.version} already exists in npm registry`
+      `Could not check ${pck.name}@${pck.version} in npm registry: ${response.status} ${response.statusText}`
     )
   }
+
+  throw new Error(
+    `Package ${pck.name}@${pck.version} already exists in npm registry`
+  )
 }
 
 export const ensureCorrectPackage = async (pck: RepoPackage): Promise<void> => {
@@ -45,11 +46,13 @@ export const ensureTagPointsToLastCommit = async (
   const tagCommit = await runCommand({
     args: ['rev-list', '-n', '1', tag],
     command: 'git',
+    options: { env: process.env },
   })
 
   const lastCommit = await runCommand({
     args: ['rev-parse', 'HEAD'],
     command: 'git',
+    options: { env: process.env },
   })
 
   if (tagCommit.trim() !== lastCommit.trim()) {

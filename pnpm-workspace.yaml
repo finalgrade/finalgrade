@@ -1,5 +1,6 @@
 packages:
   - apps/**/*
+  - '!**/dist/**'
   - packages/*
   - tooling/*
   - website
