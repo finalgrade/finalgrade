@@ -29,6 +29,7 @@ export default defineConfig({
     'jsdom',
     'css-tree',
     'fontkit',
+    'open'
   ],
   format: 'cjs',
   noExternal: [/^@repo\//],

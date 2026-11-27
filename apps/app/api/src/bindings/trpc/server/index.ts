@@ -137,6 +137,8 @@ export const createHttpServer = async ({
   app.use('/fonts/*', serveStatic({ root: systemCtx.frontendDir }))
 
   if (!IS_DEV) {
+    app.get('/*', serveStatic({ root: systemCtx.frontendDir }))
+
     // SPA fallback: serve index.html for any route not matched by a static file
     app.get(
       '/*',

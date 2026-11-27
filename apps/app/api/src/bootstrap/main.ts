@@ -134,14 +134,22 @@ export const bootstrapApp = async ({
 
   const cli = await createCliBinding(cliLib, ctx)
 
+  // command can be used to start the app without the agent,
+  // e.g. for product testing
   const startCommand = new Command()
     .name('start')
     .option('-p, --port <number>', 'port to run the server on', '3000')
+    .option('-o, --open', 'open the app in the default browser', false)
     .description('start server')
     .action(async (options) => {
       const port = Number.parseInt(options.port, 10)
 
       await httpServer.start(port)
+
+      if (options.open) {
+        const { default: open } = await import('open')
+        await open(`http://localhost:${port}`)
+      }
     })
 
   cli.addCommand(startCommand, { isDefault: true })

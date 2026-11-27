@@ -6,7 +6,7 @@
 	"imports": {
 		"#/*": "./src/*"
 	},
-	"bin": "./dist/cli.js",
+	"bin": "./dist/cli.cjs",
 	"exports": {
 		".": "./src/index.ts",
 		"./tailwind": "./src/tailwind.ts"
@@ -30,6 +30,7 @@
 		"better-sqlite3": "^13.2.0",
 		"commander": "^15.1.0",
 		"css-tree": "^3.2.1",
+		"open": "^11.0.4",
 		"fontkit": "^3.0.0",
 		"fs-extra": "^11.4.1",
 		"jsdom": "^31.0.1",
