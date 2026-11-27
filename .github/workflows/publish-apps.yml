@@ -61,4 +61,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_NOTES: ${{ steps.publish.outputs.release_note_file || steps.publish_token.outputs.release_note_file }}
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag --notes-file "$RELEASE_NOTES"
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file "$RELEASE_NOTES"
