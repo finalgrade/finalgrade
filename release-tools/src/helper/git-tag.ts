@@ -4,25 +4,27 @@ export const createGitTag = (
   packageName: PackageName,
   version: string
 ): string => {
-  return `${packageName}@${version}`
+  const shortName = packageName.split('/')[1]
+
+  const tag = `${shortName}@${version}`
+
+  parseGitTag(tag) // validate tag
+
+  return tag
 }
 
 export const parseGitTag = (
   tag: string
 ): { packageName: PackageName; version: string } => {
-  const [packageName, version] = tag.split('@')
+  const [shortName, version] = tag.split('@')
 
-  if (!packageName || !version) {
+  if (!shortName || !version) {
     throw new Error(`Invalid git tag: ${tag}`)
   }
 
-  if (
-    packageName !== '@finalgrade/app' &&
-    packageName !== '@finalgrade/agent' &&
-    packageName !== '@finalgrade/studio'
-  ) {
-    throw new Error(`Invalid git tag prefix: ${packageName}`)
+  if (shortName !== 'app' && shortName !== 'agent' && shortName !== 'studio') {
+    throw new Error(`Invalid git tag prefix: ${shortName}`)
   }
 
-  return { packageName, version }
+  return { packageName: `@finalgrade/${shortName}`, version }
 }

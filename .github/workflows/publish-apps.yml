@@ -4,9 +4,9 @@ name: Release Apps
 on:
   push:
     tags:
-      - '@finalgrade/app@*'
-      - '@finalgrade/agent@*'
-      - '@finalgrade/studio@*'
+      - 'app@*'
+      - 'agent@*'
+      - 'studio@*'
 
 concurrency:
   group: release-${{ github.ref_name }}
