@@ -75,5 +75,10 @@
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.2.4",
 		"tailwindcss": "^4.3.5"
-	}
+	},
+	"prepublishOnly": "pnpm build",
+	  "repository": {
+    "type": "git",
+    "url": "https://github.com/finalgrade/finalgrade.git"
+  }
 }

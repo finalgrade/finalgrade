@@ -35,6 +35,10 @@ export const publishPackage = async (pck: RepoPackage) => {
     throw new Error(`Unknown app name: ${pck.name}`)
   }
 
+
+   const npmArtifactsDir = join(pck.rootDir, 'npm-artifacts')
+  await ensureDir(npmArtifactsDir)
+
   // pack dry run
   await runCommand({
     args: ['pack', '--dry-run'],
@@ -46,16 +50,13 @@ export const publishPackage = async (pck: RepoPackage) => {
 
   // pack
   await runCommand({
-    args: ['pack'],
-    command: 'npm',
+    args: ['pack', '--pack-destination', npmArtifactsDir],    command: 'npm',
     options: {
       cwd: pck.rootDir,
     },
   })
 
-  const npmArtifactsDir = join(pck.rootDir, 'npm-artifacts')
 
-  await ensureDir(npmArtifactsDir)
 
   const tarballFile = await findOnlyFile(npmArtifactsDir)
 
@@ -67,7 +68,7 @@ export const publishPackage = async (pck: RepoPackage) => {
 
   // publish
   await runCommand({
-    args: ['publish', tarballFilePath, '--provenance', '--access', 'public'],
+    args: ['publish', tarballFilePath, '--access', 'public'],
     command: 'npm',
     options: {
       cwd: npmArtifactsDir,
