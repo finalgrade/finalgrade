@@ -9,8 +9,8 @@ export const publishPackage = async (pck: RepoPackage) => {
   // build
   if (pck.name === '@finalgrade/app') {
     await runCommand({
-      args: ['run', 'build:app'],
-      command: 'turbo',
+      args: ['run', 'turbo', 'build:app'],
+      command: 'nub',
       keepEnv: true,
       options: {
         cwd: REPO_ROOT_DIR,
@@ -18,8 +18,8 @@ export const publishPackage = async (pck: RepoPackage) => {
     })
   } else if (pck.name === '@finalgrade/agent') {
     await runCommand({
-      args: ['run', 'build:agent'],
-      command: 'turbo',
+      args: ['run', 'turbo', 'build:agent'],
+      command: 'nub',
       keepEnv: true,
       options: {
         cwd: REPO_ROOT_DIR,
@@ -27,8 +27,8 @@ export const publishPackage = async (pck: RepoPackage) => {
     })
   } else if (pck.name === '@finalgrade/studio') {
     await runCommand({
-      args: ['run', 'build:studio'],
-      command: 'turbo',
+      args: ['run', 'turbo', 'build:studio'],
+      command: 'nub',
       keepEnv: true,
       options: {
         cwd: REPO_ROOT_DIR,
