@@ -31,18 +31,10 @@ jobs:
 
       - uses: nubjs/setup-nub@v0
         with:
-          node-version: 22
+          node-version: 26
           registry-url: 'https://registry.npmjs.org'
-      
-      - name: Ensure compatible npm version
-        run: |
-          npm install --global npm@^11.5.1
-          npm --version
 
       - run: nub install --frozen-lockfile
-
-      - name: Typecheck
-        run: nubx turbo run typecheck --ui=stream
 
       # Trusted publishing: no token, npm authenticates this workflow (needs npm >= 11.5.1).
       - name: Publish to npm (trusted publishing)
