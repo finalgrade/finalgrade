@@ -36,7 +36,6 @@ console.log('verify requirements for publishing app package')
 
 await ensureTagPointsToLastCommit(GIT_TAG)
 await ensurePackageNotExists(repoPck)
-await publishPackage(repoPck)
 
 console.log('requirements verified, publishing app package')
 console.log(`Publishing app package for tag: ${GIT_TAG}`)

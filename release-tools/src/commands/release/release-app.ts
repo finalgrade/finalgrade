@@ -1,6 +1,6 @@
 import { input } from '@inquirer/prompts'
 import { APP_ROOT_DIR, REPO_ROOT_DIR } from '@repo/repo-utils/paths.js'
-import { CalVerSchema, createNextCalVer } from '@repo/utils'
+import { CalVerSchema, createNextCalVer, tryCatch } from '@repo/utils'
 import { runCommand } from '@repo/utils/node'
 import { createGitTag } from '../../helper/git-tag.js'
 import { logger } from '../../helper/logger.js'
@@ -19,7 +19,14 @@ export const releaseAppCommand = async () => {
     required: true,
   })
 
-  await archiveReleaseNote(APP_ROOT_DIR, nextVersion)
+  const result = await tryCatch(() =>
+    archiveReleaseNote(APP_ROOT_DIR, nextVersion)
+  )
+
+  if (result.error) {
+    logger.error('Failed to archive release note:', result.error.message)
+    process.exit(1)
+  }
 
   await updatePackageJsonVersion(APP_ROOT_DIR, nextVersion)
 

@@ -34,7 +34,7 @@
 		"website": "nub run --filter @repo/website"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.9",
+		"@biomejs/biome": "2.6.8",
 		"@playwright/test": "^1.65.1",
 		"@types/node": "^26.6.10",
 		"eslint": "^10.15.0",

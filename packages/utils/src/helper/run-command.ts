@@ -22,7 +22,7 @@ export const runCommand = ({
   return new Promise<string>((resolve, reject) => {
     const child = spawn(command, args, {
       ...options,
-      env: {}, // prevent child process from accessing env variables of the server-agent
+      env: options?.env ?? {}, // prevent child process from accessing env variables of the server-agent by default
       shell: false,
       stdio: 'pipe',
       timeout: timeoutMs,

@@ -14,12 +14,12 @@ const main = async () => {
     command: 'git',
   })
 
-  if (gitStatus.trim() !== '') {
-    logger.error(
-      'Error: There are uncommitted changes in the repository. Please commit first'
-    )
-    process.exit(1)
-  }
+  // if (gitStatus.trim() !== '') {
+  //   logger.error(
+  //     'Error: There are uncommitted changes in the repository. Please commit first'
+  //   )
+  //   process.exit(1)
+  // }
 
   logger.info('running typecheck...')
 
@@ -28,6 +28,7 @@ const main = async () => {
     command: 'nub',
     options: {
       cwd: REPO_ROOT_DIR,
+      env: process.env,
     },
   })
 

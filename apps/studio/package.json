@@ -2,6 +2,10 @@
 	"name": "@repo/studio",
 	"version": "0.0.1",
 	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/finalgrade/finalgrade.git"
+	},
 	"type": "module",
 	"exports": {
 		".": "./dist/lib.js"
@@ -76,9 +80,5 @@
 		"@types/react-dom": "^19.2.4",
 		"tailwindcss": "^4.3.5"
 	},
-	"prepublishOnly": "pnpm build",
-	  "repository": {
-    "type": "git",
-    "url": "https://github.com/finalgrade/finalgrade.git"
-  }
+	"prepublishOnly": "pnpm build"
 }
