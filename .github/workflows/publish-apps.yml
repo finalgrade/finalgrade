@@ -34,7 +34,12 @@ jobs:
           node-version: 26
           registry-url: 'https://registry.npmjs.org'
 
-      - run: nub install --frozen-lockfile
+      - name: Enable pnpm from package.json
+        run: |
+          corepack enable
+          pnpm --version
+
+      - run: pnpm install --frozen-lockfile
 
       # Trusted publishing: no token, npm authenticates this workflow (needs npm >= 11.5.1).
       - name: Publish to npm (trusted publishing)
