@@ -27,6 +27,7 @@
 		"studio": "nub run --filter @repo/studio",
 		"templates": "nub run --filter @repo/templates",
 		"tsc-v": "tsc -v",
+		"turbo": "turbo",
 		"typecheck": "turbo run typecheck",
 		"ui": "nub run --filter @repo/ui",
 		"update-all": "pnpm update --interactive --recursive --latest",
