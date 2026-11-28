@@ -544,11 +544,15 @@ export class SchoolYearService {
 
             return cleanStudentSemester({
               classGroupId: newClassGroup.id,
-              config: mergeDefaults(DEFAULT_STUDENT_SEMESTER_CONFIG, {
-                templateSemesterOptionsOverrideMap,
-                templateStylePresetMap:
-                  studentSemester.config.templateStylePresetMap,
-              } satisfies Partial<StudentSemesterConfig>),
+              config: mergeDefaults(
+                DEFAULT_STUDENT_SEMESTER_CONFIG,
+                studentSemester.config,
+                {
+                  templateSemesterOptionsOverrideMap,
+                  templateStylePresetMap:
+                    studentSemester.config.templateStylePresetMap,
+                } satisfies Partial<StudentSemesterConfig>
+              ),
               createdAt: new Date(),
               id: createStudentSemesterId({
                 semesterId: semester.id,
