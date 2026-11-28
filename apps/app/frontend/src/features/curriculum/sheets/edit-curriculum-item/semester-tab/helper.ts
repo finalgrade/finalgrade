@@ -49,6 +49,10 @@ export const getCurriculumFormValue = ({
           ss.educationTrack === educationTrack
       )
 
+      const offeredGradeLevels = unique(
+        existingItemSemesters.map((cis) => cis.gradeLevel)
+      ).sort((a, b) => a - b)
+
       return {
         educationTrack,
         gradeLevels: gradeLevels.map((gradeLevel) => {
@@ -68,18 +72,19 @@ export const getCurriculumFormValue = ({
               existing?.reportComment ?? defaultItemGradeLevel.reportComment,
           }
         }),
-        offeredGradeLevels: unique(
-          existingItemSemesters.map((cis) => cis.gradeLevel)
-        ).sort((a, b) => a - b),
+        offeredGradeLevels,
         subjects: subjects.map((subject) => {
           const subjectRows = existingSubjectSemesters.filter(
             (ss) => ss.subjectId === subject.id
           )
 
+          const active =
+            subjectRows.length > 0
+              ? subjectRows.some((ss) => ss.active)
+              : offeredGradeLevels.length > 0
+
           return {
-            // subjects without a subject semester yet are offered by default
-            active:
-              subjectRows.length === 0 || subjectRows.some((ss) => ss.active),
+            active,
             gradeLevels: gradeLevels.map((gradeLevel) => {
               const existing = subjectRows.find(
                 (ss) => ss.gradeLevel === gradeLevel

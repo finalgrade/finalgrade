@@ -1,4 +1,5 @@
 import type { CurriculumItemOutput } from '@repo/api/library/services/curriculum-items/dto/curriculum-output.js'
+import type { SubjectOutput } from '@repo/api/library/services/subjects/dto/output.js'
 import { Button } from '@repo/ui/components/button.js'
 import { Empty } from '@repo/ui/components/empty.js'
 import { useMatchSorter } from '@repo/ui/hooks/use-match-sorter.js'
@@ -8,6 +9,7 @@ import { PiBookOpenBold, PiPencilSimple } from 'react-icons/pi'
 import { unique } from 'remeda'
 import { curriculumItemCollection } from '@/api/db/curriculum-item.js'
 import { curriculumItemSemesterCollection } from '@/api/db/curriculum-item-semesters.js'
+import { subjectCollection } from '@/api/db/subjects.js'
 import { useActiveSchoolYear } from '@/api/queries.js'
 import {
   createNewCurriculumItem,
@@ -17,9 +19,11 @@ import {
 const ListEntry = ({
   gradeLevels,
   curriculumItem,
+  subjects,
 }: {
   gradeLevels: number[]
   curriculumItem: CurriculumItemOutput
+  subjects: SubjectOutput[]
 }) => {
   return (
     <div className="flex size-full flex-col overflow-hidden rounded-xl border border-gray-200">
@@ -29,7 +33,8 @@ const ListEntry = ({
             {curriculumItem.displayName}
           </h3>
           <div className="text-sm text-gray-500">
-            {curriculumItem.description}
+            {curriculumItem.description ||
+              subjects.map((s) => s.displayName).join(', ')}
           </div>
         </header>
         <main className="grid grid-cols-1 gap-2 text-sm text-gray-700 sm:grid-cols-2 md:grid-cols-3">
@@ -87,6 +92,18 @@ export const CurriculumItemList = () => {
     },
   })
 
+  const { data: subjects = [] } = useLiveQuery({
+    query: (q) => {
+      if (curriculumItemIds.length === 0) {
+        return null
+      }
+
+      return q
+        .from({ s: subjectCollection })
+        .where(({ s }) => inArray(s.curriculumItemId, curriculumItemIds))
+    },
+  })
+
   const searchParams = useSearch({
     from: '/_authenticated/curriculum',
   })
@@ -134,6 +151,9 @@ export const CurriculumItemList = () => {
                 <ListEntry
                   curriculumItem={curriculumItem}
                   gradeLevels={gradeLevels}
+                  subjects={subjects.filter(
+                    (s) => s.curriculumItemId === curriculumItem.id
+                  )}
                 />
               </li>
             )

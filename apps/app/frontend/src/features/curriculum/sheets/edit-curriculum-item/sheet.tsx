@@ -4,6 +4,7 @@ import { SettingsMenu } from '@repo/ui/components/settings-menu.js'
 import { Sheet } from '@repo/ui/components/sheet.js'
 import { PiDotsThreeBold } from 'react-icons/pi'
 import { curriculumItemCollection } from '@/api/db/curriculum-item.js'
+import { useCurriculumItem } from '@/api/queries.jsx'
 import { GeneralTab } from './general-tab/index.js'
 import { SemesterTab } from './semester-tab/index.js'
 import { useEditCurriculumItemSheet } from './use-edit-curriculum-item-sheet.js'
@@ -14,6 +15,8 @@ export const EditCurriculumItemSheet = () => {
   const curriculumItemId = useEditCurriculumItemSheet(
     (s) => s.props?.curriculumItemId || ('' as CurriculumItem['id'])
   )
+
+  const { data: curriculumItem } = useCurriculumItem(curriculumItemId)
 
   return (
     <Sheet.Root
@@ -32,7 +35,9 @@ export const EditCurriculumItemSheet = () => {
       }}
     >
       <Sheet.Header>
-        <Sheet.Title title="Curriculum Eintrag">
+        <Sheet.Title
+          title={curriculumItem?.displayName || 'Curriculum Eintrag'}
+        >
           <SettingsMenu>
             <SettingsMenu.Trigger>
               <PiDotsThreeBold />

@@ -27,23 +27,6 @@ import {
 } from './helper/write-tests.js'
 import { DEFAULT_CURRICULUM } from './inital-data/curriculum.js'
 
-const compareEducationTracks = (
-  a: EducationTrack[],
-  b: EducationTrack[]
-): boolean => {
-  if (a.length !== b.length) {
-    return false
-  }
-
-  for (let i = 0; i < a.length; i++) {
-    if (!b.includes(a[i])) {
-      return false
-    }
-  }
-
-  return true
-}
-
 export class SystemService extends Service {
   private healthCheckCache = new SimpleCache({
     staleTimeMs: 1000 * 60, // 1 minute
@@ -67,15 +50,10 @@ export class SystemService extends Service {
         active: true,
         id: createNanoId<User['id']>(),
         name: input.adminUserDisplayName,
+        password: input.adminUserPassword,
         roles: ['ADMIN'],
       },
     ])
-
-    await userService.updatePassword({
-      newPassword: input.adminUserPassword,
-      oldPassword: '',
-      userId: adminUser,
-    })
 
     const settings = await this.ctx.store.settings.update({
       educationTracks: input.educationTracks,
@@ -165,7 +143,9 @@ export class SystemService extends Service {
       subjects: (typeof DEFAULT_CURRICULUM)[number]['subjects']
     })[] = DEFAULT_CURRICULUM.filter((curriculum) =>
       curriculum.subjects.some((s) =>
-        compareEducationTracks(s.educationTracks, s.educationTracks)
+        Object.keys(s.availableIn).some((et) =>
+          settings.educationTracks.includes(et as EducationTrack)
+        )
       )
     ).map((curriculum) => ({
       createdAt: new Date(),
@@ -183,9 +163,8 @@ export class SystemService extends Service {
     const subjects = curriculumItems.flatMap((curriculumItem) => {
       return curriculumItem.subjects
         .filter((subject) =>
-          compareEducationTracks(
-            subject.educationTracks,
-            settings.educationTracks
+          Object.keys(subject.availableIn).some((et) =>
+            settings.educationTracks.includes(et as EducationTrack)
           )
         )
         .map((subject) => ({
@@ -215,19 +194,23 @@ export class SystemService extends Service {
 
     const curriculumItemSemesters = settings.educationTracks.flatMap(
       (educationTrack) =>
-        curriculumItems.flatMap((curriculumItem) => {
-          const itemSubjects = subjects.filter(
-            ({ curriculumItem: ci, subject }) =>
-              ci.id === curriculumItem.id &&
-              subject.educationTracks.includes(educationTrack)
-          )
+        gradeLevels.flatMap((gradeLevel) =>
+          curriculumItems.flatMap((curriculumItem) => {
+            const itemSubjects = subjects.filter(
+              ({ curriculumItem: ci, subject }) =>
+                ci.id === curriculumItem.id &&
+                Object.entries(subject.availableIn).some(
+                  ([et, gLevels]) =>
+                    et === educationTrack &&
+                    gLevels.some((gl) => gl === gradeLevel)
+                )
+            )
 
-          if (itemSubjects.length === 0) {
-            return []
-          }
+            if (itemSubjects.length === 0) {
+              return []
+            }
 
-          return semesters.flatMap((semester) =>
-            gradeLevels.map((gradeLevel) => ({
+            return semesters.flatMap((semester) => ({
               curriculumItemSemester: {
                 active: true,
                 category: curriculumItem.major ? 'major' : 'minor',
@@ -250,8 +233,8 @@ export class SystemService extends Service {
               } satisfies CurriculumItemSemester,
               itemSubjects,
             }))
-          )
-        })
+          })
+        )
     )
 
     await this.ctx.store.curriculumItemSemesters.upsert(

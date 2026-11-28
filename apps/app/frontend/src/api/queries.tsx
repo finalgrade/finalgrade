@@ -1,5 +1,6 @@
 import type { ClassGroup } from '@repo/api/library/entites/class-group/class-group.js'
 import { createCourseConfigId } from '@repo/api/library/entites/course-config/group-config-id.js'
+import type { CurriculumItem } from '@repo/api/library/entites/curriculum-item/curriculum-item.js'
 import type { SchoolYearId } from '@repo/api/library/entites/semester/school-year-id.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { Subject } from '@repo/api/library/entites/subject/subject.js'
@@ -348,6 +349,17 @@ export const useSubjects = () => {
       )
       .orderBy(({ subject }) => subject.displayName, 'asc')
   )
+}
+
+export const useCurriculumItem = (curriculumItemId: CurriculumItem['id']) => {
+  return useLiveQuery({
+    query: (q) => {
+      return q
+        .from({ curriculumItem: curriculumItemCollection })
+        .where(({ curriculumItem }) => eq(curriculumItem.id, curriculumItemId))
+        .findOne()
+    },
+  })
 }
 
 export const useClassGroupIdsOfSessionTeacher = (): ClassGroup['id'][] => {

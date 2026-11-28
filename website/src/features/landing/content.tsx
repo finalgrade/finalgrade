@@ -96,12 +96,12 @@ export function LandingContent() {
               <div className="flex w-full gap-2 overflow-hidden font-mono whitespace-nowrap md:text-lg">
                 <span className="text-amber-300">npx</span>
                 <span className="dark:text-gray-100">
-                  @finalgrade/finalgrade
+                  @finalgrade/app
                 </span>
                 <span className="text-gray-500 dark:text-gray-600">--open</span>
               </div>
 
-              <Copy>npx @finalgrade/finalgrade --open</Copy>
+              <Copy>npx @finalgrade/app --open</Copy>
             </div>
             <div className="text-sm text-gray-600">
               probier's aus {' — '}

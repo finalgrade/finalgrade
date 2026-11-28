@@ -46,9 +46,13 @@ export class UserService extends Service {
         await asyncMap(inputs, async (_input) => {
           const existing = users.find((u) => u.id === _input.id)
 
-          const password = existing
+          const existingPassword = existing
             ? existing.password
             : await hashPassword(generateSecureRandomString())
+
+          const password = _input.password
+            ? await hashPassword(passwordValidator.ensureValid(_input.password))
+            : existingPassword
 
           const nextUser = cleanUser({
             active: _input.active,

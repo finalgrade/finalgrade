@@ -6,6 +6,7 @@ export const UpsertUserInputSchema = z.object({
   active: z.boolean(),
   id: UserIdSchema,
   name: UserNameSchema,
+  password: z.string().optional(),
   roles: UserRoleArraySchema,
 })
 

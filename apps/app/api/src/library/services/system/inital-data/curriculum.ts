@@ -6,134 +6,115 @@ interface CurriculumData {
   major?: boolean
   subjects: Array<{
     displayName: string
-    description: string
-    educationTracks: EducationTrack[]
+    availableIn: Partial<Record<EducationTrack, number[]>>
   }>
 }
 
-export const DEFAULT_CURRICULUM: CurriculumData[] = [
+export const DEFAULT_CURRICULUM = [
   {
-    description:
-      'Sprachliche Bildung, Literatur, Kommunikation und Textkompetenz',
+    description: '',
     displayName: 'Deutsch',
     major: true,
     subjects: [
       {
-        description:
-          'Unterricht in deutscher Sprache, Literatur, Grammatik, Rechtschreibung, Lesen, Schreiben und mündlicher Kommunikation',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
         displayName: 'Deutsch',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description:
-      'Mathematische Grundbildung, Problemlösen und abstraktes Denken',
+    description: '',
     displayName: 'Mathematik',
     major: true,
     subjects: [
       {
-        description:
-          'Unterricht in Zahlen, Größen, Funktionen, Geometrie, Stochastik und mathematischem Modellieren',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
         displayName: 'Mathematik',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description: 'Englisch',
-    displayName: '1. Fremdsprachen',
+    description: '',
+    displayName: '1. Fremdsprache',
     major: true,
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [3, 4, 5, 6],
+        },
         displayName: 'Englisch',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description: 'Französisch, Spanisch oder Latein',
-    displayName: '2. Fremdsprachen',
+    description: 'Zweite Fremdsprache',
+    displayName: '2. Fremdsprache',
     major: true,
     subjects: [
-      {
-        description: '',
-        displayName: 'Franösisch',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
-      },
-      {
-        description: '',
-        displayName: 'Latein',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
-      },
+      ...['Französisch', 'Latein', 'Spanisch'].map((displayName) => ({
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+        },
+        displayName,
+      })),
     ],
   },
   {
-    description: 'Biologie',
+    description: '',
     displayName: 'Biologie',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [5, 6],
+        },
         displayName: 'Biologie',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description: 'Chemie',
+    description: '',
     displayName: 'Chemie',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+        },
         displayName: 'Chemie',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description: 'Physik',
+    description: '',
     displayName: 'Physik',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [6],
+        },
         displayName: 'Physik',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
@@ -142,13 +123,13 @@ export const DEFAULT_CURRICULUM: CurriculumData[] = [
     displayName: 'Geschichte',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [5, 6],
+        },
         displayName: 'Geschichte',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
@@ -157,13 +138,13 @@ export const DEFAULT_CURRICULUM: CurriculumData[] = [
     displayName: 'Geografie',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [5, 6],
+        },
         displayName: 'Geografie',
-        educationTracks: [
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
@@ -172,14 +153,13 @@ export const DEFAULT_CURRICULUM: CurriculumData[] = [
     displayName: 'Musik',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
         displayName: 'Musik',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
@@ -188,57 +168,53 @@ export const DEFAULT_CURRICULUM: CurriculumData[] = [
     displayName: 'Kunst und Gestaltung',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
         displayName: 'Kunst und Gestaltung',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description: 'Bewegung, Gesundheit, Körpererfahrung und soziales Lernen',
+    description: '',
     displayName: 'Sport',
     subjects: [
       {
-        description: '',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
         displayName: 'Sport',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
     ],
   },
   {
-    description: 'Religion und Philosophie',
-    displayName: 'Religion/Philosophie',
+    description: 'Religion oder das Ersatzfach Philosophieren mit Kindern',
+    displayName: 'Religion/Philosophieren mit Kindern',
     subjects: [
       {
-        description: 'Religionslehre',
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
         displayName: 'Religion',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
       },
       {
-        description: 'Philosophie und Ethik',
-        displayName: 'Philosophie',
-        educationTracks: [
-          'PRIMARY',
-          'INTERMEDIATE_SECONDARY',
-          'LOWER_SECONDARY',
-          'GYMNASIAL',
-        ],
+        availableIn: {
+          GYMNASIAL: [7, 8, 9, 10],
+          INTERMEDIATE_SECONDARY: [7, 8, 9, 10],
+          LOWER_SECONDARY: [7, 8, 9],
+          PRIMARY: [1, 2, 3, 4, 5, 6],
+        },
+        displayName: 'Philosophieren mit Kindern',
       },
     ],
   },
-]
+] satisfies CurriculumData[]
