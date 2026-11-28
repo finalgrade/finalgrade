@@ -146,12 +146,14 @@ export interface TabFooterProps {
   children?: ReactNode
   className?: string
   form: AnyFormApi
+  alwaysVisible?: boolean
 }
 
 const TabFooter: FC<TabFooterProps> = ({
   children,
   form,
   className,
+  alwaysVisible = false,
   ...props
 }) => {
   const { setState } = useSheetContext()
@@ -210,15 +212,18 @@ const TabFooter: FC<TabFooterProps> = ({
 
   useNavigationGuard(navigationGuard)
 
+  const isVisible = alwaysVisible || hasChanges
+
   return (
     <FormWrapper.Footer
       className={tw(
         'flex justify-end gap-4 border-t border-gray-300 p-4 transition-transform',
-        hasChanges ? 'translate-y-0' : 'translate-y-full'
+        isVisible ? 'translate-y-0' : 'translate-y-full'
       )}
       hasChanges={hasChanges}
       onDiscard={handleDiscard}
       onSave={handleSave}
+      alwaysVisible={alwaysVisible}
       {...props}
     >
       {children}

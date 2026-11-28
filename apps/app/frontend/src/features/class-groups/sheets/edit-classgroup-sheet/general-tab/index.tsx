@@ -210,7 +210,7 @@ export const GeneralTabContent = () => {
           </Section.Body>
         </Section.Root>
       </Sheet.Body>
-      <Sheet.Footer form={form} />
+      <Sheet.Footer form={form} alwaysVisible={mode === 'insert'} />
     </Sheet.Tab>
   )
 }

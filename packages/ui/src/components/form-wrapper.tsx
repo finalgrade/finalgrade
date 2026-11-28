@@ -66,6 +66,7 @@ export interface FooterProps {
   onSave?: (close: boolean) => void
   onDiscard?: () => void
   showSaveAndClose?: boolean
+  alwaysVisible?: boolean
 }
 
 const Footer: FC<FooterProps> = ({
@@ -75,12 +76,17 @@ const Footer: FC<FooterProps> = ({
   onSave,
   onDiscard,
   showSaveAndClose = true,
+  alwaysVisible = false,
   ...props
 }) => {
   const [isMounted, setIsMounted] = useState(hasChanges)
 
   // Derived state: mount immediately when hasChanges becomes true (React re-renders synchronously)
   if (hasChanges && !isMounted) {
+    setIsMounted(true)
+  }
+
+  if (alwaysVisible && !isMounted) {
     setIsMounted(true)
   }
 
@@ -117,9 +123,12 @@ const Footer: FC<FooterProps> = ({
       {...props}
     >
       {children}
-      <Button variant="ghost" type="submit" onClick={onDiscard}>
-        Verwerfen
-      </Button>
+
+      {hasChanges && (
+        <Button variant="ghost" type="submit" onClick={onDiscard}>
+          Verwerfen
+        </Button>
+      )}
       <Button variant="primary" type="submit" onClick={() => onSave?.(false)}>
         Speichern
       </Button>
