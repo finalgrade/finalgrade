@@ -34,7 +34,7 @@ export const getTitle = (
 
   const currentGradeLevel = activeSemester.classGroup?.gradeLevel || 0
 
-  if (activeSemester.educationTrack === 'PRIMARY') {
+  if (activeSemester.educationTrack === 'PRIMARY' || currentGradeLevel <= 4) {
     subtitle = 'der Grundschule'
   }
 
