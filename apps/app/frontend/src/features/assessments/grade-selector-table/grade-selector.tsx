@@ -91,7 +91,7 @@ export const GradeSelector: FC<GradeSelectorProps> = ({
             id={id}
             value={value.gradeValue}
             onChange={(nextValue) =>
-              onChange?.({ ...value, gradeValue: nextValue })
+              onChange?.({ ...value, gradeValue: nextValue, type: 'REGULAR' })
             }
             onKeyDown={(e) => {
               if (!value.gradeValue) {
