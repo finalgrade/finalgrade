@@ -54,8 +54,10 @@ export class DocumentService {
     templateName: Template['name']
     activeSemesterId: Semester['id']
   }): Promise<DocumentData[]> {
+    const previousSchoolYearId = (schoolYearId - 1) as SchoolYearId
+
     const semesters = await this.ctx.store.semesters.getAll({
-      schoolYearIds: [schoolYearId],
+      schoolYearIds: [schoolYearId, previousSchoolYearId],
     })
 
     if (semesters.length === 0) {
