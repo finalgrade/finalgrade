@@ -1,8 +1,13 @@
 import { select } from '@inquirer/prompts'
-import { REPO_ROOT_DIR } from '@repo/repo-utils/paths.js'
+import {
+  AGENT_ROOT_DIR,
+  APP_ROOT_DIR,
+  REPO_ROOT_DIR,
+  STUDIO_ROOT_DIR,
+} from '@repo/repo-utils/paths.js'
 import { runCommand } from '@repo/utils/node'
 import { logger } from '../../helper/logger.js'
-import { releaseAppCommand } from './release-app.js'
+import { releasePackage } from './release-app.js'
 
 process.on('SIGINT', () => {
   process.exit(0)
@@ -45,11 +50,23 @@ const main = async () => {
   })
 
   if (pck === '@finalgrade/app') {
-    await releaseAppCommand()
+    await releasePackage({
+      packageName: pck,
+      packageRootDir: APP_ROOT_DIR,
+      versionSchema: 'calver',
+    })
   } else if (pck === '@finalgrade/agent') {
-    logger.info('Agent release is not implemented yet')
+    await releasePackage({
+      packageName: pck,
+      packageRootDir: AGENT_ROOT_DIR,
+      versionSchema: 'calver',
+    })
   } else if (pck === '@finalgrade/studio') {
-    logger.info('Studio release is not implemented yet')
+    await releasePackage({
+      packageName: pck,
+      packageRootDir: STUDIO_ROOT_DIR,
+      versionSchema: 'semver',
+    })
   } else {
     throw new Error(`Unknown package: ${pck}`)
   }
