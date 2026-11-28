@@ -1,7 +1,7 @@
 import type { FC } from 'react'
+import { useReportData } from '../../data/use-report-data.jsx'
 import { Render } from '../render.js'
 import { CoatOfArmsMVsmall } from './coat-of-arms/index.js'
-import { useReportData } from './data/use-report-data.jsx'
 
 const MainTitle: FC<{
   children: React.ReactNode

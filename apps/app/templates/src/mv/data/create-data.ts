@@ -1,4 +1,4 @@
-import { formatDate } from '../helper/date.js'
+import { formatDate } from '../components/mv-report/helper/date.js'
 import { getReportContext } from './context.js'
 import { getStudentComment } from './get-comments.js'
 import { getSubjectsForGradeTable } from './get-subject-table-entry.js'

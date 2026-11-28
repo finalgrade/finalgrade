@@ -1,6 +1,6 @@
 import type { FC } from 'react'
+import { useReportData } from '../../data/use-report-data.jsx'
 import { Field } from '../field.js'
-import { useReportData } from './data/use-report-data.jsx'
 
 export const HeaderPage1: FC = () => {
   const { school } = useReportData()

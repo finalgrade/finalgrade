@@ -1,4 +1,4 @@
-import { gradeToWord } from '../helper/grade-to-word.js'
+import { gradeToWord } from '../components/mv-report/helper/grade-to-word.js'
 import type { ReportContext } from './context.js'
 import type { DocumentData, SubjectGradeTableEntry } from './types.js'
 

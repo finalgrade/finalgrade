@@ -34,12 +34,12 @@ export const getTitle = (
 
   const currentGradeLevel = activeSemester.classGroup?.gradeLevel || 0
 
-  if (currentGradeLevel === 5 || currentGradeLevel === 6) {
-    subtitle = 'der Orientierungsstufe'
-  }
-
   if (activeSemester.educationTrack === 'PRIMARY') {
     subtitle = 'der Grundschule'
+  }
+
+  if (currentGradeLevel === 5 || currentGradeLevel === 6) {
+    subtitle = 'der Orientierungsstufe'
   }
 
   if (documentType === 'leaving') {

@@ -1,7 +1,7 @@
 import { tw } from 'finalgrade/studio'
 import type { FC } from 'react'
+import type { SubjectGradeTableEntry } from '../data/types.js'
 import { Grade } from './grade.jsx'
-import type { SubjectGradeTableEntry } from './mv-report/data/types.js'
 
 export const SubjectGradesTable: FC<{
   subjects: SubjectGradeTableEntry[]

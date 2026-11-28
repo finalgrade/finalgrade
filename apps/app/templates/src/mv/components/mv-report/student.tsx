@@ -1,8 +1,8 @@
 import { tw } from 'finalgrade/studio'
 import type { FC } from 'react'
+import { useReportData } from '../../data/use-report-data.jsx'
 import { Field } from '../field.jsx'
 import { Render } from '../render.jsx'
-import { useReportData } from './data/use-report-data.jsx'
 
 const StudentArticle: FC<{
   children: React.ReactNode

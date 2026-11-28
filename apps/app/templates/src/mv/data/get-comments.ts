@@ -1,4 +1,4 @@
-import { formatDate } from '../helper/date.js'
+import { formatDate } from '../components/mv-report/helper/date.js'
 import type { ReportContext } from './context.js'
 
 const getPromotionText = (ctx: ReportContext): string => {

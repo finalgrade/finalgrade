@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { useReportData } from './data/use-report-data.jsx'
+import { useReportData } from '../../data/use-report-data.jsx'
 
 const Footer: FC<{
   children: React.ReactNode

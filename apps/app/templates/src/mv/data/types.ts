@@ -1,4 +1,4 @@
-import type template from '../../../zeugnis/template.config.js'
+import type template from '../zeugnis/template.config.js'
 
 export type DocumentData = ReturnType<(typeof template)['useDocumentData']>
 

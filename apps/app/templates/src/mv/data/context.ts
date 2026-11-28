@@ -1,4 +1,4 @@
-import { isMittlereReifeQualified } from '../helper/parse-grade.js'
+import { isMittlereReifeQualified } from '../components/mv-report/helper/parse-grade.js'
 import { getIsAchievementLevelVisible } from './helper.js'
 import type { DocumentData } from './types.js'
 

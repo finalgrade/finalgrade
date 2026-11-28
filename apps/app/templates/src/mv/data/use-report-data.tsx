@@ -1,5 +1,5 @@
 import type { FC, ReactNode } from 'react'
-import { createScope } from '../../../lib/create-scope.js'
+import { createScope } from '../lib/create-scope.js'
 import { createReportData } from './create-data.js'
 import type { DocumentData, ReportData } from './types.js'
 

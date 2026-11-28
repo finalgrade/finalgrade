@@ -1,7 +1,7 @@
 import { SYMBOLS } from '@repo/utils'
 import type { FC } from 'react'
+import { useReportData } from '../../data/use-report-data.jsx'
 import { Article } from '../article.js'
-import { useReportData } from './data/use-report-data.jsx'
 
 export const ReportComment: FC<{
   className?: string

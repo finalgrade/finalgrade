@@ -1,6 +1,6 @@
+import { useReportData } from '../../data/use-report-data.jsx'
 import { Grade } from '../grade.js'
 import { SubjectGradesTable } from '../subject-grades-table.js'
-import { useReportData } from './data/use-report-data.jsx'
 import { reorderForNewspaper } from './helper/sort-curriculum-items.js'
 
 export const MainGradeTable = () => {
