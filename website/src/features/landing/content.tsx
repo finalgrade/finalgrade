@@ -107,7 +107,7 @@ export function LandingContent() {
               probier's aus {' — '}
               <a
                 className="text-rose-400 transition-colors hover:text-rose-500"
-                href="/"
+                href="https://nodejs.org/en/download"
               >
                 NodeJS 26+
               </a>{' '}
