@@ -2,9 +2,8 @@ import { zustandHmrFix } from '@/lib/zustand-hmr-fix.jsx'
 import { createHashRouterStore } from './hash-router/store.js'
 
 const hashPages = [
-  'basic',
+  'school',
   'calculation-settings',
-  'general',
   'profile',
   'semesters',
   'snapshots',
@@ -15,7 +14,7 @@ const hashPages = [
 export type SettingHashPages = (typeof hashPages)[number]
 
 export const useSettingsHashRouter = createHashRouterStore({
-  defaultPage: 'general',
+  defaultPage: 'school',
   prefix: 'settings',
   validate: (page): SettingHashPages => {
     if (hashPages.includes(page as SettingHashPages)) {

@@ -3,7 +3,6 @@ import {
   PiBuildingsDuotone,
   PiCalendarDuotone,
   PiFileTsxDuotone,
-  PiGearSixDuotone,
   PiMathOperationsDuotone,
   PiUserDuotone,
 } from 'react-icons/pi'
@@ -17,9 +16,8 @@ import {
 } from './components/dialog-components.js'
 import { HashRouterProvider } from './hash-router/provider.js'
 import { type SettingHashPages, useSettingsHashRouter } from './hash-router.js'
-import { BasicSettingsPage } from './pages/basic-settings-page.js'
-import { GeneralSettingsPage } from './pages/general-settings-page.js'
 import { ProfileSettingsPage } from './pages/profile-page.jsx'
+import { SchoolSettingsPage } from './pages/school-settings-page.jsx'
 import { SemesterDetailPage } from './pages/semester-detail-form.jsx'
 import { SemesterPage } from './pages/semester-list-form.jsx'
 import { TextTemplateDetailPage } from './pages/text-template-detail-form.js'
@@ -56,16 +54,10 @@ export const SettingsDialog = () => {
             Mein Profil
           </SidebarItem>
           <SidebarItem
-            pageId={getPageId('general')}
-            icon={<PiGearSixDuotone />}
-          >
-            Allgemein
-          </SidebarItem>
-          <SidebarItem
-            pageId={getPageId('basic')}
+            pageId={getPageId('school')}
             icon={<PiBuildingsDuotone />}
           >
-            Basisdaten
+            Schule
           </SidebarItem>
           <SidebarItem
             pageId={getPageId('semesters')}
@@ -93,15 +85,9 @@ export const SettingsDialog = () => {
           </DialogPage>
         </Content>
 
-        <Content pageId={getPageId('general')} hashState={hashState}>
+        <Content hashState={hashState} pageId={getPageId('school')}>
           <DialogPage type="index">
-            <GeneralSettingsPage />
-          </DialogPage>
-        </Content>
-
-        <Content hashState={hashState} pageId={getPageId('basic')}>
-          <DialogPage type="index">
-            <BasicSettingsPage />
+            <SchoolSettingsPage />
           </DialogPage>
         </Content>
 

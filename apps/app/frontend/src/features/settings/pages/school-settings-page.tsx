@@ -10,7 +10,7 @@ import { useCallback } from 'react'
 import { updateSettings, useSettings } from '@/api/db/settings.js'
 import { useAppForm } from '@/components/forms/form.js'
 import { salutationOptions } from '@/features/teachers/sheets/edit-teacher-sheet/index.jsx'
-import { Line, Page } from '../components/page-components.js'
+import { Line, Page } from '../components/page-components.jsx'
 import { useGermanStateOptions } from '../hooks/use-german-states.js'
 
 export const EDUCATION_TRACK_OPTIONS = Object.entries(
@@ -22,7 +22,7 @@ export const EDUCATION_TRACK_OPTIONS = Object.entries(
   }))
   .sort((a, b) => a.label.localeCompare(b.label))
 
-export const BasicSettingsPage = () => {
+export const SchoolSettingsPage = () => {
   const settings = useSettings()
 
   const get = useCallback(

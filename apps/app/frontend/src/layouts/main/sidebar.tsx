@@ -217,7 +217,7 @@ export const MainSidebar = () => {
                       'update'
                     )
                       ? 'profile'
-                      : 'general',
+                      : 'school',
                   })
                 }}
               />

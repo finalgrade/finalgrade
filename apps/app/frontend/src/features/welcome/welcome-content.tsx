@@ -16,7 +16,7 @@ import { Page } from '@/components/page.js'
 import { SplitPage } from '@/components/split-page.js'
 import { IS_DEV } from '@/constants/is-dev.js'
 import { useGermanStateOptions } from '../settings/hooks/use-german-states.js'
-import { EDUCATION_TRACK_OPTIONS } from '../settings/pages/basic-settings-page.jsx'
+import { EDUCATION_TRACK_OPTIONS } from '../settings/pages/school-settings-page.jsx'
 
 export const WelcomeContent = () => {
   const navigate = useNavigate({

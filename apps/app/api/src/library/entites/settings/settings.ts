@@ -1,10 +1,6 @@
-import { NameSchema, rfdc, SalutationSchema } from '@repo/utils'
+import { NameSchema, SalutationSchema } from '@repo/utils'
 import z from 'zod'
 import { type GradeLevel, GradeLevelSchema } from '../gradelevel/gradelevel.js'
-import {
-  AssessmentCategorySchema,
-  DEFAULT_ASSESSMENT_CATEGORIES,
-} from './assessment-category.js'
 import { CountrySchema } from './countries.js'
 import {
   type EducationTrack,
@@ -14,10 +10,6 @@ import { GermanStateSchema } from './german-states.js'
 
 // we use _ as a delimiter so we can access keys without [] in typescript
 export const SettingsSchema = z.object({
-  assessmentCategories: AssessmentCategorySchema.array(),
-
-  dateFormat: z.string(),
-
   educationTracks: EducationTrackSchema.array().min(1),
 
   isInitialSetupCompleted: z.boolean(),
@@ -42,8 +34,6 @@ export const SettingsSchema = z.object({
 export type Settings = z.infer<typeof SettingsSchema>
 
 export const DEFAULT_SETTINGS = SettingsSchema.decode({
-  assessmentCategories: rfdc(DEFAULT_ASSESSMENT_CATEGORIES),
-  dateFormat: 'dd.MM.yyyy',
   educationTracks: ['PRIMARY'] as EducationTrack[],
   isInitialSetupCompleted: false,
   maxGradeLevel: 10 as GradeLevel,

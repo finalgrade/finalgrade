@@ -5,7 +5,6 @@ import {
   PiCalendarDuotone,
   PiClockCounterClockwise,
   PiFileTsxDuotone,
-  PiGearSixDuotone,
   PiMathOperationsDuotone,
   PiTrashDuotone,
   PiUserDuotone,
@@ -22,13 +21,12 @@ import {
 } from './components/dialog-components.js'
 import { HashRouterProvider } from './hash-router/provider.js'
 import { type SettingHashPages, useSettingsHashRouter } from './hash-router.js'
-import { BasicSettingsPage } from './pages/basic-settings-page.js'
 import { CalculationSettingsDetailPage } from './pages/calculation-settings-detail-form.jsx'
 import { CalculationSettingsIndexPage } from './pages/calculation-settings-list-form.jsx'
-import { GeneralSettingsPage } from './pages/general-settings-page.js'
 import { ItemRecoveryDetailPage } from './pages/item-recovery-detail-form.jsx'
 import { ItemRecoveryIndexPage } from './pages/item-recovery-list-form.jsx'
 import { ProfileSettingsPage } from './pages/profile-page.jsx'
+import { SchoolSettingsPage } from './pages/school-settings-page.jsx'
 import { SemesterDetailPage } from './pages/semester-detail-form.jsx'
 import { SemesterPage } from './pages/semester-list-form.jsx'
 import { SnapshotListPage } from './pages/snapshot-list-form.jsx'
@@ -72,19 +70,10 @@ export const SettingsDialog = () => {
 
           <Render if={permissions.canCallService('settingsService', 'update')}>
             <SidebarItem
-              pageId={getPageId('general')}
-              icon={<PiGearSixDuotone />}
-            >
-              Allgemein
-            </SidebarItem>
-          </Render>
-
-          <Render if={permissions.canCallService('settingsService', 'update')}>
-            <SidebarItem
-              pageId={getPageId('basic')}
+              pageId={getPageId('school')}
               icon={<PiBuildingsDuotone />}
             >
-              Basisdaten
+              Schule
             </SidebarItem>
           </Render>
 
@@ -149,15 +138,9 @@ export const SettingsDialog = () => {
           </DialogPage>
         </Content>
 
-        <Content pageId={getPageId('general')} hashState={hashState}>
+        <Content pageId={getPageId('school')} hashState={hashState}>
           <DialogPage type="index">
-            <GeneralSettingsPage />
-          </DialogPage>
-        </Content>
-
-        <Content pageId={getPageId('basic')} hashState={hashState}>
-          <DialogPage type="index">
-            <BasicSettingsPage />
+            <SchoolSettingsPage />
           </DialogPage>
         </Content>
 
