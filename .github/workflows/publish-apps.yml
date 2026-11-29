@@ -27,7 +27,7 @@ jobs:
       PUPPETEER_SKIP_DOWNLOAD: '1'
       GIT_TAG: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: nubjs/setup-nub@v0
         with:
