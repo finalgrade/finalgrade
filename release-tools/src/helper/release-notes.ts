@@ -54,4 +54,6 @@ export const archiveReleaseNote = async (
   await rename(releaseNoteFile, archiveReleaseNoteFile)
 
   await createFile(archiveReleaseNoteFile)
+  // Create a new empty next.md file
+  await createFile(releaseNoteFile)
 }
