@@ -15,6 +15,9 @@ export default defineConfig({
           path: '/docs',
         },
         {
+          path: '/age',
+        },
+        {
           path: '/api/search',
         },
         {
@@ -24,6 +27,10 @@ export default defineConfig({
           path: 'llms.txt',
         },
       ],
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+      },
       // static site
       spa: {
         enabled: true,
@@ -34,11 +41,6 @@ export default defineConfig({
         },
       },
 
-      // with a server
-      // prerender: {
-      //   crawlLinks: true,
-      //   enabled: true,
-      // },
     }),
     react(),
     nitro(),

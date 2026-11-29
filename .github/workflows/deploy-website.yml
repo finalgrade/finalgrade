@@ -35,6 +35,8 @@ jobs:
 
       - name: Build website
         working-directory: website
+        env:
+          VITE_IMPRINT_CONTENT: ${{ vars.VITE_IMPRINT_CONTENT }}
         run: nub run build
 
       - name: Upload Pages artifact

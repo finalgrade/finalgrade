@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions'
 import browserCollections from 'collections/browser.js'
 import { useFumadocsLoader } from 'fumadocs-core/source/client'
 import { DocsBody } from 'fumadocs-ui/layouts/docs/page'
@@ -10,7 +11,7 @@ const loader = createServerFn({
   method: 'GET',
 })
   .validator((slugs: string[]) => slugs)
-  // .middleware([staticFunctionMiddleware])
+  .middleware([staticFunctionMiddleware])
   .handler(async ({ data: slugs }) => {
     const page = blogSource.getPage(slugs)
     if (!page) {
