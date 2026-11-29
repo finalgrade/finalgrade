@@ -154,11 +154,13 @@ export const BasicSettingsPage = () => {
             <Line>
               <form.AppField name="educationTracks">
                 {(field) => (
-                  <field.MultiSelect
+                  <field.ToggleGroup
                     label="Schultypen"
                     options={EDUCATION_TRACK_OPTIONS}
                     placeholder="Schultypen"
                     className="w-full"
+                    multiple
+                    required
                   />
                 )}
               </form.AppField>

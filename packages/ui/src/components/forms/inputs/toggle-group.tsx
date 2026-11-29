@@ -79,7 +79,7 @@ const ToggleGroupItem: FC<ToggleGroupItemProps> = ({
       <span>
         <RadixToggleGroup.Item
           className={tw(
-            'flex size-8 cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white text-sm transition-colors hover:bg-gray-100',
+            'flex cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white p-1 text-sm transition-colors hover:bg-gray-100',
             'data-[state=on]:border-brand-500 data-[state=on]:bg-brand-600 data-[state=on]:text-white',
             disabled ? 'text-gray-500 cursor-default' : '',
             className

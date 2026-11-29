@@ -18,6 +18,7 @@ import { TextAppField } from './app-fields/text.js'
 import { TextDialogAppField } from './app-fields/text-dialog.js'
 import { TextTemplateSelectorAppField } from './app-fields/text-template.js'
 import { TextAreaAppField } from './app-fields/textarea.js'
+import { ToggleGroupAppField } from './app-fields/togglegroup.jsx'
 import { UserSelectAppField } from './app-fields/user-select.js'
 import { fieldContext, formContext } from './context.js'
 import { SubmitButton } from './submit.js'
@@ -41,6 +42,7 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
     TextDialog: TextDialogAppField,
     TextInput: TextAppField,
     TextTemplateSelector: TextTemplateSelectorAppField,
+    ToggleGroup: ToggleGroupAppField,
     UserSelect: UserSelectAppField,
   },
   fieldContext,
