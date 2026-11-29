@@ -3,6 +3,9 @@
 	"version": "2026.11.15",
 	"license": "AGPL-3.0-only",
 	"type": "module",
+	"engines": {
+		"node": ">=26"
+	},
 	"bin": "./dist/cli.cjs",
 	"exports": {
 		".": "./src/index.ts",
@@ -21,7 +24,6 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@repo/repo-utils": "workspace:*",
 		"argon2": "^0.45.2",
 		"better-sqlite3": "^13.2.0",
 		"css-tree": "^3.2.1",
@@ -36,6 +38,7 @@
 	"devDependencies": {
 		"@repo/api": "workspace:*",
 		"@repo/eslint-config": "workspace:*",
+		"@repo/repo-utils": "workspace:*",
 		"@repo/templates": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",

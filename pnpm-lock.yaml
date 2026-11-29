@@ -651,9 +651,6 @@ importers:
 
   apps/app/package:
     dependencies:
-      '@repo/repo-utils':
-        specifier: workspace:*
-        version: link:../../../tooling/repo-utils
       argon2:
         specifier: ^0.45.2
         version: 0.45.2
@@ -691,6 +688,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../../tooling/eslint-config
+      '@repo/repo-utils':
+        specifier: workspace:*
+        version: link:../../../tooling/repo-utils
       '@repo/templates':
         specifier: workspace:*
         version: link:../templates
