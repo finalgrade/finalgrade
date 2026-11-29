@@ -19,8 +19,8 @@
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
+		"@finalgrade/studio": "workspace:*",
 		"@repo/eslint-config": "workspace:*",
-		"@repo/studio": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"@tailwindcss/cli": "^4.3.5",

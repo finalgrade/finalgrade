@@ -48,7 +48,7 @@ export const publishPackage = async (gitTag: string) => {
   // build
   if (repoPck.name === '@finalgrade/app') {
     await runCommand({
-      args: ['run', 'turbo', 'build:app'],
+      args: ['run', 'build:app'],
       command: 'nub',
       keepEnv: true,
       options: {
@@ -57,7 +57,7 @@ export const publishPackage = async (gitTag: string) => {
     })
   } else if (repoPck.name === '@finalgrade/agent') {
     await runCommand({
-      args: ['run', 'turbo', 'build:agent'],
+      args: ['run', 'build:agent'],
       command: 'nub',
       keepEnv: true,
       options: {
@@ -66,7 +66,7 @@ export const publishPackage = async (gitTag: string) => {
     })
   } else if (repoPck.name === '@finalgrade/studio') {
     await runCommand({
-      args: ['run', 'turbo', 'build:studio'],
+      args: ['run', 'build:studio'],
       command: 'nub',
       keepEnv: true,
       options: {

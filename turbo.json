@@ -20,6 +20,12 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]
 		},
+		"build:studio": {
+			"dependsOn": [],
+			"env": ["DEV"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**"]
+		},
 		"typecheck": {
 			"dependsOn": ["^typecheck"]
 		},

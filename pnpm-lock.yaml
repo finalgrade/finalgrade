@@ -716,12 +716,12 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@finalgrade/studio':
+        specifier: workspace:*
+        version: link:../../studio
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../../tooling/eslint-config
-      '@repo/studio':
-        specifier: workspace:*
-        version: link:../../studio
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../../../tooling/typescript-config

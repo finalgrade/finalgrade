@@ -9,6 +9,7 @@
 		"app": "nub run --filter @finalgrade/app",
 		"build:agent": "turbo run @finalgrade/agent#build",
 		"build:app": "turbo run @finalgrade/app#build",
+		"build:studio": "turbo run @finalgrade/studio#build",
 		"clean": "nubx rimraf --glob \"**/node_modules\" --glob \"**/.turbo\"",
 		"dev": "turbo run dev",
 		"document-validation": "nub run --filter @repo/document-validation",
