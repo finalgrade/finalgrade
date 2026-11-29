@@ -17,10 +17,6 @@ if (!GIT_TAG) {
 
 const { packageName, version } = parseGitTag(GIT_TAG)
 
-if (packageName !== '@finalgrade/app') {
-  throw new Error(`Publishing ${packageName} is not implemented`)
-}
-
 if (!process.env.GITHUB_OUTPUT) {
   throw new Error('GITHUB_OUTPUT environment variable is not set')
 }
