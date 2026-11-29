@@ -1,6 +1,6 @@
 {
 	"name": "@finalgrade/app",
-	"version": "2026.11.15",
+	"version": "2026.11.16",
 	"license": "AGPL-3.0-only",
 	"type": "module",
 	"engines": {
