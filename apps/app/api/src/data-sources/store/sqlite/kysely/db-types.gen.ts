@@ -96,7 +96,6 @@ export interface SqliteGrades {
   data: string;
   studentId: string;
   updatedAt: number;
-  value: string;
 }
 
 export interface SqliteGradescales {

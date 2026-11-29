@@ -34,7 +34,14 @@ describe('suffix handling in calculateAverageGrade', () => {
       bestGrade: 1,
       calculationConfig: makeConfig(false),
       grades: [
-        { assessmentType: 'default', suffix: '+', type: 'REGULAR', value: '2' },
+        {
+          assessmentType: 'default',
+          value: {
+            suffix: '+',
+            type: 'REGULAR',
+            value: '2',
+          },
+        },
       ],
       worstGrade: 6,
     })
@@ -47,7 +54,14 @@ describe('suffix handling in calculateAverageGrade', () => {
       bestGrade: 1,
       calculationConfig: makeConfig(true),
       grades: [
-        { assessmentType: 'default', suffix: '+', type: 'REGULAR', value: '2' },
+        {
+          assessmentType: 'default',
+          value: {
+            suffix: '+',
+            type: 'REGULAR',
+            value: '2',
+          },
+        },
       ],
       worstGrade: 6,
     })
@@ -60,7 +74,14 @@ describe('suffix handling in calculateAverageGrade', () => {
       bestGrade: 1,
       calculationConfig: makeConfig(true),
       grades: [
-        { assessmentType: 'default', suffix: '-', type: 'REGULAR', value: '2' },
+        {
+          assessmentType: 'default',
+          value: {
+            suffix: '-',
+            type: 'REGULAR',
+            value: '2',
+          },
+        },
       ],
       worstGrade: 6,
     })
@@ -73,7 +94,14 @@ describe('suffix handling in calculateAverageGrade', () => {
       bestGrade: 1,
       calculationConfig: makeConfig(true),
       grades: [
-        { assessmentType: 'default', suffix: '', type: 'REGULAR', value: '3' },
+        {
+          assessmentType: 'default',
+          value: {
+            suffix: null,
+            type: 'REGULAR',
+            value: '3',
+          },
+        },
       ],
       worstGrade: 6,
     })
@@ -88,9 +116,11 @@ describe('suffix handling in calculateAverageGrade', () => {
       grades: [
         {
           assessmentType: 'default',
-          suffix: null,
-          type: 'REGULAR',
-          value: '3',
+          value: {
+            suffix: null,
+            type: 'REGULAR',
+            value: '3',
+          },
         },
       ],
       worstGrade: 6,
@@ -104,14 +134,30 @@ describe('suffix handling in calculateAverageGrade', () => {
       bestGrade: 1,
       calculationConfig: makeConfig(true),
       grades: [
-        { assessmentType: 'default', suffix: '+', type: 'REGULAR', value: '2' },
         {
           assessmentType: 'default',
-          suffix: null,
-          type: 'REGULAR',
-          value: '2',
+          value: {
+            suffix: '+',
+            type: 'REGULAR',
+            value: '2',
+          },
         },
-        { assessmentType: 'default', suffix: '-', type: 'REGULAR', value: '2' },
+        {
+          assessmentType: 'default',
+          value: {
+            suffix: null,
+            type: 'REGULAR',
+            value: '2',
+          },
+        },
+        {
+          assessmentType: 'default',
+          value: {
+            suffix: '-',
+            type: 'REGULAR',
+            value: '2',
+          },
+        },
       ],
       worstGrade: 6,
     })
@@ -124,12 +170,17 @@ describe('suffix handling in calculateAverageGrade', () => {
       bestGrade: 1,
       calculationConfig: makeConfig(true),
       grades: [
-        { assessmentType: 'default', suffix: '+', type: 'REGULAR', value: '1' },
         {
           assessmentType: 'default',
-          suffix: null,
-          type: 'REGULAR',
-          value: '3',
+          value: {
+            suffix: '+',
+            type: 'REGULAR',
+            value: '1',
+          },
+        },
+        {
+          assessmentType: 'default',
+          value: { suffix: null, type: 'REGULAR', value: '3' },
         },
       ],
       worstGrade: 6,

@@ -1,5 +1,4 @@
 import type { AverageResult } from '@repo/api/library/entites/calculation-settings/helper/calculate-average-grade.js'
-import { GradeTypeSchema } from '@repo/api/library/entites/grade/grade-type.js'
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { AssessmentOutput } from '@repo/api/library/services/assessment/dto/output.js'
@@ -156,11 +155,11 @@ export const calculateCourseTableAverages = ({
         overrideCurrentAssessment && assessmentOverride
           ? {
               assessmentId: assessmentOverride.assessmentId,
-              grade: overridesByStudent.get(student.id)?.value || '',
-              suffix: overridesByStudent.get(student.id)?.suffix || null,
-              type: GradeTypeSchema.parse(
-                overridesByStudent.get(student.id)?.type || 'REGULAR'
-              ),
+              gradeValue: {
+                suffix: null,
+                type: 'REGULAR',
+                value: overridesByStudent.get(student.id)?.value || '',
+              },
             }
           : null,
       assessments: relevantAssessments.rows,

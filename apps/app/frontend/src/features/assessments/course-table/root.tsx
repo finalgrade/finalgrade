@@ -1,5 +1,4 @@
 import type { AssessmentOutput } from '@repo/api/library/services/assessment/dto/output.js'
-import type { GradeOutput } from '@repo/api/library/services/grade/dto/output.js'
 import { ScrollArea } from '@repo/ui/components/scroll-area.jsx'
 import { useMemo, useRef } from 'react'
 import { Focus } from '@/components/focus/index.jsx'
@@ -48,10 +47,12 @@ export const CourseTable = () => {
   )
 
   const averagesByAssessment = useMemo(() => {
-    const values = new Map<AssessmentOutput['id'], GradeOutput['value'][]>()
+    const values = new Map<AssessmentOutput['id'], Array<string | null>>()
 
     grades.forEach((grade) => {
-      values.getOrInsert(grade.assessmentId, []).push(grade.value)
+      values
+        .getOrInsert(grade.assessmentId, [])
+        .push(grade.value.type === 'REGULAR' ? grade.value.value || null : null)
     })
 
     return new Map(

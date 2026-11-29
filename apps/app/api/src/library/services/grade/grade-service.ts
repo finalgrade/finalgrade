@@ -45,8 +45,6 @@ export class GradeService {
             studentId: input.studentId,
           }),
           studentId: input.studentId,
-          suffix: input.suffix,
-          type: input.type,
           updatedAt: now,
           value: input.value,
         })

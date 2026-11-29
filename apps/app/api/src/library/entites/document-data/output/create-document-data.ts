@@ -115,7 +115,7 @@ export type MinimalAssessment = Pick<
 
 export type MinimalGrade = Pick<
   Grade,
-  'id' | 'assessmentId' | 'studentId' | 'value' | 'suffix' | 'type'
+  'id' | 'assessmentId' | 'studentId' | 'value'
 >
 
 export type MinimalCalculationSetting = Pick<
@@ -679,11 +679,7 @@ export const getClassGroupsDocumentData = ({
                           return {
                             categoryDisplayName,
                             displayName: assessment.displayName,
-                            grade: {
-                              suffix: assessmentGrade?.suffix || null,
-                              type: assessmentGrade?.type || 'REGULAR',
-                              value: assessmentGrade?.value || '',
-                            },
+                            grade: assessmentGrade?.value || null,
                             id: assessment.id,
                           }
                         }

@@ -1,14 +1,14 @@
-import type { Grade } from '@repo/api/library/entites/grade/grade.js'
 import {
   GRADE_TYPE_DISPLAY_NAMES,
-  GradeTypeSchema,
-} from '@repo/api/library/entites/grade/grade-type.js'
+  type GradeSuffix,
+  type GradeValueType,
+  GradeValueTypeSchema,
+} from '@repo/api/library/entites/grade/grade-value.js'
 import {
   REPORT_GRADE_TYPE_DISPLAY_NAMES,
   ReportGradeTypeSchema,
 } from '@repo/api/library/entites/student-subject-semester/final-grade-type.js'
 import type { StudentSubjectSemester } from '@repo/api/library/entites/student-subject-semester/student-subject-semester.js'
-import type { GradeOutput } from '@repo/api/library/services/grade/dto/output.js'
 import { tw } from '@repo/ui/lib/tw.js'
 import { ToggleGroup } from 'radix-ui'
 import type { FC } from 'react'
@@ -34,9 +34,9 @@ const ToggleGroupItem: FC<ToggleGroup.ToggleGroupItemProps> = ({
 }
 
 export type GradeSelectorValue = {
-  gradeValue: GradeOutput['value']
-  suffix: GradeOutput['suffix']
-  type: Grade['type'] | StudentSubjectSemester['grades']['reportGrade']['type']
+  gradeValue: string
+  suffix: GradeSuffix
+  type: GradeValueType | StudentSubjectSemester['grades']['reportGrade']['type']
 }
 
 const getGradeRange = (bestGrade: number, worstGrade: number): number[] => {
@@ -116,16 +116,16 @@ export const GradeSelector: FC<GradeSelectorProps> = ({
             onValueChange={(val) => {
               onChange({
                 ...value,
-                suffix: (val as GradeOutput['suffix']) || null,
+                suffix: (val as GradeSuffix) || null,
               })
             }}
             className="flex gap-1 rounded-md border border-gray-200 bg-gray-50 p-1"
             disabled={disabled}
           >
-            <ToggleGroupItem value={'+' satisfies GradeOutput['suffix']}>
+            <ToggleGroupItem value={'+' satisfies GradeSuffix}>
               <PiPlusBold />
             </ToggleGroupItem>
-            <ToggleGroupItem value={'-' satisfies GradeOutput['suffix']}>
+            <ToggleGroupItem value={'-' satisfies GradeSuffix}>
               <PiMinusBold />
             </ToggleGroupItem>
           </ToggleGroup.Root>
@@ -168,7 +168,7 @@ export const GradeSelector: FC<GradeSelectorProps> = ({
             suffix: null,
             type:
               mode === 'assessment'
-                ? GradeTypeSchema.decode((val as any) || 'REGULAR')
+                ? GradeValueTypeSchema.decode((val as any) || 'REGULAR')
                 : ReportGradeTypeSchema.decode((val as any) || 'REGULAR'),
           })
         }}

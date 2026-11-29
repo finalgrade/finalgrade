@@ -5,8 +5,22 @@ import type { SqliteDB } from '../../kysely/db-types.gen.js'
 export const GradeDataSchema = new VersionedSchema(
   'v1',
   z.object({
-    suffix: z.enum(['+', '-']).nullable(),
-    type: z.enum(['REGULAR', 'NOT_PARTICIPATED', 'EXEMPTED']),
+    value: z
+      .object({
+        suffix: z.enum(['+', '-']).nullable(),
+        type: z.literal('REGULAR'),
+        value: z.string(),
+      })
+      .or(
+        z.object({
+          type: z.literal('NOT_PARTICIPATED'),
+        })
+      )
+      .or(
+        z.object({
+          type: z.literal('EXEMPTED'),
+        })
+      ),
   })
 )
 

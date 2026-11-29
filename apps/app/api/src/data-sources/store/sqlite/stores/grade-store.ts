@@ -20,10 +20,8 @@ export const mapGradeSqliteData = (row: SqliteGrade): Grade => {
       studentId: row.studentId as Grade['studentId'],
     }),
     studentId: row.studentId as Grade['studentId'],
-    suffix: data.suffix,
-    type: data.type,
     updatedAt,
-    value: row.value,
+    value: data.value,
   }
 }
 
@@ -70,19 +68,16 @@ export const createGradeStore = (db: KyselyDbConnection) => {
                 assessmentId: g.assessmentId,
                 createdAt: (g.createdAt ?? new Date()).getTime(),
                 data: GradeDataSchema.toStore({
-                  suffix: g.suffix,
-                  type: g.type,
+                  value: g.value,
                 }),
                 studentId: g.studentId,
                 updatedAt: Date.now(),
-                value: g.value,
               }))
             )
             .onConflict((oc) =>
               oc.columns(['assessmentId', 'studentId']).doUpdateSet({
                 data: (eb) => eb.ref('excluded.data'),
                 updatedAt: (eb) => eb.ref('excluded.updatedAt'),
-                value: (eb) => eb.ref('excluded.value'),
               })
             )
             .returningAll()

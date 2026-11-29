@@ -2,7 +2,7 @@ import {
   type AssessmentType,
   AssessmentTypeSchema,
 } from '../../assessment/assessment-type.js'
-import type { GradeType } from '../../grade/grade-type.js'
+import type { GradeValue } from '../../grade/grade-value.js'
 import type { CalculationConfig } from '../calculation-config.js'
 
 type Grade = {
@@ -10,32 +10,34 @@ type Grade = {
   assessmentType: AssessmentType
 }
 
-export type GradeString = {
-  value: string
+export type AssessmentGrade = {
+  value: GradeValue
   assessmentType: AssessmentType
-  suffix?: string | null
-  type: GradeType
 }
 
 const SUFFIX_DELTA = 0.25
 
 const parseGradeValues = (
-  grades: GradeString[],
+  grades: AssessmentGrade[],
   min: number,
   max: number,
   allowSuffixes: boolean
 ): Grade[] => {
-  return grades.flatMap(({ value, assessmentType, suffix }) => {
-    const parsed = Number.parseFloat(value.replace(',', '.'))
+  return grades.flatMap(({ value, assessmentType }) => {
+    if (value.type !== 'REGULAR') {
+      return []
+    }
+
+    const parsed = Number.parseFloat(value.value.replace(',', '.'))
 
     if (Number.isNaN(parsed)) {
       return []
     }
 
     const num =
-      allowSuffixes && suffix === '+'
+      allowSuffixes && value.suffix === '+'
         ? parsed - SUFFIX_DELTA
-        : allowSuffixes && suffix === '-'
+        : allowSuffixes && value.suffix === '-'
           ? parsed + SUFFIX_DELTA
           : parsed
 
@@ -58,7 +60,7 @@ const groupGradesByCategory = (
   types: AssessmentType[]
 ): Map<AssessmentType, number[]> => {
   return grades.reduce((map, grade) => {
-    const parsedType = AssessmentTypeSchema.parse(grade.assessmentType)
+    const parsedType = AssessmentTypeSchema.catch('default').parse(grade.assessmentType)
 
     const type = types.includes(parsedType) ? parsedType : 'default'
 
@@ -190,7 +192,7 @@ export interface CalculationAverageGradeProps {
   bestGrade: number
   worstGrade: number
   calculationConfig: CalculationConfig
-  grades: Array<GradeString>
+  grades: Array<AssessmentGrade>
 }
 
 export interface AverageResult {
@@ -226,7 +228,7 @@ export const calculateAverageGrade = ({
   calculationConfig,
   grades,
 }: CalculationAverageGradeProps): AverageResult => {
-  const regularGrades = grades.filter((grade) => grade.type === 'REGULAR')
+  const regularGrades = grades.filter((grade) => grade.value.type === 'REGULAR')
 
   if (!regularGrades.length) {
     return {

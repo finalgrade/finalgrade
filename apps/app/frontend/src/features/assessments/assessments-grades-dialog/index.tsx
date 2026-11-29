@@ -1,6 +1,6 @@
 import type { Assessment } from '@repo/api/library/entites/assessment/assessment.js'
 import { createGradeId } from '@repo/api/library/entites/grade/grade-id.js'
-import { GradeTypeSchema } from '@repo/api/library/entites/grade/grade-type.js'
+import type { GradeValue } from '@repo/api/library/entites/grade/grade-value.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import { createSchoolYearDisplayName } from '@repo/api/library/services/school-year/helper.js'
 import { showAlertDialog } from '@repo/ui/components/alert-dialog/index.js'
@@ -20,6 +20,7 @@ import { subjectCollection } from '@/api/db/subjects.js'
 import { useAppForm } from '@/components/forms/form.jsx'
 import { Header } from '@/components/header.jsx'
 import { GradeAverage } from '../grade-average.jsx'
+import type { GradeTableGrade } from '../grade-selector-table/form.js'
 import { GradeSelectorTable } from '../grade-selector-table/index.jsx'
 import { createGradeSelectorId } from '../grade-selector-table/student-grade-selector.jsx'
 import {
@@ -78,13 +79,38 @@ export const AssessmentGradesDialog = () => {
   const form = useAppForm({
     defaultValues: {
       displayName: assessmentDetail?.assessment.displayName || '',
-      grades: grades.map((g) => ({
-        isNew: false,
-        studentId: g.studentId,
-        suffix: g.suffix,
-        type: g.type,
-        value: g.value,
-      })),
+      grades: grades.map((g) => {
+        if (g.value.type === 'REGULAR') {
+          return {
+            isNew: false,
+            studentId: g.studentId,
+            suffix: g.value.suffix,
+            type: 'REGULAR',
+            value: g.value.value,
+          } satisfies GradeTableGrade
+        }
+
+        if (
+          g.value.type === 'NOT_PARTICIPATED' ||
+          g.value.type === 'EXEMPTED'
+        ) {
+          return {
+            isNew: false,
+            studentId: g.studentId,
+            suffix: null,
+            type: g.value.type,
+            value: '',
+          } satisfies GradeTableGrade
+        }
+
+        return {
+          isNew: false,
+          studentId: g.studentId,
+          suffix: null,
+          type: 'REGULAR',
+          value: '',
+        } satisfies GradeTableGrade
+      }),
       type: assessmentDetail?.assessment.type || 'default',
       writtenAt: assessmentDetail?.assessment.writtenAt || null,
     } satisfies AssessmentsGradesFormFields as AssessmentsGradesFormFields,
@@ -110,11 +136,25 @@ export const AssessmentGradesDialog = () => {
               studentId: g.studentId,
             })
 
+            let gradeValue: GradeValue = {
+              suffix: g.suffix,
+              type: 'REGULAR',
+              value: g.value,
+            }
+
+            if (g.type === 'NOT_PARTICIPATED') {
+              gradeValue = {
+                type: 'NOT_PARTICIPATED',
+              }
+            } else if (g.type === 'NOT_ASSESSABLE') {
+              gradeValue = {
+                type: 'EXEMPTED',
+              }
+            }
+
             if (g.isNew === false) {
               gradeCollection.update(gradeId, (draft) => {
-                draft.value = g.value
-                draft.suffix = g.suffix
-                draft.type = GradeTypeSchema.parse(g.type)
+                draft.value = gradeValue
                 draft.updatedAt = new Date().toISOString()
               })
             } else {
@@ -122,10 +162,8 @@ export const AssessmentGradesDialog = () => {
                 assessmentId,
                 id: gradeId,
                 studentId: g.studentId,
-                suffix: g.suffix,
-                type: GradeTypeSchema.parse(g.type),
                 updatedAt: new Date().toISOString(),
-                value: g.value,
+                value: gradeValue,
               })
             }
           })

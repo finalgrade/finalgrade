@@ -2,12 +2,19 @@ import type { Grade } from '../entites/grade/grade.js'
 import { cleanGradeValue } from './helper/clean-grade-value.js'
 
 export const cleanGrade = (g: Grade): Grade => {
-  const value = g.type === 'REGULAR' ? cleanGradeValue(g.value) : null
-  const suffix = g.type === 'REGULAR' ? g.suffix : null
+  if (g.value.type === 'REGULAR') {
+    const value = cleanGradeValue(g.value.value) || ''
+    return {
+      ...g,
+      value: {
+        suffix: value ? g.value.suffix : null,
+        type: 'REGULAR',
+        value,
+      },
+    }
+  }
 
   return {
     ...g,
-    suffix,
-    value: value || '',
   }
 }

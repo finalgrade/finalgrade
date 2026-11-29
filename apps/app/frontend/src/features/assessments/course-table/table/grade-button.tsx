@@ -1,5 +1,5 @@
 import type { Assessment } from '@repo/api/library/entites/assessment/assessment.js'
-import { GRADE_TYPE_DISPLAY_NAMES } from '@repo/api/library/entites/grade/grade-type.js'
+import { GRADE_TYPE_DISPLAY_NAMES } from '@repo/api/library/entites/grade/grade-value.js'
 import type { Student } from '@repo/api/library/entites/student/student.js'
 import type { GradeOutput } from '@repo/api/library/services/grade/dto/output.js'
 import { tw } from '@repo/ui/lib/tw.js'
@@ -22,23 +22,28 @@ export const GradeButton = memo(
     calculationConfig: GradeLevelCalculationConfig | undefined
     disabled?: boolean
   }) => {
+    const gradeValue = grade?.value.type === 'REGULAR' ? grade.value.value : ''
+
     const showSuffix = calculationConfig?.allowSuffixes ?? false
     const gradeScale = calculationConfig
       ? getGradeScale({
           bestGrade: calculationConfig.bestGrade,
-          gradeValue: grade?.value || '',
+          gradeValue,
           worstGrade: calculationConfig.worstGrade,
         })
       : null
 
     const gradeLabel =
-      grade?.type && grade.type !== 'REGULAR'
-        ? GRADE_TYPE_DISPLAY_NAMES[grade.type].shortDisplayName
+      grade?.value.type && grade.value.type !== 'REGULAR'
+        ? GRADE_TYPE_DISPLAY_NAMES[grade.value.type].shortDisplayName
         : ''
 
-    const gradeValue = gradeLabel || grade?.value || ''
+    const gradeDisplayValue = gradeLabel || gradeValue
 
-    const isEmpty = !gradeValue
+    const gradeSuffix =
+      grade?.value.type === 'REGULAR' ? grade.value.suffix : null
+
+    const isEmpty = !gradeDisplayValue
 
     return (
       <button
@@ -65,17 +70,17 @@ export const GradeButton = memo(
       >
         {!isEmpty && (
           <div className="relative">
-            {showSuffix && grade?.suffix && (
+            {showSuffix && gradeSuffix && (
               <span
                 className={tw(
                   'absolute -top-2.5 -right-2.5 flex size-4 items-center justify-center rounded-full border bg-white text-[8px] font-medium',
                   gradeScale === 'good' && 'border-green-300 text-green-400',
                   gradeScale === 'average' && 'border-amber-300 text-amber-400',
                   gradeScale === 'poor' && 'border-rose-300 text-rose-400'
-                  //grade.suffix === '+' ? 'text-white' : 'text-white'
+                  //gradeSuffix === '+' ? 'text-white' : 'text-white'
                 )}
               >
-                {grade.suffix === '+' ? <PiPlusBold /> : <PiMinusBold />}
+                {gradeSuffix === '+' ? <PiPlusBold /> : <PiMinusBold />}
               </span>
             )}
             <span
@@ -86,7 +91,7 @@ export const GradeButton = memo(
                 !disabled && ''
               )}
             >
-              {gradeValue}
+              {gradeDisplayValue}
             </span>
           </div>
         )}

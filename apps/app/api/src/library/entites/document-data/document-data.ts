@@ -5,8 +5,7 @@ import { AssessmentIdSchema } from '../assessment/assessment.js'
 import { ClassGroupIdSchema } from '../class-group/class-group.js'
 import { CurriculumItemIdSchema } from '../curriculum-item/curriculum-item.js'
 import { SubjectCategorySchema } from '../curriculum-item-semester/curriculum-item-semester.js'
-import { GradeSuffixSchema } from '../grade/grade.js'
-import { GradeTypeSchema } from '../grade/grade-type.js'
+import { GradeValueSchema } from '../grade/grade-value.js'
 import { SchoolYearIdSchema } from '../semester/school-year-id.js'
 import { SemesterIdSchema } from '../semester/semester.js'
 import { EducationTrackSchema } from '../settings/education-tracks.js'
@@ -83,11 +82,7 @@ export const SemesterData = z.object({
             z.object({
               categoryDisplayName: NameSchema,
               displayName: NameSchema,
-              grade: z.object({
-                suffix: GradeSuffixSchema,
-                type: GradeTypeSchema,
-                value: z.string(),
-              }),
+              grade: GradeValueSchema.nullable(),
               id: AssessmentIdSchema,
             })
           ),

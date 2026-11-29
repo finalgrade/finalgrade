@@ -5,7 +5,6 @@ import { ClassGroupIdSchema } from '#api/library/entites/class-group/class-group
 import { CurriculumItemIdSchema } from '#api/library/entites/curriculum-item/curriculum-item.js'
 import { SubjectCategorySchema } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
 import { FontIdSchema } from '#api/library/entites/font/font-id.js'
-import { GradeSuffixSchema } from '#api/library/entites/grade/grade.js'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
 import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id.js'
 import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
@@ -67,11 +66,21 @@ export const SemesterDataV1 = z.object({
           assessments: z.array(
             z.object({
               displayName: NameSchema,
-              grade: z.object({
-                suffix: GradeSuffixSchema,
-                type: z.enum(['REGULAR', 'NOT_PARTICIPATED', 'EXEMPTED']),
-                value: z.string(),
-              }),
+              grade: z
+                .discriminatedUnion('type', [
+                  z.object({
+                    suffix: z.enum(['+', '-']).nullable(),
+                    type: z.literal('REGULAR'),
+                    value: z.string(),
+                  }),
+                  z.object({
+                    type: z.literal('NOT_PARTICIPATED'),
+                  }),
+                  z.object({
+                    type: z.literal('EXEMPTED'),
+                  }),
+                ])
+                .nullable(),
               id: AssessmentIdSchema,
             })
           ),

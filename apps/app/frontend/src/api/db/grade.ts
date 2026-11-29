@@ -30,8 +30,6 @@ export const gradeCollectionMutationFn: MutationFn<GradeOutput> = async ({
         return {
           assessmentId: modified.assessmentId,
           studentId: modified.studentId,
-          suffix: modified.suffix,
-          type: modified.type,
           value: modified.value,
         } satisfies GradeInput
       })

@@ -1,10 +1,9 @@
 import type { Assessment } from '@repo/api/library/entites/assessment/assessment.js'
 import {
+  type AssessmentGrade,
   type AverageResult,
   calculateAverageGrade,
-  type GradeString,
 } from '@repo/api/library/entites/calculation-settings/helper/calculate-average-grade.js'
-import type { Grade } from '@repo/api/library/entites/grade/grade.js'
 import { DEFAULT_GRADE_SCALE } from '@repo/api/library/entites/grade-scale/default-grade-labels.js'
 import type { Student } from '@repo/api/library/entites/student/student.js'
 import type { AssessmentOutput } from '@repo/api/library/services/assessment/dto/output.js'
@@ -15,9 +14,7 @@ import type { SubjectSemesterOutput } from '@repo/api/library/services/subject-s
 
 export interface AssessmentOverride {
   assessmentId: Assessment['id']
-  grade: Grade['value']
-  suffix: Grade['suffix']
-  type: Grade['type']
+  gradeValue: GradeOutput['value']
 }
 
 export const computeAverageFromData = ({
@@ -57,10 +54,8 @@ export const computeAverageFromData = ({
         {
           assessmentId: assessmentOverride.assessmentId,
           studentId,
-          suffix: assessmentOverride.suffix,
-          type: assessmentOverride.type,
-          value: assessmentOverride.grade,
-        } as Grade,
+          value: assessmentOverride.gradeValue,
+        } as GradeOutput,
       ]
     : grades
 
@@ -76,9 +71,9 @@ export const computeAverageFromData = ({
       const assessmentType = assessmentMap.get(g.assessmentId)?.type
 
       return {
-        ...g,
         assessmentType: assessmentType || 'default',
-      } satisfies GradeString
+        value: g.value,
+      } satisfies AssessmentGrade
     }),
     worstGrade: gradeScale?.worstGrade ?? DEFAULT_GRADE_SCALE.worstGrade,
   })

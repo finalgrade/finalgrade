@@ -472,7 +472,6 @@ export const up = async (db: Kysely<any>): Promise<void> => {
     .addColumn('assessmentId', 'text', (col) =>
       col.references('assessments.id').onDelete('cascade').notNull()
     )
-    .addColumn('value', 'text', (col) => col.notNull())
     .addColumn('data', 'text', (col) => col.notNull())
     .addColumn('createdAt', 'integer', (col) => col.notNull())
     .addColumn('updatedAt', 'integer', (col) => col.notNull())

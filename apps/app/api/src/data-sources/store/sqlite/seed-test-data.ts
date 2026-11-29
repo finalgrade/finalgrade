@@ -1989,15 +1989,17 @@ const seedAssessmentsAndGrades = async (
         assessmentId: assessment.id,
         createdAt: now,
         data: GradeDataSchema.currentSchema.decode({
-          suffix:
-            randomInteger(0, 4) === 0
-              ? faker.helpers.arrayElement(['+', '-'])
-              : null,
-          type: 'REGULAR',
+          value: {
+            suffix:
+              randomInteger(0, 4) === 0
+                ? faker.helpers.arrayElement(['+', '-'])
+                : null,
+            type: 'REGULAR',
+            value: getRandomGrade(),
+          },
         }),
         studentId: student.id,
         updatedAt: now,
-        value: getRandomGrade(),
       }))
     }
   )
