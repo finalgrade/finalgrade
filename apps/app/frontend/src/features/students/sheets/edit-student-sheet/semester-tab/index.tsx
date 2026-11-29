@@ -355,19 +355,25 @@ export const SemesterTabContent = () => {
                             const nextEducationTrack =
                               nextValue[0] as EducationTrack
 
-                            const nextEducationTracksPerSemester =
-                              field.state.value.map((entry) => {
-                                if (entry.semesterId === semesterId) {
-                                  return {
-                                    ...entry,
-                                    value: nextEducationTrack,
-                                  }
-                                }
+                            const semesterMap = new Map(
+                              field.state.value.map((entry) => [
+                                entry.semesterId,
+                                entry.value,
+                              ])
+                            )
 
-                                return entry
-                              })
+                            semesterMap.set(semesterId, nextEducationTrack)
 
-                            field.setValue(nextEducationTracksPerSemester)
+                            const nextEducationTracksPerSemester = semesterMap
+                              .entries()
+                              .map(([sId, educationTrack]) => ({
+                                semesterId: sId,
+                                value: educationTrack,
+                              }))
+
+                            field.setValue(
+                              Array.from(nextEducationTracksPerSemester)
+                            )
                           }}
                         />
                       )}
