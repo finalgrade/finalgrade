@@ -8,8 +8,8 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["build/**", "dist/**"]
 		},
-		"build:app": {
-			"dependsOn": ["@repo/frontend#build", "@repo/templates#build"],
+		"@finalgrade/app#build": {
+			"dependsOn": ["^build", "@repo/frontend#build", "@repo/templates#build"],
 			"env": ["DEV"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]
