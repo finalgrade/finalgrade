@@ -1,1 +1,1 @@
-export * from '@repo/studio'
+export * from '@finalgrade/studio'
