@@ -6,7 +6,7 @@ export const docsImageRoute = '/og/docs'
 export const gitConfig = {
   branch: 'main',
   repo: 'finalgrade',
-  user: 'honeyport',
+  user: 'finalgrade',
 }
 
 export const GITHUB_URL = `https://github.com/${gitConfig.user}/${gitConfig.repo}`
