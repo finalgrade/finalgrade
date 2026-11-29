@@ -44,8 +44,8 @@ export const BulkActionBarRoot = <TData extends TableData>(
           ausgewählt
         </div>
         {props.children}
-        <Tooltip.Root delayDuration={3000}>
-          <Tooltip.Trigger>
+        <Tooltip.Root delayDuration={2000}>
+          <Tooltip.Trigger asChild>
             <BulkActionBarButton
               onClick={() => props.table.resetRowSelection()}
             >

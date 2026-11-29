@@ -28,7 +28,6 @@ export const studentSemesterMutationFn: MutationFn<
   if (upserts.length) {
     await trpc.studentSemesters.upsert.mutate(
       upserts.map(({ modified }) => {
-        console.log('🚀 ~ studentSemesterMutationFn ~ modified:', modified)
         return {
           classGroupId: modified.classGroupId ?? null,
           config: modified.config,

@@ -3,6 +3,8 @@ import {
   type EducationTrack,
 } from '@repo/api/library/entites/settings/education-tracks.js'
 import type { Student } from '@repo/api/library/entites/student/student.js'
+import { createStudentSemesterId } from '@repo/api/library/entites/student-semester/student-semester.js'
+import { DEFAULT_STUDENT_SEMESTER_CONFIG } from '@repo/api/library/entites/student-semester/student-semester-config.js'
 import { createClassGroupDisplayName } from '@repo/api/library/services/document/helper/classgroup-displayname.js'
 import { showAlertDialog } from '@repo/ui/components/alert-dialog/index.js'
 import { Badge } from '@repo/ui/components/badge.jsx'
@@ -16,14 +18,19 @@ import {
   PiBookOpenBold,
   PiCalendarBlankBold,
   PiGearBold,
+  PiGraduationCap,
   PiPencilSimpleLine,
   PiUserBold,
   PiUserCircleBold,
 } from 'react-icons/pi'
 import { first, unique } from 'remeda'
 import { classGroupCollection } from '@/api/db/class-group.js'
+import { useSettings } from '@/api/db/settings.js'
 import { studentCollection } from '@/api/db/student.js'
-import { studentSemesterCollection } from '@/api/db/student-semester.js'
+import {
+  createStudentSemesterTransaction,
+  studentSemesterCollection,
+} from '@/api/db/student-semester.js'
 import { useActiveSchoolYear } from '@/api/queries.js'
 import { BulkActionBar } from '@/components/data-table/bulk-actions-bar/index.js'
 import { createDataTableFilterItems } from '@/components/data-table/data-table-filter/index.js'
@@ -210,6 +217,7 @@ export const StudentTable: React.FC = () => {
     : EMPTY_SORTING_STATE
 
   const activeSchoolYear = useActiveSchoolYear()
+  const settings = useSettings()
 
   const { data: students = [], isLoading: studentsIsLoading } = useLiveQuery({
     query: (q) =>
@@ -282,6 +290,49 @@ export const StudentTable: React.FC = () => {
     [students, studentSemesters]
   )
 
+  const handleChangeEducationTrack = async ({
+    studentIds,
+    newEducationTrack,
+  }: {
+    studentIds: Student['id'][]
+    newEducationTrack: EducationTrack
+  }) => {
+    const studentSemesterTx = createStudentSemesterTransaction()
+
+    const upsertEducationTrackTx = studentSemesterTx.mutate(() => {
+      studentIds.forEach((studentId) => {
+        activeSchoolYear.semesters.forEach((semester) => {
+          const studentSemesterId = createStudentSemesterId({
+            semesterId: semester.id,
+            studentId,
+          })
+
+          if (studentSemesterCollection.has(studentSemesterId)) {
+            studentSemesterCollection.update(studentSemesterId, (prev) => {
+              prev.config.educationTrack = newEducationTrack
+            })
+            return
+          }
+
+          studentSemesterCollection.insert({
+            classGroupId: null,
+            config: {
+              ...DEFAULT_STUDENT_SEMESTER_CONFIG,
+              educationTrack: newEducationTrack,
+            },
+            id: studentSemesterId,
+            schoolYearId: activeSchoolYear.schoolYearId,
+            semesterId: semester.id,
+            studentId,
+          })
+        })
+      })
+    })
+
+    await upsertEducationTrackTx.commit()
+    await upsertEducationTrackTx.when('settled')
+  }
+
   const isLoading = studentsIsLoading || studentSemestersIsLoading
 
   if (!isLoading && data.length === 0) {
@@ -333,6 +384,34 @@ export const StudentTable: React.FC = () => {
       {({ selectedRows, table }) => {
         return (
           <BulkActionBar.Root table={table} selectedRows={selectedRows}>
+            {settings && settings.educationTracks.length > 1 && (
+              <BulkActionBar.Actions>
+                <BulkActionBar.ActionItemSelect
+                  options={
+                    settings?.educationTracks.map((track) => ({
+                      label: EDUCATION_TRACK_DISPLAY_NAMES[track],
+                      value: track,
+                    })) || []
+                  }
+                  icon={<PiGraduationCap />}
+                  onSelect={(value) => {
+                    showAlertDialog({
+                      description: `Bildungsgang von ${selectedRows.length} Schüler ändern?`,
+                      onConfirm: async () => {
+                        handleChangeEducationTrack({
+                          newEducationTrack: value as EducationTrack,
+                          studentIds: selectedRows.map((r) => r.id),
+                        })
+
+                        table.resetRowSelection()
+                      },
+                      title: 'Bildungsgang ändern',
+                    })
+                  }}
+                />
+              </BulkActionBar.Actions>
+            )}
+
             <BulkActionBar.Delete
               onClick={() => {
                 showAlertDialog({
