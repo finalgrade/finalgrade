@@ -1,13 +1,52 @@
 import { join } from 'node:path'
-import { REPO_ROOT_DIR } from '@repo/repo-utils/paths.js'
+import {
+  AGENT_ROOT_DIR,
+  APP_ROOT_DIR,
+  REPO_ROOT_DIR,
+  STUDIO_ROOT_DIR,
+} from '@repo/repo-utils/paths.js'
 import { findOnlyFile, runCommand } from '@repo/utils/node'
 import { ensureDir } from 'fs-extra/esm'
+import { parseGitTag } from '../../helper/git-tag.js'
 import { setGithubOutput } from '../../helper/github-ci.js'
+import {
+  ensureCorrectPackage,
+  ensurePackageNotExists,
+  ensurePropperReleaseNote,
+} from '../../helper/verify.js'
 import type { RepoPackage } from '../types.js'
 
-export const publishPackage = async (pck: RepoPackage) => {
+export const publishPackage = async (gitTag: string) => {
+  const { packageName, version } = parseGitTag(gitTag)
+
+  const repoPck: RepoPackage = {
+    name: packageName,
+    rootDir: '',
+    version,
+  }
+
+  if (packageName === '@finalgrade/app') {
+    repoPck.rootDir = APP_ROOT_DIR
+  }
+
+  if (packageName === '@finalgrade/agent') {
+    repoPck.rootDir = AGENT_ROOT_DIR
+  }
+
+  if (packageName === '@finalgrade/studio') {
+    repoPck.rootDir = STUDIO_ROOT_DIR
+  }
+
+  if (!repoPck.rootDir) {
+    throw new Error(`Unknown package name: ${packageName}`)
+  }
+
+  await ensureCorrectPackage(repoPck)
+  await ensurePropperReleaseNote(repoPck)
+  await ensurePackageNotExists(repoPck)
+
   // build
-  if (pck.name === '@finalgrade/app') {
+  if (repoPck.name === '@finalgrade/app') {
     await runCommand({
       args: ['run', 'turbo', 'build:app'],
       command: 'nub',
@@ -16,7 +55,7 @@ export const publishPackage = async (pck: RepoPackage) => {
         cwd: REPO_ROOT_DIR,
       },
     })
-  } else if (pck.name === '@finalgrade/agent') {
+  } else if (repoPck.name === '@finalgrade/agent') {
     await runCommand({
       args: ['run', 'turbo', 'build:agent'],
       command: 'nub',
@@ -25,7 +64,7 @@ export const publishPackage = async (pck: RepoPackage) => {
         cwd: REPO_ROOT_DIR,
       },
     })
-  } else if (pck.name === '@finalgrade/studio') {
+  } else if (repoPck.name === '@finalgrade/studio') {
     await runCommand({
       args: ['run', 'turbo', 'build:studio'],
       command: 'nub',
@@ -35,10 +74,10 @@ export const publishPackage = async (pck: RepoPackage) => {
       },
     })
   } else {
-    throw new Error(`Unknown app name: ${pck.name}`)
+    throw new Error(`Unknown app name: ${repoPck.name}`)
   }
 
-  const npmArtifactsDir = join(pck.rootDir, 'npm-artifacts')
+  const npmArtifactsDir = join(repoPck.rootDir, 'npm-artifacts')
   await ensureDir(npmArtifactsDir)
 
   // pack dry run
@@ -47,7 +86,7 @@ export const publishPackage = async (pck: RepoPackage) => {
     command: 'npm',
     keepEnv: true,
     options: {
-      cwd: pck.rootDir,
+      cwd: repoPck.rootDir,
     },
   })
 
@@ -57,7 +96,7 @@ export const publishPackage = async (pck: RepoPackage) => {
     command: 'npm',
     keepEnv: true,
     options: {
-      cwd: pck.rootDir,
+      cwd: repoPck.rootDir,
     },
   })
 
@@ -80,9 +119,9 @@ export const publishPackage = async (pck: RepoPackage) => {
   })
 
   const releaseNoteFile = join(
-    pck.rootDir,
+    repoPck.rootDir,
     'release-notes',
-    `${pck.version}.md`
+    `${repoPck.version}.md`
   )
 
   setGithubOutput('release_note_file', releaseNoteFile)
