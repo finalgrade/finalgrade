@@ -79,7 +79,7 @@ export function LandingContent() {
           }}
           className="dark:text-brand-50 cursor-pointer rounded-full border px-6 py-3 font-medium transition-colors hover:bg-gray-100 dark:border-white/10 dark:bg-white/4 dark:hover:bg-white/10"
         >
-          selbst hosten
+          Selber Betreiben
         </Link>
       </div>
 
