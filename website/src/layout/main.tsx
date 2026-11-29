@@ -123,9 +123,12 @@ export const MainLayout: FC<{ children: ReactNode; className?: string }> = ({
                   </Link>
                 </li>
                 <li>
-                  <Link to="/docs" className={FOOTER_LINK_STYLE}>
+                  <a
+                    href="https://github.com/finalgrade/finalgrade/releases"
+                    className={FOOTER_LINK_STYLE}
+                  >
                     Changelog
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>
