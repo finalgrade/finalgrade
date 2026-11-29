@@ -9,8 +9,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"remeda": "^2.62.4",
-		"zod": "^4.6.7"
+		"remeda": "^2.62.4"
 	},
 	"devDependencies": {
 		"@repo/eslint-config": "workspace:*",

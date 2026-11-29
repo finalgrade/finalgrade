@@ -12,7 +12,6 @@
 		"@repo/repo-utils": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"chalk": "^6.0.1",
-		"commander": "^15.1.0",
 		"fs-extra": "^11.4.1",
 		"remeda": "^2.62.4",
 		"zod": "^4.6.7"

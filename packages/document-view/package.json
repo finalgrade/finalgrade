@@ -9,8 +9,6 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@react-hook/resize-observer": "^2.0.2",
-		"@repo/template-fonts": "workspace:*",
 		"@tanstack/react-pacer": "^0.24.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
@@ -20,7 +18,6 @@
 		"@repo/eslint-config": "workspace:*",
 		"@repo/tailwind-config": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
-		"@repo/ui": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.2.4",

@@ -31,14 +31,15 @@
 		"ui": "nub run --filter @repo/ui",
 		"update-all": "pnpm update --interactive --recursive --latest",
 		"utils": "nub run --filter @repo/utils",
-		"website": "nub run --filter @repo/website"
+		"website": "nub run --filter @repo/website",
+		"knip": "knip"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.8",
 		"@playwright/test": "^1.65.1",
 		"@types/node": "^26.6.10",
 		"eslint": "^10.15.0",
-		"tailwindcss": "^4.3.5",
+		"knip": "^6.49.0",
 		"tsup": "^9.0.0",
 		"turbo": "2.11.13",
 		"typescript": "^6.0.3",

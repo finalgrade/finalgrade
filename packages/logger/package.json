@@ -3,9 +3,6 @@
 	"private": "true",
 	"license": "MIT",
 	"type": "module",
-	"imports": {
-		"#/*.js": "./src/*.ts"
-	},
 	"exports": {
 		"./*.js": "./src/*.ts"
 	},
