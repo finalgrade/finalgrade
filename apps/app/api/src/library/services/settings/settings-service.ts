@@ -1,4 +1,3 @@
-import { mergeDefaults } from '@repo/utils'
 import type { SettingsInput } from '#api/library/services/settings/input/settings.js'
 import type {
   PublicSettingsOutput,
@@ -17,7 +16,7 @@ export class SettingsService extends Service {
   public async update(input: SettingsInput): Promise<SettingsOutput> {
     const oldSettings = await this.ctx.store.settings.get()
 
-    const parsedSettings = parseSettings(mergeDefaults(oldSettings, input))
+    const parsedSettings = parseSettings({ ...oldSettings, ...input })
 
     await this.ctx.store.settings.update(parsedSettings)
 
