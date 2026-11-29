@@ -33,6 +33,5 @@ export const untarGzip = async (
   await extract({
     cwd: targetDir,
     file: archiveFile,
-    gzip: true,
   })
 }

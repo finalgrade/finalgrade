@@ -5,6 +5,10 @@ import { migrator } from './index.js'
 export const runMigrations = async (dbFile: string): Promise<void> => {
   const db = await connectToDb(dbFile)
 
+  await using cleanup = new AsyncDisposableStack()
+
+  cleanup.defer(() => db.destroy())
+
   await migrator.run({
     ctx: { db },
     getCurrentVersion: async () => {

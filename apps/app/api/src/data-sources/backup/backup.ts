@@ -60,9 +60,7 @@ export const createBackupContext = (
         )
       })
 
-      const manifest = JSON.parse(manifestJson)
-
-      const validatedManifest = validateBackupManifest(manifest, {
+      const validatedManifest = validateBackupManifest(manifestJson, {
         appVersion: systemCtx.appVersion,
         schoolId: systemCtx.schoolId,
       })
@@ -185,13 +183,10 @@ export const createBackupContext = (
           )
         })
 
-        const validatedBackupManifest = validateBackupManifest(
-          JSON.parse(manifestJson),
-          {
-            appVersion: systemCtx.appVersion,
-            schoolId: systemCtx.schoolId,
-          }
-        )
+        const validatedBackupManifest = validateBackupManifest(manifestJson, {
+          appVersion: systemCtx.appVersion,
+          schoolId: systemCtx.schoolId,
+        })
 
         const extractedDbFile = join(
           extractedBackupDir,
@@ -234,8 +229,6 @@ export const createBackupContext = (
           backupFile: extractedDbFile,
           dbFile: systemCtx.paths.databaseFile,
         })
-
-        await remove(deprecated_storageDir)
       },
       verify: verifyBackupFile,
     },
