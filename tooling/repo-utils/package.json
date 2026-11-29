@@ -13,6 +13,6 @@
 		"@repo/eslint-config": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
-		"@types/node": "^26.6.10"
+		"@types/node": "^26.6.11"
 	}
 }

@@ -98,7 +98,7 @@ const Footer: FC<FooterProps> = ({
       }
     },
     {
-      conflictBehavior: 'replace',
+      conflictBehavior: 'allow',
     }
   )
 

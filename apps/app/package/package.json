@@ -27,11 +27,11 @@
 		"argon2": "^0.45.2",
 		"better-sqlite3": "^13.2.0",
 		"css-tree": "^3.2.1",
-		"open": "^11.0.4",
 		"fontkit": "^3.0.0",
 		"fs-extra": "^11.4.1",
 		"jsdom": "^31.0.1",
-		"puppeteer": "^25.18.1",
+		"open": "^11.0.4",
+		"puppeteer": "^25.19.0",
 		"sharp": "^0.35.5",
 		"youch": "4.1.1"
 	},
@@ -43,14 +43,14 @@
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"@types/fs-extra": "^11.0.3",
-		"@types/node": "^26.6.10"
+		"@types/node": "^26.6.11"
 	},
 	"finalgrade": {
 		"appContract": 1
 	},
 	"prepublishOnly": "pnpm build",
 	"repository": {
-    "type": "git",
-    "url": "https://github.com/finalgrade/finalgrade.git"
-  }
+		"type": "git",
+		"url": "https://github.com/finalgrade/finalgrade.git"
+	}
 }
