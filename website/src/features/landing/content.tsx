@@ -60,8 +60,8 @@ export function LandingContent() {
           Erstelle Zeugnisse als wäre es {year}
         </p>
         <p className="mb-10 text-2xl text-gray-500">
-          FinalGrade ist eine moderne, durchdachte und quelloffene Plattform für
-          Schulen, <br /> um Noten zu erfassen und Dokumente zu erstellen.
+          FinalGrade ist eine moderne und quelloffene Plattform für Schulen,{' '}
+          <br /> um Noten zu erfassen und Dokumente zu erstellen.
         </p>
       </Container>
 
@@ -95,9 +95,7 @@ export function LandingContent() {
             <div className="flex justify-between">
               <div className="flex w-full gap-2 overflow-hidden font-mono whitespace-nowrap md:text-lg">
                 <span className="text-amber-300">npx</span>
-                <span className="dark:text-gray-100">
-                  @finalgrade/app
-                </span>
+                <span className="dark:text-gray-100">@finalgrade/app</span>
                 <span className="text-gray-500 dark:text-gray-600">--open</span>
               </div>
 
