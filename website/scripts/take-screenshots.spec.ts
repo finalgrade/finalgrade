@@ -48,6 +48,22 @@ test('take screenshots', async ({ page }) => {
     path: 'public/screenshots/courses-light.webp',
   })
 
+  await page.getByRole('cell', { name: 'Biologie' }).first().click()
+  await page.waitForLoadState('networkidle')
+  await sleep(1000)
+  await page.screenshot({
+    ...pageScreenShotOptions,
+    path: 'public/screenshots/course-detail-light.webp',
+  })
+
+  await page.getByRole('button', { name: '1' }).nth(1).click()
+  await page.waitForLoadState('networkidle')
+  await sleep(500)
+  await page.screenshot({
+    ...pageScreenShotOptions,
+    path: 'public/screenshots/assessment-light.webp',
+  })
+
   await page.goto('/students')
   await page.waitForLoadState('load')
   await page.waitForSelector('table')

@@ -265,7 +265,17 @@ export function LandingContent() {
       <div className="mb-20 flex items-center px-6 md:px-20">
         <DeviceBorder>
           <img
-            src="/screenshots/courses-light.webp"
+            src="/screenshots/course-detail-light.webp"
+            className="w-full"
+            alt="dashboard"
+          />
+        </DeviceBorder>
+      </div>
+
+      <div className="mb-20 flex items-center px-6 md:px-20">
+        <DeviceBorder>
+          <img
+            src="/screenshots/assessment-light.webp"
             className="w-full"
             alt="dashboard"
           />
