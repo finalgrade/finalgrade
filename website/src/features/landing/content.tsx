@@ -120,7 +120,7 @@ export function LandingContent() {
           <img
             src="/screenshots/documents-details-light.webp"
             className="w-full"
-            alt="dashboard"
+            alt="Zeugnis-Editor"
           />
         </DeviceBorder>
       </div>
@@ -267,7 +267,7 @@ export function LandingContent() {
           <img
             src="/screenshots/course-detail-light.webp"
             className="w-full"
-            alt="dashboard"
+            alt="Kurs-Ansicht"
           />
         </DeviceBorder>
       </div>
@@ -277,7 +277,7 @@ export function LandingContent() {
           <img
             src="/screenshots/assessment-light.webp"
             className="w-full"
-            alt="dashboard"
+            alt="Leistungsbewertung Eingabe"
           />
         </DeviceBorder>
       </div>
@@ -310,7 +310,7 @@ export function LandingContent() {
           <img
             src="/screenshots/students-light.webp"
             className="w-full"
-            alt="dashboard"
+            alt="Schüler-Tabelle"
           />
         </DeviceBorder>
       </div>
