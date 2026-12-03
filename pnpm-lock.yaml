@@ -806,9 +806,6 @@ importers:
       esbuild-plugin-svgr:
         specifier: ^3.1.1
         version: 3.1.1(esbuild@0.28.2)(supports-color@10.2.2)(typescript@6.0.3)
-      express:
-        specifier: ^5.3.0
-        version: 5.3.0(supports-color@10.2.2)
       fast-glob:
         specifier: ^3.3.3
         version: 3.3.3
@@ -888,9 +885,6 @@ importers:
       '@types/css-tree':
         specifier: ^3.2.0
         version: 3.2.0
-      '@types/express':
-        specifier: ^5.0.6
-        version: 5.0.6
       '@types/fs-extra':
         specifier: ^11.0.3
         version: 11.0.4

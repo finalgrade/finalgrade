@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs'
+import { createServer, type Server } from 'node:http'
 import { join } from 'node:path'
-import type { ServerType } from '@hono/node-server'
+import { getRequestListener } from '@hono/node-server'
 import { STUDIO_ROOT_DIR } from '@repo/repo-utils/paths.js'
 import react from '@vitejs/plugin-react'
-import express from 'express'
+import { Hono } from 'hono'
 import { createServer as createViteServer } from 'vite'
 import svgr from 'vite-plugin-svgr'
 import { SVGR_OPTIONS } from './build-template/bundle.js'
@@ -33,7 +34,7 @@ export const createDevServer = async ({
   cwd: string
   port: number
 }): Promise<DevServer> => {
-  const app = express()
+  const app = new Hono()
 
   const viteServer = await createViteServer({
     appType: 'custom',
@@ -64,11 +65,9 @@ export const createDevServer = async ({
     },
   })
 
-  app.use(viteServer.middlewares)
-
-  app.get('/', async (req, res) => {
+  app.get('/', async (c) => {
     const html = await viteServer.transformIndexHtml(
-      req.path,
+      c.req.path,
       `
       <!doctype html>
       <html>
@@ -91,17 +90,30 @@ export const createDevServer = async ({
     `
     )
 
-    return res.send(html)
+    return c.html(html)
   })
 
-  let server: ServerType | null = null
+  viteServer.middlewares.use(getRequestListener(app.fetch))
+
+  let server: Server | null = null
 
   const devServer: DevServer = {
     close: async () => {
-      await server?.close()
+      if (server) {
+        const serverToClose = server
+        await new Promise<void>((resolve, reject) => {
+          serverToClose.close((error) => {
+            if (error) {
+              reject(error)
+            } else {
+              resolve()
+            }
+          })
+        })
+      }
     },
     start: async () => {
-      server = await app.listen(port)
+      server = createServer(viteServer.middlewares).listen(port)
     },
   }
 
