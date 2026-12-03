@@ -304,12 +304,12 @@ export default createTemplate({
     },
   })
   .addValidator({
-    description: 'Das Datum der Zeugnisausgabe muss angegeben werden.',
+    description: 'Das Geburtsdatum muss für dieses Zeugnis angegeben werden.',
     level: 'error',
-    title: 'Datum der Zeugnisausgabe fehlt',
+    title: 'Geburtsdatum fehlt',
     when: {
       empty: true,
-      path: 'activeSemester.dateOfIssue.formatted',
+      path: 'student.dateOfBirth.formatted',
     },
   })
   .addValidator({

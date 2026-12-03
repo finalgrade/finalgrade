@@ -13,3 +13,13 @@ export default createTemplate({
   size: 'A4',
   templateVersion: '1.0.0',
 })
+  .addValidator({
+    description:
+      'Das Datum des Zeugnisses muss für diese Empfangsbestätigung angegeben werden.',
+    level: 'error',
+    title: 'Datum des Zeugnisses fehlt',
+    when: {
+      empty: true,
+      path: 'activeSemester.dateOfIssue.formatted',
+    },
+  })

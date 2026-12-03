@@ -41,8 +41,33 @@ export const getSystemValidations = (
   documentData: DocumentData,
   documentType: Template['documentType'] | null
 ): Hint[] => {
+  if (documentType === null) {
+    return []
+  }
+
+  if (documentData.activeSemester === null) {
+    return [
+      {
+        description:
+          'Für das ausgewählte Halbjahr sind keine Daten für diese Schülerin oder diesen Schüler vorhanden.',
+        level: 'error',
+        title: 'Daten für das Halbjahr fehlen',
+      },
+    ]
+  }
+
   if (documentType === 'report_card') {
-    return [...checkMissingAchivementLevels(documentData)]
+    const hints = checkMissingAchivementLevels(documentData)
+
+    if (documentData.activeSemester.dateOfIssue.date === null) {
+      hints.push({
+        description: 'Das Datum der Zeugnisausgabe muss angegeben werden.',
+        level: 'error',
+        title: 'Datum der Zeugnisausgabe fehlt',
+      })
+    }
+
+    return hints
   }
 
   return []
