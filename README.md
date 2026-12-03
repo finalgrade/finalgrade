@@ -63,7 +63,7 @@ nub run dev
 
 ## Erste Schritte
 
-Informationen zur Installation und Einrichtung von FinalGrade findest du auf der [finalgrade.de](https://finalgrade.de/docs/get-started).
+Informationen zur Installation und Einrichtung von FinalGrade findest du auf [finalgrade.de](https://finalgrade.de/docs/get-started).
 
 ## Dokumentation
 
