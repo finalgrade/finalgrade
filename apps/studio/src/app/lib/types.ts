@@ -1,8 +1,8 @@
 import type { ImageOptionValue } from '@repo/api/library/contracts/document-data/v1/types.js'
+import type { TemplateV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
+import type { OptionDefinitionV1Input } from '@repo/api/library/contracts/templates-manifest/v1/options.js'
 import type { OptionDefinitionUnion } from '@repo/api/library/entites/templates/options/definitions/index.js'
 import type { SubjectSelectOptionTypeValue } from '@repo/api/library/entites/templates/options/definitions/subject.js'
-import type { TemplateV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/manifest.js'
-import type { OptionDefinitionV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/options.js'
 import type { Validation } from '@repo/document-validation'
 
 type AnyDocumentData = Record<string, unknown>

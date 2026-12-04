@@ -1,7 +1,7 @@
+import type { TemplateV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
 import type { DocumentData } from '@repo/api/library/entites/document-data/document-data.js'
 import { toDocumentDataVersion } from '@repo/api/library/entites/document-data/output/to-document-data-version.js'
 import type { OptionValueOverrideMap } from '@repo/api/library/entites/templates/options/option-override.js'
-import type { TemplateV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/manifest.js'
 import { getByKey } from '@repo/utils'
 import { produce } from 'immer'
 import { useMemo } from 'react'

@@ -1,6 +1,6 @@
 import type { OptionValueOverrideMap } from '#api/library/entites/templates/options/option-override.js'
 import type { TemplateName } from '#api/library/entites/templates/template.js'
-import type { TemplatesManifest } from '../../templates-manifest.js'
+import type { TemplatesManifest } from '../../../entites/templates-input/templates-manifest.js'
 import type { TemplatesManifestV1Input } from './manifest.js'
 
 export const fromManifestV1 = (

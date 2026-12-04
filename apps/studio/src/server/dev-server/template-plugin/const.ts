@@ -1,7 +1,7 @@
 import {
   TemplatesManifestV1InputSchema,
   TemplateV1InputSchema,
-} from '@repo/api/library/entites/templates-input/manifest-input/v1/manifest.js'
+} from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
 import type z from 'zod'
 
 export const TEMPLATE_CONFIG_FILE_NAME = 'template.config.ts'

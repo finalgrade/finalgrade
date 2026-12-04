@@ -1,6 +1,6 @@
 import { getDefaultTemplateOptionValues } from '@repo/api/library/contracts/document-data/v1/helper.js'
+import type { OptionDefinitionV1Input } from '@repo/api/library/contracts/templates-manifest/v1/options.js'
 import { OptionDefinitionValueSchema } from '@repo/api/library/entites/templates/options/definitions/index.js'
-import type { OptionDefinitionV1Input } from '@repo/api/library/entites/templates-input/manifest-input/v1/options.js'
 import { IconButton } from '@repo/ui/components/icon-button.js'
 import { getByKey } from '@repo/utils'
 import type { FC } from 'react'

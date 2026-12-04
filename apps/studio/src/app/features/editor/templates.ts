@@ -9,7 +9,7 @@ import type { DocumentDataV1 } from '@repo/api/library/contracts/document-data/v
 import type {
   TemplatesManifestV1Input,
   TemplateV1Input,
-} from '@repo/api/library/entites/templates-input/manifest-input/v1/manifest.js'
+} from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
 import type { TemplatePackageJson } from '@repo/api/library/entites/templates-input/template-package-json.js'
 import { type JSX, useEffect, useReducer } from 'react'
 
