@@ -54,14 +54,14 @@ export function LandingContent() {
         </div>
 
         <h2 className="text-brand-600 mb-4 text-xl font-semibold">
-          Noten und Zeugnisse
+          Noten- und Zeugnisverwaltungssoftware
         </h2>
         <p className="mb-6 text-6xl font-bold text-gray-900 dark:text-gray-200">
           Erstelle Zeugnisse als wäre es {year}
         </p>
         <p className="mb-10 text-2xl text-gray-500">
-          FinalGrade ist eine moderne und quelloffene Plattform für Schulen,{' '}
-          <br /> um Noten zu erfassen und Dokumente zu erstellen.
+          FinalGrade ist eine quelloffene Plattform für Schulen, <br /> um Noten
+          zu erfassen und Dokumente zu erstellen.
         </p>
       </Container>
 
