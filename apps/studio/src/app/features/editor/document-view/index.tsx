@@ -1,12 +1,11 @@
 import type { Font } from '@repo/api/library/entites/font/font.js'
-import { PAPER_SIZES } from '@repo/api/library/entites/templates/paper-sizes.js'
 import { DocumentView } from '@repo/document-view'
 import {
   buildFontFaceCss,
   buildFontVarsCss,
   FONT_REGISTRY,
 } from '@repo/template-fonts'
-import { getByKey } from '@repo/utils'
+import { getByKey, PAPER_SIZES } from '@repo/utils'
 import { type FC, useEffect, useReducer } from 'react'
 import { useDocumentData } from '../store/hooks.js'
 import { useStudioStore } from '../store/store.js'

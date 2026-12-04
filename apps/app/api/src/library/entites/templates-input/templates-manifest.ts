@@ -1,9 +1,9 @@
+import type { PaperFormat } from '@repo/utils'
 import type { GermanState } from '../settings/german-states.js'
 import type { DocumentType } from '../templates/document-type.js'
 import type { DocumentValidation } from '../templates/document-validation.js'
 import type { OptionDefinition } from '../templates/options/definitions/index.js'
 import type { OptionValueOverrideMap } from '../templates/options/option-override.js'
-import type { PaperFormat } from '../templates/paper-sizes.js'
 import type { TemplateName } from '../templates/template.js'
 
 export interface TemplatesManifest {

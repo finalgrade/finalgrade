@@ -1,4 +1,4 @@
-import { PAPER_SIZES } from '#api/library/entites/templates/paper-sizes.js'
+import { PAPER_SIZES } from '@repo/utils'
 import type { Template } from '#api/library/entites/templates/template.js'
 
 export const createPageStyles = ({
