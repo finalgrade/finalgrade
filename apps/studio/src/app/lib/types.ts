@@ -1,6 +1,7 @@
 import type { ImageOptionValue } from '@repo/api/library/contracts/document-data/v1/types.js'
-import type { TemplateV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
+import type { TemplateReleaseV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
 import type { OptionDefinitionV1Input } from '@repo/api/library/contracts/templates-manifest/v1/options.js'
+import type { DocumentType } from '@repo/api/library/entites/templates/document-type.js'
 import type { OptionDefinitionUnion } from '@repo/api/library/entites/templates/options/definitions/index.js'
 import type { SubjectSelectOptionTypeValue } from '@repo/api/library/entites/templates/options/definitions/subject.js'
 import type { Validation } from '@repo/document-validation'
@@ -32,7 +33,7 @@ export type SemesterOptionInput<D extends AnyDocumentData> =
     }
 
 export type StylePresetInput<T extends Record<string, unknown>> = Omit<
-  TemplateV1Input['stylePresets'][number],
+  TemplateReleaseV1Input['stylePresets'][number],
   'name' | 'styleOptions'
 > & {
   styleOptions: Partial<T>
@@ -40,14 +41,17 @@ export type StylePresetInput<T extends Record<string, unknown>> = Omit<
 
 export interface StudioTemplateBaseInput {
   name: string
-  description: TemplateV1Input['description']
-  displayName: TemplateV1Input['displayName']
-  pages: TemplateV1Input['pages']
-  documentType: TemplateV1Input['documentType']
-  germanState: TemplateV1Input['state']
-  size?: TemplateV1Input['size']
-  orientation?: TemplateV1Input['orientation']
-  overflow?: TemplateV1Input['overflow']
+  description: string
+  displayName: string
+  documentType: DocumentType
+  pages: TemplateReleaseV1Input['pages']
+  germanState: TemplateReleaseV1Input['state']
+  validFromSemester: {
+    schoolYearId: number
+    semesterIndex: number
+  }
+  orientation?: TemplateReleaseV1Input['orientation']
+  overflow?: TemplateReleaseV1Input['overflow']
 }
 
 export type ValidatorBaseInput = {

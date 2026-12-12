@@ -1,15 +1,30 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { asyncFlatMap, mergeDefaults, PAPER_SIZES, tryCatch } from '@repo/utils'
+import { asyncFlatMap, mergeDefaults, tryCatch } from '@repo/utils'
 import { TEMPLATES_OUTPUT_DIR_NAME } from '#api/data-sources/store/template-files/const.js'
 import { Cost } from '#api/library/auth/decorators.js'
 import { cleanTemplate } from '#api/library/cleaner/template.js'
+import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
+import type { Semester } from '#api/library/entites/semester/semester.js'
+import { getTemplateReleaseBySemester } from '#api/library/entites/templates/helper/get-template-by-date.js'
 import type { TemplateStylePreset } from '#api/library/entites/templates/style-presets/style-preset.js'
-import type { Template } from '#api/library/entites/templates/template.js'
+import type {
+  Template,
+  TemplateRelease,
+} from '#api/library/entites/templates/template.js'
 import { DEFAULT_TEMPLATE_CONFIG } from '#api/library/entites/templates/template-config.js'
+import { sortSemesters } from '../school-year/helper/sort-semesters.js'
 import { Service } from '../service.js'
 import type { UpdateTemplateInput } from './dto/input.js'
-import type { TemplateContentOutput, TemplateOutput } from './dto/output.js'
+import type {
+  GetTemplateContentArgs,
+  TemplateContentOutput,
+  TemplateOutput,
+} from './dto/output.js'
+
+const createTemplateId = (template: Template, semesterId: Semester['id']) => {
+  return `${template.name}@${semesterId}`
+}
 
 export class TemplateService extends Service {
   @Cost('HIGH')
@@ -19,7 +34,7 @@ export class TemplateService extends Service {
     const allTemplates = await this.ctx.store.templates.getAll()
 
     const nextTemplates = templatePackages.flatMap((templatePackage) =>
-      Object.values(templatePackage.manifest.templates).map((template) => {
+      Object.values(templatePackage.manifest.templates).flatMap((template) => {
         const existingTemplate = allTemplates.find(
           (t) => t.name === template.name
         )
@@ -33,31 +48,32 @@ export class TemplateService extends Service {
           ),
           createdAt: existingTemplate?.createdAt || now,
           description: template.description,
-          dir: template.dir,
           displayName: template.displayName,
-          documentDataVersion: template.documentDataVersion,
           documentType: template.documentType,
-          files: {
-            pages: template.files.pages,
-          },
+
           name: template.name,
           package: templatePackage.package,
-          page: {
-            orientation: template.page.orientation,
-            overflow: template.page.overflow,
-            size: template.page.size,
-          },
-          semesterOptionDefinitions: template.semesterOptionDefinitions,
-          styleOptionDefinitions: template.styleOptionDefinitions,
-          stylePresets: template.stylePresets.map((preset) => ({
-            description: preset.description,
-            displayName: preset.displayName,
-            name: preset.name as TemplateStylePreset['name'],
-            // semesterOptions: preset.semesterOptions,
-            styleOptions: preset.styleOptions,
-          })),
+          releases: template.releases.map((release) => {
+            return {
+              dir: release.dir,
+              documentDataVersion: release.documentDataVersion,
+              files: {
+                pages: release.files.pages,
+              },
+              semesterOptionDefinitions: release.semesterOptionDefinitions,
+              styleOptionDefinitions: release.styleOptionDefinitions,
+              stylePresets: release.stylePresets.map((preset) => ({
+                description: preset.description,
+                displayName: preset.displayName,
+                name: preset.name as TemplateStylePreset['name'],
+                // semesterOptions: preset.semesterOptions,
+                styleOptions: preset.styleOptions,
+              })),
+              validations: release.validations,
+              validFromSemester: release.validFromSemester,
+            } satisfies TemplateRelease
+          }),
           updatedAt: now,
-          validations: template.validations,
         })
       })
     )
@@ -65,39 +81,48 @@ export class TemplateService extends Service {
     await this.ctx.store.templates.upsert(nextTemplates)
   }
 
-  public async list(): Promise<TemplateOutput[]> {
+  public async list(schoolYearId: SchoolYearId): Promise<TemplateOutput[]> {
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [schoolYearId],
+    })
+
     const templates = await this.ctx.store.templates.getAll()
 
-    return asyncFlatMap(templates, async (template) => {
-      const paperSize = PAPER_SIZES[template.page.size] || PAPER_SIZES.A4
+    return templates.flatMap((template) => {
+      return semesters
+        .toSorted(sortSemesters)
+        .flatMap((semester, semesterIndex) => {
+          const templateRelease = getTemplateReleaseBySemester({
+            schoolYearId,
+            semesterIndex,
+            templateReleases: template.releases,
+          })
 
-      // Return HTML with CSS embedded in a style tag
-      return {
-        config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
-        description: template.description,
-        displayName: template.displayName,
-        documentDataVersion: template.documentDataVersion,
-        documentType: template.documentType,
-        name: template.name,
-        package: template.package,
-        page: {
-          heightMm:
-            template.page.orientation === 'landscape'
-              ? paperSize.widthMm
-              : paperSize.heightMm,
-          orientation: template.page.orientation,
-          overflow: template.page.overflow,
-          size: template.page.size,
-          widthMm:
-            template.page.orientation === 'landscape'
-              ? paperSize.heightMm
-              : paperSize.widthMm,
-        },
-        semesterOptionDefinitions: template.semesterOptionDefinitions,
-        styleOptionDefinitions: template.styleOptionDefinitions,
-        stylePresets: template.stylePresets,
-        validations: template.validations,
-      } satisfies TemplateOutput
+          if (!templateRelease) {
+            return []
+          }
+
+          // Return HTML with CSS embedded in a style tag
+          return {
+            config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
+            description: template.description,
+            dir: templateRelease.dir,
+            displayName: template.displayName,
+            documentDataVersion: templateRelease.documentDataVersion,
+            documentType: template.documentType,
+            id: createTemplateId(template, semester.id),
+            name: template.name,
+            package: template.package,
+            schoolYearId: semester.schoolYearId,
+            semesterId: semester.id,
+            semesterOptionDefinitions:
+              templateRelease.semesterOptionDefinitions,
+            styleOptionDefinitions: templateRelease.styleOptionDefinitions,
+            stylePresets: templateRelease.stylePresets,
+            validations: templateRelease.validations,
+            validFromSemester: templateRelease.validFromSemester,
+          } satisfies TemplateOutput
+        })
     })
   }
 
@@ -127,14 +152,27 @@ export class TemplateService extends Service {
     return nextTemplates.map((input) => input.name)
   }
 
-  public async getTemplateContent(
-    templateNames: Template['name'][]
-  ): Promise<TemplateContentOutput[]> {
+  public async getTemplateContent({
+    schoolYearId,
+    templateNames,
+  }: GetTemplateContentArgs): Promise<TemplateContentOutput[]> {
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [schoolYearId],
+    })
+
+    if (semesters.length === 0) {
+      return []
+    }
+
     const templates = await this.ctx.store.templates.getAll()
 
     const filteredTemplates = templates.filter((t) =>
       templateNames.includes(t.name)
     )
+
+    if (filteredTemplates.length === 0) {
+      return []
+    }
 
     // todo group templates by package to avoid reading css file over and over again
 
@@ -143,31 +181,47 @@ export class TemplateService extends Service {
         template.package.rootDir,
         TEMPLATES_OUTPUT_DIR_NAME
       )
-      const templateRootDir = join(packageDistDir, template.dir)
 
-      const pageContents = await Promise.all(
-        template.files.pages.map(async (file) => {
-          return readFile(join(templateRootDir, file), {
+      return asyncFlatMap(semesters, async (semester, semesterIndex) => {
+        const templateRelease = getTemplateReleaseBySemester({
+          schoolYearId,
+          semesterIndex,
+          templateReleases: template.releases,
+        })
+
+        if (!templateRelease) {
+          return []
+        }
+
+        const templateRootDir = join(packageDistDir, templateRelease.dir)
+
+        const pageContents = await Promise.all(
+          templateRelease.files.pages.map(async (file) => {
+            return readFile(join(templateRootDir, file), {
+              encoding: 'utf-8',
+            })
+          })
+        )
+
+        const styleFile = join(packageDistDir, template.package.files.style)
+
+        const cssContent = await tryCatch(() =>
+          readFile(styleFile, {
             encoding: 'utf-8',
           })
-        })
-      )
+        )
 
-      const styleFile = join(packageDistDir, template.package.files.style)
-
-      const cssContent = await tryCatch(() =>
-        readFile(styleFile, {
-          encoding: 'utf-8',
-        })
-      )
-
-      // Return HTML with CSS embedded in a style tag
-      return {
-        config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
-        css: cssContent.value || '',
-        name: template.name,
-        pages: pageContents.filter((p) => p !== null),
-      }
+        // Return HTML with CSS embedded in a style tag
+        return {
+          config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
+          css: cssContent.value || '',
+          id: createTemplateId(template, semester.id),
+          name: template.name,
+          pages: pageContents.filter((p) => p !== null),
+          schoolYearId,
+          semesterId: semester.id,
+        }
+      })
     })
   }
 }

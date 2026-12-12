@@ -16,9 +16,9 @@ import React, { type FC, useEffect } from 'react'
 import { API_URL } from '@/api/adapters/hono.js'
 import { fontCollection } from '@/api/db/font.js'
 import { subjectCollection } from '@/api/db/subjects.js'
-import { templateCollection } from '@/api/db/template.js'
 import { textTemplateCollection } from '@/api/db/text-template.js'
 import { uploadCollection } from '@/api/db/upload.js'
+import { useTemplateByName } from '@/api/template-hooks.js'
 import {
   type StudentLiveFormState,
   useStudentLiveFormStore,
@@ -144,11 +144,11 @@ export const useSubscribeToDocumentData: FC<{
     templateName,
   })
 
+  const { data: template } = useTemplateByName({ semesterId, templateName })
+
   const pushDataRef = React.useRef<() => void>(() => {})
 
   pushDataRef.current = () => {
-    const template = templateCollection.get(templateName)
-
     if (!template) {
       return
     }
@@ -238,6 +238,7 @@ export const useSubscribeToDocumentData: FC<{
     semesterId,
     studentId,
     templateName,
+    template,
     classGroupId,
     schoolYearId,
   ])

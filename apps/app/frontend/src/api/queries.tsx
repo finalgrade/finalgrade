@@ -213,11 +213,16 @@ export const useSemesters = (schoolYearId: SchoolYearId) => {
 
 export const useSemester = (semesterId: Semester['id']) => {
   return useLiveQuery({
-    query: (q) =>
-      q
+    query: (q) => {
+      if (!semesterId) {
+        return undefined
+      }
+
+      return q
         .from({ semester: semesterCollection })
         .where(({ semester }) => eq(semester.id, semesterId))
-        .findOne(),
+        .findOne()
+    },
   })
 }
 

@@ -13,7 +13,7 @@ export const templateContentCollection = createCollection(
   queryCollectionOptions({
     autoIndex: 'eager',
     defaultIndexType: BasicIndex,
-    getKey: (item) => item.name,
+    getKey: (item) => item.id,
     id: 'template-contents',
     queryClient,
     queryFn: async ({ meta }) => {
@@ -21,9 +21,16 @@ export const templateContentCollection = createCollection(
         meta?.loadSubsetOptions?.where
       )
 
-      const response = await trpc.templates.getTemplateContent.query(
-        where.name || []
-      )
+      const schoolYearId = where.schoolYearId?.[0]
+
+      if (!schoolYearId) {
+        throw new Error('schoolYearId is required to query template contents')
+      }
+
+      const response = await trpc.templates.getTemplateContent.query({
+        schoolYearId,
+        templateNames: where.name || [],
+      })
 
       return response as TemplateContentOutput[]
     },
@@ -34,7 +41,13 @@ export const templateContentCollection = createCollection(
 
       const where = parseComparsions<TemplateContentOutput>(ctx.where)
 
-      return ['templateContents', JSON.stringify(where)]
+      const schoolYearId = where.schoolYearId?.[0]
+
+      if (!schoolYearId) {
+        return ['templateContents']
+      }
+
+      return ['templateContents', schoolYearId, where.name || []]
     },
     schema: TemplateContentOutputSchema,
     staleTime: STALE_TIME.long,
@@ -42,4 +55,5 @@ export const templateContentCollection = createCollection(
   })
 )
 
+templateContentCollection.createIndex((row) => row.id)
 templateContentCollection.createIndex((row) => row.name)

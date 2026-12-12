@@ -1,11 +1,11 @@
 import { SYMBOLS } from '@repo/utils'
+import { Page } from 'finalgrade/studio'
 import type { FC } from 'react'
 import type { DocumentData } from '../../data/types.js'
 import { ReportProvider, useReportData } from '../../data/use-report-data.jsx'
 import { Article } from '../article.js'
 import { Field } from '../field.js'
 import { Grade } from '../grade.js'
-import { Page } from '../page.js'
 import { Page1Footer, Page2Footer } from './footer.js'
 import { HeaderPage1, HeaderPage2 } from './header.js'
 import { MainGradeTable } from './main-grade-table.js'
@@ -19,7 +19,13 @@ const Root: FC<{
 }> = ({ children, data }) => {
   return (
     <ReportProvider value={data}>
-      <Page>{children}</Page>
+      <Page
+        orientation="portrait"
+        size="A4"
+        className="flex h-full flex-col p-10 text-base"
+      >
+        {children}
+      </Page>
     </ReportProvider>
   )
 }

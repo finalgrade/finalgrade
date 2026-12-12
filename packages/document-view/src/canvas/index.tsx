@@ -55,7 +55,7 @@ const Root = ({
   )
 }
 
-const Content = ({
+const Stage = ({
   children,
   className: contentClassName,
   style: contentStyle,
@@ -100,5 +100,5 @@ const Content = ({
 
 export const Canvas = {
   Root,
-  Stage: Content,
+  Stage,
 }

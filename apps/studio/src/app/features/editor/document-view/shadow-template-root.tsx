@@ -67,7 +67,6 @@ export function ShadowTemplateRoot({
     if (!appEl) {
       appEl = document.createElement('div')
       appEl.setAttribute('data-template-app', 'true')
-      appEl.style.height = '100%'
       root.appendChild(appEl)
     }
 
@@ -99,14 +98,7 @@ export function ShadowTemplateRoot({
   }, [cssText, hostElement, templateFontCss, shadowRoot])
 
   return (
-    <div
-      ref={handleHostRef}
-      className={hostClassName}
-      style={{
-        height: '100%',
-        width: '100%',
-      }}
-    >
+    <div ref={handleHostRef} className={hostClassName}>
       {shadowRoot && mountNode ? createPortal(children, mountNode) : null}
     </div>
   )

@@ -22,28 +22,60 @@ import { studentSemesterCollection } from './db/student-semester.js'
 import { templateContentCollection } from './db/template-content.js'
 import { useActiveSchoolYear } from './queries.jsx'
 
-export const useTemplate = (templateName: Template['name']) => {
+export const useTemplateByName = ({
+  templateName,
+  semesterId,
+}: {
+  templateName: Template['name']
+  semesterId: Semester['id'] | null
+}) => {
+  const activeSchoolYear = useActiveSchoolYear()
+
   return useLiveQuery({
     query: (q) => {
-      if (!templateName) {
+      if (!templateName || !semesterId) {
         return undefined
       }
 
       return q
         .from({ template: templateCollection })
-        .where(({ template }) => eq(template.name, templateName))
+        .where(({ template }) =>
+          and(
+            eq(template.name, templateName),
+            eq(template.semesterId, semesterId),
+            eq(template.schoolYearId, activeSchoolYear.schoolYearId)
+          )
+        )
         .findOne()
     },
   })
 }
 
-export const useTemplateContent = (templateName: Template['name']) => {
+export const useTemplateContent = ({
+  templateName,
+  semesterId,
+}: {
+  templateName: Template['name']
+  semesterId: Semester['id'] | null
+}) => {
+  const activeSchoolYear = useActiveSchoolYear()
   return useLiveQuery({
-    query: (q) =>
-      q
+    query: (q) => {
+      if (!templateName || !semesterId) {
+        return undefined
+      }
+
+      return q
         .from({ template: templateContentCollection })
-        .where(({ template }) => eq(template.name, templateName))
-        .findOne(),
+        .where(({ template }) =>
+          and(
+            eq(template.name, templateName),
+            eq(template.semesterId, semesterId),
+            eq(template.schoolYearId, activeSchoolYear.schoolYearId)
+          )
+        )
+        .findOne()
+    },
   })
 }
 
@@ -75,7 +107,10 @@ const usePersistentTemplateOptions = ({
     },
   })
 
-  const { data: template } = useTemplate(templateName)
+  const { data: template } = useTemplateByName({
+    semesterId,
+    templateName,
+  })
 
   return useMemo(() => {
     if (
@@ -86,6 +121,13 @@ const usePersistentTemplateOptions = ({
     ) {
       return {} as OptionValueOverrideMap
     }
+
+    const acticeSemester = activeSchoolYear.semesters.find(
+      (s) => s.id === semesterId
+    )
+
+    const activeSemesterEndsAt =
+      acticeSemester?.endsAt ?? new Date().toISOString()
 
     return (
       getPersistentTemplateOptionsPerSemester({
@@ -103,7 +145,10 @@ const usePersistentTemplateOptions = ({
               templateName
             ) || {},
         })),
-        template,
+        templateRelease: {
+          name: template.name,
+          semesterOptionDefinitions: template.semesterOptionDefinitions,
+        },
       }).get(semesterId) ?? ({} as OptionValueOverrideMap)
     )
   }, [
@@ -128,7 +173,7 @@ export const useSemesterOptionsResolver = ({
   semesterId: Semester['id'] | null
   studentId: Student['id'] | null
 }): SemesterOptionsResolverResult => {
-  const { data: template } = useTemplate(templateName)
+  const { data: template } = useTemplateByName({ semesterId, templateName })
 
   const defaults = useMemo(
     () =>
@@ -171,7 +216,11 @@ export interface StyleOptionsResolverResult {
 export const useStyleOptionsResolver = (
   templateName: Template['name']
 ): StyleOptionsResolverResult => {
-  const { data: template } = useTemplate(templateName)
+  const activeSchoolYear = useActiveSchoolYear()
+  const { data: template } = useTemplateByName({
+    semesterId: activeSchoolYear.semesterId || null,
+    templateName,
+  })
 
   const defaults = useMemo(
     () =>

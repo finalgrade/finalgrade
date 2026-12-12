@@ -60,6 +60,7 @@ export default createTemplate({
   pages: ['page1.tsx'],
   size: 'A4',
   orientation: 'portrait',
+  validFromSemester: { schoolYearId: 2026, semesterIndex: 0 },
 })
 ```
 
@@ -110,4 +111,6 @@ Um die Daten für die Hauptanwendung zu bauen, führen Sie den Build-Befehl aus:
 npm run build
 ```
 
-Der Build speichert die erforderlichen Dateien im Verzeichnis `dist`. Nur dieser Ordner ist für die Hauptanwendung relevant und kann in den `templates`-Ordner kopiert werden.
+Der Build speichert jedes Release dauerhaft unter `releases/<template-name>/<schuljahr>-<semesterindex>/`. Ein erneuter Build überschreibt nur das Release mit demselben `validFromSemester`; ältere Releases bleiben erhalten. Bewahren Sie das Verzeichnis `releases` daher auf und versionieren Sie es mit dem Template-Projekt.
+
+Für die Hauptanwendung kopiert der Build alle Releases, das Templates-Manifest und das Stylesheet nach `dist`. Dieser Ordner ist flüchtig, kann gelöscht und durch einen erneuten Build wiederhergestellt werden. Nur `dist` muss in den `templates`-Ordner der Hauptanwendung kopiert werden.

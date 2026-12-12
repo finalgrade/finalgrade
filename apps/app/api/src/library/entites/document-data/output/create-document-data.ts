@@ -43,7 +43,7 @@ import { createStudentSubjectSemesterId } from '../../student-subject-semester/s
 import type { Subject } from '../../subject/subject.js'
 import type { SubjectSemester } from '../../subject-semester/subject-semester.js'
 import type { Teacher } from '../../teacher/teacher.js'
-import type { Template } from '../../templates/template.js'
+import type { Template, TemplateRelease } from '../../templates/template.js'
 import type { DocumentText } from '../../text-template/document-text.js'
 import {
   type MinimalTextTemplate,
@@ -128,14 +128,18 @@ export type MinimalClassGroup = Pick<
   'id' | 'gradeLevel' | 'index' | 'semesterConfig'
 >
 
-export type MinimalTemplate = Pick<
-  Template,
-  | 'name'
-  | 'config'
+export type MinimalTemplateRelease = Pick<
+  TemplateRelease,
   | 'stylePresets'
   | 'semesterOptionDefinitions'
   | 'styleOptionDefinitions'
+  | 'validFromSemester'
+  | 'documentDataVersion'
 >
+
+export type MinimalTemplate = Pick<Template, 'name' | 'config'> & {
+  release: MinimalTemplateRelease
+}
 
 export type MinimalCurriculumItemSemester = Pick<
   CurriculumItemSemester,
@@ -242,6 +246,8 @@ export const getClassGroupsDocumentData = ({
   if (semesters.length === 0) {
     return []
   }
+
+  const activeSemester = semesters.find((s) => s.id === activeSemesterId)
 
   const calculationSettingsMap = new Map<
     MinimalCalculationSetting['id'],
@@ -484,7 +490,7 @@ export const getClassGroupsDocumentData = ({
 
       const parsedSemesterOptions = validateOptionOverrideMap(
         semesterOptions,
-        template.semesterOptionDefinitions
+        template.release.semesterOptionDefinitions
       )
 
       const semesterClassGroupTeachers =
@@ -725,17 +731,17 @@ export const getClassGroupsDocumentData = ({
 
     const parsedSemesterOptionOverrides = validateOptionOverrideMap(
       semesterOptionOverrides,
-      template.semesterOptionDefinitions
+      template.release.semesterOptionDefinitions
     )
 
     const parsedStyleOptionOverrides = validateOptionOverrideMap(
       template.config.styleOptionConfigs,
-      template.styleOptionDefinitions
+      template.release.styleOptionDefinitions
     )
 
     const templateStylePresets: DocumentData['template']['presets'] = {}
 
-    template.stylePresets.forEach((preset) => {
+    template.release.stylePresets.forEach((preset) => {
       templateStylePresets[preset.name] = {
         styleOptions: preset.styleOptions,
       }
@@ -744,7 +750,7 @@ export const getClassGroupsDocumentData = ({
     template.config.customPresets.forEach((preset) => {
       const parsedPresetStyleOptionOverrides = validateOptionOverrideMap(
         preset.styleOptionValueMap,
-        template.styleOptionDefinitions
+        template.release.styleOptionDefinitions
       )
 
       templateStylePresets[preset.id] = {
@@ -787,8 +793,8 @@ export const getClassGroupsDocumentData = ({
           styleOptions: parsedStyleOptionOverrides,
         },
         presets: templateStylePresets,
-        semesterOptionDefinitions: template.semesterOptionDefinitions,
-        styleOptionDefinitions: template.styleOptionDefinitions,
+        semesterOptionDefinitions: template.release.semesterOptionDefinitions,
+        styleOptionDefinitions: template.release.styleOptionDefinitions,
       },
     } satisfies DocumentData
   })

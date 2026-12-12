@@ -1,6 +1,6 @@
 import type { OptionId } from '@repo/api/library/entites/templates/options/option-id.js'
 import type { Template } from '@repo/api/library/entites/templates/template.js'
-import { first } from 'remeda'
+import { first, last } from 'remeda'
 import { templates } from '../templates.js'
 import { type OptionType, useRawStudioStore } from './store.js'
 
@@ -9,10 +9,14 @@ export const useSelectTemplateName = () => {
 
   return (templateName: Template['name']) =>
     set((draft) => {
+      const currentRelease = last(
+        templates[templateName]?.config.releases || []
+      )
+
       if (draft.selectedTemplateName !== templateName) {
         draft.selectedTemplateName = templateName
         draft.selectedTemplateStylePresetName =
-          first(templates[templateName]?.config?.stylePresets)?.name || null
+          first(currentRelease?.stylePresets || [])?.name || null
       }
 
       return draft

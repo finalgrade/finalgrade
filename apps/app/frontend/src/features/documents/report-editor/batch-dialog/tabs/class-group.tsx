@@ -106,6 +106,7 @@ export const ClassGroupForm = () => {
                       label="Stilvorlage"
                       description="Die zu verwendende Stilvorlage für die Klassenberichte."
                       templateName={templateName}
+                      semesterId={semesterId}
                     />
                   )}
                 </form.AppField>

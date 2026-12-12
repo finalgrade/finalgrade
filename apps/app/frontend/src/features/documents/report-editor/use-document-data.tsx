@@ -24,7 +24,7 @@ import {
   useTeachers,
   useTextTemplates,
 } from '@/api/queries.js'
-import { useTemplate } from '@/api/template-hooks.js'
+import { useTemplateByName } from '@/api/template-hooks.js'
 import { useClassGroup } from './hooks.js'
 
 export const useClassGroupsDocumentData = ({
@@ -48,7 +48,10 @@ export const useClassGroupsDocumentData = ({
 
   const { data: textTemplates = [] } = useTextTemplates()
 
-  const { data: template } = useTemplate(templateName)
+  const { data: template } = useTemplateByName({
+    semesterId,
+    templateName,
+  })
 
   const { data: curriculumItems = [] } = useLiveQuery({
     query: (q) => {
@@ -278,7 +281,17 @@ export const useClassGroupsDocumentData = ({
       subjectSemesters,
       subjects,
       teachers,
-      template,
+      template: {
+        config: template.config,
+        name: template.name,
+        release: {
+          documentDataVersion: template.documentDataVersion,
+          semesterOptionDefinitions: template.semesterOptionDefinitions,
+          styleOptionDefinitions: template.styleOptionDefinitions,
+          stylePresets: template.stylePresets,
+          validFromSemester: template.validFromSemester,
+        },
+      },
       textTemplates,
     })
 

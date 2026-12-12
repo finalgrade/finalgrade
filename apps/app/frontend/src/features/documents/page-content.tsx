@@ -7,7 +7,7 @@ import { shortenHumanFirstName } from '@repo/api/library/services/document/human
 import { Breadcrumbs } from '@repo/ui/components/breadcrumbs.js'
 import { IconButton } from '@repo/ui/components/icon-button.js'
 import { Render } from '@repo/ui/components/render.jsx'
-import { eq, useLiveQuery } from '@tanstack/react-db'
+import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import {
@@ -92,7 +92,13 @@ export const DocumentsPageContent = () => {
     query: (q) =>
       q
         .from({ t: templateCollection })
-        .where(({ t }) => eq(t.config.isVisible, true))
+        .where(({ t }) =>
+          and(
+            eq(t.config.isVisible, true),
+            eq(t.schoolYearId, schoolYearId),
+            eq(t.semesterId, semesterId)
+          )
+        )
         .orderBy(({ t }) => t.displayName, 'asc'),
   })
 
@@ -100,7 +106,9 @@ export const DocumentsPageContent = () => {
     query: (q) =>
       q
         .from({ t: templateCollection })
-        .where(({ t }) => eq(t.name, templateName))
+        .where(({ t }) =>
+          and(eq(t.name, templateName), eq(t.schoolYearId, schoolYearId))
+        )
         .findOne(),
   })
 
@@ -236,7 +244,7 @@ export const DocumentsPageContent = () => {
                         </div>
                         {templates.map((t) => {
                           return (
-                            <NavSelect.Item key={t.name} value={t.name}>
+                            <NavSelect.Item key={t.id} value={t.name}>
                               {t.displayName}
                             </NavSelect.Item>
                           )

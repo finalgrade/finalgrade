@@ -17,7 +17,7 @@ import { templateCollection } from '@/api/db/template.js'
 import {
   useSemesterOptionsResolver,
   useStyleOptionsResolver,
-  useTemplate,
+  useTemplateByName,
 } from '@/api/template-hooks.js'
 import { useAppForm } from '@/components/forms/form.js'
 import { TemplateOptionMapField } from '@/components/forms/template-options/template-option-field.jsx'
@@ -30,13 +30,16 @@ import { GradeLevelStylePresetSelectorField } from './gradelevel-style-preset-se
 import { TemplateOptionConfigField } from './template-option-config-field.jsx'
 
 export const TemplateDetail = () => {
-  const { templateName } = useDocumentPageParams()
+  const { templateName, semesterId } = useDocumentPageParams()
 
   const navigate = useNavigate({
     from: '/documents',
   })
 
-  const { data: template } = useTemplate(templateName)
+  const { data: template } = useTemplateByName({
+    semesterId,
+    templateName,
+  })
 
   const { resolvedStyleOptions } = useStyleOptionsResolver(templateName)
   const { resolvedSemesterOptions } = useSemesterOptionsResolver({
@@ -242,6 +245,7 @@ export const TemplateDetail = () => {
                   onChange={(value) => {
                     field.setValue(value)
                   }}
+                  semesterId={semesterId}
                 />
               )}
             </form.AppField>

@@ -2,7 +2,7 @@
 	"extends": "@repo/typescript-config/react-app.json",
 	"compilerOptions": {
 		"outDir": "dist",
-		"rootDir": "src",
+		"rootDir": "..\\..",
 		"paths": {
 			"finalgrade/studio": ["./src/studio.ts"]
 		}

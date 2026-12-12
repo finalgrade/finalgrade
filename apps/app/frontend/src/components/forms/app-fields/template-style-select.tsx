@@ -1,3 +1,4 @@
+import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { TemplateStylePresetIdentifier } from '@repo/api/library/entites/templates/style-presets/custom-style-preset.js'
 import type { Template } from '@repo/api/library/entites/templates/template.js'
 import { Field } from '@repo/ui/components/forms/field/index.jsx'
@@ -12,7 +13,15 @@ export const TemplateStylePresetSelectAppField: FC<{
   templateName: Template['name']
   required?: boolean
   orientation?: SelectFieldProps['orientation']
-}> = ({ templateName, label, description, required, orientation }) => {
+  semesterId: Semester['id'] | null
+}> = ({
+  templateName,
+  label,
+  description,
+  required,
+  orientation,
+  semesterId,
+}) => {
   const field = useFieldContext<TemplateStylePresetIdentifier>()
 
   const id = field.name
@@ -30,6 +39,7 @@ export const TemplateStylePresetSelectAppField: FC<{
           required={required}
           onChange={field.setValue}
           value={field.state.value}
+          semesterId={semesterId}
         />
       </Field.Input>
     </Field.Root>

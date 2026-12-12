@@ -15,7 +15,7 @@ const getPromotionText = (ctx: ReportContext): string => {
   if (documentType === 'leaving' || documentType === 'transition') {
     if (activeSemester.isPromoted === true) {
       // Verwaltungsvorschrift 1.6.3
-      return `${student.firstNameShort} wurde durch Konferenzbeschluss vom ${formatDate(activeSemester.dateOfClassConferenceDecision.date || '')} in die Jahrgangsstufe ${nextGradeLevel} versetzt.`
+      return `${student.firstNameShort} wurde durch Konferenzbeschluss vom ${formatDate(activeSemester.dateOfClassConferenceDecision || '')} in die Jahrgangsstufe ${nextGradeLevel} versetzt.`
     }
   } else if (documentType === 'default') {
     if (activeSemester.isPromoted === true) {

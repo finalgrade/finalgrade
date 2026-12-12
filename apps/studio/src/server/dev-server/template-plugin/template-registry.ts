@@ -1,26 +1,42 @@
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import {
   TEMPLATES_MANIFEST_FILE_NAME,
   TEMPLATES_PACKAGE_CSS_FILE_NAME,
 } from '@repo/api/data-sources/store/template-files/const.js'
+import type { TemplateReleaseV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
 import type { TemplateName } from '@repo/api/library/entites/templates/template.js'
 import { tryCatch } from '@repo/utils'
 import { glob } from '@repo/utils/node'
 import { normalizePath } from 'vite'
-import { z } from 'zod'
 import {
+  RELEASE_MANIFEST_FILE_NAME,
+  RELEASES_DIR,
   TEMPLATE_CONFIG_FILE_NAME,
-  type TemplateInput,
-  TemplateInputSchema,
   type TemplatesManifestInput,
   TemplatesManifestInputSchema,
 } from './const.js'
 import { readReturnedDataFromFile } from './read-returned-data.js'
+import {
+  type TemplateReleaseManifest,
+  TemplateReleaseManifestSchema,
+} from './release-manifest.js'
 import type { TemplateConfigFile } from './types.js'
 
+const getTemplateReleaseId = (
+  templateName: TemplateName,
+  validFrom: TemplateReleaseManifest['release']['validFrom']
+): string => {
+  return `${templateName}@${validFrom.schoolYearId}-${validFrom.semesterIndex}`
+}
+
 export class TemplateRegistry {
-  private templateMap = new Map<TemplateConfigFile, TemplateInput>()
+  private templateMap = new Map<TemplateConfigFile, TemplateReleaseManifest>()
+
+  private releaseMap = new Map<
+    TemplateReleaseManifest['name'],
+    TemplateReleaseManifest[]
+  >()
 
   public constructor(private cwd: string) {
     this.cwd = cwd
@@ -36,6 +52,35 @@ export class TemplateRegistry {
     )
   }
 
+  private async loadReleases() {
+    const releaseManifestFiles = await glob(
+      normalizePath(
+        join(this.cwd, RELEASES_DIR, '**', RELEASE_MANIFEST_FILE_NAME)
+      )
+    )
+
+    this.releaseMap.clear()
+    await Promise.all(
+      releaseManifestFiles.map(async (file) => {
+        const content = await readFile(file, 'utf8')
+        let release: TemplateReleaseManifest
+        try {
+          release = TemplateReleaseManifestSchema.fromStore(content)
+        } catch (error) {
+          throw new Error(`Invalid release manifest: ${file}`, { cause: error })
+        }
+
+        release.release.dir = normalizePath(relative(this.cwd, dirname(file)))
+
+        const releases = this.releaseMap.get(release.name) ?? []
+
+        releases.push(release)
+
+        this.releaseMap.set(release.name, releases)
+      })
+    )
+  }
+
   public async loadAll() {
     const templateConfigFiles = (await glob(
       join(this.sourceDir(), `./**/${TEMPLATE_CONFIG_FILE_NAME}`)
@@ -46,6 +91,8 @@ export class TemplateRegistry {
         return this.loadTemplateConfigFile(file)
       })
     )
+
+    await this.loadReleases()
   }
 
   public async loadTemplateConfigFile(
@@ -53,38 +100,33 @@ export class TemplateRegistry {
   ): Promise<boolean> {
     const oldContent = this.templateMap.get(file)
     const existing = this.templateMap.has(file)
-    const content = await tryCatch(async () => readReturnedDataFromFile(file))
+    const templateReleaseManifestString = await tryCatch(async () =>
+      readReturnedDataFromFile(file)
+    )
 
-    if (content.error) {
-      console.warn(content.error)
+    if (templateReleaseManifestString.error) {
+      console.warn(templateReleaseManifestString.error)
       this.templateMap.delete(file)
       return existing
     }
 
-    const json = await tryCatch(() =>
-      z.looseObject({}).parse(JSON.parse(content.value))
+    const templateReleaseManifest = await tryCatch(async () =>
+      TemplateReleaseManifestSchema.currentSchema.parse(
+        JSON.parse(templateReleaseManifestString.value)
+      )
     )
 
-    if (json.error) {
-      console.warn('wrong json encoding')
+    if (templateReleaseManifest.error) {
+      console.warn(templateReleaseManifest.error)
       this.templateMap.delete(file)
       return existing
     }
 
     const dir = normalizePath(dirname(relative(this.sourceDir(), file)))
 
-    const parsedContent = TemplateInputSchema.safeParse({
-      ...json.value,
-      dir, // ensure dir
-    })
+    templateReleaseManifest.value.release.dir = dir
 
-    if (parsedContent.error) {
-      console.warn(parsedContent.error.message)
-      this.templateMap.delete(file)
-      return existing
-    }
-
-    const templateName = parsedContent.data.name
+    const templateName = templateReleaseManifest.value.name
 
     if (!this.isUniqeName(templateName, file)) {
       console.warn(
@@ -94,16 +136,19 @@ export class TemplateRegistry {
       return existing
     }
 
-    this.templateMap.set(file, parsedContent.data)
+    this.templateMap.set(file, templateReleaseManifest.value)
 
     const hasChanged =
-      JSON.stringify(oldContent) !== JSON.stringify(parsedContent.data)
+      JSON.stringify(oldContent) !==
+      JSON.stringify(templateReleaseManifest.value)
 
     return hasChanged
   }
 
-  public async generateTemplatesManifest(): Promise<TemplatesManifestInput> {
-    const manifest = this.getManifest()
+  public async generateTemplatesManifest(
+    options: { includeHistoricalOnly?: boolean } = {}
+  ): Promise<TemplatesManifestInput> {
+    const manifest = this.getManifest(options)
 
     const manifestResult = {
       __GENERATED: 'This file is generated by finalGrade Studio. Do not touch.',
@@ -120,28 +165,79 @@ export class TemplateRegistry {
     return manifestResult
   }
 
-  public getManifest(): TemplatesManifestInput {
-    const templates = this.templateMap.values().reduce(
-      (acc, template) => {
-        acc[template.name] = template
+  public getManifest({
+    includeHistoricalOnly = false,
+  }: {
+    includeHistoricalOnly?: boolean
+  } = {}): TemplatesManifestInput {
+    const currentTemplates = new Map(
+      [...this.templateMap.values()].map((template) => [
+        template.name,
+        template,
+      ])
+    )
+    const names = new Set([
+      ...(includeHistoricalOnly ? this.releaseMap.keys() : []),
+      ...currentTemplates.keys(),
+    ])
+
+    const templatesWithReleases = [...names].reduce(
+      (acc, name) => {
+        const current = currentTemplates.get(name)
+        const releases = this.releaseMap.get(name) || []
+
+        const otherReleases = releases.filter((release) => {
+          return (
+            !current ||
+            getTemplateReleaseId(release.name, release.release.validFrom) !==
+              getTemplateReleaseId(current.name, current.release.validFrom)
+          )
+        })
+
+        const sortedReleases = [
+          ...otherReleases,
+          ...(current ? [current] : []),
+        ].sort(
+          (a, b) =>
+            a.release.validFrom.schoolYearId -
+              b.release.validFrom.schoolYearId ||
+            a.release.validFrom.semesterIndex -
+              b.release.validFrom.semesterIndex
+        )
+        const template = current ?? sortedReleases[sortedReleases.length - 1]
+        if (!template) {
+          throw new Error(`No releases found for template ${name}`)
+        }
+
+        acc[template.name] = {
+          description: template.description,
+          displayName: template.displayName,
+          documentType: template.documentType,
+          name: template.name,
+          releases: sortedReleases.map(({ release }) => {
+            return {
+              ...release,
+            } satisfies TemplateReleaseV1Input
+          }),
+        }
+
         return acc
       },
-      {} as Record<TemplateName, TemplateInput>
+      {} as TemplatesManifestInput['templates']
     )
 
     const manifest = TemplatesManifestInputSchema.parse({
-      documentDataVersion: 'v1',
       files: {
         style: TEMPLATES_PACKAGE_CSS_FILE_NAME,
       },
       manifestVersion: 'v1',
-      templates,
+      templates: templatesWithReleases,
     } satisfies TemplatesManifestInput)
 
     return manifest
   }
 
-  public getTemplates(): TemplateInput[] {
+  public getTemplates(): TemplateReleaseManifest[] {
     return [...this.templateMap.values()]
   }
 
@@ -150,7 +246,7 @@ export class TemplateRegistry {
     return normalized.endsWith(`/${TEMPLATE_CONFIG_FILE_NAME}`)
   }
 
-  public getTemplate(file: TemplateConfigFile): TemplateInput | null {
+  public getTemplate(file: TemplateConfigFile): TemplateReleaseManifest | null {
     return this.templateMap.get(file) || null
   }
 

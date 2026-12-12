@@ -19,13 +19,17 @@ import type { Font } from '#api/library/entites/font/font.js'
 import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import type { Student } from '#api/library/entites/student/student.js'
-import type { Template } from '#api/library/entites/templates/template.js'
+import { getTemplateReleaseBySemester } from '#api/library/entites/templates/helper/get-template-by-date.js'
+import type {
+  Template,
+  TemplateRelease,
+} from '#api/library/entites/templates/template.js'
 import {
   type DocumentData,
   DocumentDataSchema,
 } from '../../entites/document-data/document-data.js'
 import { getFonts } from '../font/get-fonts.js'
-import { createPageStyles } from './create-page-styles.js'
+import { PAGE_STYLES } from './create-page-styles.js'
 import type { GetDocumentPDFInput } from './dto/input/get-document-pdf.js'
 import type { ClassGroupReportListOutput } from './dto/output/report-output.js'
 import { createClassGroupDisplayName } from './helper/classgroup-displayname.js'
@@ -37,6 +41,11 @@ Object.assign(globalThis, { React })
 export const require = createRequire(import.meta.url)
 
 export type PDFBuffer = Uint8Array<ArrayBufferLike>
+
+const getTemplatesDistDir = (
+  pck: Template['package'],
+  template: TemplateRelease
+) => join(pck.rootDir, TEMPLATES_OUTPUT_DIR_NAME, template.dir)
 
 export class DocumentService {
   public constructor(private ctx: Context) {
@@ -139,6 +148,21 @@ export class DocumentService {
       studentIds,
     })
 
+    const templateRelease = getTemplateReleaseBySemester({
+      schoolYearId,
+      semesterIndex: semesters.findIndex((s) => s.id === activeSemesterId),
+      templateReleases: template.releases,
+    })
+
+    if (!templateRelease) {
+      throw new SystemError(
+        `No template release found for semester ${semesters.findIndex(
+          (s) => s.id === activeSemesterId
+        )} of school year ${schoolYearId}`,
+        'NOT_FOUND'
+      )
+    }
+
     const rawDocumentData = getClassGroupsDocumentData({
       activeSemesterId,
       assessments,
@@ -158,7 +182,11 @@ export class DocumentService {
       subjectSemesters,
       subjects,
       teachers,
-      template,
+      template: {
+        config: template.config,
+        name: template.name,
+        release: templateRelease,
+      },
       textTemplates,
     })
 
@@ -185,6 +213,19 @@ export class DocumentService {
 
     if (!semester) {
       throw new SystemError('Semester not found', 'NOT_FOUND')
+    }
+
+    const templateRelease = getTemplateReleaseBySemester({
+      schoolYearId: semester.raw.schoolYearId,
+      semesterIndex: semester.index,
+      templateReleases: template.releases,
+    })
+
+    if (!templateRelease) {
+      throw new SystemError(
+        `No template release found for semester ${semester.index} of school year ${semester.raw.schoolYearId}`,
+        'NOT_FOUND'
+      )
     }
 
     const studentSemesterMemberships =
@@ -240,12 +281,6 @@ export class DocumentService {
       template.package.files.style
     )
 
-    const templateDistDir = join(
-      template.package.rootDir,
-      TEMPLATES_OUTPUT_DIR_NAME,
-      template.dir
-    )
-
     const cssContent = await tryCatch(() =>
       readFile(cssFile, {
         encoding: 'utf-8',
@@ -270,7 +305,7 @@ export class DocumentService {
             origin: `http://localhost:${this.ctx.system.port}`,
             subjects,
             uploads,
-            version: template.documentDataVersion,
+            version: templateRelease.documentDataVersion,
           }
         )
 
@@ -284,12 +319,17 @@ export class DocumentService {
     const htmlPages = await asyncFlatMap(
       classGroupDocumentData,
       async (studentDocumentData) => {
+        const templateDistDir = getTemplatesDistDir(
+          template.package,
+          templateRelease
+        )
+
         const studentDocumentDataVersion = studentDocumentDataMap.get(
           studentDocumentData.student.id
         )
 
         return Promise.all(
-          template.files.pages.map(async (templatePage) => {
+          templateRelease.files.pages.map(async (templatePage) => {
             try {
               const pageFile = join(templateDistDir, templatePage)
 
@@ -303,11 +343,7 @@ export class DocumentService {
                 studentDocumentDataVersion
               )
 
-              return `
-                <div class="page">
-                ${renderToStaticMarkup(element)}
-                </div>
-                `
+              return renderToStaticMarkup(element)
             } catch (error) {
               throw new Error(
                 error instanceof Error
@@ -323,12 +359,6 @@ export class DocumentService {
     const renderingTimeEnd = performance.now()
 
     // Create html with CSS and page break styles
-
-    const pageStyles = createPageStyles({
-      orientation: template.page.orientation,
-      overflow: template.page.overflow,
-      pageSize: template.page.size,
-    })
 
     const fontSlots = [...studentDocumentDataMap.values()].reduce(
       (acc, studentDocumentDataVersion) => {
@@ -382,7 +412,7 @@ export class DocumentService {
         <style>
           ${cssContent.value || ''}
           ${preparedFontCss}
-          ${pageStyles}
+          ${PAGE_STYLES}
         </style>
       </head>
       <body>
@@ -406,8 +436,7 @@ export class DocumentService {
     await page.waitForNetworkIdle({ idleTime: 500 })
 
     const pdfBuffer = await page.pdf({
-      format: template.page.size,
-      landscape: template.page.orientation === 'landscape',
+      preferCSSPageSize: true,
       printBackground: true,
       timeout: 2 * 60 * 1000, // 2 minutes
     })

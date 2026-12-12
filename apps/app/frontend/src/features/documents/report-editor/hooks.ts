@@ -12,7 +12,7 @@ import { semesterCollection } from '@/api/db/semester.js'
 import { studentCollection } from '@/api/db/student.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { useActiveSchoolYear, useHiddenStudents } from '@/api/queries.js'
-import { useTemplate } from '@/api/template-hooks.js'
+import { useTemplateByName } from '@/api/template-hooks.js'
 import type { TabName } from './const.js'
 
 export const useDocumentPageParams = (): {
@@ -76,12 +76,14 @@ export const useDocumentPageParams = (): {
 
 export const useTemplateSemesterOptions = ({
   scope,
+  semesterId,
   templateName,
 }: {
   templateName: Template['name']
   scope: OptionScope
+  semesterId: Semester['id']
 }): OptionDefinition[] => {
-  const { data: template } = useTemplate(templateName)
+  const { data: template } = useTemplateByName({ semesterId, templateName })
 
   const optionIds = template?.config.semesterOptionConfigs
     .filter((o) => o.hidden === false)

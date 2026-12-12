@@ -1,5 +1,6 @@
 import { ensureArray, runBatchesInSequence } from '@repo/utils'
 import type { TemplateStore } from '#api/library/context/stores.js'
+import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
 import type { Template } from '#api/library/entites/templates/template.js'
 import type { KyselyDbConnection } from '../kysely/db.js'
 import {
@@ -15,23 +16,24 @@ const mapRow = (row: SqliteTemplate): Template => {
     config: data.config,
     createdAt,
     description: row.description,
-    dir: data.dir,
     displayName: row.displayName,
-    documentDataVersion: data.documentDataVersion,
     documentType: data.documentType,
-    files: data.files,
     name: row.name as Template['name'],
     package: data.package,
-    page: {
-      orientation: data.orientation,
-      overflow: data.overflow,
-      size: data.size,
-    },
-    semesterOptionDefinitions: data.semesterOptionDefinitions,
-    styleOptionDefinitions: data.styleOptionDefinitions,
-    stylePresets: data.presets,
+    releases: data.releases.map((release) => ({
+      dir: release.dir,
+      documentDataVersion: release.documentDataVersion,
+      files: release.files,
+      semesterOptionDefinitions: release.semesterOptionDefinitions,
+      styleOptionDefinitions: release.styleOptionDefinitions,
+      stylePresets: release.presets,
+      validations: release.validations,
+      validFromSemester: {
+        schoolYearId: release.validFromSemester.schoolYearId as SchoolYearId,
+        semesterIndex: release.validFromSemester.semesterIndex,
+      },
+    })),
     updatedAt,
-    validations: data.validations,
   }
 }
 
@@ -69,18 +71,19 @@ export const createTemplateStore = (db: KyselyDbConnection) => {
                 createdAt: (t.createdAt ?? new Date(now)).getTime(),
                 data: TemplateDataSchema.toStore({
                   config: t.config,
-                  dir: t.dir,
-                  documentDataVersion: t.documentDataVersion,
                   documentType: t.documentType,
-                  files: { pages: t.files.pages },
-                  orientation: t.page.orientation,
-                  overflow: t.page.overflow,
                   package: t.package,
-                  presets: t.stylePresets,
-                  semesterOptionDefinitions: t.semesterOptionDefinitions,
-                  size: t.page.size,
-                  styleOptionDefinitions: t.styleOptionDefinitions,
-                  validations: t.validations,
+                  releases: t.releases.map((release) => ({
+                    dir: release.dir,
+                    documentDataVersion: release.documentDataVersion,
+                    files: { pages: release.files.pages },
+                    presets: release.stylePresets,
+                    semesterOptionDefinitions:
+                      release.semesterOptionDefinitions,
+                    styleOptionDefinitions: release.styleOptionDefinitions,
+                    validations: release.validations,
+                    validFromSemester: release.validFromSemester,
+                  })),
                 }),
                 description: t.description,
                 displayName: t.displayName,

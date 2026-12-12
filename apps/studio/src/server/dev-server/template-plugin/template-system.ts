@@ -75,10 +75,10 @@ export class TemplateSystem {
     this.templateRegistry.getTemplates().forEach((template, templateIdx) => {
       const pages: string[] = []
 
-      template.pages.forEach((pageFile, pageIdx) => {
+      template.release.pages.forEach((pageFile, pageIdx) => {
         const importName = `Page_${templateIdx}_${pageIdx}`
         const pagePath = normalizePath(
-          join(this.sourceDir(), template.dir, pageFile)
+          join(this.sourceDir(), template.release.dir, pageFile)
         )
 
         imports.push(`import ${importName} from ${JSON.stringify(pagePath)}`)

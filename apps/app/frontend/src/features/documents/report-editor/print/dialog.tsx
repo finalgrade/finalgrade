@@ -58,6 +58,13 @@ const PrintDialogInner = ({ onClose }: { onClose: () => void }) => {
     query: (q) =>
       q
         .from({ t: templateCollection })
+        .where(({ t }) =>
+          and(
+            eq(t.config.isVisible, true),
+            eq(t.schoolYearId, schoolYearId),
+            eq(t.semesterId, semesterId)
+          )
+        )
         .orderBy(({ t }) => t.displayName, 'asc'),
   })
 
@@ -193,7 +200,7 @@ const PrintDialogInner = ({ onClose }: { onClose: () => void }) => {
                 </NavSelect.Trigger>
                 <NavSelect.Content>
                   {templates.map((t) => (
-                    <NavSelect.Item key={t.name} value={t.name}>
+                    <NavSelect.Item key={t.id} value={t.name}>
                       {t.displayName}
                     </NavSelect.Item>
                   ))}

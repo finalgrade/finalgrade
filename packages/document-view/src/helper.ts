@@ -1,3 +1,5 @@
+import { chunk } from 'remeda'
+
 export const calculatePageStagePosition = ({
   pageWidthPx,
   pageHeightPx,
@@ -22,30 +24,36 @@ export const calculatePageStagePosition = ({
   return { x: Math.round(x), y: Math.round(y) }
 }
 
-export const calculateGridWidthAndHeight = ({
-  pageWidthPx,
-  pageHeightPx,
-  pageCount,
+export const calculateStageDimensions = ({
+  pages,
   gap,
   pagesPerRow,
 }: {
-  pageWidthPx: number
-  pageHeightPx: number
-  pageCount: number
+  pages: Array<{
+    widthPx: number
+    heightPx: number
+  }>
   gap: number
   pagesPerRow: number
 }): {
   width: number
   height: number
 } => {
-  const rows = Math.ceil(pageCount / pagesPerRow)
-
-  if (rows === 0) {
+  if (pages.length === 0) {
     return { height: 0, width: 0 }
   }
 
-  const width = pagesPerRow * pageWidthPx + (pagesPerRow - 1) * gap
-  const height = rows * pageHeightPx + (rows - 1) * gap
+  const pageChunks = chunk(pages, pagesPerRow)
+
+  const pageChunkDimensions = pageChunks.map((pageChunk) => {
+    const width = pageChunk.reduce((acc, page) => acc + page.widthPx + gap, 0)
+    const height = Math.max(...pageChunk.map((page) => page.heightPx))
+
+    return { height, width }
+  })
+
+  const width = Math.max(...pageChunkDimensions.map((c) => c.width))
+  const height = pageChunkDimensions.reduce((acc, c) => acc + c.height + gap, 0)
 
   return { height: Math.round(height), width: Math.round(width) }
 }

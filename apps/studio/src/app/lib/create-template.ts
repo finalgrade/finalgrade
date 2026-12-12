@@ -1,9 +1,11 @@
-import type { TemplateV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
+import type { TemplateReleaseV1Input } from '@repo/api/library/contracts/templates-manifest/v1/manifest.js'
 import type { OptionDefinitionV1Input } from '@repo/api/library/contracts/templates-manifest/v1/options.js'
+import type { SchoolYearId } from '@repo/api/library/entites/semester/school-year-id.js'
 import type { OptionId } from '@repo/api/library/entites/templates/options/option-id.js'
 import type { TemplateName } from '@repo/api/library/entites/templates/template.js'
 import type { Validation } from '@repo/document-validation'
 import type { JSX } from 'react'
+import type { TemplateReleaseManifest } from '../../server/dev-server/template-plugin/release-manifest.js'
 import type { DocumentData, DocumentDataGenerics } from '../../types.js'
 import type {
   OptionDefinitionInputTypeToOption,
@@ -41,9 +43,9 @@ class TemplateBuilder<T extends TemplateBuilderGeneric> {
 
   private semesterOptions: OptionDefinitionV1Input[] = []
 
-  private validators: TemplateV1Input['validations'] = []
+  private validators: TemplateReleaseV1Input['validations'] = []
 
-  private stylePresets: TemplateV1Input['stylePresets'] = []
+  private stylePresets: TemplateReleaseV1Input['stylePresets'] = []
 
   public constructor(config: T['base']) {
     this.config = config
@@ -135,40 +137,49 @@ class TemplateBuilder<T extends TemplateBuilderGeneric> {
       ...preset,
       name: name as unknown as string,
       styleOptions: preset.styleOptions as unknown as Record<string, unknown>,
-    } as TemplateV1Input['stylePresets'][number]
+    } as TemplateReleaseV1Input['stylePresets'][number]
 
     this.stylePresets.push(fullPreset)
 
     return this
   }
 
-  private getTemplateManifest(): Omit<TemplateV1Input, 'dir'> {
+  private getTemplateReleaseManifest(): TemplateReleaseManifest {
     const templateName = this.config.name as TemplateName
 
     const stylePresets = this.stylePresets?.map((preset) => ({
       ...preset,
       name: preset.name as string,
-    })) as TemplateV1Input['stylePresets']
+    })) as TemplateReleaseV1Input['stylePresets']
 
     return {
       description: this.config.description,
       displayName: this.config.displayName,
       documentType: this.config.documentType,
       name: templateName,
-      orientation: this.config.orientation ?? 'portrait',
-      overflow: this.config.overflow ?? 'hidden',
-      pages: this.config.pages,
-      semesterOptions: this.semesterOptions,
-      size: this.config.size ?? 'A4',
-      state: this.config.germanState,
-      styleOptions: this.styleOptions,
-      stylePresets: stylePresets ?? [],
-      validations: this.validators,
-    }
+      release: {
+        dir: '', // this will be filled in by the template system
+        documentDataVersion: 'v1',
+        name: templateName,
+        orientation: this.config.orientation ?? 'portrait',
+        overflow: this.config.overflow ?? 'hidden',
+        pages: this.config.pages,
+        semesterOptions: this.semesterOptions,
+        state: this.config.germanState,
+        styleOptions: this.styleOptions,
+        stylePresets: stylePresets ?? [],
+        validations: this.validators,
+        validFrom: {
+          schoolYearId: this.config.validFromSemester
+            .schoolYearId as SchoolYearId,
+          semesterIndex: this.config.validFromSemester.semesterIndex,
+        },
+      },
+    } satisfies TemplateReleaseManifest
   }
 
   public toString(): string {
-    return JSON.stringify(this.getTemplateManifest(), null, 2)
+    return JSON.stringify(this.getTemplateReleaseManifest(), null, 2)
   }
 
   public createPage(
@@ -205,7 +216,7 @@ export const createTemplate = <T extends StudioTemplateBaseInput>(
     styleOptions: Record<never, never>
     semesterOptions: Record<never, never>
   }>,
-  'getTemplateManifest' | 'toString'
+  'toString'
 > => {
   return new TemplateBuilder(config)
 }

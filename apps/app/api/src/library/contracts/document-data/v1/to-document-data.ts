@@ -6,17 +6,14 @@ import {
   type DocumentTextInput,
   renderDocumentText,
 } from '#api/library/entites/text-template/document-text.js'
+import type { IsoDate } from '#api/library/helper/schema.js'
 import { getFontSlotsFromTemplateOptions } from '#api/library/services/document/helper/font.js'
 import { resolveSemesterOptions } from '#api/library/services/document/helper/resolve-semester-options.js'
 import { resolveStyleOptions } from '#api/library/services/document/helper/resolve-style-options.js'
 import { getPersistentTemplateOptionsPerSemester } from '#api/library/services/student-semester/helper/parse-template-options.js'
 import type { DocumentData } from '../../../entites/document-data/document-data.js'
 import type { DocumentDataVersionOptions } from '../../../entites/document-data/output/types.js'
-import type {
-  DocumentDataV1,
-  RichDate,
-  SemesterDataV1,
-} from './document-data-schema.js'
+import type { DocumentDataV1, SemesterDataV1 } from './document-data-schema.js'
 import {
   getDefaultTemplateOptionValues,
   prepareOptionValues,
@@ -30,24 +27,14 @@ type CreateCommentResult = Map<
   }
 >
 
-const createDate = (dateString: string | null): RichDate => {
+const createDate = (dateString: string | null): IsoDate | null => {
   if (dateString === null || Number.isNaN(Date.parse(dateString))) {
-    return {
-      date: null,
-      formatted: '',
-    }
+    return null
   }
 
   const date = new Date(dateString)
 
-  return {
-    date: date.toISOString(),
-    formatted: date.toLocaleDateString('de-DE', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    }),
-  }
+  return date.toISOString() as IsoDate
 }
 
 const createComments = (documentData: DocumentData): CreateCommentResult => {
@@ -197,7 +184,7 @@ export const toDocumentDataV1 = (
         studentId: documentData.student.id,
         templateOptionValueOverrides: s.semesterOptions,
       })),
-      template: documentData.template,
+      templateRelease: documentData.template,
     })
 
   const semesters: SemesterDataV1[] = documentData.semesters.map((semester) => {
@@ -293,9 +280,9 @@ export const toDocumentDataV1 = (
       fontSlots,
       semester: {
         ...semester.semester,
-        endDate: createDate(semester.semester.endDate),
+        endDate: semester.semester.endDate,
         schoolYearDisplayName,
-        startDate: createDate(semester.semester.startDate),
+        startDate: semester.semester.startDate,
       },
       semesterOptions: preparedSemesterOptions,
       styleOptions: preparedStyleOptions,

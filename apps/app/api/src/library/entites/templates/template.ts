@@ -1,6 +1,7 @@
-import type { Brand, PaperFormat } from '@repo/utils'
+import type { Brand } from '@repo/utils'
 import z from 'zod'
 import type { DocumentDataVersionLiteral } from '../document-data/output/types.js'
+import type { SchoolYearId } from '../semester/school-year-id.js'
 import type { TemplatesPackage } from '../templates-input/template-package.js'
 import type { DocumentType } from './document-type.js'
 import type { DocumentValidation } from './document-validation.js'
@@ -14,27 +15,33 @@ export const TemplateNameSchema = z
 
 export type TemplateName = z.infer<typeof TemplateNameSchema>
 
+export interface TemplateRelease {
+  dir: string // relative path to the base directory of the template
+  documentDataVersion: DocumentDataVersionLiteral
+  stylePresets: TemplateStylePreset[]
+  styleOptionDefinitions: OptionDefinition[]
+  semesterOptionDefinitions: OptionDefinition[]
+  validations: DocumentValidation[]
+  /**
+   * First academic semester for which this release applies.
+   */
+  validFromSemester: {
+    semesterIndex: number
+    schoolYearId: SchoolYearId
+  }
+  files: {
+    pages: string[] // paths to additional page files
+  }
+}
+
 export type Template = {
   name: Brand<string, 'template-name'>
   displayName: string
   description: string
-  dir: string // relative path to the base directory of the template
   package: TemplatesPackage
   documentType: DocumentType
-  documentDataVersion: DocumentDataVersionLiteral
-  files: {
-    pages: string[] // paths to additional page files
-  }
-  page: {
-    orientation: 'portrait' | 'landscape'
-    size: PaperFormat
-    overflow: 'visible' | 'hidden'
-  }
-  stylePresets: TemplateStylePreset[]
-  styleOptionDefinitions: OptionDefinition[]
-  semesterOptionDefinitions: OptionDefinition[]
   config: TemplateConfig
-  validations: DocumentValidation[]
+  releases: TemplateRelease[]
   createdAt: Date
   updatedAt: Date
 }

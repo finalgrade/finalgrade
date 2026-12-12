@@ -1,6 +1,7 @@
 import { NameSchema, SalutationSchema } from '@repo/utils'
 import { z } from 'zod'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
+import { IsoDateSchema } from '#api/library/helper/schema.js'
 import { AssessmentIdSchema } from '../assessment/assessment.js'
 import { ClassGroupIdSchema } from '../class-group/class-group.js'
 import { CurriculumItemIdSchema } from '../curriculum-item/curriculum-item.js'
@@ -108,11 +109,11 @@ export const SemesterData = z.object({
   narrativeEvaluation: DocumentTextSchema,
   semester: z.object({
     displayName: NameSchema,
-    endDate: z.string(),
+    endDate: IsoDateSchema,
     id: SemesterIdSchema,
     index: z.number(),
     schoolYearId: SchoolYearIdSchema,
-    startDate: z.string(),
+    startDate: IsoDateSchema,
   }),
   semesterOptions: OptionValueOverrideMapSchema,
 })

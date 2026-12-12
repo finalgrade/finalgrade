@@ -6,6 +6,7 @@ import {
   TemplateStylePresetIdentifierSchema,
 } from './style-presets/custom-style-preset.js'
 
+// todo: needs to be semester-aware
 export const TemplateConfigSchema = z.object({
   customPresets: z.array(CustomTemplateStylePresetSchema),
   defaultPresetsByGradeLevel: z.record(

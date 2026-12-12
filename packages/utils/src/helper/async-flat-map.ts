@@ -3,7 +3,7 @@
 
 export function asyncMap<T, O>(
   arr: T[],
-  asyncFn: (t: T) => Promise<O>
+  asyncFn: (t: T, i: number) => Promise<O>
 ): Promise<O[]> {
   return Promise.all(arr.map(asyncFn))
 }
@@ -14,7 +14,7 @@ function flatten<T>(arr: (T | T[])[]): T[] {
 
 export async function asyncFlatMap<T, O>(
   arr: T[],
-  asyncFn: (t: T) => Promise<O[] | O>
+  asyncFn: (t: T, i: number) => Promise<O[] | O>
 ): Promise<O[]> {
   const mapResult = await asyncMap(arr, asyncFn)
   const flattenMapResult = flatten(mapResult)

@@ -59,6 +59,7 @@ export const TemplateOptionsForm = () => {
 
   const semesterOptionDefinitions = useTemplateSemesterOptions({
     scope: 'student',
+    semesterId,
     templateName,
   })
 

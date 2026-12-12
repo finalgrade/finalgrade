@@ -1,45 +1,93 @@
-import { PAPER_SIZES } from '@repo/utils'
-import type { Template } from '#api/library/entites/templates/template.js'
+import {
+  PAPER_SIZES,
+  type PageOrientation,
+  PageOrientationSchema,
+  type PaperFormat,
+} from '@repo/utils'
+import type { CSSProperties } from 'react'
 
-export const createPageStyles = ({
+const createPageStyleName = (
+  pageSize: PaperFormat,
+  orientation: PageOrientation
+) => {
+  return `${pageSize}_${orientation}`
+}
+
+const getPageSize = (
+  pageSize: PaperFormat,
+  orientation: PageOrientation
+): {
+  widthMm: string
+  heightMm: string
+} => {
+  const size = PAPER_SIZES[pageSize]
+
+  if (orientation === 'landscape') {
+    return {
+      heightMm: `${size.widthMm}mm`,
+      widthMm: `${size.heightMm}mm`,
+    }
+  }
+
+  return {
+    heightMm: `${size.heightMm}mm`,
+    widthMm: `${size.widthMm}mm`,
+  }
+}
+
+const PAGE_FORMAT_STYLES = Object.keys(PAPER_SIZES)
+  .flatMap((name) => {
+    return PageOrientationSchema.options.map((orientation) => {
+      const size = getPageSize(name as PaperFormat, orientation)
+      const styleName = createPageStyleName(name as PaperFormat, orientation)
+
+      return `
+        @page ${styleName} {
+          size: ${size.widthMm} ${size.heightMm};
+          margin: 0;
+        }
+      `
+    })
+  })
+  .join('\n')
+
+export const PAGE_STYLES = `
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+${PAGE_FORMAT_STYLES}
+
+@media print { 
+  .page-break { break-after: page; } 
+}
+`
+
+export const getPageStyle = ({
+  orientation,
   pageSize,
   overflow = 'hidden',
-  orientation = 'portrait',
 }: {
-  overflow: Template['page']['overflow']
-  pageSize: Template['page']['size']
-  orientation: Template['page']['orientation']
-}) => {
-  const width =
-    orientation === 'landscape'
-      ? PAPER_SIZES[pageSize].heightMm
-      : PAPER_SIZES[pageSize].widthMm
-  const height =
-    orientation === 'landscape'
-      ? PAPER_SIZES[pageSize].widthMm
-      : PAPER_SIZES[pageSize].heightMm
+  pageSize: PaperFormat
+  orientation: PageOrientation
+  overflow?: 'visible' | 'hidden'
+}): CSSProperties => {
+  const styleName = createPageStyleName(pageSize, orientation)
 
-  return `
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-      }
+  const { widthMm, heightMm } = getPageSize(pageSize, orientation)
 
-      @page {
-        size: ${pageSize} ${orientation};
-        margin: 0;
-      }
+  const style: CSSProperties = {
+    breakAfter: 'page',
+    height: heightMm,
+    page: styleName,
+    width: widthMm,
+  }
 
-      @media print { 
-        .page-break { break-after: page; } 
-      }
-      
-      .page {
-        break-after: page;
-        height: ${height}mm;
-        width: ${width}mm;
-        ${overflow === 'hidden' ? 'overflow: hidden;' : ''}
-      }
-    `
+  if (overflow === 'hidden') {
+    style.overflow = 'hidden'
+  }
+
+  return style
 }

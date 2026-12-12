@@ -9,7 +9,10 @@ export default createTemplate({
   name: 'builtin.mv.report-card',
   orientation: 'portrait',
   pages: ['page1.tsx', 'page2.tsx'],
-  size: 'A4',
+  validFromSemester: {
+    schoolYearId: 2026,
+    semesterIndex: 0,
+  },
 })
   .addSemesterOption('documentType', {
     defaultValue: 'default',
@@ -309,7 +312,7 @@ export default createTemplate({
     title: 'Geburtsdatum fehlt',
     when: {
       empty: true,
-      path: 'student.dateOfBirth.formatted',
+      path: 'student.dateOfBirth',
     },
   })
   .addValidator({
@@ -319,6 +322,6 @@ export default createTemplate({
     title: 'Datum der Klassenkonferenzentscheidung fehlt',
     when: {
       empty: true,
-      path: 'activeSemester.dateOfClassConferenceDecision.formatted',
+      path: 'activeSemester.dateOfClassConferenceDecision',
     },
   })

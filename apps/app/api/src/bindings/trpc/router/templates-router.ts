@@ -1,6 +1,8 @@
+import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id.js'
 import { TemplateNameSchema } from '#api/library/entites/templates/template.js'
 import { UpdateTemplateInputSchema } from '#api/library/services/templates/dto/input.js'
 import {
+  GetTemplateContentArgsSchema,
   TemplateContentOutputSchema,
   TemplateOutputSchema,
 } from '#api/library/services/templates/dto/output.js'
@@ -9,7 +11,7 @@ import { t } from '../trpc.js'
 
 export const templatesRouter = t.router({
   getTemplateContent: publicProcedure
-    .input(TemplateNameSchema.array())
+    .input(GetTemplateContentArgsSchema)
     .output(TemplateContentOutputSchema.array())
     .query(async ({ ctx, input }) => {
       const { lib } = ctx
@@ -17,11 +19,12 @@ export const templatesRouter = t.router({
       return lib.templateService.getTemplateContent(input)
     }),
   list: publicProcedure
+    .input(SchoolYearIdSchema)
     .output(TemplateOutputSchema.array())
-    .query(async ({ ctx }) => {
+    .query(async ({ ctx, input }) => {
       const { lib } = ctx
 
-      return lib.templateService.list()
+      return lib.templateService.list(input)
     }),
 
   reloadTemplates: publicProcedure.mutation(({ ctx }) => {

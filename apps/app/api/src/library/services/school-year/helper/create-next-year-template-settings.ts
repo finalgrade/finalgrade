@@ -1,6 +1,8 @@
 import { getByKey } from '@repo/utils'
+import { first } from 'remeda'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import type { StudentSemesterConfig } from '#api/library/entites/student-semester/student-semester-config.js'
+import { getTemplateReleaseBySemester } from '#api/library/entites/templates/helper/get-template-by-date.js'
 import type { OptionValueOverrideMap } from '#api/library/entites/templates/options/option-override.js'
 import type { Template } from '#api/library/entites/templates/template.js'
 import type { StudentSemsterTemplateOptionOverrides } from '../../student-semester/helper/parse-template-options.js'
@@ -20,6 +22,14 @@ export const createNextYearTemplateOptionValues = ({
   const nextTemplateSemesterOptionsOverrideMap: StudentSemesterConfig['templateSemesterOptionsOverrideMap'] =
     {}
 
+  const schoolYearId = first(Array.from(semesterMap.values()))?.schoolYearId
+
+  if (!schoolYearId) {
+    throw new Error('No semesters found in semesterMap')
+  }
+
+  const lastSemesterIndex = semesterMap.size - 1
+
   studentSemesterTemplateOverrideMap.forEach(
     (studentSemesterTemplateOverrides, templateId) => {
       const template = templateMap.get(templateId)
@@ -27,6 +37,12 @@ export const createNextYearTemplateOptionValues = ({
       if (!template) {
         return
       }
+
+      const templateRelease = getTemplateReleaseBySemester({
+        schoolYearId,
+        semesterIndex: lastSemesterIndex,
+        templateReleases: template.releases,
+      })
 
       const sortedStudentSemesterTemplateOverrides =
         studentSemesterTemplateOverrides.toSorted((a, b) => {
@@ -47,9 +63,10 @@ export const createNextYearTemplateOptionValues = ({
         sortedStudentSemesterTemplateOverrides.reduce((acc, next) => {
           Object.entries(next.templateOptionValueOverrides).forEach(
             ([optionId, value]) => {
-              const optionDefinition = template.semesterOptionDefinitions.find(
-                (option) => option.id === optionId
-              )
+              const optionDefinition =
+                templateRelease?.semesterOptionDefinitions.find(
+                  (option) => option.id === optionId
+                )
 
               if (optionDefinition?.persistence === 'permanent') {
                 acc[optionId] = value
@@ -59,7 +76,7 @@ export const createNextYearTemplateOptionValues = ({
           return acc
         }, {} as OptionValueOverrideMap)
 
-      template.semesterOptionDefinitions.forEach((optionDefinition) => {
+      templateRelease?.semesterOptionDefinitions.forEach((optionDefinition) => {
         const optionValue = getByKey(
           finaleTemplateOptionMap,
           optionDefinition.id

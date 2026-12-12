@@ -14,3 +14,6 @@ export const PAPER_SIZES = {
 export type PaperFormat = keyof typeof PAPER_SIZES
 
 export const PaperSizeSchema = z.enum(Object.keys(PAPER_SIZES) as PaperFormat[])
+
+export const PageOrientationSchema = z.enum(['portrait', 'landscape'])
+export type PageOrientation = z.infer<typeof PageOrientationSchema>

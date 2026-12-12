@@ -1,10 +1,11 @@
-import type { FC, ReactNode } from 'react'
+import { useSelector } from '@tanstack/react-store'
+import { produce } from 'immer'
+import { type FC, type ReactNode, useRef } from 'react'
+import { chunk } from 'remeda'
 import { Canvas } from '../canvas/index.js'
-import {
-  calculateGridWidthAndHeight,
-  calculatePageStagePosition,
-} from '../helper.js'
-import { useMmToPx } from '../use-mm-to-px.js'
+import { calculateStageDimensions } from '../helper.js'
+import { canvasStore } from '../store.js'
+import { useResizeObserver } from '../use-resize-observer.js'
 import { DocumentViewContext, useDocumentViewContext } from './context.js'
 import type { DocumentViewProps } from './types.js'
 
@@ -18,21 +19,23 @@ const gap = 40
 const RootInner: FC<{
   children?: ReactNode
 }> = ({ children }) => {
-  const { pages, pagesPerRow, initialTransform, pageSizeMm } =
-    useDocumentViewContext().props
+  const { pages, pagesPerRow, initialTransform } = useDocumentViewContext().props
 
   const scrollPadding = 40
 
-  const mmToPx = useMmToPx()
-  const pageWidthPx = mmToPx(pageSizeMm?.widthMm || 0)
-  const pageHeightPx = mmToPx(pageSizeMm?.heightMm || 0)
+  const pageSizes = useSelector(canvasStore, (state) => state.pages)
 
-  const stageSize = calculateGridWidthAndHeight({
+  const stageSize = calculateStageDimensions({
     gap,
-    pageCount: pages.length,
-    pageHeightPx,
+    pages: pages.map((page) => {
+      return (
+        pageSizes.find((size) => size.id === page.id) ?? {
+          heightPx: 0,
+          widthPx: 0,
+        }
+      )
+    }),
     pagesPerRow,
-    pageWidthPx,
   })
 
   return (
@@ -61,36 +64,75 @@ const Root: FC<DocumentViewProps & { children: ReactNode }> = ({
   )
 }
 
-const Content = () => {
-  const { pages, pagesPerRow, pageSizeMm } = useDocumentViewContext().props
+const Page: FC<{
+  children: ReactNode
+  id: string
+}> = ({ children, id }) => {
+  const ref = useRef<HTMLElement>(null)
 
-  const mmToPx = useMmToPx()
-  const pageWidthPx = mmToPx(pageSizeMm?.widthMm || 0)
-  const pageHeightPx = mmToPx(pageSizeMm?.heightMm || 0)
+  useResizeObserver({
+    onResize: (entry) => {
+      const { width, height } = entry
+      canvasStore.setState((state) => {
+        return produce(state, (draft) => {
+          const pageIndex = draft.pages.findIndex((p) => p.id === id)
+
+          if (pageIndex !== -1) {
+            draft.pages[pageIndex].widthPx = width
+            draft.pages[pageIndex].heightPx = height
+          } else {
+            draft.pages.push({
+              heightPx: height,
+              id,
+              widthPx: width,
+            })
+          }
+
+          return draft
+        })
+      })
+    },
+    ref,
+  })
 
   return (
-    <Canvas.Stage>
-      {pages.map((page, index) => {
-        const pagePosition = calculatePageStagePosition({
-          gap,
-          index,
-          pageHeightPx,
-          pagesPerRow,
-          pageWidthPx,
-        })
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className="pointer-events-none w-max shrink-0 grow-0 rounded-lg bg-white shadow-md"
+    >
+      {children}
+    </div>
+  )
+}
 
+const Content = () => {
+  const { pages, pagesPerRow } = useDocumentViewContext().props
+
+  return (
+    <Canvas.Stage
+      style={{
+        alignItems: 'flex-start',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: `${gap}px`,
+      }}
+    >
+      {chunk(pages, pagesPerRow).map((row) => {
         return (
           <div
-            key={page.id}
-            className="pointer-events-none overflow-hidden rounded-lg bg-white shadow-md"
+            key={row[0].id}
             style={{
-              height: `${pageSizeMm?.heightMm ?? 0}mm`,
-              position: 'absolute',
-              transform: `translate(${pagePosition.x}px, ${pagePosition.y}px)`,
-              width: `${pageSizeMm?.widthMm ?? 0}mm`,
+              alignItems: 'flex-start',
+              display: 'flex',
+              flexShrink: 0,
+              gap: `${gap}px`,
             }}
           >
-            {page.component}
+            {row.map((page) => (
+              <Page key={page.id} id={page.id}>
+                {page.component}
+              </Page>
+            ))}
           </div>
         )
       })}

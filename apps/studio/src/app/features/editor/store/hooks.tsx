@@ -5,6 +5,7 @@ import type { OptionValueOverrideMap } from '@repo/api/library/entites/templates
 import { getByKey } from '@repo/utils'
 import { produce } from 'immer'
 import { useMemo } from 'react'
+import { last } from 'remeda'
 import { useShallow } from 'zustand/shallow'
 import { EXAMPLE_DATA } from '../../../example-data/index.js'
 import { templatesManifest } from '../templates.js'
@@ -28,6 +29,8 @@ export const useDocumentData = () => {
 
   const template = useTemplate()
 
+  const currentRelease = last(template?.releases || [])
+
   const styleOptions = useStudioStore(
     useShallow((s) => {
       if (!s.selectedTemplateName) {
@@ -49,15 +52,15 @@ export const useDocumentData = () => {
   )
 
   const styleOptionsWithDefaults = useMemo(() => {
-    if (!template) {
+    if (!template || !currentRelease) {
       return {}
     }
 
-    const styleOptionDefinitions = template.styleOptions
+    const styleOptionDefinitions = currentRelease?.styleOptions
 
     const result: OptionValueOverrideMap = {}
 
-    styleOptionDefinitions.forEach((option) => {
+    styleOptionDefinitions?.forEach((option) => {
       const override = getByKey(styleOptions, option.id)
 
       if (override) {
@@ -69,14 +72,14 @@ export const useDocumentData = () => {
     })
 
     return result
-  }, [template, styleOptions])
+  }, [template, currentRelease, styleOptions])
 
   const semesterOptionsWithDefaults = useMemo(() => {
-    if (!template) {
+    if (!template || !currentRelease) {
       return {}
     }
 
-    const semesterOptionDefinitions = template.semesterOptions
+    const semesterOptionDefinitions = currentRelease.semesterOptions
 
     const result: OptionValueOverrideMap = {}
 
@@ -92,7 +95,7 @@ export const useDocumentData = () => {
     })
 
     return result
-  }, [template, semesterOptions])
+  }, [template, currentRelease, semesterOptions])
 
   // todo: use the store to select different example data
   return useMemo(() => {
@@ -106,9 +109,10 @@ export const useDocumentData = () => {
     const documentDataWithOptions: DocumentData = produce(
       exampleData,
       (draft) => {
-        draft.template.styleOptionDefinitions = template?.styleOptions || []
+        draft.template.styleOptionDefinitions =
+          currentRelease?.styleOptions || []
         draft.template.semesterOptionDefinitions =
-          template?.semesterOptions || []
+          currentRelease?.semesterOptions || []
         draft.template.overrides.styleOptions = styleOptionsWithDefaults
         draft.template.overrides.semesterOptions = semesterOptionsWithDefaults
 
@@ -132,7 +136,7 @@ export const useDocumentData = () => {
     selectedSemesterIndex,
     styleOptionsWithDefaults,
     semesterOptionsWithDefaults,
-    template?.styleOptions,
-    template?.semesterOptions,
+    currentRelease?.styleOptions,
+    currentRelease?.semesterOptions,
   ])
 }

@@ -7,10 +7,14 @@ import { sortSemesters } from '../services/school-year/helper/sort-semesters.js'
 export class SemesterAggregate {
   private semester: Semester
 
+  public index: number
+
   public constructor(inputs: {
     semester: Semester
+    semesterIndex: number
   }) {
     this.semester = inputs.semester
+    this.index = inputs.semesterIndex
   }
 
   public get id(): Semester['id'] {
@@ -29,9 +33,10 @@ export class SemesterAggregate {
       schoolYearIds: ensureArray(schoolYearId),
     })
 
-    return semesters.sort(sortSemesters).map((sem) => {
+    return semesters.sort(sortSemesters).map((sem, index) => {
       return new SemesterAggregate({
         semester: sem,
+        semesterIndex: index,
       })
     })
   }
@@ -39,9 +44,10 @@ export class SemesterAggregate {
   public static async getAll(ctx: StoreContext): Promise<SemesterAggregate[]> {
     const semesters = await ctx.semesters.getAll()
 
-    return semesters.sort(sortSemesters).map((sem) => {
+    return semesters.sort(sortSemesters).map((sem, index) => {
       return new SemesterAggregate({
         semester: sem,
+        semesterIndex: index,
       })
     })
   }
@@ -50,13 +56,24 @@ export class SemesterAggregate {
     ctx: StoreContext,
     semesterIds: Semester['id'][]
   ): Promise<SemesterAggregate[]> {
-    const semesters = await ctx.semesters.getAll({
-      ids: semesterIds,
-    })
+    const semesters = await ctx.semesters.getAll()
 
-    return semesters.sort(sortSemesters).map((sem) => {
+    return semesterIds.map((semesterId) => {
+      const sem = semesters.find((s) => s.id === semesterId)
+
+      if (!sem) {
+        throw new Error(`Semester with id ${semesterId} not found`)
+      }
+
+      const semesterOfSameSchoolYear = semesters
+        .filter((s) => s.schoolYearId === sem.schoolYearId)
+        .toSorted(sortSemesters)
+
+      const index = semesterOfSameSchoolYear.findIndex((s) => s.id === sem.id)
+
       return new SemesterAggregate({
         semester: sem,
+        semesterIndex: index,
       })
     })
   }

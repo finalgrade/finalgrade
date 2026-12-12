@@ -59,7 +59,7 @@ export const getSystemValidations = (
   if (documentType === 'report_card') {
     const hints = checkMissingAchivementLevels(documentData)
 
-    if (documentData.activeSemester.dateOfIssue.date === null) {
+    if (documentData.activeSemester.dateOfIssue === null) {
       hints.push({
         description: 'Das Datum der Zeugnisausgabe muss angegeben werden.',
         level: 'error',

@@ -1,3 +1,4 @@
+import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { TemplateStylePresetIdentifier } from '@repo/api/library/entites/templates/style-presets/custom-style-preset.js'
 import type { Template } from '@repo/api/library/entites/templates/template.js'
 import { FieldSet } from '@repo/ui/components/forms/field/field-set.js'
@@ -11,7 +12,8 @@ export const GradeLevelStylePresetSelectorField: FC<{
   templateName: Template['name']
   value: Template['config']['defaultPresetsByGradeLevel']
   onChange: (value: Template['config']['defaultPresetsByGradeLevel']) => void
-}> = ({ templateName, value, onChange }) => {
+  semesterId: Semester['id'] | null
+}> = ({ templateName, value, onChange, semesterId }) => {
   const { gradeLevels } = useGradeLevelRange()
 
   return (
@@ -43,6 +45,7 @@ export const GradeLevelStylePresetSelectorField: FC<{
                       })
                     }}
                     required={false}
+                    semesterId={semesterId}
                   />
                 </Field.Input>
               </Field.Root>

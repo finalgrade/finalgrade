@@ -1,4 +1,4 @@
-import type { PaperFormat } from '@repo/utils'
+import type { SchoolYearId } from '../semester/school-year-id.js'
 import type { GermanState } from '../settings/german-states.js'
 import type { DocumentType } from '../templates/document-type.js'
 import type { DocumentValidation } from '../templates/document-validation.js'
@@ -13,30 +13,31 @@ export interface TemplatesManifest {
   templates: Record<
     TemplateName,
     {
-      name: TemplateName // name of the template file
+      name: TemplateName
       displayName: string
       description: string
       documentType: DocumentType
-      dir: string // base directory for the template files
-      state: GermanState
-      page: {
-        orientation: 'portrait' | 'landscape'
-        size: PaperFormat
-        overflow: 'visible' | 'hidden'
-      }
-      files: {
-        pages: string[] // paths to additional page files
-      }
-      styleOptionDefinitions: OptionDefinition[]
-      semesterOptionDefinitions: OptionDefinition[]
-      stylePresets: Array<{
-        name: string
-        displayName: string
-        description: string
-        styleOptions: OptionValueOverrideMap
+      releases: Array<{
+        documentDataVersion: 'v1'
+        dir: string // base directory for the template files
+        state: GermanState
+        files: {
+          pages: string[] // paths to additional page files
+        }
+        styleOptionDefinitions: OptionDefinition[]
+        semesterOptionDefinitions: OptionDefinition[]
+        stylePresets: Array<{
+          name: string
+          displayName: string
+          description: string
+          styleOptions: OptionValueOverrideMap
+        }>
+        validFromSemester: {
+          schoolYearId: SchoolYearId
+          semesterIndex: number
+        }
+        validations: DocumentValidation[]
       }>
-      documentDataVersion: 'v1'
-      validations: DocumentValidation[]
     }
   >
 }

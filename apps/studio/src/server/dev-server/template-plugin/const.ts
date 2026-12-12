@@ -6,6 +6,9 @@ import type z from 'zod'
 
 export const TEMPLATE_CONFIG_FILE_NAME = 'template.config.ts'
 
+export const RELEASES_DIR = 'releases'
+export const RELEASE_MANIFEST_FILE_NAME = 'release.json'
+
 export const TemplatesManifestInputSchema = TemplatesManifestV1InputSchema
 
 export type TemplatesManifestInput = z.infer<

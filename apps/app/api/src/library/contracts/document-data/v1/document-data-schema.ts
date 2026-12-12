@@ -18,13 +18,6 @@ import { IsoDateSchema } from '#api/library/helper/schema.js'
 // convenient data for Documents
 // can include some calculated fields
 
-export const RichDateSchema = z.object({
-  date: IsoDateSchema.nullable(),
-  formatted: z.string(),
-})
-
-export type RichDate = z.infer<typeof RichDateSchema>
-
 export const SemesterDataV1 = z.object({
   absence: z.object({
     semesterExcused: z.number().nullable(),
@@ -98,8 +91,8 @@ export const SemesterDataV1 = z.object({
         .nullable(),
     })
     .array(),
-  dateOfClassConferenceDecision: RichDateSchema,
-  dateOfIssue: RichDateSchema,
+  dateOfClassConferenceDecision: IsoDateSchema.nullable(),
+  dateOfIssue: IsoDateSchema.nullable(),
   educationTrack: z.enum([
     'PRIMARY',
     'LOWER_SECONDARY',
@@ -117,12 +110,12 @@ export const SemesterDataV1 = z.object({
   narrativeEvaluation: z.string(),
   semester: z.object({
     displayName: NameSchema,
-    endDate: RichDateSchema,
+    endDate: IsoDateSchema,
     id: SemesterIdSchema,
     index: z.number(),
     schoolYearDisplayName: NameSchema,
     schoolYearId: SchoolYearIdSchema,
-    startDate: RichDateSchema,
+    startDate: IsoDateSchema,
   }),
   semesterOptions: z.record(OptionIdSchema, z.unknown()),
   styleOptions: z.record(OptionIdSchema, z.unknown()),
@@ -157,7 +150,7 @@ export const DocumentDataV1Schema = z.object({
   }),
   semesters: z.array(SemesterDataV1),
   student: z.object({
-    dateOfBirth: RichDateSchema,
+    dateOfBirth: IsoDateSchema.nullable(),
     firstName: NameSchema,
     firstNameShort: NameSchema,
     id: StudentIdSchema,

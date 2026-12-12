@@ -4,7 +4,7 @@ import { getByKey, isEmptyValue } from '@repo/utils'
 import { useMemo, useState } from 'react'
 import { unique } from 'remeda'
 import { useActiveSchoolYear } from '@/api/queries.jsx'
-import { useTemplate } from '@/api/template-hooks.js'
+import { useTemplateByName } from '@/api/template-hooks.js'
 import { optionIsVisble } from '@/components/forms/template-options/helper.js'
 import { useClassGroup, useDocumentPageParams, useStudents } from '../hooks.js'
 import { useSubscribeToDocumentData } from '../use-subscribe-to-document-data.jsx'
@@ -22,7 +22,7 @@ export const useHints = (): Hint[] => {
 
   const activeSchoolYear = useActiveSchoolYear()
 
-  const { data: template } = useTemplate(templateName)
+  const { data: template } = useTemplateByName({ semesterId, templateName })
 
   const { data: classGroup } = useClassGroup()
 

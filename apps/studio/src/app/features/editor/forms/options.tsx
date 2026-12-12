@@ -5,6 +5,7 @@ import { IconButton } from '@repo/ui/components/icon-button.js'
 import { getByKey } from '@repo/utils'
 import type { FC } from 'react'
 import { PiArrowClockwise } from 'react-icons/pi'
+import { last } from 'remeda'
 import { useShallow } from 'zustand/shallow'
 import { Field } from '../../../components/forms/field.js'
 import { OptionDefinitionValueInput } from '../../../components/forms/input/option-definition-value.js'
@@ -99,8 +100,16 @@ export const TemplateOptions: FC<{
     return null
   }
 
+  const currentRelease = last(template.releases)
+
+  if (!currentRelease) {
+    return null
+  }
+
   const options =
-    type === 'layout' ? template.styleOptions : template.semesterOptions
+    type === 'layout'
+      ? currentRelease.styleOptions
+      : currentRelease.semesterOptions
 
   return (
     <ul className="space-y-6">

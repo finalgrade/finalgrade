@@ -5,8 +5,9 @@ import {
   buildFontVarsCss,
   FONT_REGISTRY,
 } from '@repo/template-fonts'
-import { getByKey, PAPER_SIZES } from '@repo/utils'
+import { getByKey } from '@repo/utils'
 import { type FC, useEffect, useReducer } from 'react'
+import { last } from 'remeda'
 import { useDocumentData } from '../store/hooks.js'
 import { useStudioStore } from '../store/store.js'
 import { subscribeToTemplates, templates, templatesCss } from '../templates.js'
@@ -39,6 +40,7 @@ const Root: FC<{
   })
 
   const template = getByKey(templates, selectedTemplateName || '')
+  const currentTemplateRelease = last(template?.config.releases || [])
 
   const documentData = useDocumentData()
 
@@ -69,13 +71,12 @@ const Root: FC<{
                 <PageComponent {...(documentData as any)} />
               </ShadowTemplateRoot>
             ),
-            id: `${template.config.dir}/${p.path}`,
+            id: `${currentTemplateRelease?.dir}/${p.path}`,
           }
         }) || []
       }
       pagesPerRow={2}
       leftSidebarWidth={0}
-      pageSizeMm={PAPER_SIZES.A4}
     >
       {children}
     </DocumentView.Root>

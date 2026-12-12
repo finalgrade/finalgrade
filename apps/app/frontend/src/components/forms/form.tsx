@@ -28,7 +28,7 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
     DatePicker: DatePickerAppField,
     DelimiterInput: DelimiterInputAppField,
     DocumentComment: DocumentCommentAppField,
-    fontSelect: FontSelectAppField,
+    FontSelect: FontSelectAppField,
     MultipleGradeLevel: MultiGradeLevelAppField,
     MultiSelect: MultiSelectAppField,
     Number: NumberAppField,

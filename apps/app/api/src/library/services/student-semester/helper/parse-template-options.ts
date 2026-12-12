@@ -4,10 +4,17 @@ import type { Semester } from '#api/library/entites/semester/semester.js'
 import type { StudentSemester } from '#api/library/entites/student-semester/student-semester.js'
 import type { OptionId } from '#api/library/entites/templates/options/option-id.js'
 import type { OptionValueOverrideMap } from '#api/library/entites/templates/options/option-override.js'
-import type { Template } from '#api/library/entites/templates/template.js'
+import type {
+  Template,
+  TemplateRelease,
+} from '#api/library/entites/templates/template.js'
 
 type MinimalSemester = Pick<Semester, 'id' | 'startsAt' | 'endsAt'>
-type MinimalTemplate = Pick<Template, 'name' | 'semesterOptionDefinitions'>
+
+type MinimalTemplateRelease = {
+  name: Template['name']
+  semesterOptionDefinitions: TemplateRelease['semesterOptionDefinitions']
+}
 
 export interface StudentSemsterTemplateOptionOverrides {
   studentId: StudentSemester['studentId']
@@ -18,11 +25,11 @@ export interface StudentSemsterTemplateOptionOverrides {
 // ensure we regard the persistence of the option definitions
 export const getPersistentTemplateOptionsPerSemester = ({
   studentSemesterTemplateOverrides,
-  template,
+  templateRelease,
   semesters,
 }: {
   studentSemesterTemplateOverrides: StudentSemsterTemplateOptionOverrides[]
-  template: MinimalTemplate
+  templateRelease: MinimalTemplateRelease
   semesters: MinimalSemester[]
 }): Map<Semester['id'], OptionValueOverrideMap> => {
   const semesterMap = new Map<Semester['id'], MinimalSemester>()
@@ -47,7 +54,7 @@ export const getPersistentTemplateOptionsPerSemester = ({
     templateName,
   }: {
     studentId: StudentSemsterTemplateOptionOverrides['studentId']
-    templateName: MinimalTemplate['name']
+    templateName: MinimalTemplateRelease['name']
     optionId: OptionId
   }) => {
     return `${studentId}-${templateName}-${optionId}`
@@ -80,7 +87,13 @@ export const getPersistentTemplateOptionsPerSemester = ({
     const nextTemplateSemesterOptionsOverrides =
       studentSemester.templateOptionValueOverrides
 
-    template.semesterOptionDefinitions.forEach((optionDefinition) => {
+    const semester = semesterMap.get(studentSemester.semesterId)
+
+    if (!semester) {
+      return
+    }
+
+    templateRelease.semesterOptionDefinitions.forEach((optionDefinition) => {
       const optionId = optionDefinition.id
 
       const shouldUseValueOfLastSemesters =
@@ -101,7 +114,7 @@ export const getPersistentTemplateOptionsPerSemester = ({
         createLastDominantTemplateOptionValueMapKey({
           optionId,
           studentId: studentSemester.studentId,
-          templateName: template.name,
+          templateName: templateRelease.name,
         })
       )
 
@@ -128,7 +141,7 @@ export const getPersistentTemplateOptionsPerSemester = ({
           createLastDominantTemplateOptionValueMapKey({
             optionId,
             studentId: studentSemester.studentId,
-            templateName: template.name,
+            templateName: templateRelease.name,
           }),
           overrideValue
         )

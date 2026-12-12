@@ -12,14 +12,7 @@ export const TemplateDataSchema = new VersionedSchema(
   'v1',
   z.object({
     config: TemplateConfigSchema,
-    dir: z.string(),
-    documentDataVersion: z.enum(['v1']),
     documentType: DocumentTypeSchema,
-    files: z.object({
-      pages: z.array(z.string()),
-    }),
-    orientation: z.enum(['portrait', 'landscape']),
-    overflow: z.enum(['visible', 'hidden']),
     package: z.object({
       description: z.string(),
       files: z.object({
@@ -29,11 +22,23 @@ export const TemplateDataSchema = new VersionedSchema(
       rootDir: z.string(),
       version: z.string(),
     }),
-    presets: TemplateStylePresetSchema.array(),
-    semesterOptionDefinitions: OptionDefinitionSchema.array(),
-    size: z.enum(['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'Letter', 'Legal']),
-    styleOptionDefinitions: OptionDefinitionSchema.array(),
-    validations: DocumentValidationSchema.array(),
+    releases: z.array(
+      z.object({
+        dir: z.string(),
+        documentDataVersion: z.enum(['v1']),
+        files: z.object({
+          pages: z.array(z.string()),
+        }),
+        presets: TemplateStylePresetSchema.array(),
+        semesterOptionDefinitions: OptionDefinitionSchema.array(),
+        styleOptionDefinitions: OptionDefinitionSchema.array(),
+        validations: DocumentValidationSchema.array(),
+        validFromSemester: z.object({
+          schoolYearId: z.number().int().min(2000).max(2100),
+          semesterIndex: z.number().int().nonnegative(),
+        }),
+      })
+    ),
   })
 )
 

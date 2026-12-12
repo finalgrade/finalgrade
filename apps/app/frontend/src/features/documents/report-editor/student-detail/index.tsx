@@ -118,6 +118,7 @@ export const StudentReportDetail: FC<{
 
   const semesterOptionDefinitions = useTemplateSemesterOptions({
     scope: 'student',
+    semesterId,
     templateName,
   })
 

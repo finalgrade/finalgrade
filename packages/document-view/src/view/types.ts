@@ -6,7 +6,6 @@ export interface DocumentViewProps {
     id: string
     component: ReactNode
   }>
-  pageSizeMm?: { widthMm: number; heightMm: number }
   // Only needed for controlled use-cases (e.g. restoring a persisted
   // transform). Prefer the imperative `ref` (see `ScrollableCanvasMethods`)
   // for anything that changes continuously (panning/zooming), so consumers

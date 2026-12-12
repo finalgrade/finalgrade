@@ -4,8 +4,7 @@ import { IconButton } from '@repo/ui/components/icon-button.js'
 import { Info } from '@repo/ui/components/info.js'
 import { useMatchSorter } from '@repo/ui/hooks/use-match-sorter.js'
 import { tw } from '@repo/ui/lib/tw.js'
-import { SYMBOLS } from '@repo/utils'
-import { useLiveQuery } from '@tanstack/react-db'
+import { eq, useLiveQuery } from '@tanstack/react-db'
 import { useMutation } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
@@ -22,7 +21,7 @@ import { SearchInput } from '@/components/search-input.js'
 import { useDocumentPageParams } from '../hooks.js'
 
 export const TemplateList = () => {
-  const { templateName } = useDocumentPageParams()
+  const { templateName, schoolYearId } = useDocumentPageParams()
 
   const [searchTerm, setSearchTerm] = useState('')
 
@@ -31,6 +30,7 @@ export const TemplateList = () => {
       .from({
         t: templateCollection,
       })
+      .where(({ t }) => eq(t.schoolYearId, schoolYearId))
       .orderBy(({ t }) => t.displayName, 'asc')
   )
 
@@ -164,8 +164,7 @@ export const TemplateList = () => {
                           <div>
                             {template.displayName}
                             <div className="flex items-center text-sm text-gray-500">
-                              {template.package.name} {SYMBOLS.dot}{' '}
-                              {template.page.size}
+                              {template.package.name}
                             </div>
                           </div>
                         </button>

@@ -6,20 +6,20 @@ export default createTemplate({
   displayName: 'Zeugnis-Empfangsbestätigung',
   documentType: 'report_card_acknowledgement',
   germanState: 'MV',
-  label: 'Empfangsbestätigung fürs Zeugnis',
   name: 'builtin.mv.report-card-acknowledgement',
   orientation: 'portrait',
   pages: ['page1.tsx'],
-  size: 'A4',
-  templateVersion: '1.0.0',
+  validFromSemester: {
+    schoolYearId: 2026,
+    semesterIndex: 0,
+  },
+}).addValidator({
+  description:
+    'Das Datum des Zeugnisses muss für diese Empfangsbestätigung angegeben werden.',
+  level: 'error',
+  title: 'Datum des Zeugnisses fehlt',
+  when: {
+    empty: true,
+    path: 'activeSemester.dateOfIssue',
+  },
 })
-  .addValidator({
-    description:
-      'Das Datum des Zeugnisses muss für diese Empfangsbestätigung angegeben werden.',
-    level: 'error',
-    title: 'Datum des Zeugnisses fehlt',
-    when: {
-      empty: true,
-      path: 'activeSemester.dateOfIssue.formatted',
-    },
-  })

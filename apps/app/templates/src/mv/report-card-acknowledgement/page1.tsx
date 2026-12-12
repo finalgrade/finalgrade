@@ -39,7 +39,7 @@ export default template.createPage((props) => {
         <div>
           vom{' '}
           <span className="font-medium">
-            {formatDate(activeSemester.dateOfIssue.date?.toString() || '')}.
+            {formatDate(activeSemester.dateOfIssue?.toString() || '')}.
           </span>
         </div>
       </div>

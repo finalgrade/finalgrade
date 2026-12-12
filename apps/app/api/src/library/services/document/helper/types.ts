@@ -3,13 +3,20 @@ import type {
   OptionValueOverride,
   OptionValueOverrideMap,
 } from '#api/library/entites/templates/options/option-override.js'
-import type { Template } from '#api/library/entites/templates/template.js'
+import type {
+  Template,
+  TemplateRelease,
+} from '#api/library/entites/templates/template.js'
 import type { TextTemplate } from '#api/library/entites/text-template/text-template.js'
 
-export type MinimalDocumentTemplate = Pick<
-  Template,
-  'name' | 'styleOptionDefinitions' | 'semesterOptionDefinitions' | 'config'
+export type MinimalTemplateRelease = Pick<
+  TemplateRelease,
+  'styleOptionDefinitions' | 'semesterOptionDefinitions'
 >
+
+export type MinimalDocumentTemplate = Pick<Template, 'name' | 'config'> & {
+  releases: MinimalTemplateRelease[]
+}
 
 export type MinimalTextTemplate = Pick<
   TextTemplate,
