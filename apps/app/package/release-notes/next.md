@@ -1,2 +1,3 @@
 - use seperate stylesheets for each template
 - templates can be built and versioned independently
+- templates can set their size dynamically
