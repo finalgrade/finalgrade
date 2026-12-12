@@ -7,6 +7,7 @@ import type { Validation } from '@repo/document-validation'
 import type { JSX } from 'react'
 import type { TemplateReleaseManifest } from '../../server/dev-server/template-plugin/release-manifest.js'
 import type { DocumentData, DocumentDataGenerics } from '../../types.js'
+import { TEMPLATE_STYLE_FILE_NAME } from './const.js'
 import type {
   OptionDefinitionInputTypeToOption,
   SemesterOptionInput,
@@ -166,6 +167,7 @@ class TemplateBuilder<T extends TemplateBuilderGeneric> {
         pages: this.config.pages,
         semesterOptions: this.semesterOptions,
         state: this.config.germanState,
+        style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
         styleOptions: this.styleOptions,
         stylePresets: stylePresets ?? [],
         validations: this.validators,

@@ -21,6 +21,7 @@ export const fromManifestV1 = (
               documentDataVersion: release.documentDataVersion,
               files: {
                 pages: release.pages,
+                style: release.style,
               },
               semesterOptionDefinitions: release.semesterOptions || [],
               state: release.state,

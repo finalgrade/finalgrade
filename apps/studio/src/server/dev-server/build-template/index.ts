@@ -8,6 +8,7 @@ import { FileNameSchema, getByKey } from '@repo/utils'
 import { copy, ensureDir, move, pathExists, remove } from 'fs-extra/esm'
 import PQueue from 'p-queue'
 import { normalizePath } from 'vite'
+import { TEMPLATE_STYLE_FILE_NAME } from '../../../app/lib/const.js'
 import {
   RELEASE_MANIFEST_FILE_NAME,
   RELEASES_DIR,
@@ -44,11 +45,8 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
 
   const manifest = {
     ...generated,
-    ...registry.getManifest({ includeHistoricalOnly: true }),
+    ...registry.getManifest({ includeHistorical: true }),
   }
-
-  const styleFile = join(sourceDir, manifest.files.style)
-  await readFile(styleFile)
 
   const stagingDir = await mkdtemp(join(cwd, '.template-build-'))
 
@@ -79,8 +77,12 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
       }
 
       await ensureDir(staged)
+      await copyFile(
+        join(sourceDir, release.dir, release.style ?? TEMPLATE_STYLE_FILE_NAME),
+        join(staged, TEMPLATE_STYLE_FILE_NAME)
+      )
 
-      await runSequentially(release.pages, async (file, index) => {
+      await runSequentially(release.pages, async (file, i) => {
         const bundle = await bundleTemplatePageWithoutReact({
           pageFile: file,
           templateRootDir: join(sourceDir, release.dir),
@@ -92,10 +94,15 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
           )
         }
 
-        await writeFile(join(staged, pages[index]), bundle, 'utf8')
+        await writeFile(join(staged, pages[i]), bundle, 'utf8')
       })
 
-      const builtRelease = { ...release, dir, pages }
+      const builtRelease = {
+        ...release,
+        dir,
+        pages,
+        style: release.style ?? TEMPLATE_STYLE_FILE_NAME,
+      }
 
       await writeFile(
         join(staged, RELEASE_MANIFEST_FILE_NAME),
@@ -152,8 +159,6 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
     await remove(outputDir)
     await ensureDir(outputDir)
     await copy(releasesDir, join(outputDir, RELEASES_DIR))
-    await ensureDir(join(outputDir, parse(manifest.files.style).dir))
-    await copyFile(styleFile, join(outputDir, manifest.files.style))
     await writeFile(
       join(outputDir, TEMPLATES_MANIFEST_FILE_NAME),
       JSON.stringify(manifest, null, 2),

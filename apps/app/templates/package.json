@@ -8,9 +8,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "nub ../../studio/src/server/cli/cli.ts build",
+		"build": "nub run build:tw && nub ../../studio/src/server/cli/cli.ts build",
+		"build:tw": "nub run \"/^build:tw:/\"",
+		"build:tw:acknowledgement": "tailwindcss -i ./src/mv/report-card-acknowledgement/tailwind.css -o src/mv/report-card-acknowledgement/style.css",
+		"build:tw:report-card": "tailwindcss -i ./src/mv/zeugnis/tailwind.css -o src/mv/zeugnis/style.css",
 		"dev:templates": "nub ../../studio/src/server/cli/cli.ts",
-		"dev:tw": "tailwindcss -i ./tailwind.css -o src/style.css --watch",
+		"dev:tw:acknowledgement": "tailwindcss -i ./src/mv/report-card-acknowledgement/tailwind.css -o src/mv/report-card-acknowledgement/style.css --watch",
+		"dev:tw:report-card": "tailwindcss -i ./src/mv/zeugnis/tailwind.css -o src/mv/zeugnis/style.css --watch",
 		"develop": "nub run \"/^dev:/\"",
 		"typecheck": "tsc --noEmit"
 	},

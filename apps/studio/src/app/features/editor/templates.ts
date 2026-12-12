@@ -1,7 +1,6 @@
 import {
   PACKAGE_JSON,
   TEMPLATES,
-  TEMPLATES_CSS,
   TEMPLATES_MANIFEST,
   // @ts-expect-error virtual module handled by vite-plugin-templates
 } from 'virtual:templates'
@@ -17,6 +16,7 @@ export type TemplatesMap = Record<
   string,
   {
     config: TemplateV1Input
+    css: string
     pages: Array<{
       path: string
       component: (props: DocumentDataV1) => JSX.Element
@@ -26,7 +26,6 @@ export type TemplatesMap = Record<
 
 export let templates = TEMPLATES as TemplatesMap
 export let templatesManifest = TEMPLATES_MANIFEST as TemplatesManifestV1Input
-export let templatesCss = TEMPLATES_CSS as string
 export const templatesPackageJson = PACKAGE_JSON as Partial<TemplatePackageJson>
 
 const listeners = new Set<() => void>()
@@ -49,7 +48,6 @@ if (import.meta.hot) {
     if (newMod) {
       templates = newMod.TEMPLATES
       templatesManifest = newMod.TEMPLATES_MANIFEST
-      templatesCss = newMod.TEMPLATES_CSS
       listeners.forEach((l) => {
         l()
       })

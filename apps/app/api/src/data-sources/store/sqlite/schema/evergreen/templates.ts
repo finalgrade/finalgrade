@@ -15,9 +15,6 @@ export const TemplateDataSchema = new VersionedSchema(
     documentType: DocumentTypeSchema,
     package: z.object({
       description: z.string(),
-      files: z.object({
-        style: z.string(),
-      }),
       name: TemplatesPackageNameSchema,
       rootDir: z.string(),
       version: z.string(),
@@ -28,6 +25,7 @@ export const TemplateDataSchema = new VersionedSchema(
         documentDataVersion: z.enum(['v1']),
         files: z.object({
           pages: z.array(z.string()),
+          style: z.string(),
         }),
         presets: TemplateStylePresetSchema.array(),
         semesterOptionDefinitions: OptionDefinitionSchema.array(),

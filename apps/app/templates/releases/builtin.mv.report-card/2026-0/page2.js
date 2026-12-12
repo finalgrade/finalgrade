@@ -23487,6 +23487,9 @@ function tw(...inputs) {
   return twMerge(clsx(inputs));
 }
 
+// ../../studio/src/app/lib/const.ts
+var TEMPLATE_STYLE_FILE_NAME = "style.css";
+
 // ../../studio/src/app/lib/create-template.ts
 var currentDocumentData = null;
 var useDocumentData = () => {
@@ -23556,6 +23559,7 @@ var TemplateBuilder = class {
         pages: this.config.pages,
         semesterOptions: this.semesterOptions,
         state: this.config.germanState,
+        style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
         styleOptions: this.styleOptions,
         stylePresets: stylePresets ?? [],
         validations: this.validators,
@@ -23600,8 +23604,8 @@ var getPageSize = (pageSize, orientation) => {
     widthMm: `${size.widthMm}mm`
   };
 };
-var PAGE_FORMAT_STYLES = Object.keys(PAPER_SIZES).map((name) => {
-  return PageOrientationSchema.options.flatMap((orientation) => {
+var PAGE_FORMAT_STYLES = Object.keys(PAPER_SIZES).flatMap((name) => {
+  return PageOrientationSchema.options.map((orientation) => {
     const size = getPageSize(name, orientation);
     const styleName = createPageStyleName(name, orientation);
     return `
@@ -23610,8 +23614,8 @@ var PAGE_FORMAT_STYLES = Object.keys(PAPER_SIZES).map((name) => {
           margin: 0;
         }
       `;
-  }).join("\n");
-});
+  });
+}).join("\n");
 var PAGE_STYLES = `
 html,
 body {

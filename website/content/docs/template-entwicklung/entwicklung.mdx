@@ -30,7 +30,7 @@ Zunächst sollte eine `package.json`-Datei erstellt werden und `finalgrade/studi
 }
 ```
 
-Die Templates eines Pakets nutzen ein gemeinsames Stylesheet, das in `src/style.css` liegen muss.
+Jedes Template besitzt ein eigenes Stylesheet (standardmäßig `style.css`) im Verzeichnis seiner `template.config.ts`.
 
 Um ein Template zu erstellen, legen Sie in einem Verzeichnis unter `src` eine `template.config.ts` und eine `page1.tsx` an. Beispiel:
 
@@ -38,10 +38,10 @@ Um ein Template zu erstellen, legen Sie in einem Verzeichnis unter `src` eine `t
 my-template/
   package.json
   src/
-    style.css
     example/
       template.config.ts
       page1.tsx
+      style.css
 ```
 
 ## Ein einfaches Template
@@ -84,7 +84,7 @@ export default template.createPage(({ school, student }) => (
 
 Jede Page-Componente erhält einen standardisierten Datensatz, der Daten über die Schule, den Schüler und die Template-Einstellungen enthält.
 
-In der `src/style.css` können die Styles für das Template definiert werden. Beispiel:
+In der `src/example/style.css` können die Styles für das Template definiert werden. Beispiel:
 
 ```css
 .report {
@@ -111,6 +111,6 @@ Um die Daten für die Hauptanwendung zu bauen, führen Sie den Build-Befehl aus:
 npm run build
 ```
 
-Der Build speichert jedes Release dauerhaft unter `releases/<template-name>/<schuljahr>-<semesterindex>/`. Ein erneuter Build überschreibt nur das Release mit demselben `validFromSemester`; ältere Releases bleiben erhalten. Bewahren Sie das Verzeichnis `releases` daher auf und versionieren Sie es mit dem Template-Projekt.
+Der Build speichert jedes Release einschließlich seines Stylesheets dauerhaft unter `releases/<template-name>/<schuljahr>-<semesterindex>/`. Ein erneuter Build überschreibt nur das Release mit demselben `validFromSemester`; ältere Releases bleiben erhalten. Bewahren Sie das Verzeichnis `releases` daher auf und versionieren Sie es mit dem Template-Projekt.
 
-Für die Hauptanwendung kopiert der Build alle Releases, das Templates-Manifest und das Stylesheet nach `dist`. Dieser Ordner ist flüchtig, kann gelöscht und durch einen erneuten Build wiederhergestellt werden. Nur `dist` muss in den `templates`-Ordner der Hauptanwendung kopiert werden.
+Der build erzeugt einen `dist`-Ordner mit allen benötigten Dateien für die Hauptanwendung.

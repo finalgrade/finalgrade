@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { buildTemplateFontCss } from '@repo/template-fonts'
-import { asyncFlatMap, SystemError, tryCatch } from '@repo/utils'
+import { asyncFlatMap, SystemError } from '@repo/utils'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { first, truncate } from 'remeda'
@@ -20,6 +20,7 @@ import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import type { Student } from '#api/library/entites/student/student.js'
 import { getTemplateReleaseBySemester } from '#api/library/entites/templates/helper/get-template-by-date.js'
+import { getTemplateStylePath } from '#api/library/entites/templates/helper/get-template-style-path.js'
 import type {
   Template,
   TemplateRelease,
@@ -275,21 +276,10 @@ export class DocumentService {
       )
     }
 
-    const cssFile = join(
-      template.package.rootDir,
-      TEMPLATES_OUTPUT_DIR_NAME,
-      template.package.files.style
+    const cssContent = await readFile(
+      getTemplateStylePath(template, templateRelease),
+      'utf-8'
     )
-
-    const cssContent = await tryCatch(() =>
-      readFile(cssFile, {
-        encoding: 'utf-8',
-      })
-    )
-
-    if (cssContent.error) {
-      this.ctx.logger.warn(`error reading css file at ${cssFile}`)
-    }
 
     const collectionDataTimeEnd = performance.now()
 
@@ -410,7 +400,7 @@ export class DocumentService {
           "
         />
         <style>
-          ${cssContent.value || ''}
+          ${cssContent}
           ${preparedFontCss}
           ${PAGE_STYLES}
         </style>

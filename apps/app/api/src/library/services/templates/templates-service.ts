@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { asyncFlatMap, mergeDefaults, tryCatch } from '@repo/utils'
+import { asyncFlatMap, mergeDefaults } from '@repo/utils'
 import { TEMPLATES_OUTPUT_DIR_NAME } from '#api/data-sources/store/template-files/const.js'
 import { Cost } from '#api/library/auth/decorators.js'
 import { cleanTemplate } from '#api/library/cleaner/template.js'
 import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import { getTemplateReleaseBySemester } from '#api/library/entites/templates/helper/get-template-by-date.js'
+import { getTemplateStylePath } from '#api/library/entites/templates/helper/get-template-style-path.js'
 import type { TemplateStylePreset } from '#api/library/entites/templates/style-presets/style-preset.js'
 import type {
   Template,
@@ -59,6 +60,7 @@ export class TemplateService extends Service {
               documentDataVersion: release.documentDataVersion,
               files: {
                 pages: release.files.pages,
+                style: release.files.style,
               },
               semesterOptionDefinitions: release.semesterOptionDefinitions,
               styleOptionDefinitions: release.styleOptionDefinitions,
@@ -174,54 +176,51 @@ export class TemplateService extends Service {
       return []
     }
 
-    // todo group templates by package to avoid reading css file over and over again
-
     return asyncFlatMap(filteredTemplates, async (template) => {
       const packageDistDir = join(
         template.package.rootDir,
         TEMPLATES_OUTPUT_DIR_NAME
       )
 
-      return asyncFlatMap(semesters, async (semester, semesterIndex) => {
-        const templateRelease = getTemplateReleaseBySemester({
-          schoolYearId,
-          semesterIndex,
-          templateReleases: template.releases,
-        })
+      return asyncFlatMap(
+        semesters.toSorted(sortSemesters),
+        async (semester, semesterIndex) => {
+          const templateRelease = getTemplateReleaseBySemester({
+            schoolYearId,
+            semesterIndex,
+            templateReleases: template.releases,
+          })
 
-        if (!templateRelease) {
-          return []
-        }
+          if (!templateRelease) {
+            return []
+          }
 
-        const templateRootDir = join(packageDistDir, templateRelease.dir)
+          const templateRootDir = join(packageDistDir, templateRelease.dir)
 
-        const pageContents = await Promise.all(
-          templateRelease.files.pages.map(async (file) => {
-            return readFile(join(templateRootDir, file), {
-              encoding: 'utf-8',
+          const pageContents = await Promise.all(
+            templateRelease.files.pages.map(async (file) => {
+              return readFile(join(templateRootDir, file), {
+                encoding: 'utf-8',
+              })
             })
-          })
-        )
+          )
 
-        const styleFile = join(packageDistDir, template.package.files.style)
+          const cssContent = await readFile(
+            getTemplateStylePath(template, templateRelease),
+            'utf-8'
+          )
 
-        const cssContent = await tryCatch(() =>
-          readFile(styleFile, {
-            encoding: 'utf-8',
-          })
-        )
-
-        // Return HTML with CSS embedded in a style tag
-        return {
-          config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
-          css: cssContent.value || '',
-          id: createTemplateId(template, semester.id),
-          name: template.name,
-          pages: pageContents.filter((p) => p !== null),
-          schoolYearId,
-          semesterId: semester.id,
+          return {
+            config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
+            css: cssContent,
+            id: createTemplateId(template, semester.id),
+            name: template.name,
+            pages: pageContents.filter((p) => p !== null),
+            schoolYearId,
+            semesterId: semester.id,
+          }
         }
-      })
+      )
     })
   }
 }

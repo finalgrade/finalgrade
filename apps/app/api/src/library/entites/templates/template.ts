@@ -31,6 +31,7 @@ export interface TemplateRelease {
   }
   files: {
     pages: string[] // paths to additional page files
+    style: string // path to the style file
   }
 }
 

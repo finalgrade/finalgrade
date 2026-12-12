@@ -50,6 +50,7 @@ export interface StudioTemplateBaseInput {
     schoolYearId: number
     semesterIndex: number
   }
+  style?: string
   orientation?: TemplateReleaseV1Input['orientation']
   overflow?: TemplateReleaseV1Input['overflow']
 }

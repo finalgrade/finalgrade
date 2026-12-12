@@ -24,6 +24,7 @@ export const TemplateReleaseManifestSchema = new VersionedSchema(
       pages: z.array(z.string()),
       semesterOptions: OptionDefinitionV1InputSchema.array(),
       state: GermanStateSchema,
+      style: z.string(),
       styleOptions: OptionDefinitionV1InputSchema.array(),
       stylePresets: TemplatePresetV1InputSchema.array(),
       validations: DocumentValidationSchema.array(),

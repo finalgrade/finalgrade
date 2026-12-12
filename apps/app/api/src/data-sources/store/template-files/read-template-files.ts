@@ -11,7 +11,6 @@ import type { TemplatesManifest } from '#api/library/entites/templates-input/tem
 import {
   TEMPLATES_MANIFEST_FILE_NAME,
   TEMPLATES_OUTPUT_DIR_NAME,
-  TEMPLATES_PACKAGE_CSS_FILE_NAME,
 } from './const.js'
 
 const readPackageInfo = async (
@@ -29,9 +28,6 @@ const readPackageInfo = async (
   if (packageJSON.error) {
     return {
       description: '',
-      files: {
-        style: TEMPLATES_PACKAGE_CSS_FILE_NAME,
-      },
       name: 'unknown-package' as TemplatesPackage['name'],
       rootDir: packageRootDir,
       version: '0.0.0',
@@ -41,9 +37,6 @@ const readPackageInfo = async (
   return {
     rootDir: packageRootDir,
     ...packageJSON.value,
-    files: {
-      style: TEMPLATES_PACKAGE_CSS_FILE_NAME,
-    },
   }
 }
 
@@ -82,9 +75,6 @@ export const readTemplates = async ({
 
   templatePackages.push({
     description: 'local templates',
-    files: {
-      style: TEMPLATES_PACKAGE_CSS_FILE_NAME,
-    },
     name: 'local-templates' as TemplatesPackage['name'],
     rootDir: appTemplateDir,
     version: '0.0.0',

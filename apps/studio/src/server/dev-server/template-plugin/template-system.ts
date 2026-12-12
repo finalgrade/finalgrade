@@ -1,5 +1,4 @@
 import { join, relative } from 'node:path/posix'
-import { TEMPLATES_PACKAGE_CSS_FILE_NAME } from '@repo/api/data-sources/store/template-files/const.js'
 import { normalizePath } from 'vite'
 import { TemplateRegistry } from './template-registry.js'
 
@@ -59,21 +58,17 @@ export class TemplateSystem {
 
     const manifest = this.templateRegistry.getManifest()
 
-    const cssPath = normalizePath(
-      join(
-        this.sourceDir(),
-        manifest.files.style || TEMPLATES_PACKAGE_CSS_FILE_NAME
-      )
-    )
-
     imports.push(`import packageJson from ${JSON.stringify(packageJson)}`)
-
-    imports.push(
-      `import templatesCss from ${JSON.stringify(`${cssPath}?inline`)}`
-    )
 
     this.templateRegistry.getTemplates().forEach((template, templateIdx) => {
       const pages: string[] = []
+      const cssName = `Style_${templateIdx}`
+      const cssPath = normalizePath(
+        join(this.sourceDir(), template.release.dir, template.release.style)
+      )
+      imports.push(
+        `import ${cssName} from ${JSON.stringify(`${cssPath}?inline`)}`
+      )
 
       template.release.pages.forEach((pageFile, pageIdx) => {
         const importName = `Page_${templateIdx}_${pageIdx}`
@@ -89,7 +84,8 @@ export class TemplateSystem {
 
       templateEntries.push(`
         ${JSON.stringify(template.name)}: {
-          config: ${JSON.stringify(template)},
+          config: ${JSON.stringify(manifest.templates[template.name])},
+          css: ${cssName},
           pages: [${pages.join(', ')}],
         }
       `)
@@ -101,8 +97,6 @@ export class TemplateSystem {
       export const PACKAGE_JSON = packageJson
 
       export const TEMPLATES_MANIFEST = ${JSON.stringify(manifest)}
-
-      export const TEMPLATES_CSS = templatesCss
 
       export const TEMPLATES = {
         ${templateEntries.join(', ')}

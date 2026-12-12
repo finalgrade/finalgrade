@@ -10,7 +10,7 @@ import { type FC, useEffect, useReducer } from 'react'
 import { last } from 'remeda'
 import { useDocumentData } from '../store/hooks.js'
 import { useStudioStore } from '../store/store.js'
-import { subscribeToTemplates, templates, templatesCss } from '../templates.js'
+import { subscribeToTemplates, templates } from '../templates.js'
 import { injectFontStylesToTarget } from './inject-font-styles-to-target.js'
 import { ShadowTemplateRoot } from './shadow-template-root.js'
 
@@ -62,7 +62,7 @@ const Root: FC<{
             padding: 0;
           }
 
-          ${templatesCss}
+          ${template.css}
         `
 
           return {

@@ -76,7 +76,7 @@ export const createTemplateStore = (db: KyselyDbConnection) => {
                   releases: t.releases.map((release) => ({
                     dir: release.dir,
                     documentDataVersion: release.documentDataVersion,
-                    files: { pages: release.files.pages },
+                    files: release.files,
                     presets: release.stylePresets,
                     semesterOptionDefinitions:
                       release.semesterOptionDefinitions,

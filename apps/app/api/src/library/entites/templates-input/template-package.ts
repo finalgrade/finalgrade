@@ -11,7 +11,4 @@ export interface TemplatesPackage {
   name: Brand<string, 'template-package'>
   version: string
   description: string
-  files: {
-    style: string
-  }
 }

@@ -7,9 +7,6 @@ import type { OptionValueOverrideMap } from '../templates/options/option-overrid
 import type { TemplateName } from '../templates/template.js'
 
 export interface TemplatesManifest {
-  files: {
-    style: string // path to the CSS file relative to packageRoot
-  }
   templates: Record<
     TemplateName,
     {
@@ -23,6 +20,7 @@ export interface TemplatesManifest {
         state: GermanState
         files: {
           pages: string[] // paths to additional page files
+          style: string // path to the style file
         }
         styleOptionDefinitions: OptionDefinition[]
         semesterOptionDefinitions: OptionDefinition[]

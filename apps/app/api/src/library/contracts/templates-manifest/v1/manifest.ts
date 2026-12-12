@@ -27,6 +27,7 @@ export const TemplateReleaseV1InputSchema = z.object({
   pages: z.array(z.string()),
   semesterOptions: OptionDefinitionV1InputSchema.array(),
   state: GermanStateSchema,
+  style: z.string(),
   styleOptions: OptionDefinitionV1InputSchema.array(),
   stylePresets: TemplatePresetV1InputSchema.array(),
   validations: DocumentValidationSchema.array(),
@@ -51,9 +52,11 @@ export const TemplateV1InputSchema = z.object({
 export type TemplateV1Input = z.infer<typeof TemplateV1InputSchema>
 
 export const TemplatesManifestV1InputSchema = z.object({
-  files: z.object({
-    style: z.string().default('style.css'),
-  }),
+  files: z
+    .object({
+      style: z.string().default('style.css'),
+    })
+    .optional(),
   manifestVersion: z.enum(['v1']),
   templates: z.record(TemplateNameSchema, TemplateV1InputSchema),
 })
