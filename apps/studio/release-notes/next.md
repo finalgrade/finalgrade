@@ -1,0 +1,1 @@
+- templates can be built and versioned independently
