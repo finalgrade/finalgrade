@@ -1,1 +1,3 @@
 - Fixed a bug where the student picker was not displaying the correct options.
+- Fix: ensure permissions when upserting/deleting assessments
+- Feat: ensure permissions when upserting grades

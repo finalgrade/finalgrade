@@ -9,7 +9,13 @@ export const appPermissions = createPermission((ctx) => {
     teacherSubjectAssignments,
     assessment,
   }: {
-    assessment: Assessment
+    assessment: {
+      id: Assessment['id']
+      subjectId: Assessment['subjectId']
+      semesterId: Assessment['semesterId']
+      classGroupId: Assessment['classGroupId'] | null
+      teachingGroupId: Assessment['teachingGroupId'] | null
+    }
     teacherSubjectAssignments: Array<
       Pick<
         TeacherSubjectAssignment,
@@ -73,7 +79,7 @@ export const appPermissions = createPermission((ctx) => {
       },
       gradeService: {
         list: true,
-        upsert: true,
+        upsert: checkTeacherAssessmentPermissions,
       },
       studentAssessmentService: {
         list: true,

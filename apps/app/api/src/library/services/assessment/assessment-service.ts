@@ -102,17 +102,27 @@ export class AssessmentService extends Service {
       ids: inputs.map((input) => input.id),
     })
 
-    const teacherSubjectAssignments =
-      await this.ctx.store.teacherSubjectAssignments.getAll({
-        classGroupIds: inputs.flatMap((input) => input.classGroupId || []),
-        semesterIds: inputs.map((input) => input.semesterId),
-        teachingGroupIds: inputs.flatMap(
-          (input) => input.teachingGroupId || []
-        ),
-      })
+    const teacherId = this.getSessionUser()?.teacherId
+    const teacherSubjectAssignments = !teacherId
+      ? []
+      : await this.ctx.store.teacherSubjectAssignments.getAll({
+          semesterIds: [
+            ...inputs.map((input) => input.semesterId),
+            ...assessments.map((assessment) => assessment.semesterId),
+          ],
+          teacherIds: [teacherId],
+        })
 
     const nextAssessments = inputs.map((input) => {
       const existingAssessment = assessments.find((a) => a.id === input.id)
+
+      if (existingAssessment) {
+        // Ensure the user has permission to update the existing assessment
+        this.permissions.ensurePermission('assessmentService', 'upsert', {
+          assessment: existingAssessment,
+          teacherSubjectAssignments,
+        })
+      }
 
       const now = new Date()
 
@@ -129,6 +139,7 @@ export class AssessmentService extends Service {
         writtenAt: input.writtenAt || null,
       })
 
+      // Ensure the user has permission to create or update the assessment
       this.permissions.ensurePermission('assessmentService', 'upsert', {
         assessment,
         teacherSubjectAssignments,
@@ -148,17 +159,16 @@ export class AssessmentService extends Service {
       ids,
     })
 
-    const teacherSubjectAssignments =
-      await this.ctx.store.teacherSubjectAssignments.getAll({
-        classGroupIds: assessments.flatMap((input) => input.classGroupId || []),
-        semesterIds: assessments.map((input) => input.semesterId),
-        teachingGroupIds: assessments.flatMap(
-          (input) => input.teachingGroupId || []
-        ),
-      })
+    const teacherId = this.getSessionUser()?.teacherId
+    const teacherSubjectAssignments = !teacherId
+      ? []
+      : await this.ctx.store.teacherSubjectAssignments.getAll({
+          semesterIds: assessments.map((assessment) => assessment.semesterId),
+          teacherIds: [teacherId],
+        })
 
     const assessmentIds = assessments.map((assessment) => {
-      this.permissions.ensurePermission('assessmentService', 'upsert', {
+      this.permissions.ensurePermission('assessmentService', 'delete', {
         assessment,
         teacherSubjectAssignments,
       })
