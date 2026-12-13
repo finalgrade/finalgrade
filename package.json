@@ -7,6 +7,7 @@
 		"agent-cli": "cd apps/agent && nub run dev-start",
 		"api": "nub run --filter @repo/api",
 		"app": "nub run --filter @finalgrade/app",
+		"build": "turbo run build",
 		"build:agent": "turbo run @finalgrade/agent#build",
 		"build:app": "turbo run @finalgrade/app#build",
 		"build:studio": "turbo run @finalgrade/studio#build",
