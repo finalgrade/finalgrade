@@ -66,9 +66,9 @@ export const calculateAverageForStudentSubjectSemester = async ({
       .orderBy(({ s }) => s.startsAt, 'asc')
   )) as unknown as SemesterOutput[]
 
-  const selectedSemesterIndex = semesters.findIndex((s) => s.id === semesterId)
+  const selectedSemester = semesters.find((s) => s.id === semesterId)
   const relevantSemesterIds = semesters
-    .filter((_, i) => i <= selectedSemesterIndex)
+    .filter((_, i) => i <= (selectedSemester?.index ?? -1))
     .map((s) => s.id)
 
   if (!relevantSemesterIds.length) {

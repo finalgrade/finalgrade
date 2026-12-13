@@ -18,6 +18,7 @@ import { studentSubjectAssignmentCollection } from '@/api/db/student-subject-ass
 import { studentSubjectSemesterCollection } from '@/api/db/student-subject-semester.js'
 import { subjectSemesterCollection } from '@/api/db/subject-semesters.js'
 import { subjectCollection } from '@/api/db/subjects.js'
+import { templateSemesterCollection } from '@/api/db/template-semester.js'
 import {
   useActiveSchoolYear,
   useCalculationSettingList,
@@ -51,6 +52,18 @@ export const useClassGroupsDocumentData = ({
   const { data: template } = useTemplateByName({
     semesterId,
     templateName,
+  })
+
+  const { data: templateSemesters = [] } = useLiveQuery({
+    query: (q) => {
+      if (!activeSchoolYear) {
+        return undefined
+      }
+
+      return q
+        .from({ ts: templateSemesterCollection })
+        .where(({ ts }) => eq(ts.schoolYearId, activeSchoolYear.schoolYearId))
+    },
   })
 
   const { data: curriculumItems = [] } = useLiveQuery({
@@ -282,7 +295,6 @@ export const useClassGroupsDocumentData = ({
       subjects,
       teachers,
       template: {
-        config: template.config,
         name: template.name,
         release: {
           documentDataVersion: template.documentDataVersion,
@@ -292,6 +304,7 @@ export const useClassGroupsDocumentData = ({
           validFromSemester: template.validFromSemester,
         },
       },
+      templateSemesters,
       textTemplates,
     })
 
@@ -313,6 +326,7 @@ export const useClassGroupsDocumentData = ({
     subjects,
     textTemplates,
     template,
+    templateSemesters,
     semesterId,
     teachers,
     classGroupTeachers,

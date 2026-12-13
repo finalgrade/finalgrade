@@ -1,3 +1,4 @@
+import { TemplateSemesterService } from '#api/library/services/template-semesters/template-semester-service.js'
 import type { Context } from '../library/context/index.js'
 import { AssessmentService } from '../library/services/assessment/assessment-service.js'
 import { AuditService } from '../library/services/audit/audit-service.js'
@@ -74,6 +75,7 @@ export const createLibrary = async (ctx: Context): Promise<Library> => {
   const snapshotService = new SnapshotService(ctx)
   const backupService = new BackupService(ctx)
   const auditService = new AuditService(ctx)
+  const templateSemesterService = new TemplateSemesterService(ctx)
 
   const lib: Library = {
     assessmentService,
@@ -106,6 +108,7 @@ export const createLibrary = async (ctx: Context): Promise<Library> => {
     teacherService,
     teacherSubjectAssignmentService,
     teachingGroupService,
+    templateSemesterService,
     templateService,
     textTemplateService,
     uploadService,

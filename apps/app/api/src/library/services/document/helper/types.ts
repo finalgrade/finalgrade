@@ -14,7 +14,7 @@ export type MinimalTemplateRelease = Pick<
   'styleOptionDefinitions' | 'semesterOptionDefinitions'
 >
 
-export type MinimalDocumentTemplate = Pick<Template, 'name' | 'config'> & {
+export type MinimalDocumentTemplate = Pick<Template, 'name'> & {
   releases: MinimalTemplateRelease[]
 }
 

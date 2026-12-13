@@ -35,8 +35,7 @@ export const MultiSemesterInput: FC<MultiSemesterInputProps> = ({
 
               <CollapsableField.Content>
                 <SingleSemesterInput
-                  value={semester}
-                  semesterIndex={index}
+                  value={{ ...semester, index }}
                   onChange={(nextValue) => {
                     onChange(
                       produce(value, (draft) => {

@@ -4,7 +4,6 @@ import {
   type CurriculumItemAggregate,
   getCurriculumItemAggregates,
 } from '#api/library/aggregates/curriculum-items.js'
-import { SemesterAggregate } from '#api/library/aggregates/semester.js'
 import { cleanClassGroup } from '#api/library/cleaner/class-group.js'
 import { cleanClassGroupTeacher } from '#api/library/cleaner/class-group-teacher.js'
 import { cleanStudent } from '#api/library/cleaner/student.js'
@@ -44,10 +43,9 @@ export class ImportService {
   public async getImporterBaseData(
     schoolYearId: SchoolYearId
   ): Promise<ImporterExistingDataOutput> {
-    const semesters = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      schoolYearId
-    )
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [schoolYearId],
+    })
 
     if (semesters.length === 0) {
       throw new SystemError(
@@ -159,7 +157,7 @@ export class ImportService {
               const [curriculumItemSemester] = itemSemesters
 
               const semesterOfGradeLevel = getSemesterOfGradeLevel(
-                semester.raw,
+                semester,
                 gradeLevel
               )
 
@@ -281,10 +279,9 @@ export class ImportService {
   }
 
   public async performImport(input: ImportDataInput): Promise<void> {
-    const semesters = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      input.schoolYearId
-    )
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [input.schoolYearId],
+    })
 
     const semesterIds = semesters.map((s) => s.id)
 

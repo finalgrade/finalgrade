@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { asyncFlatMap, mergeDefaults } from '@repo/utils'
+import { asyncFlatMap } from '@repo/utils'
 import { TEMPLATES_OUTPUT_DIR_NAME } from '#api/data-sources/store/template-files/const.js'
+import { getIndexedSemesters } from '#api/library/aggregates/semester.js'
 import { Cost } from '#api/library/auth/decorators.js'
 import { cleanTemplate } from '#api/library/cleaner/template.js'
 import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
@@ -13,8 +14,6 @@ import type {
   Template,
   TemplateRelease,
 } from '#api/library/entites/templates/template.js'
-import { DEFAULT_TEMPLATE_CONFIG } from '#api/library/entites/templates/template-config.js'
-import { sortSemesters } from '../school-year/helper/sort-semesters.js'
 import { Service } from '../service.js'
 import type { UpdateTemplateInput } from './dto/input.js'
 import type {
@@ -43,15 +42,11 @@ export class TemplateService extends Service {
         const now = new Date()
 
         return cleanTemplate({
-          config: mergeDefaults(
-            DEFAULT_TEMPLATE_CONFIG,
-            existingTemplate?.config
-          ),
           createdAt: existingTemplate?.createdAt || now,
           description: template.description,
           displayName: template.displayName,
           documentType: template.documentType,
-
+          isVisible: existingTemplate?.isVisible ?? true,
           name: template.name,
           package: templatePackage.package,
           releases: template.releases.map((release) => {
@@ -84,47 +79,44 @@ export class TemplateService extends Service {
   }
 
   public async list(schoolYearId: SchoolYearId): Promise<TemplateOutput[]> {
-    const semesters = await this.ctx.store.semesters.getAll({
+    const semesters = await getIndexedSemesters(this.ctx.store, {
       schoolYearIds: [schoolYearId],
     })
 
     const templates = await this.ctx.store.templates.getAll()
 
     return templates.flatMap((template) => {
-      return semesters
-        .toSorted(sortSemesters)
-        .flatMap((semester, semesterIndex) => {
-          const templateRelease = getTemplateReleaseBySemester({
-            schoolYearId,
-            semesterIndex,
-            templateReleases: template.releases,
-          })
-
-          if (!templateRelease) {
-            return []
-          }
-
-          // Return HTML with CSS embedded in a style tag
-          return {
-            config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
-            description: template.description,
-            dir: templateRelease.dir,
-            displayName: template.displayName,
-            documentDataVersion: templateRelease.documentDataVersion,
-            documentType: template.documentType,
-            id: createTemplateId(template, semester.id),
-            name: template.name,
-            package: template.package,
-            schoolYearId: semester.schoolYearId,
-            semesterId: semester.id,
-            semesterOptionDefinitions:
-              templateRelease.semesterOptionDefinitions,
-            styleOptionDefinitions: templateRelease.styleOptionDefinitions,
-            stylePresets: templateRelease.stylePresets,
-            validations: templateRelease.validations,
-            validFromSemester: templateRelease.validFromSemester,
-          } satisfies TemplateOutput
+      return semesters.flatMap((semester) => {
+        const templateRelease = getTemplateReleaseBySemester({
+          schoolYearId,
+          semesterIndex: semester.index,
+          templateReleases: template.releases,
         })
+
+        if (!templateRelease) {
+          return []
+        }
+
+        // Return HTML with CSS embedded in a style tag
+        return {
+          description: template.description,
+          dir: templateRelease.dir,
+          displayName: template.displayName,
+          documentDataVersion: templateRelease.documentDataVersion,
+          documentType: template.documentType,
+          id: createTemplateId(template, semester.id),
+          isVisible: template.isVisible,
+          name: template.name,
+          package: template.package,
+          schoolYearId: semester.schoolYearId,
+          semesterId: semester.id,
+          semesterOptionDefinitions: templateRelease.semesterOptionDefinitions,
+          styleOptionDefinitions: templateRelease.styleOptionDefinitions,
+          stylePresets: templateRelease.stylePresets,
+          validations: templateRelease.validations,
+          validFromSemester: templateRelease.validFromSemester,
+        } satisfies TemplateOutput
+      })
     })
   }
 
@@ -142,7 +134,7 @@ export class TemplateService extends Service {
 
       const updatedTemplate = cleanTemplate({
         ...existing,
-        config: input.config,
+        isVisible: input.isVisible,
         updatedAt: new Date(),
       })
 
@@ -158,7 +150,7 @@ export class TemplateService extends Service {
     schoolYearId,
     templateNames,
   }: GetTemplateContentArgs): Promise<TemplateContentOutput[]> {
-    const semesters = await this.ctx.store.semesters.getAll({
+    const semesters = await getIndexedSemesters(this.ctx.store, {
       schoolYearIds: [schoolYearId],
     })
 
@@ -182,45 +174,41 @@ export class TemplateService extends Service {
         TEMPLATES_OUTPUT_DIR_NAME
       )
 
-      return asyncFlatMap(
-        semesters.toSorted(sortSemesters),
-        async (semester, semesterIndex) => {
-          const templateRelease = getTemplateReleaseBySemester({
-            schoolYearId,
-            semesterIndex,
-            templateReleases: template.releases,
-          })
+      return asyncFlatMap(semesters, async (semester) => {
+        const templateRelease = getTemplateReleaseBySemester({
+          schoolYearId,
+          semesterIndex: semester.index,
+          templateReleases: template.releases,
+        })
 
-          if (!templateRelease) {
-            return []
-          }
-
-          const templateRootDir = join(packageDistDir, templateRelease.dir)
-
-          const pageContents = await Promise.all(
-            templateRelease.files.pages.map(async (file) => {
-              return readFile(join(templateRootDir, file), {
-                encoding: 'utf-8',
-              })
-            })
-          )
-
-          const cssContent = await readFile(
-            getTemplateStylePath(template, templateRelease),
-            'utf-8'
-          )
-
-          return {
-            config: mergeDefaults(DEFAULT_TEMPLATE_CONFIG, template.config),
-            css: cssContent,
-            id: createTemplateId(template, semester.id),
-            name: template.name,
-            pages: pageContents.filter((p) => p !== null),
-            schoolYearId,
-            semesterId: semester.id,
-          }
+        if (!templateRelease) {
+          return []
         }
-      )
+
+        const templateRootDir = join(packageDistDir, templateRelease.dir)
+
+        const pageContents = await Promise.all(
+          templateRelease.files.pages.map(async (file) => {
+            return readFile(join(templateRootDir, file), {
+              encoding: 'utf-8',
+            })
+          })
+        )
+
+        const cssContent = await readFile(
+          getTemplateStylePath(template, templateRelease),
+          'utf-8'
+        )
+
+        return {
+          css: cssContent,
+          id: createTemplateId(template, semester.id),
+          name: template.name,
+          pages: pageContents.filter((p) => p !== null),
+          schoolYearId,
+          semesterId: semester.id,
+        }
+      })
     })
   }
 }

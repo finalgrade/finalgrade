@@ -13,11 +13,11 @@ const mapRow = (row: SqliteTemplate): Template => {
   const createdAt = new Date(row.createdAt)
   const updatedAt = new Date(row.updatedAt)
   return {
-    config: data.config,
     createdAt,
     description: row.description,
     displayName: row.displayName,
     documentType: data.documentType,
+    isVisible: data.isVisible,
     name: row.name as Template['name'],
     package: data.package,
     releases: data.releases.map((release) => ({
@@ -70,8 +70,8 @@ export const createTemplateStore = (db: KyselyDbConnection) => {
               batch.map((t) => ({
                 createdAt: (t.createdAt ?? new Date(now)).getTime(),
                 data: TemplateDataSchema.toStore({
-                  config: t.config,
                   documentType: t.documentType,
+                  isVisible: t.isVisible,
                   package: t.package,
                   releases: t.releases.map((release) => ({
                     dir: release.dir,

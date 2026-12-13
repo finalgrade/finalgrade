@@ -53,7 +53,8 @@ export const TemplateOptionsForm = () => {
   )
 
   const semesterIndex = useMemo(
-    () => activeSchoolYear.semesters.findIndex((s) => s.id === semesterId),
+    () =>
+      activeSchoolYear.semesters.find((s) => s.id === semesterId)?.index ?? -1,
     [activeSchoolYear, semesterId]
   )
 

@@ -252,13 +252,15 @@ export const StudentsAchievementLevelPicker: FC<
                   </div>
                 </td>
 
-                {semesters.map((semester, index) => {
+                {semesters.map((semester) => {
                   return (
                     <td
                       key={`${semester.id}_${student.id}`}
                       className={tw(
                         'px-1 py-2',
-                        !editSemesterSeparately && index > 0 && 'hidden'
+                        !editSemesterSeparately &&
+                          semester.index > 0 &&
+                          'hidden'
                       )}
                     >
                       <SelectInput

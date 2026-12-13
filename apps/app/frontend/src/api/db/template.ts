@@ -18,7 +18,7 @@ const mutationFn: MutationFn<TemplateOutput> = async ({ transaction }) => {
   await trpc.templates.update.mutate(
     transaction.mutations.map(({ modified }) => {
       return {
-        config: modified.config,
+        isVisible: modified.isVisible,
         name: modified.name,
       } satisfies UpdateTemplateInput
     })

@@ -94,9 +94,9 @@ export const DocumentsPageContent = () => {
         .from({ t: templateCollection })
         .where(({ t }) =>
           and(
-            eq(t.config.isVisible, true),
             eq(t.schoolYearId, schoolYearId),
-            eq(t.semesterId, semesterId)
+            eq(t.semesterId, semesterId),
+            eq(t.isVisible, true)
           )
         )
         .orderBy(({ t }) => t.displayName, 'asc'),

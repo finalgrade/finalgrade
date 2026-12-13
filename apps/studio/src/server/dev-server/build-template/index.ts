@@ -77,10 +77,13 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
       }
 
       await ensureDir(staged)
-      await copyFile(
-        join(sourceDir, release.dir, release.style ?? TEMPLATE_STYLE_FILE_NAME),
-        join(staged, TEMPLATE_STYLE_FILE_NAME)
-      )
+
+      const sourceStyleFile = join(sourceDir, release.dir, release.style)
+      const stagedStyleFile = join(staged, release.style)
+
+      await ensureDir(join(staged, parse(release.style).dir))
+
+      await copyFile(sourceStyleFile, stagedStyleFile)
 
       await runSequentially(release.pages, async (file, i) => {
         const bundle = await bundleTemplatePageWithoutReact({

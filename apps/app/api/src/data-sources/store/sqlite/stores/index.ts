@@ -31,6 +31,7 @@ import { createSubjectStore } from './subject-store.js'
 import { createTeacherStore } from './teacher-store.js'
 import { createTeacherSubjectAssignmentStore } from './teacher-subject-assignment-store.js'
 import { createTeachingGroupStore } from './teaching-group-store.js'
+import { createTemplateSemesterStore } from './template-semester-store.js'
 import { createTemplateStore } from './template-store.js'
 import { createTextTemplateStore } from './text-template-store.js'
 import { createUploadStore } from './upload-store.js'
@@ -77,6 +78,7 @@ export const createStoreContext = async (
     teachers: createTeacherStore(connection),
     teachingGroups: createTeachingGroupStore(connection),
     templatePackages: createTemplatePackageStore(systemCtx),
+    templateSemesters: createTemplateSemesterStore(connection),
     templates: createTemplateStore(connection),
     textTemplates: createTextTemplateStore(connection),
     transactions: {

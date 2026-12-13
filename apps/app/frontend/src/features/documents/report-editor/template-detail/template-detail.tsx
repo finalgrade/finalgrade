@@ -1,3 +1,5 @@
+import { DEFAULT_TEMPLATE_SEMESTER_CONFIG } from '@repo/api/library/entites/template-semester/template-semester-config.js'
+import { createTemplateSemesterId } from '@repo/api/library/entites/template-semester/template-semester-id.js'
 import type {
   CustomTemplateStylePreset,
   CustomTemplateStylePresetId,
@@ -11,13 +13,19 @@ import { Section } from '@repo/ui/components/section.js'
 import { createNanoId } from '@repo/utils'
 import { useSelector } from '@tanstack/react-form'
 import { useNavigate } from '@tanstack/react-router'
+import { produce } from 'immer'
 import { useEffect } from 'react'
 import { PiCaretLeftBold, PiTrash } from 'react-icons/pi'
-import { templateCollection } from '@/api/db/template.js'
+import {
+  createTemplateSemesterTransaction,
+  templateSemesterCollection,
+} from '@/api/db/template-semester.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import {
   useSemesterOptionsResolver,
   useStyleOptionsResolver,
   useTemplateByName,
+  useTemplateSemester,
 } from '@/api/template-hooks.js'
 import { useAppForm } from '@/components/forms/form.js'
 import { TemplateOptionMapField } from '@/components/forms/template-options/template-option-field.jsx'
@@ -30,7 +38,9 @@ import { GradeLevelStylePresetSelectorField } from './gradelevel-style-preset-se
 import { TemplateOptionConfigField } from './template-option-config-field.jsx'
 
 export const TemplateDetail = () => {
-  const { templateName, semesterId } = useDocumentPageParams()
+  const { templateName, semesterId, schoolYearId } = useDocumentPageParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
 
   const navigate = useNavigate({
     from: '/documents',
@@ -38,6 +48,10 @@ export const TemplateDetail = () => {
 
   const { data: template } = useTemplateByName({
     semesterId,
+    templateName,
+  })
+
+  const { data: templateSemester } = useTemplateSemester({
     templateName,
   })
 
@@ -50,20 +64,59 @@ export const TemplateDetail = () => {
 
   const form = useAppForm({
     defaultValues: {
-      customPresets: template?.config.customPresets ?? [],
+      customPresets: templateSemester?.config.customPresets ?? [],
       defaultBaseSettingsPresetsByGradeLevel:
-        template?.config.defaultPresetsByGradeLevel ?? {},
-      semesterOptionsConfigs: template?.config.semesterOptionConfigs || [],
-      styleOptionConfig: template?.config.styleOptionConfigs || {},
+        templateSemester?.config.defaultPresetsByGradeLevel ?? {},
+      semesterOptionsConfigs:
+        templateSemester?.config.semesterOptionConfigs || [],
+      styleOptionConfig: templateSemester?.config.styleOptionConfigs || {},
     } satisfies TemplateReportFormFields,
     onSubmit: async ({ value }) => {
-      await templateCollection.update(templateName, (draft) => {
-        draft.config.semesterOptionConfigs = value.semesterOptionsConfigs
-        draft.config.styleOptionConfigs = value.styleOptionConfig
-        draft.config.customPresets = value.customPresets
-        draft.config.defaultPresetsByGradeLevel =
-          value.defaultBaseSettingsPresetsByGradeLevel
+      const templateSemesterTx = createTemplateSemesterTransaction()
+
+      const upsertTemplateSemesterTx = templateSemesterTx.mutate(async () => {
+        await Promise.all(
+          activeSchoolYear.semesters.map(async (semester) => {
+            const templateSemesterId = createTemplateSemesterId({
+              semesterId: semester.id,
+              templateName,
+            })
+
+            const nextConfig = produce(
+              DEFAULT_TEMPLATE_SEMESTER_CONFIG,
+              (draft) => {
+                draft.semesterOptionConfigs = value.semesterOptionsConfigs
+                draft.styleOptionConfigs = value.styleOptionConfig
+                draft.customPresets = value.customPresets
+                draft.defaultPresetsByGradeLevel =
+                  value.defaultBaseSettingsPresetsByGradeLevel
+              }
+            )
+
+            if (!templateSemesterCollection.has(templateSemesterId)) {
+              await templateSemesterCollection.insert({
+                config: nextConfig,
+                id: templateSemesterId,
+                schoolYearId,
+                semesterId: semester.id,
+                templateName,
+              })
+            } else {
+              await templateSemesterCollection.update(
+                templateSemesterId,
+                (draft) => {
+                  draft.config = nextConfig
+                }
+              )
+            }
+          })
+        )
       })
+
+      const upsertTemplateSemesterTxResult =
+        await upsertTemplateSemesterTx.commit()
+
+      await upsertTemplateSemesterTxResult.when('settled')
 
       form.reset()
     },

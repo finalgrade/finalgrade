@@ -7,7 +7,6 @@ import type { DocumentType } from './document-type.js'
 import type { DocumentValidation } from './document-validation.js'
 import type { OptionDefinition } from './options/definitions/index.js'
 import type { TemplateStylePreset } from './style-presets/style-preset.js'
-import type { TemplateConfig } from './template-config.js'
 
 export const TemplateNameSchema = z
   .string()
@@ -41,8 +40,8 @@ export type Template = {
   description: string
   package: TemplatesPackage
   documentType: DocumentType
-  config: TemplateConfig
   releases: TemplateRelease[]
+  isVisible: boolean
   createdAt: Date
   updatedAt: Date
 }

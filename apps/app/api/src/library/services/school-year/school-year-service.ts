@@ -9,6 +9,7 @@ import { cleanStudentSubjectSemester } from '#api/library/cleaner/student-subjec
 import { cleanSubjectSemester } from '#api/library/cleaner/subject-semester.js'
 import { cleanStudentSubjectAssignment } from '#api/library/cleaner/subject-student.js'
 import { cleanTeachingGroup } from '#api/library/cleaner/teaching-group.js'
+import { cleanTemplateSemester } from '#api/library/cleaner/template-semester.js'
 import type { Context } from '#api/library/context/index.js'
 import type { ClassGroup } from '#api/library/entites/class-group/class-group.js'
 import { DEFAULT_CLASS_GROUP_SEMESTER_CONFIG } from '#api/library/entites/class-group/class-group-semester-config.js'
@@ -106,6 +107,7 @@ export class SchoolYearService {
       existingTeachingGroups,
       existingClassGroupTeachers,
       templates,
+      existingTemplateSemesters,
     ] = await Promise.all([
       this.ctx.store.settings.get(),
       this.ctx.store.classGroups.getAll({
@@ -134,6 +136,9 @@ export class SchoolYearService {
         semesterIds: sourceSchoolYearSemestersIds,
       }),
       this.ctx.store.templates.getAll(),
+      this.ctx.store.templateSemesters.getAll({
+        semesterIds: sourceSchoolYearSemestersIds,
+      }),
     ])
 
     const now = new Date().toISOString()
@@ -181,7 +186,6 @@ export class SchoolYearService {
             {
               maxGradeLevel: settings.maxGradeLevel,
               minGradeLevel: settings.minGradeLevel,
-              semesterIndex: index,
             }
           )
         )
@@ -193,6 +197,26 @@ export class SchoolYearService {
 
       const templateMap = new Map<Template['name'], Template>(
         templates.map((template) => [template.name, template])
+      )
+
+      // copy template semesters to the next school year
+      const latestTemplateSemesters = existingTemplateSemesters.filter(
+        (templateSemester) =>
+          templateSemester.semesterId === lastSourceSemesterId
+      )
+
+      await this.ctx.store.templateSemesters.upsert(
+        newSemesters.flatMap((semester) =>
+          latestTemplateSemesters.map((templateSemester) =>
+            cleanTemplateSemester({
+              config: templateSemester.config,
+              createdAt: new Date(),
+              semesterId: semester.id,
+              templateName: templateSemester.templateName,
+              updatedAt: new Date(),
+            })
+          )
+        )
       )
 
       // update student semesters to mark students as leaving

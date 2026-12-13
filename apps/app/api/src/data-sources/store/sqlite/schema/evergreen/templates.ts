@@ -4,15 +4,14 @@ import { DocumentTypeSchema } from '#api/library/entites/templates/document-type
 import { DocumentValidationSchema } from '#api/library/entites/templates/document-validation.js'
 import { OptionDefinitionSchema } from '#api/library/entites/templates/options/definitions/index.js'
 import { TemplateStylePresetSchema } from '#api/library/entites/templates/style-presets/style-preset.js'
-import { TemplateConfigSchema } from '#api/library/entites/templates/template-config.js'
 import { TemplatesPackageNameSchema } from '#api/library/entites/templates-input/template-package.js'
 import type { SqliteDB } from '../../kysely/db-types.gen.js'
 
 export const TemplateDataSchema = new VersionedSchema(
   'v1',
   z.object({
-    config: TemplateConfigSchema,
     documentType: DocumentTypeSchema,
+    isVisible: z.boolean(),
     package: z.object({
       description: z.string(),
       name: TemplatesPackageNameSchema,

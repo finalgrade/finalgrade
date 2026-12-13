@@ -42,8 +42,9 @@ export const useHints = (): Hint[] => {
   >([])
 
   const semesterIndex = useMemo(() => {
-    return activeSchoolYear.semesters.findIndex(
-      (semester) => semester.id === semesterId
+    return (
+      activeSchoolYear.semesters.find((semester) => semester.id === semesterId)
+        ?.index ?? -1
     )
   }, [activeSchoolYear.semesters, semesterId])
 

@@ -1,5 +1,4 @@
 import { asyncFlatMap } from '@repo/utils'
-import { SemesterAggregate } from '#api/library/aggregates/semester.js'
 import { cleanClassGroupTeacher } from '#api/library/cleaner/class-group-teacher.js'
 import {
   type ClassGroupTeacherId,
@@ -16,10 +15,10 @@ export class ClassGroupTeacherService extends Service {
   public async list(
     input: GetClassGroupTeachersArgs
   ): Promise<ClassGroupTeacherOutput[]> {
-    const semesters = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      input.schoolYearId
-    )
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [input.schoolYearId],
+    })
+
     const semesterIds = semesters.map((s) => s.id)
 
     const teachers = await this.ctx.store.teachers.getAll({})
@@ -45,7 +44,7 @@ export class ClassGroupTeacherService extends Service {
         return {
           classGroupId: classGroupTeacher.classGroupId,
           id: classGroupTeacher.id,
-          schoolYearId: semester.raw.schoolYearId,
+          schoolYearId: semester.schoolYearId,
           semesterId: semester.id,
           teacherId: classGroupTeacher.teacherId,
         } satisfies ClassGroupTeacherOutput

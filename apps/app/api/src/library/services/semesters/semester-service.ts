@@ -1,3 +1,4 @@
+import { getIndexedSemesters } from '#api/library/aggregates/semester.js'
 import { cleanSemester } from '#api/library/cleaner/semester.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import { Service } from '../service.js'
@@ -6,7 +7,7 @@ import type { SemesterOutput } from './dto/output.js'
 
 export class SemesterService extends Service {
   public async list(): Promise<SemesterOutput[]> {
-    const allSemesters = await this.ctx.store.semesters.getAll()
+    const allSemesters = await getIndexedSemesters(this.ctx.store)
 
     return allSemesters.map((semester) => ({
       dateOfReportIssue: semester.dateOfReportIssue || null,
@@ -14,6 +15,7 @@ export class SemesterService extends Service {
       endsAt: semester.endsAt,
       gradeLevelConfig: semester.gradeLevelConfig,
       id: semester.id,
+      index: semester.index,
       schoolYearId: semester.schoolYearId,
       startsAt: semester.startsAt,
     }))
@@ -30,7 +32,7 @@ export class SemesterService extends Service {
       input
         .sort((a, b) => a.displayName.localeCompare(b.displayName))
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-        .map((semester, semesterIndex) => {
+        .map((semester) => {
           const existingSemester = semesters.find((s) => s.id === semester.id)
 
           return cleanSemester(
@@ -50,7 +52,6 @@ export class SemesterService extends Service {
             {
               maxGradeLevel: settings.maxGradeLevel,
               minGradeLevel: settings.minGradeLevel,
-              semesterIndex,
             }
           )
         })

@@ -1,5 +1,4 @@
 import { SystemError } from '@repo/utils'
-import { SemesterAggregate } from '#api/library/aggregates/semester.js'
 import { cleanAssessment } from '#api/library/cleaner/assessment.js'
 import type { Assessment } from '#api/library/entites/assessment/assessment.js'
 import type { UpsertAssessmentInput } from '#api/library/services/assessment/dto/input.js'
@@ -17,15 +16,14 @@ export class AssessmentService extends Service {
       return null
     }
 
-    const [semester] = await SemesterAggregate.getBySemesterIds(
-      this.ctx.store,
-      [assessment.semesterId]
-    )
+    const [semester] = await this.ctx.store.semesters.getAll({
+      ids: [assessment.semesterId],
+    })
 
     return {
       ...assessment,
       createdAt: assessment.createdAt.toISOString(),
-      schoolYearId: semester.raw.schoolYearId,
+      schoolYearId: semester.schoolYearId,
       updatedAt: assessment.updatedAt.toISOString(),
       writtenAt: assessment.writtenAt || null,
     }
@@ -37,10 +35,9 @@ export class AssessmentService extends Service {
         ids: input.ids,
       })
 
-      const semesters = await SemesterAggregate.getBySemesterIds(
-        this.ctx.store,
-        assessments.map((a) => a.semesterId)
-      )
+      const semesters = await this.ctx.store.semesters.getAll({
+        ids: assessments.map((a) => a.semesterId),
+      })
 
       return assessments.map((assessment) => {
         const semester = semesters.find((s) => s.id === assessment.semesterId)
@@ -55,17 +52,17 @@ export class AssessmentService extends Service {
         return {
           ...assessment,
           createdAt: assessment.createdAt.toISOString(),
-          schoolYearId: semester.raw.schoolYearId,
+          schoolYearId: semester.schoolYearId,
           updatedAt: assessment.updatedAt.toISOString(),
           writtenAt: assessment.writtenAt || null,
         }
       })
     }
 
-    const semesters = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      input.schoolYearId
-    )
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [input.schoolYearId],
+    })
+
     const semesterIds = semesters.map((s) => s.id)
 
     const assessments = await this.ctx.store.assessments.getAll({
@@ -91,7 +88,7 @@ export class AssessmentService extends Service {
       return {
         ...assessment,
         createdAt: assessment.createdAt.toISOString(),
-        schoolYearId: semester.raw.schoolYearId,
+        schoolYearId: semester.schoolYearId,
         updatedAt: assessment.updatedAt.toISOString(),
         writtenAt: assessment.writtenAt || null,
       }

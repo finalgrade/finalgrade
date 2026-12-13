@@ -27,6 +27,7 @@ import type { SubjectSemester } from '../entites/subject-semester/subject-semest
 import type { Teacher } from '../entites/teacher/teacher.js'
 import type { TeacherSubjectAssignment } from '../entites/teacher-subject-assignment/teacher-subject-assignment.js'
 import type { TeachingGroup } from '../entites/teaching-groups/teaching-group.js'
+import type { TemplateSemester } from '../entites/template-semester/template-semester.js'
 import type { Template } from '../entites/templates/template.js'
 import type { TemplatesPackage } from '../entites/templates-input/template-package.js'
 import type { TemplatesManifest } from '../entites/templates-input/templates-manifest.js'
@@ -59,6 +60,7 @@ export interface StoreContext {
   classGroupTeachers: ClassGroupTeacherStore
   teachingGroups: TeachingGroupStore
   templates: TemplateStore
+  templateSemesters: TemplateSemesterStore
   templatePackages: TemplatePackageStore
   users: UserStore
   uploads: UploadStore
@@ -375,6 +377,22 @@ export interface TemplateStore {
   getAll: () => Promise<Template[]>
   upsert: (input: MaybeArray<Template>) => Promise<Template[]>
   delete: (names: MaybeArray<Template['name']>) => Promise<void>
+}
+
+export interface TemplateSemesterStore {
+  getAll: (
+    opts?: Partial<{
+      templateNames?: TemplateSemester['templateName'][]
+      semesterIds?: Semester['id'][]
+    }>
+  ) => Promise<TemplateSemester[]>
+  upsert: (input: MaybeArray<TemplateSemester>) => Promise<TemplateSemester[]>
+  delete: (
+    args: MaybeArray<{
+      templateName: TemplateSemester['templateName']
+      semesterId: Semester['id']
+    }>
+  ) => Promise<void>
 }
 
 export interface UserStore {

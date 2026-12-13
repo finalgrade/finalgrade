@@ -55,17 +55,18 @@ const PrintDialogInner = ({ onClose }: { onClose: () => void }) => {
   })
 
   const { data: templates = [] } = useLiveQuery({
-    query: (q) =>
-      q
+    query: (q) => {
+      return q
         .from({ t: templateCollection })
         .where(({ t }) =>
           and(
-            eq(t.config.isVisible, true),
             eq(t.schoolYearId, schoolYearId),
+            eq(t.isVisible, true),
             eq(t.semesterId, semesterId)
           )
         )
-        .orderBy(({ t }) => t.displayName, 'asc'),
+        .orderBy(({ t }) => t.displayName, 'asc')
+    },
   })
 
   const currentTemplate = templates.find((t) => t.name === templateName)

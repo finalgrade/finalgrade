@@ -17,9 +17,11 @@ import { getPersistentTemplateOptionsPerSemester } from '@repo/api/library/servi
 import { getByKey } from '@repo/utils'
 import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { useMemo } from 'react'
+import { first } from 'remeda'
 import { templateCollection } from '@/api/db/template.js'
 import { studentSemesterCollection } from './db/student-semester.js'
 import { templateContentCollection } from './db/template-content.js'
+import { templateSemesterCollection } from './db/template-semester.js'
 import { useActiveSchoolYear } from './queries.jsx'
 
 export const useTemplateByName = ({
@@ -72,6 +74,37 @@ export const useTemplateContent = ({
             eq(template.name, templateName),
             eq(template.semesterId, semesterId),
             eq(template.schoolYearId, activeSchoolYear.schoolYearId)
+          )
+        )
+        .findOne()
+    },
+  })
+}
+
+export const useTemplateSemester = ({
+  templateName,
+}: {
+  templateName: Template['name']
+}) => {
+  const activeSchoolYear = useActiveSchoolYear()
+
+  return useLiveQuery({
+    query: (q) => {
+      // we just save the config for the school year for now
+      // so we take the first semester
+      const firstSemesterId = first(activeSchoolYear.semesters)?.id
+
+      if (!templateName || !firstSemesterId) {
+        return undefined
+      }
+
+      return q
+        .from({ templateSemester: templateSemesterCollection })
+        .where(({ templateSemester }) =>
+          and(
+            eq(templateSemester.templateName, templateName),
+            eq(templateSemester.semesterId, firstSemesterId),
+            eq(templateSemester.schoolYearId, activeSchoolYear.schoolYearId)
           )
         )
         .findOne()
@@ -175,6 +208,10 @@ export const useSemesterOptionsResolver = ({
 }): SemesterOptionsResolverResult => {
   const { data: template } = useTemplateByName({ semesterId, templateName })
 
+  const { data: templateSemester } = useTemplateSemester({
+    templateName,
+  })
+
   const defaults = useMemo(
     () =>
       getDefaultTemplateOptionValues({
@@ -186,9 +223,9 @@ export const useSemesterOptionsResolver = ({
   const templateDefaultsOverrides = useMemo(
     () =>
       getTemplateOptionConfigsOverrideMap(
-        template?.config.semesterOptionConfigs ?? []
+        templateSemester?.config.semesterOptionConfigs ?? []
       ),
-    [template]
+    [templateSemester]
   )
 
   const persistedSemesterOptionOverrides = usePersistentTemplateOptions({
@@ -222,6 +259,10 @@ export const useStyleOptionsResolver = (
     templateName,
   })
 
+  const { data: templateSemester } = useTemplateSemester({
+    templateName,
+  })
+
   const defaults = useMemo(
     () =>
       getDefaultTemplateOptionValues({
@@ -231,8 +272,8 @@ export const useStyleOptionsResolver = (
   )
 
   const templateDefaultsOverrides = useMemo(
-    () => template?.config.styleOptionConfigs ?? {},
-    [template]
+    () => templateSemester?.config.styleOptionConfigs ?? {},
+    [templateSemester]
   )
 
   const resolvedStyleOptions = useMemo(

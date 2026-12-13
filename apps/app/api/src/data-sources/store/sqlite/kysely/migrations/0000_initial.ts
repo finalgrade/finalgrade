@@ -427,6 +427,30 @@ export const up = async (db: Kysely<any>): Promise<void> => {
     .column('studentId')
     .execute()
 
+  // template_semesters
+  // ----------------------------------------------------------------
+  await db.schema
+    .createTable('template_semesters')
+    .addColumn('templateName', 'text', (col) =>
+      col.references('templates.name').onDelete('cascade').notNull()
+    )
+    .addColumn('semesterId', 'text', (col) =>
+      col.references('semesters.id').onDelete('cascade').notNull()
+    )
+    .addColumn('data', 'text', (col) => col.notNull())
+    .addColumn('createdAt', 'integer', (col) => col.notNull())
+    .addColumn('updatedAt', 'integer', (col) => col.notNull())
+    .addPrimaryKeyConstraint('pk_template_semesters', [
+      'semesterId',
+      'templateName',
+    ])
+    .execute()
+  await db.schema
+    .createIndex('template_semesters_templateName_idx')
+    .on('template_semesters')
+    .column('templateName')
+    .execute()
+
   // course_configs
   // ----------------------------------------------------------------
   await db.schema

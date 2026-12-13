@@ -8,7 +8,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { first, truncate } from 'remeda'
 import { TEMPLATES_OUTPUT_DIR_NAME } from '#api/data-sources/store/template-files/const.js'
-import { SemesterAggregate } from '#api/library/aggregates/semester.js'
+import { getIndexedSemesters } from '#api/library/aggregates/semester.js'
 import type { Context } from '#api/library/context/index.js'
 import type { DocumentDataV1 } from '#api/library/contracts/document-data/v1/document-data-schema.js'
 import type { ClassGroup } from '#api/library/entites/class-group/class-group.js'
@@ -56,17 +56,17 @@ export class DocumentService {
   private async getClassGroupsDocumentData({
     classGroupId,
     schoolYearId,
-    templateName,
+    template,
     activeSemesterId,
   }: {
     classGroupId: ClassGroup['id']
     schoolYearId: SchoolYearId
-    templateName: Template['name']
+    template: { name: Template['name']; release: TemplateRelease }
     activeSemesterId: Semester['id']
   }): Promise<DocumentData[]> {
     const previousSchoolYearId = (schoolYearId - 1) as SchoolYearId
 
-    const semesters = await this.ctx.store.semesters.getAll({
+    const semesters = await getIndexedSemesters(this.ctx.store, {
       schoolYearIds: [schoolYearId, previousSchoolYearId],
     })
 
@@ -95,7 +95,7 @@ export class DocumentService {
       subjectSemesters,
       curriculumItemSemesters,
       settings,
-      template,
+      templateSemesters,
       textTemplates,
       calculationSettings,
       studentSubjectSemesters,
@@ -111,7 +111,10 @@ export class DocumentService {
       this.ctx.store.subjectSemesters.getAll({ semesterIds }),
       this.ctx.store.curriculumItemSemesters.getAll({ semesterIds }),
       this.ctx.store.settings.get(),
-      this.ctx.store.templates.getByName(templateName),
+      this.ctx.store.templateSemesters.getAll({
+        semesterIds,
+        templateNames: [template.name],
+      }),
       this.ctx.store.textTemplates.getAll(),
       this.ctx.store.calculationSettings.getAll(),
       this.ctx.store.studentSubjectSemesters.getAll({
@@ -140,28 +143,15 @@ export class DocumentService {
       }),
     ])
 
-    if (!template) {
-      throw new SystemError('Template not found', 'NOT_FOUND')
-    }
-
     const grades = await this.ctx.store.grades.getAll({
       assessmentIds: assessments.map((a) => a.id),
       studentIds,
     })
 
-    const templateRelease = getTemplateReleaseBySemester({
-      schoolYearId,
-      semesterIndex: semesters.findIndex((s) => s.id === activeSemesterId),
-      templateReleases: template.releases,
-    })
+    const activeSemester = semesters.find((s) => s.id === activeSemesterId)
 
-    if (!templateRelease) {
-      throw new SystemError(
-        `No template release found for semester ${semesters.findIndex(
-          (s) => s.id === activeSemesterId
-        )} of school year ${schoolYearId}`,
-        'NOT_FOUND'
-      )
+    if (!activeSemester) {
+      throw new SystemError('Active semester not found', 'NOT_FOUND')
     }
 
     const rawDocumentData = getClassGroupsDocumentData({
@@ -184,10 +174,14 @@ export class DocumentService {
       subjects,
       teachers,
       template: {
-        config: template.config,
         name: template.name,
-        release: templateRelease,
+        release: template.release,
       },
+      templateSemesters: templateSemesters.map((ts) => ({
+        config: ts.config,
+        semesterId: ts.semesterId,
+        templateName: ts.templateName,
+      })),
       textTemplates,
     })
 
@@ -207,24 +201,23 @@ export class DocumentService {
       throw new SystemError('Template not found', 'NOT_FOUND')
     }
 
-    const [semester] = await SemesterAggregate.getBySemesterIds(
-      this.ctx.store,
-      [semesterId]
-    )
+    const [semester] = await getIndexedSemesters(this.ctx.store, {
+      semesterIds: [semesterId],
+    })
 
     if (!semester) {
       throw new SystemError('Semester not found', 'NOT_FOUND')
     }
 
     const templateRelease = getTemplateReleaseBySemester({
-      schoolYearId: semester.raw.schoolYearId,
+      schoolYearId: semester.schoolYearId,
       semesterIndex: semester.index,
       templateReleases: template.releases,
     })
 
     if (!templateRelease) {
       throw new SystemError(
-        `No template release found for semester ${semester.index} of school year ${semester.raw.schoolYearId}`,
+        `No template release found for semester ${semester.index} of school year ${semester.schoolYearId}`,
         'NOT_FOUND'
       )
     }
@@ -258,8 +251,11 @@ export class DocumentService {
             const studentDocumentData = await this.getClassGroupsDocumentData({
               activeSemesterId: semester.id,
               classGroupId,
-              schoolYearId: semester.raw.schoolYearId,
-              templateName,
+              schoolYearId: semester.schoolYearId,
+              template: {
+                name: template.name,
+                release: templateRelease,
+              },
             })
             return studentDocumentData.filter((d) =>
               studentIdsInGroup.includes(d.student.id)
@@ -455,10 +451,9 @@ export class DocumentService {
   ): Promise<ClassGroupReportListOutput[]> {
     const classGroups = await this.ctx.store.classGroups.getAll()
 
-    const [semester] = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      schoolYearId
-    )
+    const [semester] = await getIndexedSemesters(this.ctx.store, {
+      schoolYearIds: [schoolYearId],
+    })
 
     const activeSemester = semester
 

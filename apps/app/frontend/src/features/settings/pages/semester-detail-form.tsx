@@ -31,14 +31,6 @@ export const SemesterDetailPage = ({
     return activeSchoolYear.semesters.find((s) => s.id === semesterId) || null
   }, [activeSchoolYear, semesterId])
 
-  const semesterIndex = useMemo(() => {
-    if (!activeSchoolYear || !semester) {
-      return -1
-    }
-
-    return activeSchoolYear.semesters.findIndex((s) => s.id === semester.id)
-  }, [activeSchoolYear, semester])
-
   const form = useAppForm({
     defaultValues: {
       semester: {
@@ -48,6 +40,7 @@ export const SemesterDetailPage = ({
         existing: true,
         gradeLevelConfig: semester?.gradeLevelConfig || {},
         id: semester?.id || ('' as Semester['id']),
+        index: semester?.index ?? 0,
         startsAt: semester?.startsAt || null,
       } satisfies SemesterInputValue as SemesterInputValue,
     },
@@ -124,7 +117,6 @@ export const SemesterDetailPage = ({
                     onChange={(nextValue) => {
                       field.handleChange(nextValue)
                     }}
-                    semesterIndex={semesterIndex}
                   />
                 )
               }}

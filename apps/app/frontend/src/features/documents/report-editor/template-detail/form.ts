@@ -1,8 +1,8 @@
-import type { TemplateOutput } from '@repo/api/library/services/templates/dto/output.js'
+import type { TemplateSemesterOutput } from '@repo/api/library/services/template-semesters/dto/output.js'
 
 export interface TemplateReportFormFields {
-  semesterOptionsConfigs: TemplateOutput['config']['semesterOptionConfigs']
-  styleOptionConfig: TemplateOutput['config']['styleOptionConfigs']
-  customPresets: TemplateOutput['config']['customPresets']
-  defaultBaseSettingsPresetsByGradeLevel: TemplateOutput['config']['defaultPresetsByGradeLevel']
+  semesterOptionsConfigs: TemplateSemesterOutput['config']['semesterOptionConfigs']
+  styleOptionConfig: TemplateSemesterOutput['config']['styleOptionConfigs']
+  customPresets: TemplateSemesterOutput['config']['customPresets']
+  defaultBaseSettingsPresetsByGradeLevel: TemplateSemesterOutput['config']['defaultPresetsByGradeLevel']
 }

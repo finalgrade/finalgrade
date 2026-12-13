@@ -4,7 +4,7 @@ import { IconButton } from '@repo/ui/components/icon-button.js'
 import { Info } from '@repo/ui/components/info.js'
 import { useMatchSorter } from '@repo/ui/hooks/use-match-sorter.js'
 import { tw } from '@repo/ui/lib/tw.js'
-import { eq, useLiveQuery } from '@tanstack/react-db'
+import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { useMutation } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
@@ -21,7 +21,7 @@ import { SearchInput } from '@/components/search-input.js'
 import { useDocumentPageParams } from '../hooks.js'
 
 export const TemplateList = () => {
-  const { templateName, schoolYearId } = useDocumentPageParams()
+  const { templateName, schoolYearId, semesterId } = useDocumentPageParams()
 
   const [searchTerm, setSearchTerm] = useState('')
 
@@ -30,7 +30,9 @@ export const TemplateList = () => {
       .from({
         t: templateCollection,
       })
-      .where(({ t }) => eq(t.schoolYearId, schoolYearId))
+      .where(({ t }) =>
+        and(eq(t.schoolYearId, schoolYearId), eq(t.semesterId, semesterId))
+      )
       .orderBy(({ t }) => t.displayName, 'asc')
   )
 
@@ -138,8 +140,9 @@ export const TemplateList = () => {
               <ul>
                 {pck.templates.map((template) => {
                   const isActive = template.name === templateName
+
                   return (
-                    <li key={template.name}>
+                    <li key={template.id}>
                       <div
                         className={tw(
                           'group flex items-center justify-between gap-2 border-l-2 border-transparent px-4 py-2 transition-colors',
@@ -190,14 +193,15 @@ export const TemplateList = () => {
                           <PiGearBold />
                         </IconButton>
                         <Switch
-                          value={template.config.isVisible}
+                          value={template?.isVisible ?? true}
                           onChange={(nextValue) => {
-                            templateCollection.update(
-                              template.name,
-                              (draft) => {
-                                draft.config.isVisible = nextValue
-                              }
-                            )
+                            if (!template) {
+                              return
+                            }
+
+                            templateCollection.update(template.id, (draft) => {
+                              draft.isVisible = nextValue
+                            })
                           }}
                         />
                       </div>

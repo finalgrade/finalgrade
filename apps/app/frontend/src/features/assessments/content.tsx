@@ -164,7 +164,7 @@ export const CourseContent = () => {
 
                   const nextSemesterId = next as Semester['id']
 
-                  const nextSemesterIndex = courseSemesters.findIndex(
+                  const nextSemester = courseSemesters.find(
                     (s) => s.id === nextSemesterId
                   )
 
@@ -173,7 +173,7 @@ export const CourseContent = () => {
                     search: (prev) =>
                       ({
                         ...prev,
-                        semesterIndex: nextSemesterIndex,
+                        semesterIndex: nextSemester?.index ?? 0,
                       }) satisfies CourseRouteSearch,
                   })
                 }}

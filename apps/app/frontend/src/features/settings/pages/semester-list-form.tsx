@@ -27,6 +27,7 @@ export const SemesterPage = () => {
       endsAt: new Date().toISOString(),
       gradeLevelConfig: {},
       id,
+      index: activeSchoolYear.semesters.length,
       schoolYearId: activeSchoolYear.schoolYearId,
       startsAt: new Date().toISOString(),
     })

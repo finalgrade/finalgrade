@@ -92,18 +92,17 @@ export interface SemesterInputValue {
   startsAt: string | null
   endsAt: string | null
   existing: boolean
+  index: number
 }
 
 export interface SingleSemesterInputProps {
   value: SemesterInputValue
-  semesterIndex: number
   onChange: (value: SemesterInputValue) => void
   className?: string
 }
 
 export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
   value,
-  semesterIndex,
   onChange,
   className,
 }) => {
@@ -120,7 +119,7 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
     <div className={tw('', className)}>
       <SemesterConfigInput
         id={`${value.id}-default`}
-        semesterIndex={semesterIndex}
+        semesterIndex={value.index}
         value={{
           dateOfReportIssue: value.dateOfReportIssue,
           displayName: value.displayName,
@@ -197,7 +196,7 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
 
                 <SemesterConfigInput
                   id={`${value.id}-gradelevel-${gradeLevel}`}
-                  semesterIndex={semesterIndex}
+                  semesterIndex={value.index}
                   value={{
                     dateOfReportIssue:
                       gradeLevelConfig?.overrides?.dateOfReportIssue || null,

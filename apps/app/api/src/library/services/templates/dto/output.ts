@@ -8,17 +8,16 @@ import { DocumentValidationSchema } from '#api/library/entites/templates/documen
 import { OptionDefinitionSchema } from '#api/library/entites/templates/options/definitions/index.js'
 import { TemplateStylePresetSchema } from '#api/library/entites/templates/style-presets/style-preset.js'
 import { TemplateNameSchema } from '#api/library/entites/templates/template.js'
-import { TemplateConfigSchema } from '#api/library/entites/templates/template-config.js'
 import { TemplatesPackageNameSchema } from '#api/library/entites/templates-input/template-package.js'
 
 export const TemplateOutputSchema = z.object({
-  config: TemplateConfigSchema,
   description: z.string(),
   dir: z.string(),
   displayName: NameSchema,
   documentDataVersion: DocumentDataVersionLiteralSchema,
   documentType: DocumentTypeSchema,
   id: z.string(),
+  isVisible: z.boolean(),
   name: TemplateNameSchema,
   package: z.object({
     description: z.string(),
@@ -50,7 +49,6 @@ export type GetTemplateContentArgs = z.infer<
 >
 
 export const TemplateContentOutputSchema = z.object({
-  config: TemplateConfigSchema,
   css: z.string(),
   id: z.string(),
   name: TemplateNameSchema,

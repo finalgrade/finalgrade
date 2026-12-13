@@ -60,7 +60,7 @@ export const CreateSchoolYearDialog = () => {
 
   const defaultSemesters: SemesterInputValue[] = useMemo(() => {
     return createSchoolYearSemester(targetSchoolYearId).map(
-      (s) =>
+      (s, index) =>
         ({
           dateOfReportIssue: s.dateOfReportIssue,
           displayName: '',
@@ -68,6 +68,7 @@ export const CreateSchoolYearDialog = () => {
           existing: false,
           gradeLevelConfig: {},
           id: s.id,
+          index,
           startsAt: s.startsAt,
         }) satisfies SemesterInputValue
     )
@@ -307,6 +308,7 @@ export const CreateSchoolYearDialog = () => {
                           existing: false,
                           gradeLevelConfig: {},
                           id: createNanoId(),
+                          index: semesters.length,
                           startsAt: '',
                         }
                         form.setFieldValue('semesters', [

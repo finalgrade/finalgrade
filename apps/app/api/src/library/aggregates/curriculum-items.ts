@@ -5,7 +5,6 @@ import { createCurriculumItemSemesterId } from '../entites/curriculum-item-semes
 import type { Semester } from '../entites/semester/semester.js'
 import type { Subject } from '../entites/subject/subject.js'
 import type { SubjectSemester } from '../entites/subject-semester/subject-semester.js'
-import { SemesterAggregate } from './semester.js'
 
 export interface CurriculumItemSemesterAggregate
   extends CurriculumItemSemester {
@@ -16,7 +15,7 @@ export interface CurriculumItemSemesterAggregate
 export interface CurriculumItemAggregate extends CurriculumItem {
   subjects: Subject[]
   semesters: Array<{
-    semester: SemesterAggregate
+    semester: Semester
     // one entry per education track and grade level
     curriculumItemSemesters: CurriculumItemSemesterAggregate[]
   }>
@@ -44,7 +43,7 @@ export const getCurriculumItemAggregates = async (
     }),
     ctx.curriculumItemSemesters.getAll({ semesterIds }),
     ctx.subjectSemesters.getAll({ semesterIds }),
-    SemesterAggregate.getBySemesterIds(ctx, semesterIds),
+    ctx.semesters.getAll({ ids: semesterIds }),
   ])
 
   const subjectsByCurriculumIdMap = new Map<string, Subject[]>()

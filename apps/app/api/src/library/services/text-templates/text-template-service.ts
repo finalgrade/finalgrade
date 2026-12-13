@@ -7,9 +7,9 @@ import type { TextTemplateOutput } from './dto/output.js'
 
 export class TextTemplateService extends Service {
   public async list(): Promise<TextTemplateOutput[]> {
-    const calculationSettings = await this.ctx.store.textTemplates.getAll()
+    const textTemplates = await this.ctx.store.textTemplates.getAll()
 
-    return calculationSettings.map((template) => ({
+    return textTemplates.map((template) => ({
       delimiter: template.delimiter,
       description: template.description,
       displayName: template.displayName,

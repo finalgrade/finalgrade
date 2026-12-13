@@ -1,6 +1,5 @@
 import { inRange, SystemError } from '@repo/utils'
 import { isSameDay } from 'date-fns'
-import { deprecated_createSemesterDisplayName } from '../entites/semester/helper/semester-displayname.js'
 import type { Semester } from '../entites/semester/semester.js'
 import type { SemesterGradeLevelConfig } from '../entites/semester/semester-config.js'
 import { cleanDisplayName } from './helper/clean-display-name.js'
@@ -8,7 +7,6 @@ import { cleanDisplayName } from './helper/clean-display-name.js'
 export const cleanSemester = (
   semester: Semester,
   opts: {
-    semesterIndex: number
     minGradeLevel: number
     maxGradeLevel: number
   }
@@ -30,9 +28,7 @@ export const cleanSemester = (
     )
   }
 
-  const displayName =
-    cleanDisplayName(semester.displayName) ||
-    deprecated_createSemesterDisplayName(opts.semesterIndex)
+  const displayName = cleanDisplayName(semester.displayName)
 
   const startAt = semester.startsAt
   const endAt = semester.endsAt

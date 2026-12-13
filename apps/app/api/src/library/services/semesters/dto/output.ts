@@ -12,6 +12,7 @@ export const SemesterOutputSchema = z.object({
   endsAt: z.string(),
   gradeLevelConfig: z.record(GradeLevelSchema, SemesterGradeLevelConfigSchema),
   id: SemesterIdSchema,
+  index: z.number().int().nonnegative(),
   schoolYearId: SchoolYearIdSchema,
   startsAt: z.string(),
 })

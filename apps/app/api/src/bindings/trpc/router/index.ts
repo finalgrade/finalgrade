@@ -28,6 +28,7 @@ import { subjectSemesterRouter } from './subject-semester-router.js'
 import { systemRouter } from './system-router.js'
 import { teacherRouter } from './teacher-router.js'
 import { teachingGroupRouter } from './teaching-group-router.js'
+import { templateSemestersRouter } from './template-semesters-router.js'
 import { templatesRouter } from './templates-router.js'
 import { textTemplateRouter } from './text-template-router.js'
 import { uploadRouter } from './upload-router.js'
@@ -63,6 +64,7 @@ export const appRouter = t.router({
   teacherSubjectAssignments: teacherSubjectAssignmentRouter,
   teachers: teacherRouter,
   teachingGroups: teachingGroupRouter,
+  templateSemesters: templateSemestersRouter,
   templates: templatesRouter,
   textTemplates: textTemplateRouter,
   uploads: uploadRouter,

@@ -70,12 +70,13 @@ export const useCourseParams = (): {
   const activeSchoolYear = useActiveSchoolYear()
 
   return useMemo(() => {
-    const activeSemesterIndex = activeSchoolYear.semesters.findIndex(
+    const activeSemester = activeSchoolYear.semesters.find(
       (s) => s.id === activeSchoolYear.semesterId
     )
 
     const semesterId =
-      activeSchoolYear.semesters[semesterIndex ?? activeSemesterIndex]?.id ||
+      activeSchoolYear.semesters[semesterIndex ?? activeSemester?.index ?? 0]
+        ?.id ||
       activeSchoolYear.semesterId ||
       ('' as Semester['id'])
 
@@ -988,7 +989,7 @@ export const useCourseSemesters = (): CourseSemester[] => {
 
   return useMemo(
     () =>
-      semesters.map((semester, index) => {
+      semesters.map((semester) => {
         const displayNames = unique(
           courseGroup.gradeLevels.map((gradeLevel) => {
             const applicability = getByKey(
@@ -1004,7 +1005,7 @@ export const useCourseSemesters = (): CourseSemester[] => {
           displayName: displayNames.join(' / '),
           endsAt: semester.endsAt,
           id: semester.id,
-          index,
+          index: semester.index,
           schoolYearId: semester.schoolYearId,
           startsAt: semester.startsAt,
         }

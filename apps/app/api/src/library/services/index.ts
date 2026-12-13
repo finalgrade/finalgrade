@@ -28,6 +28,7 @@ import type { SystemService } from './system/system-service.js'
 import type { TeacherService } from './teacher/teacher-service.js'
 import type { TeacherSubjectAssignmentService } from './teacher-subject-assignment/teacher-subject-assignment-service.js'
 import type { TeachingGroupService } from './teaching-groups/teaching-group-service.js'
+import type { TemplateSemesterService } from './template-semesters/template-semester-service.js'
 import type { TemplateService } from './templates/templates-service.js'
 import type { TextTemplateService } from './text-templates/text-template-service.js'
 import type { UploadService } from './uploads/upload-service.js'
@@ -42,6 +43,7 @@ export interface Library {
   classGroupService: ClassGroupService
   documentService: DocumentService
   templateService: TemplateService
+  templateSemesterService: TemplateSemesterService
   fontService: FontService
   gradeService: GradeService
   gradeScaleService: GradeScaleService

@@ -1,5 +1,4 @@
 import { asyncFlatMap } from '@repo/utils'
-import { SemesterAggregate } from '#api/library/aggregates/semester.js'
 import { cleanStudentSubjectAssignment } from '#api/library/cleaner/subject-student.js'
 import {
   createStudentSubjectAssignmentId,
@@ -16,10 +15,9 @@ export class StudentSubjectAssignmentService extends Service {
   public async list(
     input: ListStudentSubjectAssignmentArgs
   ): Promise<StudentSubjectAssignmentOutput[]> {
-    const semesters = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      input.schoolYearId
-    )
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: [input.schoolYearId],
+    })
 
     const semesterIds = semesters.map((s) => s.id)
 
@@ -45,7 +43,7 @@ export class StudentSubjectAssignmentService extends Service {
           return {
             curriculumItemId: assignment.curriculumItemId,
             id: assignment.id,
-            schoolYearId: semester.raw.schoolYearId,
+            schoolYearId: semester.schoolYearId,
             semesterId: semester.id,
             studentId: student.id,
             subjectId: assignment.subjectId,

@@ -1,5 +1,4 @@
 import { SystemError } from '@repo/utils'
-import { SemesterAggregate } from '#api/library/aggregates/semester.js'
 import { cleanTeacherSubjectAssignment } from '#api/library/cleaner/teacher-subject-assignment.js'
 import type { TeacherSubjectAssignment } from '#api/library/entites/teacher-subject-assignment/teacher-subject-assignment.js'
 import { Service } from '../service.js'
@@ -13,10 +12,9 @@ export class TeacherSubjectAssignmentService extends Service {
   public async list(
     input: GetTeacherSubjectAssignmentArgs
   ): Promise<TeacherSubjectAssignmentListOutput[]> {
-    const semesters = await SemesterAggregate.getBySchoolYearId(
-      this.ctx.store,
-      input.schoolYearIds
-    )
+    const semesters = await this.ctx.store.semesters.getAll({
+      schoolYearIds: input.schoolYearIds,
+    })
 
     const semesterIds = semesters.map((s) => s.id)
 
@@ -29,7 +27,7 @@ export class TeacherSubjectAssignmentService extends Service {
     const schoolYearBySemesterId = new Map<
       string,
       TeacherSubjectAssignmentListOutput['schoolYearId']
-    >(semesters.map((s) => [s.id, s.raw.schoolYearId] as const))
+    >(semesters.map((s) => [s.id, s.schoolYearId] as const))
 
     const res = teacherSubjectAssignments.map((ct) => {
       const schoolYearId = schoolYearBySemesterId.get(ct.semesterId)

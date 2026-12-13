@@ -9,6 +9,7 @@ import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { type FC, useMemo } from 'react'
 import { templateCollection } from '@/api/db/template.js'
 import { useActiveSchoolYear } from '@/api/queries.jsx'
+import { useTemplateSemester } from '@/api/template-hooks.js'
 
 export type TemplateStylePresetSelectProps = {
   id?: string
@@ -44,11 +45,14 @@ export const TemplateStylePresetSelect: FC<TemplateStylePresetSelectProps> = ({
         )
         .findOne()
         .select(({ t }) => ({
-          config: t.config,
           displayName: t.displayName,
           name: t.name,
           presets: t.stylePresets,
         })),
+  })
+
+  const { data: templateSemester } = useTemplateSemester({
+    templateName,
   })
 
   const stylePresets = useMemo(() => {
@@ -64,7 +68,7 @@ export const TemplateStylePresetSelect: FC<TemplateStylePresetSelectProps> = ({
       })
     })
 
-    template?.config.customPresets.forEach((preset) => {
+    templateSemester?.config.customPresets.forEach((preset) => {
       presets.push({
         label: preset.displayName,
         value: preset.id,
@@ -72,7 +76,7 @@ export const TemplateStylePresetSelect: FC<TemplateStylePresetSelectProps> = ({
     })
 
     return presets
-  }, [template])
+  }, [template, templateSemester])
 
   return (
     <SelectInput

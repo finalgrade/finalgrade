@@ -269,6 +269,14 @@ export interface SqliteTemplates {
   updatedAt: number;
 }
 
+export interface SqliteTemplateSemesters {
+  createdAt: number;
+  data: string;
+  semesterId: string;
+  templateName: string;
+  updatedAt: number;
+}
+
 export interface SqliteTextTemplates {
   createdAt: number;
   data: string;
@@ -327,6 +335,7 @@ export interface SqliteDB {
   teacher_subject_assignments: SqliteTeacherSubjectAssignments;
   teachers: SqliteTeachers;
   teaching_groups: SqliteTeachingGroups;
+  template_semesters: SqliteTemplateSemesters;
   templates: SqliteTemplates;
   text_templates: SqliteTextTemplates;
   uploads: SqliteUploads;
