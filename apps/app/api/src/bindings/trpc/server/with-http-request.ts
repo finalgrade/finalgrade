@@ -6,7 +6,7 @@ import {
 } from '#api/library/context/request-context.js'
 import type { Library } from '#api/library/services/index.js'
 // biome-ignore lint/correctness/noUnusedImports: prevents typescript error
-import type * as _HonoContext from '../../../../node_modules/hono/dist/types/context.js'
+import type * as _HonoContext from '../../../../node_modules/hono/dist/context.js'
 import { getRequestIpAddress } from './get-request-ip.js'
 import type { HonoContext } from './types.js'
 

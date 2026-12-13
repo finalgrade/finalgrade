@@ -11,7 +11,7 @@ import type { LoggerContext } from '#api/library/context/logger.js'
 import type { SystemContext } from '#api/library/context/system/system-ctx.js'
 import type { Library } from '#api/library/services/index.js'
 // biome-ignore lint/correctness/noUnusedImports: prevents typescript error
-import type * as _HonoContext from './../../../../node_modules/hono/dist/types/context.d.js'
+import type * as _HonoContext from './../../../../node_modules/hono/dist/context.d.js'
 import { appRouter } from '../router/index.js'
 import type { TRPCContext } from '../trpc.js'
 import { createBodySizeLimitMiddleware } from './middleware/body-size-middleware.js'

@@ -1,11 +1,10 @@
-import { blog } from 'collections/server.js'
 import { type InferPageType, loader } from 'fumadocs-core/source'
-import { toFumadocsSource } from 'fumadocs-mdx/runtime/server'
+import { blog } from './blog-collection.js'
 import { blogRoute } from './shared.js'
 
 export const blogSource = loader({
-  source: toFumadocsSource(blog, []),
   baseUrl: blogRoute,
+  source: blog.toFumadocsSource(),
 })
 
 type BlogPage = InferPageType<typeof blogSource>

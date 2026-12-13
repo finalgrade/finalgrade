@@ -4,7 +4,7 @@ import { getConnInfo } from '@hono/node-server/conninfo'
 import type { Context as HonoRequestContext } from 'hono'
 import { APP_CONTRACT } from '#api/constants/app-contract.js'
 // biome-ignore lint/correctness/noUnusedImports: prevents typescript error
-import type * as _HonoContext from '../../../../node_modules/hono/dist/types/context.js'
+import type * as _HonoContext from '../../../../node_modules/hono/dist/context.js'
 import type { HonoContext } from './types.js'
 
 export const getTrustedForwardedIp = ({

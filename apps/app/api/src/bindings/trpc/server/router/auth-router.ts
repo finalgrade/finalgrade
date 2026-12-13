@@ -4,7 +4,7 @@ import { Hono } from 'hono'
 import z from 'zod'
 import type { Library } from '#api/library/services/index.js'
 // biome-ignore lint/correctness/noUnusedImports: prevents typescript error
-import type * as _HonoContext from '../../../../../node_modules/hono/dist/types/context.js'
+import type * as _HonoContext from '../../../../../node_modules/hono/dist/context.js'
 import {
   clearSessionJWTCookie,
   clearSessionTokenCookie,

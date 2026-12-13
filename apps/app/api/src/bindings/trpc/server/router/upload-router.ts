@@ -3,7 +3,7 @@ import { Hono } from 'hono'
 import type { Library } from '#api/library/services/index.js'
 import { GetFileInputSchema } from '#api/library/services/uploads/dto/input.js'
 // biome-ignore lint/correctness/noUnusedImports: prevents typescript error
-import type * as _HonoContext from '../../../../../node_modules/hono/dist/types/context.js'
+import type * as _HonoContext from '../../../../../node_modules/hono/dist/context.js'
 import type { HonoContext } from '../types.js'
 import { getHttpRequestLib } from '../with-http-request.js'
 

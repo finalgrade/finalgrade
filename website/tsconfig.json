@@ -2,8 +2,7 @@
 	"extends": "@repo/typescript-config/react-app.json",
 	"compilerOptions": {
 		"paths": {
-			"@/*": ["./src/*"],
-			"collections/*": ["./.source/*"]
+			"@/*": ["./src/*"]
 		},
 		"noEmit": true
 	},
