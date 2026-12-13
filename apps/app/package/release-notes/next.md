@@ -1,0 +1,1 @@
+- Fixed a bug where the student picker was not displaying the correct options.
