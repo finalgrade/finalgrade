@@ -20,7 +20,8 @@ import type { SemesterPickerValue } from '../types.js'
 const useStudentRows = () => {
   const activeSchoolYear = useActiveSchoolYear()
 
-  const { data: students = [] } = useLiveQuery({ query: (q) => {
+  const { data: students = [] } = useLiveQuery({
+    query: (q) => {
       const studentSemesterSubQuery = q
         .from({ studentSemester: studentSemesterCollection })
         .innerJoin(
@@ -47,7 +48,8 @@ const useStudentRows = () => {
         )
         .orderBy(({ student }) => student.lastName, 'asc')
         .orderBy(({ student }) => student.firstName, 'asc')
-    } })
+    },
+  })
 
   return students
 }
@@ -116,7 +118,7 @@ export const StudentsPerSemesterSelector: FC<
         const studentGradeLevel = student.studentSemester?.cg?.gradeLevel
 
         if (!studentGradeLevel) {
-          return false
+          return true
         }
 
         return gradeLevels.includes(studentGradeLevel)
