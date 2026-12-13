@@ -68,7 +68,7 @@
 		"@types/css-tree": "^3.2.0",
 		"@types/fontkit": "^2.0.9",
 		"@types/fs-extra": "^11.0.3",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@types/proper-lockfile": "^4.1.4",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.2.4",
