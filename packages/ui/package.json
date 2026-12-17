@@ -11,10 +11,10 @@
 	"dependencies": {
 		"@ark-ui/react": "^5.40.3",
 		"@tanstack/react-form": "^1.33.6",
-		"@tanstack/react-hotkeys": "^0.37.0",
+		"@tanstack/react-hotkeys": "^1.0.0",
 		"clsx": "^2.1.1",
-		"downshift": "^9.5.3",
-		"match-sorter": "^8.3.2",
+		"downshift": "^9.6.0",
+		"match-sorter": "^8.3.3",
 		"radix-ui": "^1.8.4",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
@@ -32,8 +32,8 @@
 		"@repo/tailwind-config": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
-		"@types/react": "^19.3.3",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.2.4",
-		"vite": "^8.4.2"
+		"vite": "^8.4.4"
 	}
 }

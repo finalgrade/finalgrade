@@ -22,8 +22,8 @@
 		"@repo/tailwind-config": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
-		"@types/react": "^19.3.3",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.2.4",
-		"vite": "^8.4.2"
+		"vite": "^8.4.4"
 	}
 }

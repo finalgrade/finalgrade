@@ -8,7 +8,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@inquirer/prompts": "^9.0.0",
+		"@inquirer/prompts": "^10.0.0",
 		"@repo/repo-utils": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"chalk": "^6.0.1",

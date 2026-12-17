@@ -28,7 +28,7 @@
 		"@repo/typescript-config": "workspace:*",
 		"@repo/utils": "workspace:*",
 		"@tailwindcss/cli": "^4.3.5",
-		"@types/react": "^19.3.3",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.2.4",
 		"tailwindcss": "^4.3.5"
 	}

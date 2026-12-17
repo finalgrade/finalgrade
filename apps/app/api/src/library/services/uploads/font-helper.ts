@@ -18,7 +18,7 @@ export const analyseFontFile = (fileBuffer: Buffer): ContentTypeFont => {
 
   const style: ContentTypeFont['style'] =
     font['OS/2'].fsSelection.italic ||
-    font.subfamilyName.toLowerCase().includes('italic')
+    font.subfamilyName?.toLowerCase().includes('italic')
       ? 'italic'
       : 'normal'
 
@@ -41,6 +41,11 @@ export const analyseFontFile = (fileBuffer: Buffer): ContentTypeFont => {
       : undefined
 
   const isVariable = Object.keys(rawVariationAxes).length > 0
+
+
+  if(!font.fullName || !font.familyName || !font.postscriptName || !font.subfamilyName) {
+    throw new Error('Font is missing required properties')
+  }
 
   return {
     family: font.familyName,
