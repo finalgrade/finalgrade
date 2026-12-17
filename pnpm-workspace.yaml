@@ -25,13 +25,13 @@ minimumReleaseAgeExclude:
   - "@biomejs/cli-linux-x64@2.5.0"
   - "@biomejs/cli-win32-arm64@2.5.0"
   - "@biomejs/cli-win32-x64@2.5.0"
-  - "@turbo/darwin-64@2.9.19-canary.10"
-  - "@turbo/darwin-arm64@2.9.19-canary.10"
-  - "@turbo/linux-64@2.9.19-canary.10"
-  - "@turbo/linux-arm64@2.9.19-canary.10"
-  - "@turbo/windows-64@2.9.19-canary.10"
-  - "@turbo/windows-arm64@2.9.19-canary.10"
-  - turbo@2.9.19-canary.10
+  - "@turbo/darwin-64@2.9.19-canary.10 || 2.11.17"
+  - "@turbo/darwin-arm64@2.9.19-canary.10 || 2.11.17"
+  - "@turbo/linux-64@2.9.19-canary.10 || 2.11.17"
+  - "@turbo/linux-arm64@2.9.19-canary.10 || 2.11.17"
+  - "@turbo/windows-64@2.9.19-canary.10 || 2.11.17"
+  - "@turbo/windows-arm64@2.9.19-canary.10 || 2.11.17"
+  - turbo@2.9.19-canary.10 || 2.11.17
 
 permissions:
   '@tanstack/db':

@@ -19,5 +19,7 @@ export const STUDIO_ROOT_DIR = join(REPO_ROOT_DIR, 'apps', 'studio')
 
 // packages
 const PACKAGES_DIR = join(REPO_ROOT_DIR, 'packages')
+
 export const FONTS_ROOT_DIR = join(PACKAGES_DIR, 'fonts')
-export const RELEASE_TOOLS_ROOT_DIR = join(PACKAGES_DIR, 'release-tools')
+export const RELEASE_MANIFEST_ROOT_DIR = join(PACKAGES_DIR, 'release-manifest')
+export const LICENSE_TOKEN_ROOT_DIR = join(PACKAGES_DIR, 'license-token')

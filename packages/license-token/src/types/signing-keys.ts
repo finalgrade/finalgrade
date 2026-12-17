@@ -10,7 +10,7 @@ export const PublicSigningKeysSchema = new VersionedSchema(
         SigningKeyIdSchema,
         z
           .object({
-            algorithm: z.literal('ed25519'),
+            algorithm: z.literal('ml-dsa-65'),
             publicKey: z.string().min(1).max(10_000),
           })
           .strict()
@@ -31,7 +31,7 @@ export const PrivateSigningKeysSchema = new VersionedSchema(
         SigningKeyIdSchema,
         z
           .object({
-            algorithm: z.literal('ed25519'),
+            algorithm: z.literal('ml-dsa-65'),
             privateKey: z.string().min(1).max(10_000),
           })
           .strict()

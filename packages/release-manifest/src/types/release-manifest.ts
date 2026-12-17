@@ -30,7 +30,7 @@ export const SignedReleaseManifestSchema = new VersionedSchema(
     .object({
       signature: z
         .object({
-          algorithm: z.enum(['ed25519']),
+          algorithm: z.enum(['ml-dsa-65']),
           value: z.string(),
         })
         .strict(),

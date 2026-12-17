@@ -18,7 +18,7 @@ export const generateKeyFile = async (passphrase: string): Promise<void> => {
   const privateSignKeys = await getLicenseSigningPrivateKeys()
   const publicSignKeys = await getLicenseSigningPublicKeys()
 
-  const { privateKey, publicKey } = generateKeyPairSync('ed25519')
+  const { privateKey, publicKey } = generateKeyPairSync('ml-dsa-65')
   const keyId = createSigningKeyId(new Date())
 
   if (privateSignKeys.has(keyId) || publicSignKeys.has(keyId)) {
@@ -26,7 +26,7 @@ export const generateKeyFile = async (passphrase: string): Promise<void> => {
   }
 
   privateSignKeys.set(keyId, {
-    algorithm: 'ed25519',
+    algorithm: 'ml-dsa-65',
     privateKey: privateKey.export({
       cipher: 'aes-256-cbc',
       format: 'pem',
@@ -36,7 +36,7 @@ export const generateKeyFile = async (passphrase: string): Promise<void> => {
   })
 
   publicSignKeys.set(keyId, {
-    algorithm: 'ed25519',
+    algorithm: 'ml-dsa-65',
     publicKey: publicKey.export({
       format: 'pem',
       type: 'spki',

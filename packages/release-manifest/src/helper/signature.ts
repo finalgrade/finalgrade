@@ -25,7 +25,7 @@ export const signReleaseManifest = async (
 
   return SignedReleaseManifestSchema.toStore({
     signature: {
-      algorithm: 'ed25519',
+      algorithm: 'ml-dsa-65',
       value: signature.toString('base64'),
     },
     signed: ReleaseManifestSchema.toStore(payload),

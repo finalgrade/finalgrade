@@ -29,7 +29,7 @@ export const SignedLicenseTokenSchema = new VersionedSchema(
       id: z.uuid(),
       signature: z
         .object({
-          algorithm: z.enum(['ed25519']),
+          algorithm: z.enum(['ml-dsa-65']),
           signingKeyId: SigningKeyIdSchema,
           value: z.string(),
         })

@@ -1,6 +1,9 @@
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { APP_ROOT_DIR, RELEASE_TOOLS_ROOT_DIR } from '@repo/repo-utils/paths.js'
+import {
+  APP_ROOT_DIR,
+  RELEASE_MANIFEST_ROOT_DIR,
+} from '@repo/repo-utils/paths.js'
 
 export const PRIVATE_KEY_FILE = join(
   homedir(),
@@ -9,13 +12,13 @@ export const PRIVATE_KEY_FILE = join(
 )
 
 export const PUBLIC_KEY_FILE = join(
-  RELEASE_TOOLS_ROOT_DIR,
+  RELEASE_MANIFEST_ROOT_DIR,
   'src',
   'release-signing-public-key.gen.json'
 )
 
 export const TRUSTED_RELEASES_FILE = join(
-  RELEASE_TOOLS_ROOT_DIR,
+  RELEASE_MANIFEST_ROOT_DIR,
   'src',
   'trusted-releases.json'
 )
