@@ -91,6 +91,9 @@ export const getCurriculumFormValue = ({
               )
 
               return {
+                bilingual: existing?.bilingual
+                  ? existing.bilingual === 'en'
+                  : defaultSubjectGradeLevel.bilingual,
                 calculationScope:
                   existing?.calculationScope ??
                   defaultSubjectGradeLevel.calculationScope,
@@ -175,6 +178,7 @@ export const getCurriculumItemUpsertData = ({
           subjectSemesters.push({
             ...key,
             active: subject.active,
+            bilingual: subjectGradeLevel.bilingual === true ? 'en' : null,
             calculationScope: subjectGradeLevel.calculationScope,
             calculationSettingsId: subjectGradeLevel.calculationSettingsId,
             examEnabled: subjectGradeLevel.examEnabled,

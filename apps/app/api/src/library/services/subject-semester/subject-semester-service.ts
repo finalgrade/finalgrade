@@ -48,6 +48,7 @@ export class SubjectSemesterService extends Service {
 
       return {
         active: subjectSemester.active,
+        bilingual: subjectSemester.bilingual,
         calculationScope: subjectSemester.calculationScope,
         calculationSettingsId: subjectSemester.calculationSettingsId,
         curriculumItemId: subjectSemester.curriculumItemId,

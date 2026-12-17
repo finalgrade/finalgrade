@@ -250,6 +250,7 @@ export class SystemService extends Service {
             ({ subjectId }) =>
               ({
                 active: true,
+                bilingual: null,
                 calculationScope: 'semester',
                 calculationSettingsId: calculationSetting.id,
                 createdAt: new Date(),

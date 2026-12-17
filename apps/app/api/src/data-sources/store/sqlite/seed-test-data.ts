@@ -1466,6 +1466,7 @@ const seedRegularCurriculumAndSubjects = async (
             curriculumItemId,
             data: SubjectSemesterDataSchema.currentSchema.decode({
               active: true,
+              bilingual: null,
               calculationScope: 'year',
               examEnabled: gradeLevel === 10,
               graded: true,

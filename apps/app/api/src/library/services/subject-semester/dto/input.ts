@@ -1,7 +1,10 @@
 import z from 'zod'
 import { CalculationSettingIdSchema } from '#api/library/entites/calculation-settings/calculation-settings.js'
 import { SubjectIdSchema } from '#api/library/entites/subject/subject.js'
-import { CalculationScopeSchema } from '#api/library/entites/subject-semester/subject-semester.js'
+import {
+  BilingualSchema,
+  CalculationScopeSchema,
+} from '#api/library/entites/subject-semester/subject-semester.js'
 import { DocumentTextSchema } from '#api/library/entites/text-template/document-text.js'
 import { CurriculumItemSemesterKeyInputSchema } from '#api/library/services/curriculum-item-semester/dto/input.js'
 
@@ -17,6 +20,7 @@ export type SubjectSemesterKeyInput = z.infer<
 export const SubjectSemesterUpsertInputSchema =
   SubjectSemesterKeyInputSchema.extend({
     active: z.boolean(),
+    bilingual: BilingualSchema,
     calculationScope: CalculationScopeSchema,
     calculationSettingsId: CalculationSettingIdSchema.nullable(),
     examEnabled: z.boolean(),

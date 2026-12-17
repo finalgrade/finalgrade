@@ -71,6 +71,7 @@ export const SubjectForm = withForm({
                 <th className="px-3 py-2 text-left font-medium">Scope</th>
                 <th className="px-3 py-2 text-left font-medium">Berechnung</th>
                 <th className="px-3 py-2 text-left font-medium">Bewertet</th>
+                <th className="px-3 py-2 text-left font-medium">Bilingual</th>
                 <th className="px-3 py-2 text-left font-medium">Prüfung</th>
                 <th className="px-3 py-2 text-left font-medium">Kommentar</th>
               </tr>

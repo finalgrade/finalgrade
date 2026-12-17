@@ -90,6 +90,7 @@ export const SemesterTab = ({
       reportComment: '' as DocumentText,
     },
     defaultSubjectGradeLevel: {
+      bilingual: false,
       calculationScope: 'year',
       calculationSettingsId: defaultCalculationSettingsId,
       examEnabled: false,

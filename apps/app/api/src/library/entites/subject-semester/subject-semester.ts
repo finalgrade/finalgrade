@@ -8,6 +8,9 @@ import type { SubjectSemesterId } from './subject-semester-id.js'
 export const CalculationScopeSchema = z.enum(['semester', 'year'])
 export type CalculationScope = z.infer<typeof CalculationScopeSchema>
 
+export const BilingualSchema = z.enum(['en']).nullable()
+export type Bilingual = z.infer<typeof BilingualSchema>
+
 export interface SubjectSemester {
   id: SubjectSemesterId
   curriculumItemId: CurriculumItemSemester['curriculumItemId']
@@ -19,6 +22,7 @@ export interface SubjectSemester {
   calculationSettingsId: CalculationSetting['id'] | null
   examEnabled: boolean
   graded: boolean
+  bilingual: Bilingual
   reportComment: DocumentText
   subjectId: Subject['id']
   createdAt: Date

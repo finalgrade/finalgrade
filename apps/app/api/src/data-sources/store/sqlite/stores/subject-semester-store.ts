@@ -24,6 +24,7 @@ const mapRow = (row: SqliteSubjectSemester): SubjectSemester => {
 
   return {
     active: data.active,
+    bilingual: data.bilingual,
     calculationScope: data.calculationScope,
     calculationSettingsId:
       row.calculationSettingsId as SubjectSemester['calculationSettingsId'],
@@ -107,6 +108,7 @@ export const createSubjectSemesterStore = (db: KyselyDbConnection) => {
                 curriculumItemId: i.curriculumItemId,
                 data: SubjectSemesterDataSchema.toStore({
                   active: i.active,
+                  bilingual: i.bilingual,
                   calculationScope: i.calculationScope,
                   examEnabled: i.examEnabled,
                   graded: i.graded,

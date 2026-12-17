@@ -23,6 +23,7 @@ export interface SubjectGradeLevelValue {
   calculationScope: SubjectSemesterOutput['calculationScope']
   calculationSettingsId: SubjectSemesterOutput['calculationSettingsId']
   reportComment: SubjectSemesterOutput['reportComment']
+  bilingual: boolean
 }
 
 export interface SubjectFormValue {

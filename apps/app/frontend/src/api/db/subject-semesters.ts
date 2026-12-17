@@ -46,6 +46,7 @@ const mutationFn: MutationFn<SubjectSemesterOutput> = async ({
       upserts.map(({ modified }) => {
         return {
           active: modified.active,
+          bilingual: modified.bilingual,
           calculationScope: modified.calculationScope,
           calculationSettingsId: modified.calculationSettingsId,
           curriculumItemId: modified.curriculumItemId,

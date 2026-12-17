@@ -77,6 +77,12 @@ export const SubjectGradeLevelRow = withForm({
         </td>
 
         <td>
+          <form.AppField name={`${path}.bilingual`}>
+            {(field) => <field.Switch />}
+          </form.AppField>
+        </td>
+
+        <td>
           <form.AppField name={`${path}.examEnabled`}>
             {(field) => <field.Switch />}
           </form.AppField>
