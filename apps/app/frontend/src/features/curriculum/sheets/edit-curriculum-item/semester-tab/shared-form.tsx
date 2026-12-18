@@ -1,6 +1,7 @@
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import type { EducationTrack } from '@repo/api/library/entites/settings/education-tracks.js'
 import type { Subject } from '@repo/api/library/entites/subject/subject.js'
+import type { Bilingual } from '@repo/api/library/entites/subject-semester/bilingual.js'
 import type { CurriculumItemSemesterOutput } from '@repo/api/library/services/curriculum-item-semester/dto/output.js'
 import type { SubjectSemesterOutput } from '@repo/api/library/services/subject-semester/dto/output.js'
 import { formOptions } from '@tanstack/react-form'
@@ -23,7 +24,7 @@ export interface SubjectGradeLevelValue {
   calculationScope: SubjectSemesterOutput['calculationScope']
   calculationSettingsId: SubjectSemesterOutput['calculationSettingsId']
   reportComment: SubjectSemesterOutput['reportComment']
-  bilingual: boolean
+  bilingual: Bilingual
 }
 
 export interface SubjectFormValue {

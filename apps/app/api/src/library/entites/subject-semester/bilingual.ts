@@ -1,18 +1,18 @@
 import z from 'zod'
 
-const LANGUAGES = {
-  en: { name: 'Englisch', schulkuerzel: 'Eng' },
-  es: { name: 'Spanisch', schulkuerzel: 'Spa' },
-  fr: { name: 'Französisch', schulkuerzel: 'Frz' },
-  pl: { name: 'Polnisch', schulkuerzel: 'Poln' },
-  ru: { name: 'Russisch', schulkuerzel: 'Russ' },
-  sv: { name: 'Schwedisch', schulkuerzel: 'Schwed' },
+export const BILINGUAL_LANGUAGES = {
+  en: 'Englisch',
+  es: 'Spanisch',
+  fr: 'Französisch',
+  pl: 'Polnisch',
+  ru: 'Russisch',
+  sv: 'Schwedisch',
 } as const
 
-export type Language = keyof typeof LANGUAGES
+export type Language = keyof typeof BILINGUAL_LANGUAGES
 
 export const BilingualSchema = z
-  .enum(Object.keys(LANGUAGES) as Language[])
+  .enum(Object.keys(BILINGUAL_LANGUAGES) as Language[])
   .nullable()
 
 export type Bilingual = z.infer<typeof BilingualSchema>
