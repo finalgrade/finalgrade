@@ -11,7 +11,7 @@
 	"dependencies": {
 		"@tanstack/react-pacer": "^0.24.1",
 		"@tanstack/react-store": "^0.11.4",
-		"immer": "^11.2.14",
+		"immer": "^11.2.15",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"remeda": "^2.62.4"
