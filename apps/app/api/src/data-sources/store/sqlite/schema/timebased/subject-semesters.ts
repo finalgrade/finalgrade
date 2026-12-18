@@ -7,7 +7,7 @@ export const SubjectSemesterDataSchema = new VersionedSchema(
   'v1',
   z.object({
     active: z.boolean(),
-    bilingual: z.enum(['en']).nullable(),
+    bilingual: z.string().nullable(),
     calculationScope: z.enum(['semester', 'year']),
     examEnabled: z.boolean(),
     graded: z.boolean(),

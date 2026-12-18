@@ -3,13 +3,11 @@ import type { CalculationSetting } from '../calculation-settings/calculation-set
 import type { CurriculumItemSemester } from '../curriculum-item-semester/curriculum-item-semester.js'
 import type { Subject } from '../subject/subject.js'
 import type { DocumentText } from '../text-template/document-text.js'
+import type { Bilingual } from './bilingual.js'
 import type { SubjectSemesterId } from './subject-semester-id.js'
 
 export const CalculationScopeSchema = z.enum(['semester', 'year'])
 export type CalculationScope = z.infer<typeof CalculationScopeSchema>
-
-export const BilingualSchema = z.enum(['en']).nullable()
-export type Bilingual = z.infer<typeof BilingualSchema>
 
 export interface SubjectSemester {
   id: SubjectSemesterId

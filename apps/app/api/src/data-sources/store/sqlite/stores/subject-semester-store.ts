@@ -5,6 +5,7 @@ import type {
 } from '#api/library/context/stores.js'
 import type { GradeLevel } from '#api/library/entites/gradelevel/gradelevel.js'
 import type { EducationTrack } from '#api/library/entites/settings/education-tracks.js'
+import { BilingualSchema } from '#api/library/entites/subject-semester/bilingual.js'
 import type { SubjectSemester } from '#api/library/entites/subject-semester/subject-semester.js'
 import { createSubjectSemesterId } from '#api/library/entites/subject-semester/subject-semester-id.js'
 import type { KyselyDbConnection } from '../kysely/db.js'
@@ -24,7 +25,7 @@ const mapRow = (row: SqliteSubjectSemester): SubjectSemester => {
 
   return {
     active: data.active,
-    bilingual: data.bilingual,
+    bilingual: BilingualSchema.catch(null).parse(data.bilingual),
     calculationScope: data.calculationScope,
     calculationSettingsId:
       row.calculationSettingsId as SubjectSemester['calculationSettingsId'],
