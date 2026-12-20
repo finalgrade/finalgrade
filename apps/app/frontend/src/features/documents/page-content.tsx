@@ -1,4 +1,5 @@
 import type { ClassGroup } from '@repo/api/library/entites/class-group/class-group.js'
+import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { Student } from '@repo/api/library/entites/student/student.js'
 import type { Template } from '@repo/api/library/entites/templates/template.js'
@@ -9,7 +10,7 @@ import { IconButton } from '@repo/ui/components/icon-button.js'
 import { Render } from '@repo/ui/components/render.jsx'
 import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { useNavigate } from '@tanstack/react-router'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import {
   PiCardsThree,
   PiCaretRightBold,
@@ -28,6 +29,7 @@ import {
   useSemester,
   useSemesters,
 } from '@/api/queries.js'
+import { useClassGroupHighestEducationTrack } from '@/api/use-education-track.js'
 import { Header } from '@/components/header.js'
 import { Page } from '@/components/page.js'
 import type { DocumentRouteSearch } from '@/routes/_authenticated/documents.jsx'
@@ -161,6 +163,18 @@ export const DocumentsPageContent = () => {
     navigate,
     classGroupIdsOfSessionTeacher,
   ])
+
+  const classGroupHighestEducationTrack = useClassGroupHighestEducationTrack(
+    activeSchoolYear.schoolYearId
+  )
+
+  const educationTrack = useMemo(() => {
+    if (!classGroup) {
+      return 'GYMNASIAL'
+    }
+
+    return classGroupHighestEducationTrack.get(classGroup.id) || 'GYMNASIAL'
+  }, [classGroup, classGroupHighestEducationTrack])
 
   const classGroupDisplayName =
     classGroup &&
@@ -298,19 +312,23 @@ export const DocumentsPageContent = () => {
                     >
                       <NavSelect.Trigger asChild>
                         <Breadcrumbs.ItemButton>
-                          {getSemesterDisplayName(
+                          {getSemesterDisplayName({
+                            educationTrack,
+                            gradeLevel:
+                              classGroup?.gradeLevel ?? (0 as GradeLevel),
                             semester,
-                            classGroup?.gradeLevel
-                          )}
+                          })}
                         </Breadcrumbs.ItemButton>
                       </NavSelect.Trigger>
                       <NavSelect.Content>
                         {semesters.map((sem) => (
                           <NavSelect.Item key={sem.id} value={sem.id}>
-                            {getSemesterDisplayName(
-                              sem,
-                              classGroup?.gradeLevel
-                            ) || 'unbekanntes Semester'}
+                            {getSemesterDisplayName({
+                              educationTrack,
+                              gradeLevel:
+                                classGroup?.gradeLevel ?? (0 as GradeLevel),
+                              semester: sem,
+                            }) || 'unbekanntes Semester'}
                           </NavSelect.Item>
                         ))}
                       </NavSelect.Content>

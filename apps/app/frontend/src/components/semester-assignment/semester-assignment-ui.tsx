@@ -2,6 +2,7 @@ import { Combobox, useFilter, useListCollection } from '@ark-ui/react'
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import type { SchoolYearId } from '@repo/api/library/entites/semester/school-year-id.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
+import type { EducationTrack } from '@repo/api/library/entites/settings/education-tracks.js'
 import { CheckBox } from '@repo/ui/components/forms/inputs/checkbox.jsx'
 import {
   INPUT_BORDER_CLASSNAME,
@@ -188,6 +189,7 @@ const Item: FC<{
   className?: string
   schoolYearId: SchoolYearId
   gradeLevelOfSemester: GradeLevel
+  educationTrack: EducationTrack
   selectedSemesters: Semester['id'][]
   index: number
   onDelete: () => void
@@ -197,6 +199,7 @@ const Item: FC<{
   className,
   schoolYearId,
   gradeLevelOfSemester: gradeLevel,
+  educationTrack,
   selectedSemesters,
   onChangeSemesters,
   onDelete,
@@ -233,7 +236,11 @@ const Item: FC<{
                 </span>
               </Tooltip.Trigger>
               <Tooltip.Content>
-                {getSemesterDisplayName(sem, gradeLevel)}
+                {getSemesterDisplayName({
+                  educationTrack,
+                  gradeLevel,
+                  semester: sem,
+                })}
               </Tooltip.Content>
             </Tooltip.Root>
           </div>

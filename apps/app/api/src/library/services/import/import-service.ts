@@ -156,10 +156,11 @@ export class ImportService {
             .flatMap(([gradeLevel, itemSemesters]) => {
               const [curriculumItemSemester] = itemSemesters
 
-              const semesterOfGradeLevel = getSemesterOfGradeLevel(
+              const semesterOfGradeLevel = getSemesterOfGradeLevel({
+                educationTrack: curriculumItemSemester.educationTrack,
+                gradeLevel,
                 semester,
-                gradeLevel
-              )
+              })
 
               return unique(
                 itemSemesters.flatMap((cis) =>

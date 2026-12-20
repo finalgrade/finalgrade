@@ -1,4 +1,5 @@
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
+import type { EducationTrack } from '@repo/api/library/entites/settings/education-tracks.js'
 import type { Student } from '@repo/api/library/entites/student/student.js'
 import { createClassGroupDisplayName } from '@repo/api/library/services/document/helper/classgroup-displayname.js'
 import { and, eq, useLiveQuery } from '@tanstack/react-db'
@@ -126,6 +127,19 @@ export const StudentsPerSemesterSelector: FC<
       .map(toStudentPickerOption)
   }, [students, gradeLevels])
 
+  const studentEducationTrackMap = useMemo(() => {
+    const map = new Map<Student['id'], EducationTrack>()
+
+    students.forEach((student) => {
+      const educationTrack =
+        student.studentSemester?.studentSemester.config.educationTrack
+      if (educationTrack) {
+        map.set(student.student.id, educationTrack)
+      }
+    })
+    return map
+  }, [students])
+
   const { handleChange, handleRemove, handleSelect } = useSemesterSelection({
     onChange,
     value,
@@ -162,6 +176,7 @@ export const StudentsPerSemesterSelector: FC<
               onDelete={() => {
                 handleRemove(id)
               }}
+              educationTrack={studentEducationTrackMap.get(id) || 'PRIMARY'}
             >
               <StudentInfo option={studentOptionsById.get(id)} />
             </SemesterAssignmentUi.Item>

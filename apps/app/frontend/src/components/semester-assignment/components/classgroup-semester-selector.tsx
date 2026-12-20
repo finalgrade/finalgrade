@@ -3,6 +3,7 @@ import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel
 import { createClassGroupDisplayName } from '@repo/api/library/services/document/helper/classgroup-displayname.js'
 import { type FC, useMemo } from 'react'
 import { useActiveSchoolYear, useClassGroups } from '@/api/queries.js'
+import { useClassGroupHighestEducationTrack } from '@/api/use-education-track.js'
 import { useSemesterSelection } from '../hooks.js'
 import {
   type SemesterAssignmentPickerOption,
@@ -60,6 +61,11 @@ export const ClassGroupsPerSemesterSelector: FC<
   const { data: classGroups = [] } = useClassGroups(
     activeSchoolYear.schoolYearId
   )
+
+  const classGroupHighestEducationTrack = useClassGroupHighestEducationTrack(
+    activeSchoolYear.schoolYearId
+  )
+
   const classGroupPickerOptions = useClassGroupPickerOptions()
 
   const classGroupPickerOptionsById = useMemo(
@@ -92,6 +98,9 @@ export const ClassGroupsPerSemesterSelector: FC<
         {value.map(({ id, semesterIds }, index) => {
           const classGroup = classGroups.find((cg) => cg.id === id)
 
+          const educationTrack =
+            classGroupHighestEducationTrack.get(id) || 'GYMNASIAL'
+
           return (
             <SemesterAssignmentUi.Item
               key={id}
@@ -107,6 +116,7 @@ export const ClassGroupsPerSemesterSelector: FC<
               onDelete={() => {
                 handleRemove(id)
               }}
+              educationTrack={educationTrack}
             >
               <ClassGroupInfo option={classGroupPickerOptionsById.get(id)} />
             </SemesterAssignmentUi.Item>

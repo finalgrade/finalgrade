@@ -110,13 +110,15 @@ export const TeachingGroupsPerSemesterSelector: FC<
             (cg) => cg.teachingGroup.id === id
           )?.teachingGroup
 
+          const highestGradeLevel = teachingGroup?.gradeLevels ? Math.max(...teachingGroup.gradeLevels) : 0
+
           return (
             <SemesterAssignmentUi.Item
               key={id}
               index={index}
               schoolYearId={activeSchoolYear.schoolYearId}
               gradeLevelOfSemester={
-                (teachingGroup?.gradeLevels?.[0] ?? 0) as unknown as GradeLevel
+                (highestGradeLevel) as unknown as GradeLevel
               }
               selectedSemesters={semesterIds}
               onChangeSemesters={(newSemesters) => {
@@ -125,6 +127,7 @@ export const TeachingGroupsPerSemesterSelector: FC<
               onDelete={() => {
                 handleRemove(id)
               }}
+              educationTrack='PRIMARY' // todo
             >
               <TeachingGroupInfo
                 option={teachingGroupPickerOptionsById.get(id)}

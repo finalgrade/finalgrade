@@ -48,6 +48,7 @@ import { teacherCollection } from '@/api/db/teacher.js'
 import { teacherSubjectAssignmentCollection } from '@/api/db/teacher-subject-assignment.js'
 import { teachingGroupCollection } from '@/api/db/teaching-group.js'
 import { useActiveSchoolYear, useHiddenStudents } from '@/api/queries.js'
+import { useClassGroupHighestEducationTrack } from '@/api/use-education-track.js'
 
 export const useCourseParams = (): {
   subjectId: Subject['id']
@@ -154,8 +155,14 @@ export const useCourseGroup = () => {
     },
   })
 
+  const highestEducationTrackMap =
+    useClassGroupHighestEducationTrack(schoolYearId)
+
   return useMemo(() => {
     if (classGroupId) {
+      const highestEducationTrack =
+        highestEducationTrackMap.get(classGroupId) ?? 'PRIMARY'
+
       return {
         displayName: classGroup
           ? createClassGroupDisplayName({
@@ -163,6 +170,7 @@ export const useCourseGroup = () => {
               index: classGroup.index,
             })
           : '',
+        educationTrack: highestEducationTrack,
         gradeLevels: classGroup ? [classGroup.gradeLevel] : [],
       }
     }
@@ -174,9 +182,10 @@ export const useCourseGroup = () => {
             teachingGroupIndex: teachingGroup.index || 0,
           })
         : '',
+      educationTrack: 'PRIMARY',
       gradeLevels: teachingGroup?.gradeLevels || [],
     }
-  }, [classGroup, teachingGroup, classGroupId])
+  }, [classGroup, teachingGroup, classGroupId, highestEducationTrackMap])
 }
 
 export const useTeacherSubjectAssignments = () => {
@@ -993,7 +1002,10 @@ export const useCourseSemesters = (): CourseSemester[] => {
         const displayNames = unique(
           courseGroup.gradeLevels.map((gradeLevel) => {
             const applicability = getByKey(
-              semester.gradeLevelConfig,
+              getByKey(
+                semester.gradeLevelConfigByTrack,
+                courseGroup.educationTrack
+              ),
               gradeLevel
             )
 

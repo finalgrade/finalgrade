@@ -56,7 +56,7 @@ import { type DocumentData, DocumentDataSchema } from '../document-data.js'
 export type MinimalSemester = Pick<
   Semester,
   | 'id'
-  | 'gradeLevelConfig'
+  | 'gradeLevelConfigByTrack'
   | 'displayName'
   | 'startsAt'
   | 'endsAt'
@@ -488,10 +488,11 @@ export const getClassGroupsDocumentData = ({
         }
       })
 
-      const semesterOfGradeLevel = getSemesterOfGradeLevel(
+      const semesterOfGradeLevel = getSemesterOfGradeLevel({
+        educationTrack: studentSemesterConfig.educationTrack,
+        gradeLevel: classGroup.gradeLevel,
         semester,
-        classGroup.gradeLevel
-      )
+      })
 
       const semesterOptions =
         getByKey(

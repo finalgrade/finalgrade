@@ -3,7 +3,6 @@ import {
   type EducationTrack,
 } from '@repo/api/library/entites/settings/education-tracks.js'
 import { DecentMenu } from '@repo/ui/components/decent-menu.jsx'
-import { Render } from '@repo/ui/components/render.jsx'
 import { useSelector } from '@tanstack/react-form'
 import { useState } from 'react'
 import { first } from 'remeda'
@@ -26,27 +25,43 @@ export const CurriculumItemForm = withForm({
     )
 
     const activeTrack =
-      selectedTrack ?? (first(educationTracks)?.educationTrack || 'PRIMARY')
+      educationTracks.find(({ educationTrack }) => educationTrack === selectedTrack)
+        ?.educationTrack ??
+      first(educationTracks)?.educationTrack ??
+      'PRIMARY'
 
     return (
-      <>
-        <Render if={educationTracks.length > 1}>
-          <DecentMenu
-            values={educationTracks.map(
-              ({ educationTrack }) =>
-                ({
-                  label: EDUCATION_TRACK_DISPLAY_NAMES[educationTrack],
-                  value: educationTrack,
-                }) as const
-            )}
-            value={activeTrack}
-            onValueChange={(value) => setSelectedTrack(value)}
-            className="mb-10"
-          />
-        </Render>
-
+      educationTracks.length === 0 ? (
         <EducationTrackForm form={form} educationTrack={activeTrack} />
-      </>
+      ) : (
+        <DecentMenu.Root
+          value={activeTrack}
+          onValueChange={(value) => {
+            const track = educationTracks.find(
+              ({ educationTrack }) => educationTrack === value
+            )
+            if (track) {
+              setSelectedTrack(track.educationTrack)
+            }
+          }}
+        >
+          <DecentMenu.List
+            aria-label="Bildungsgang"
+            className={educationTracks.length > 1 ? 'mb-10' : 'hidden'}
+          >
+            {educationTracks.map(({ educationTrack }) => (
+              <DecentMenu.Trigger key={educationTrack} value={educationTrack}>
+                {EDUCATION_TRACK_DISPLAY_NAMES[educationTrack]}
+              </DecentMenu.Trigger>
+            ))}
+          </DecentMenu.List>
+          {educationTracks.map(({ educationTrack }) => (
+            <DecentMenu.Content key={educationTrack} value={educationTrack}>
+              <EducationTrackForm form={form} educationTrack={educationTrack} />
+            </DecentMenu.Content>
+          ))}
+        </DecentMenu.Root>
+      )
     )
   },
 })

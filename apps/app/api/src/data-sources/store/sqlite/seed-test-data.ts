@@ -943,7 +943,7 @@ const seedSchoolYearAndSemesters = async (
       createdAt: now,
       data: SemesterDataSchema.currentSchema.decode({
         dateOfReportIssue: toIsoDateString(new Date(year + 1, 0, 30)),
-        gradeLevelConfig: {},
+        gradeLevelConfigByTrack: {},
       }),
       deletedAt: null,
       displayName: '1. Halbjahr',
@@ -957,7 +957,7 @@ const seedSchoolYearAndSemesters = async (
       createdAt: now,
       data: SemesterDataSchema.currentSchema.decode({
         dateOfReportIssue: toIsoDateString(new Date(year + 1, 6, 28)),
-        gradeLevelConfig: {},
+        gradeLevelConfigByTrack: {},
       }),
       deletedAt: null,
       displayName: '2. Halbjahr',

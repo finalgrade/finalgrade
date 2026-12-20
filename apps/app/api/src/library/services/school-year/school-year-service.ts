@@ -177,7 +177,7 @@ export class SchoolYearService {
               deletedAt: null,
               displayName: semester.displayName,
               endsAt: semester.endsAt,
-              gradeLevelConfig: semester.gradeLevelConfig,
+              gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
               id: semester.id,
               schoolYearId: targetSchoolYearId,
               startsAt: semester.startsAt,

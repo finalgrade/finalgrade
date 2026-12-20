@@ -33,61 +33,71 @@ export const cleanSemester = (
   const startAt = semester.startsAt
   const endAt = semester.endsAt
 
-  const cleanGradeLevelConfig: Semester['gradeLevelConfig'] = {}
+  const cleanGradeLevelConfigByTrack: Semester['gradeLevelConfigByTrack'] = {}
 
-  Object.entries(semester.gradeLevelConfig).forEach(([gradeLevel, config]) => {
-    const gradeLevelNumber = Number(gradeLevel)
+  Object.entries(semester.gradeLevelConfigByTrack).forEach(
+    ([educationTrack, educationTrackConfig]) => {
+      Object.entries(educationTrackConfig).forEach(([gradeLevel, config]) => {
+        const gradeLevelNumber = Number(gradeLevel)
 
-    if (
-      !inRange(gradeLevelNumber, opts.minGradeLevel, opts.maxGradeLevel + 1)
-    ) {
-      return
+        if (
+          !inRange(gradeLevelNumber, opts.minGradeLevel, opts.maxGradeLevel + 1)
+        ) {
+          return
+        }
+
+        const configDisplayName = cleanDisplayName(
+          config.overrides.displayName || ''
+        )
+        const configStartsAt = config.overrides.startsAt
+        const configEndsAt = config.overrides.endsAt
+        const configDateOfReportIssue = config.overrides.dateOfReportIssue
+
+        const allEmpty =
+          !configDisplayName &&
+          !configStartsAt &&
+          !configEndsAt &&
+          !configDateOfReportIssue
+
+        if (allEmpty) {
+          return
+        }
+
+        if (configStartsAt && configEndsAt && configEndsAt < configStartsAt) {
+          throw new SystemError(
+            'The end date of a grade level cannot be before the start date.',
+            'BAD_REQUEST'
+          )
+        }
+
+        if (!cleanGradeLevelConfigByTrack[educationTrack]) {
+          cleanGradeLevelConfigByTrack[educationTrack] = {}
+        }
+
+        cleanGradeLevelConfigByTrack[educationTrack][gradeLevelNumber] = {
+          overrides: {
+            dateOfReportIssue: configDateOfReportIssue || null,
+            displayName: configDisplayName || null,
+            endsAt:
+              configEndsAt && !isSameDay(configEndsAt, endAt)
+                ? configEndsAt
+                : null,
+            startsAt:
+              configStartsAt && !isSameDay(configStartsAt, startAt)
+                ? configStartsAt
+                : null,
+          },
+        } satisfies SemesterGradeLevelConfig
+      })
     }
-
-    const configDisplayName = cleanDisplayName(
-      config.overrides.displayName || ''
-    )
-    const configStartsAt = config.overrides.startsAt
-    const configEndsAt = config.overrides.endsAt
-    const configDateOfReportIssue = config.overrides.dateOfReportIssue
-
-    const allEmpty =
-      !configDisplayName &&
-      !configStartsAt &&
-      !configEndsAt &&
-      !configDateOfReportIssue
-
-    if (allEmpty) {
-      return
-    }
-
-    if (configStartsAt && configEndsAt && configEndsAt < configStartsAt) {
-      throw new SystemError(
-        'The end date of a grade level cannot be before the start date.',
-        'BAD_REQUEST'
-      )
-    }
-
-    cleanGradeLevelConfig[gradeLevelNumber] = {
-      overrides: {
-        dateOfReportIssue: configDateOfReportIssue || null,
-        displayName: configDisplayName || null,
-        endsAt:
-          configEndsAt && !isSameDay(configEndsAt, endAt) ? configEndsAt : null,
-        startsAt:
-          configStartsAt && !isSameDay(configStartsAt, startAt)
-            ? configStartsAt
-            : null,
-      },
-    } satisfies SemesterGradeLevelConfig
-  })
+  )
 
   return {
     ...semester,
     deletedAt: semester.deletedAt || null,
     displayName,
     endsAt: end,
-    gradeLevelConfig: cleanGradeLevelConfig,
+    gradeLevelConfigByTrack: cleanGradeLevelConfigByTrack,
     startsAt: start,
   }
 }

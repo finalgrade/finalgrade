@@ -76,7 +76,7 @@ export class SystemService extends Service {
         endsAt: toIsoDateString(
           new Date(currentSchoolYear.startsAt.getFullYear(), 1, 28)
         ), // 28.02. of the school year
-        gradeLevelConfig: {},
+        gradeLevelConfigByTrack: {},
         id: createNanoId(),
         schoolYearId: currentSchoolYear.id,
         startsAt: toIsoDateString(currentSchoolYear.startsAt),
@@ -88,7 +88,7 @@ export class SystemService extends Service {
         deletedAt: null,
         displayName: 'Halbjahr 2',
         endsAt: toIsoDateString(currentSchoolYear.endsAt),
-        gradeLevelConfig: {},
+        gradeLevelConfigByTrack: {},
         id: createNanoId(),
         schoolYearId: currentSchoolYear.id,
         startsAt: toIsoDateString(

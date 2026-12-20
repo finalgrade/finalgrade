@@ -8,16 +8,19 @@ export const SemesterDataSchema = new VersionedSchema(
   'v1',
   z.object({
     dateOfReportIssue: IsoDateSchema.nullable(),
-    gradeLevelConfig: z.record(
-      GradeLevelSchema,
-      z.object({
-        overrides: z.object({
-          dateOfReportIssue: IsoDateSchema.nullable(),
-          displayName: NameSchema.nullable(),
-          endsAt: IsoDateSchema.nullable(),
-          startsAt: IsoDateSchema.nullable(),
-        }),
-      })
+    gradeLevelConfigByTrack: z.partialRecord(
+      z.string(),
+      z.record(
+        GradeLevelSchema,
+        z.object({
+          overrides: z.object({
+            dateOfReportIssue: IsoDateSchema.nullable(),
+            displayName: NameSchema.nullable(),
+            endsAt: IsoDateSchema.nullable(),
+            startsAt: IsoDateSchema.nullable(),
+          }),
+        })
+      )
     ),
   })
 )

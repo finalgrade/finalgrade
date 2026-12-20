@@ -25,7 +25,7 @@ export const SemesterPage = () => {
       dateOfReportIssue: null,
       displayName,
       endsAt: new Date().toISOString(),
-      gradeLevelConfig: {},
+      gradeLevelConfigByTrack: {},
       id,
       index: activeSchoolYear.semesters.length,
       schoolYearId: activeSchoolYear.schoolYearId,

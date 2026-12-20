@@ -109,6 +109,7 @@ export const TeacherPerSemesterSelector: FC<
               onDelete={() => {
                 handleRemove(id)
               }}
+              educationTrack='PRIMARY'
             >
               <TeacherInfo option={teacherPickerOptionsById.get(id)} />
             </SemesterAssignmentUi.Item>

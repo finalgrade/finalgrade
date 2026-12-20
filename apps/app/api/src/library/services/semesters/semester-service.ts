@@ -13,7 +13,7 @@ export class SemesterService extends Service {
       dateOfReportIssue: semester.dateOfReportIssue || null,
       displayName: semester.displayName,
       endsAt: semester.endsAt,
-      gradeLevelConfig: semester.gradeLevelConfig,
+      gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
       id: semester.id,
       index: semester.index,
       schoolYearId: semester.schoolYearId,
@@ -42,7 +42,7 @@ export class SemesterService extends Service {
               deletedAt: null,
               displayName: semester.displayName,
               endsAt: semester.endsAt,
-              gradeLevelConfig: semester.gradeLevelConfig,
+              gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
               id: semester.id,
               schoolYearId:
                 existingSemester?.schoolYearId ?? semester.schoolYearId,

@@ -1,6 +1,7 @@
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import { getSemesterOfGradeLevel } from '@repo/api/library/entites/semester/helper/get-by-gradelevel.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
+import type { EducationTrack } from '@repo/api/library/entites/settings/education-tracks.js'
 import { tw } from '@repo/ui/lib/tw.js'
 import type { FC, ReactNode } from 'react'
 import { useActiveSchoolYear } from '@/api/queries.js'
@@ -11,7 +12,8 @@ const Root: FC<{
   children?: ReactNode
   className?: string
   gradeLevel: GradeLevel
-}> = ({ children, className, gradeLevel, ...props }) => {
+  educationTrack: EducationTrack
+}> = ({ children, className, gradeLevel, educationTrack, ...props }) => {
   const activeSchoolYear = useActiveSchoolYear()
 
   return (
@@ -20,10 +22,11 @@ const Root: FC<{
         <tr>
           <th className={tw(thClassName, 'sr-only')}>Beschreibung</th>
           {activeSchoolYear?.semesters.map((semester) => {
-            const gradeLevelSemester = getSemesterOfGradeLevel(
+            const gradeLevelSemester = getSemesterOfGradeLevel({
+              educationTrack,
+              gradeLevel,
               semester,
-              gradeLevel
-            )
+            })
 
             return (
               <th key={semester.id} className={tw(thClassName, '')}>

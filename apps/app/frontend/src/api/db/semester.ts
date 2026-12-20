@@ -31,7 +31,7 @@ export const semesterCollectionMutationFn: MutationFn<SemesterOutput> = async ({
           dateOfReportIssue: modified.dateOfReportIssue,
           displayName: modified.displayName,
           endsAt: modified.endsAt,
-          gradeLevelConfig: modified.gradeLevelConfig,
+          gradeLevelConfigByTrack: modified.gradeLevelConfigByTrack,
           id: modified.id,
           schoolYearId: modified.schoolYearId,
           startsAt: modified.startsAt,

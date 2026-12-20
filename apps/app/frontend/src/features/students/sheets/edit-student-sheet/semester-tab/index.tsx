@@ -321,6 +321,8 @@ export const SemesterTabContent = () => {
 
   const educationTrackOptions = useEducationTrackOptions()
 
+  const oneEducationTrack = getByIndex(educationTrackOptions, 0)?.value || ('PRIMARY' as EducationTrack)
+
   const oneGradeLevel = getByIndex(studentGradeLevels, 0) || (0 as GradeLevel)
 
   const totalEducationTracks = settings?.educationTracks?.length || 0
@@ -338,7 +340,9 @@ export const SemesterTabContent = () => {
             <Section.Body>
               <form.AppField name="educationTracksPerSemester">
                 {(field) => (
-                  <SemesterField.Root gradeLevel={oneGradeLevel}>
+                  <SemesterField.Root gradeLevel={oneGradeLevel}
+                    educationTrack={oneEducationTrack}
+                  >
                     <SemesterField.Item
                       value={field.state.value}
                       label="Bildungsgang"

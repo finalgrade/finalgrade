@@ -39,6 +39,7 @@ import {
   useCourseConfig,
   useIsAdmin,
 } from '@/api/queries.js'
+import { useClassGroupHighestEducationTrack } from '@/api/use-education-track.js'
 import { useAppForm } from '@/components/forms/form.jsx'
 import { StudentsPerSemesterSelector } from '@/components/semester-assignment/components/students-semester-selector.jsx'
 import { TeacherPerSemesterSelector } from '@/components/semester-assignment/components/teacher-semester-selector.jsx'
@@ -359,13 +360,13 @@ export const CourseConfig = ({
             semesterId: Semester['id']
             studentId: Student['id']
           }> = teachingGroup
-            ? Array.from(nextStudentSubjectAssignments.values()).map(
+              ? Array.from(nextStudentSubjectAssignments.values()).map(
                 (assignment) => ({
                   semesterId: assignment.semesterId,
                   studentId: assignment.studentId,
                 })
               )
-            : defaultStudentsOfGroup.flatMap((student) => {
+              : defaultStudentsOfGroup.flatMap((student) => {
                 return {
                   semesterId: student.semester.semesterId,
                   studentId: student.student.id,
@@ -379,8 +380,8 @@ export const CourseConfig = ({
             const studentAchievementLevel = !hasAchievementLevel
               ? null
               : value.studentsAchievementLevel.studentAchievementLevels?.[
-                  assignment.studentId
-                ]?.[assignment.semesterId] || null
+              assignment.studentId
+              ]?.[assignment.semesterId] || null
 
             const studentSubjectSemesterId = createStudentSubjectSemesterId({
               semesterId: assignment.semesterId,
@@ -463,10 +464,21 @@ export const CourseConfig = ({
     [teachingGroup?.gradeLevels]
   )
 
+  const highestEducationTrack =
+    useClassGroupHighestEducationTrack(activeSchoolYear.schoolYearId).get(
+      classGroupId || ('' as ClassGroup['id'])
+    ) || 'GYMNASIAL'
+
   const semesterOptions = useMemo(
     () =>
       activeSchoolYear.semesters
-        .map((s) => getSemesterOfGradeLevel(s, gradeLevels[0]))
+        .map((s) =>
+          getSemesterOfGradeLevel({
+            educationTrack: highestEducationTrack,
+            gradeLevel: (Math.max(...gradeLevels) ?? 0) as GradeLevel,
+            semester: s,
+          })
+        )
         .map((s) => ({
           label: s.displayName,
           value: s.id,

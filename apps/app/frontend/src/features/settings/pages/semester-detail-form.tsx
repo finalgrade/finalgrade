@@ -38,7 +38,7 @@ export const SemesterDetailPage = ({
         displayName: semester?.displayName || '',
         endsAt: semester?.endsAt || null,
         existing: true,
-        gradeLevelConfig: semester?.gradeLevelConfig || {},
+        gradeLevelConfigByTrack: semester?.gradeLevelConfigByTrack || {},
         id: semester?.id || ('' as Semester['id']),
         index: semester?.index ?? 0,
         startsAt: semester?.startsAt || null,
@@ -54,7 +54,8 @@ export const SemesterDetailPage = ({
       if (semesterCollection.has(semester.id)) {
         semesterCollection.update(semester.id, (draft) => {
           draft.displayName = nextSemesterValue.displayName
-          draft.gradeLevelConfig = nextSemesterValue.gradeLevelConfig
+          draft.gradeLevelConfigByTrack =
+            nextSemesterValue.gradeLevelConfigByTrack
           draft.startsAt = nextSemesterValue.startsAt || ''
           draft.endsAt = nextSemesterValue.endsAt || ''
           draft.dateOfReportIssue = nextSemesterValue.dateOfReportIssue || ''
