@@ -30,12 +30,12 @@ export const GeneralTabContent = () => {
   const form = useAppForm({
     defaultValues: {
       active: student?.active ?? true,
-      birthCountry: student?.birthCountry || null,
+      birthCountry: student?.birthCountry ?? 'DE',
       birthDate: student?.birthDate || null,
       birthPlace: student?.birthPlace || '',
       firstName: student?.firstName || '',
       lastName: student?.lastName || '',
-      nationality: student?.nationality || null,
+      nationality: student?.nationality ?? 'DE',
     },
     onSubmit: async ({ value }) => {
       const nextStudent: Omit<StudentOutput, 'createdAt' | 'updatedAt'> = {

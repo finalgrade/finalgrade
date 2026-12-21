@@ -409,7 +409,7 @@ export class ImportService {
 
           return cleanStudent({
             active: true,
-            birthCountry: studentInput.birthCountry,
+            birthCountry: studentInput.birthCountry || 'DE',
             birthDate: studentInput.birthDate,
             birthPlace: studentInput.birthPlace,
             createdAt: existingStudent?.createdAt ?? now,
@@ -417,7 +417,7 @@ export class ImportService {
             firstName: studentInput.firstName,
             id: studentInput.id,
             lastName: studentInput.lastName,
-            nationality: studentInput.nationality,
+            nationality: studentInput.nationality || 'DE',
             updatedAt: now,
             userId: existingStudent?.userId ?? null,
           })
