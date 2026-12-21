@@ -1,14 +1,26 @@
 import { Dialog as RadixDialog } from 'radix-ui'
-import { type FC, useRef } from 'react'
+import {
+  type ComponentPropsWithRef,
+  type FC,
+  useImperativeHandle,
+  useRef,
+} from 'react'
 import { fixRadixAutoFocus } from '../../lib/fix-radix-autofocus.js'
 import { PortalContainerProvider } from '../portal-container.jsx'
 
-const Content: FC<RadixDialog.DialogContentProps> = ({
+const Content: FC<ComponentPropsWithRef<typeof RadixDialog.Content>> = ({
   children,
   className,
+  ref,
   ...props
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null)
+
+  useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
+    ref,
+    () => containerRef.current,
+    []
+  )
 
   // prevent closing the dialog when clicking inside a toast
   // credits: https://github.com/shadcn-ui/ui/issues/3461

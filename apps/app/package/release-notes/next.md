@@ -3,3 +3,4 @@
 - Feat: ensure permissions when upserting grades
 - Feat: add bilingual field to curriculum item semester and subject semester
 - Feat: add nationality and birth country to student entity
+- Fix: select component scrolling and keyboard navigation

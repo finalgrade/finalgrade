@@ -13,7 +13,7 @@ export type CountrySelectProps = {
 const COUNTRY_OPTIONS = Object.entries(COUNTRIES).map(([value, label]) => ({
   label,
   value: value as CountryCode,
-}))
+})).sort((a, b) => a.label.localeCompare(b.label))
 
 export const CountrySelectInput: FC<CountrySelectProps> = ({
   value,

@@ -2,9 +2,10 @@ import {
   Select as ArkSelect,
   createListCollection,
   Portal,
+  useSelect,
 } from '@ark-ui/react'
 import { ensureArray } from '@repo/utils'
-import type { FC } from 'react'
+import { type FC, useEffect, useRef } from 'react'
 import { PiCaretUpDown, PiCheckBold, PiX } from 'react-icons/pi'
 import { tw } from '../../../lib/tw.js'
 import { DivButton } from '../../div-button.jsx'
@@ -39,6 +40,8 @@ export const SelectInput: FC<SelectInputProps> = ({
   multiple,
 }) => {
   const portalContainerRef = usePortalContainer()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
 
   const collection = createListCollection({
     items: options,
@@ -72,18 +75,51 @@ export const SelectInput: FC<SelectInputProps> = ({
     onChange?.([])
   }
 
+  const select = useSelect({
+    collection,
+    disabled,
+    id,
+    multiple,
+    onValueChange: handleValueChange,
+    required,
+    value: selectedValues,
+  })
+
+  useEffect(() => {
+    if (!select.open || !portalContainerRef?.current) {
+      return
+    }
+
+    const window = portalContainerRef.current.ownerDocument.defaultView
+    if (!window) {
+      return
+    }
+
+    // Radix handles Escape on document capture before Ark can dismiss the select.
+    const handleEscape = (event: KeyboardEvent) => {
+      if (
+        event.key !== 'Escape' ||
+        event.isComposing ||
+        !(event.target instanceof Node) ||
+        (!contentRef.current?.contains(event.target) &&
+          !triggerRef.current?.contains(event.target))
+      ) {
+        return
+      }
+
+      event.stopPropagation()
+      select.setOpen(false)
+    }
+
+    window.addEventListener('keydown', handleEscape, true)
+    return () => window.removeEventListener('keydown', handleEscape, true)
+  }, [portalContainerRef, select.open, select.setOpen, select])
+
   return (
-    <ArkSelect.Root
-      id={id}
-      collection={collection}
-      value={selectedValues}
-      onValueChange={handleValueChange}
-      multiple={multiple}
-      required={required}
-      disabled={disabled}
-    >
+    <ArkSelect.RootProvider value={select}>
       <ArkSelect.Control>
         <ArkSelect.Trigger
+          ref={triggerRef}
           className={tw(
             INPUT_BORDER_CLASSNAME,
             'inline-flex min-w-0 shrink-0 cursor-pointer items-center justify-between gap-1 bg-white px-3 py-2 text-left text-nowrap select-none',
@@ -121,10 +157,11 @@ export const SelectInput: FC<SelectInputProps> = ({
         </ArkSelect.Trigger>
       </ArkSelect.Control>
 
-      {/* <Portal container={portalContainerRef || undefined}> */}
-      <Portal>
+      {/* The portal is used to render the dropdown menu in a different part of the DOM tree, which can help with positioning and z-index issues */}
+      <Portal container={portalContainerRef || undefined}>
         <ArkSelect.Positioner className="">
           <ArkSelect.Content
+            ref={contentRef}
             className={tw(
               'z-50 max-h-[min(var(--available-height),21rem)]',
               'w-max min-w-(--reference-width) overflow-auto',
@@ -142,7 +179,7 @@ export const SelectInput: FC<SelectInputProps> = ({
                   className={tw(
                     'group relative cursor-pointer p-1 outline-none select-none',
                     hasDescription &&
-                      'border-b border-gray-200 last:border-transparent'
+                    'border-b border-gray-200 last:border-transparent'
                   )}
                 >
                   <div className="flex items-start rounded-md p-2 pr-4 pl-8 transition-colors group-data-highlighted:bg-brand-100">
@@ -170,6 +207,6 @@ export const SelectInput: FC<SelectInputProps> = ({
       </Portal>
 
       <ArkSelect.HiddenSelect />
-    </ArkSelect.Root>
+    </ArkSelect.RootProvider>
   )
 }
