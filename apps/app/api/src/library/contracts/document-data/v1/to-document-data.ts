@@ -1,4 +1,5 @@
 import { COUNTRIES, getByKey } from '@repo/utils'
+import { SUBJECT_AREAS } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import { GERMAN_STATE_DISPLAY_NAME_MAP } from '#api/library/entites/settings/german-states.js'
 import {
@@ -286,6 +287,13 @@ export const toDocumentDataV1 = (
         performance: semesterComments?.performance || '',
         student: semesterComments?.student || '',
       },
+      curriculumItems: semester.curriculumItems.map((item) => ({
+        ...item,
+        subjectArea: {
+          displayName: getByKey(SUBJECT_AREAS, item.subjectArea) || '',
+          name: item.subjectArea,
+        },
+      })),
       dateOfClassConferenceDecision: createDate(
         semester.dateOfConferenceDecision
       ),

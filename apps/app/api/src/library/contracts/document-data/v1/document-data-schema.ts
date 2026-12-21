@@ -4,6 +4,7 @@ import { AssessmentIdSchema } from '#api/library/entites/assessment/assessment.j
 import { ClassGroupIdSchema } from '#api/library/entites/class-group/class-group.js'
 import { CurriculumItemIdSchema } from '#api/library/entites/curriculum-item/curriculum-item.js'
 import { SubjectCategorySchema } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
+import { SubjectAreaSchema } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { FontIdSchema } from '#api/library/entites/font/font-id.js'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
 import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id.js'
@@ -89,6 +90,10 @@ export const SemesterDataV1 = z.object({
           }),
         })
         .nullable(),
+      subjectArea: z.object({
+        displayName: NameSchema,
+        name: SubjectAreaSchema,
+      }),
     })
     .array(),
   dateOfClassConferenceDecision: IsoDateSchema.nullable(),

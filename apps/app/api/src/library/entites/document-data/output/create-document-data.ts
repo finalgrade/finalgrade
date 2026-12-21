@@ -165,6 +165,7 @@ export type MinimalCurriculumItemSemester = Pick<
   | 'gradeLevel'
   | 'active'
   | 'isMandatory'
+  | 'subjectArea'
   | 'category'
   | 'groupingMode'
   | 'reportComment'
@@ -719,6 +720,8 @@ export const getClassGroupsDocumentData = ({
                         ...reportGrade,
                       },
                     } satisfies DocumentData['semesters'][number]['curriculumItems'][number]['subject']),
+              subjectArea:
+                subject?.curriculumItemSemester.subjectArea || 'NONE',
             }
           }
         ),

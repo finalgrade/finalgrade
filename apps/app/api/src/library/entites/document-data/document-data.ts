@@ -6,6 +6,7 @@ import { AssessmentIdSchema } from '../assessment/assessment.js'
 import { ClassGroupIdSchema } from '../class-group/class-group.js'
 import { CurriculumItemIdSchema } from '../curriculum-item/curriculum-item.js'
 import { SubjectCategorySchema } from '../curriculum-item-semester/curriculum-item-semester.js'
+import { SubjectAreaSchema } from '../curriculum-item-semester/subject-area.js'
 import { GradeValueSchema } from '../grade/grade-value.js'
 import { SchoolYearIdSchema } from '../semester/school-year-id.js'
 import { SemesterIdSchema } from '../semester/semester.js'
@@ -99,6 +100,7 @@ export const SemesterData = z.object({
           }),
         })
         .nullable(),
+      subjectArea: SubjectAreaSchema,
     })
   ),
   dateOfConferenceDecision: z.string().nullable(), // Datum des Klassenkonferenzbeschlusses

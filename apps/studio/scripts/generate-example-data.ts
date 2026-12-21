@@ -4,6 +4,7 @@ import { faker } from '@faker-js/faker'
 import type { Assessment } from '@repo/api/library/entites/assessment/assessment.js'
 import type { ClassGroup } from '@repo/api/library/entites/class-group/class-group.js'
 import type { CurriculumItem } from '@repo/api/library/entites/curriculum-item/curriculum-item.js'
+import type { SubjectArea } from '@repo/api/library/entites/curriculum-item-semester/subject-area.js'
 import type { DocumentData } from '@repo/api/library/entites/document-data/document-data.js'
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import type { SchoolYearId } from '@repo/api/library/entites/semester/school-year-id.js'
@@ -47,6 +48,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
     displayName: string,
     reportGrade: string,
     grades: string[],
+    subjectArea: SubjectArea,
     isMajorSubject = false
   ): DocumentData['semesters'][0]['curriculumItems'][0] => ({
     category: isMajorSubject ? 'major' : 'minor',
@@ -77,67 +79,131 @@ const createBaseExampleDocumentData = (): DocumentData => {
         value: reportGrade,
       },
     },
+    subjectArea,
   })
 
   const semester1Subjects = [
-    createCurriculumSubject('Deutsch', '1', ['1', '2', '3', '4', '5'], true),
-    createCurriculumSubject('Mathematik', '2', ['1', '2', '3', '4'], true),
-    createCurriculumSubject('Englisch', '3', ['1', '2', '3', '4', '5'], true),
-
-    createCurriculumSubject('Französisch', '4', ['1', '2', '3', '4']),
-    createCurriculumSubject('Biologie', '6', ['1', '2', '3']),
-    createCurriculumSubject('Chemie', '5', ['1', '2', '3', '4']),
-    createCurriculumSubject('Physik', '3', ['1', '2', '3', '4', '5']),
-
-    createCurriculumSubject('Geschichte', '3', ['1', '2', '3']),
-    createCurriculumSubject('Geografie', '3', ['1', '2', '3', '4']),
-
-    createCurriculumSubject('Musik', '2', ['1', '2', '2', '3']),
-    createCurriculumSubject('Kunst und Gestaltung', '1', ['1', '2', '2']),
-    createCurriculumSubject('Informatik und Medienbildung', '1', [
+    createCurriculumSubject(
+      'Deutsch',
       '1',
-      '3',
+      ['1', '2', '3', '4', '5'],
+      'LANGUAGE_ART',
+      true
+    ),
+    createCurriculumSubject(
+      'Mathematik',
       '2',
-    ]),
+      ['1', '2', '3', '4'],
+      'STEM',
+      true
+    ),
+    createCurriculumSubject(
+      'Englisch',
+      '3',
+      ['1', '2', '3', '4', '5'],
+      'LANGUAGE_ART',
+      true
+    ),
 
-    createCurriculumSubject('Sport', '1', ['1', '1', '2', '3']),
+    createCurriculumSubject(
+      'Französisch',
+      '4',
+      ['1', '2', '3', '4'],
+      'LANGUAGE_ART'
+    ),
+    createCurriculumSubject('Biologie', '6', ['1', '2', '3'], 'STEM'),
+    createCurriculumSubject('Chemie', '5', ['1', '2', '3', '4'], 'STEM'),
+    createCurriculumSubject('Physik', '3', ['1', '2', '3', '4', '5'], 'STEM'),
 
-    createCurriculumSubject('Philosophieren mit Kindern', '6', [
+    createCurriculumSubject('Geschichte', '3', ['1', '2', '3'], 'SOCIAL'),
+    createCurriculumSubject('Geografie', '3', ['1', '2', '3', '4'], 'SOCIAL'),
+
+    createCurriculumSubject(
+      'Musik',
+      '2',
+      ['1', '2', '2', '3'],
+      'LANGUAGE_ART'
+    ),
+    createCurriculumSubject(
+      'Kunst und Gestaltung',
       '1',
-      '2',
-      '2',
-      '3',
-    ]),
+      ['1', '2', '2'],
+      'LANGUAGE_ART'
+    ),
+    createCurriculumSubject(
+      'Informatik und Medienbildung',
+      '1',
+      ['1', '3', '2'],
+      'STEM'
+    ),
+
+    createCurriculumSubject('Sport', '1', ['1', '1', '2', '3'], 'NONE'),
+
+    createCurriculumSubject(
+      'Philosophieren mit Kindern',
+      '6',
+      ['1', '2', '2', '3'],
+      'SOCIAL'
+    ),
   ]
 
   const semester2Subjects = [
-    createCurriculumSubject('Deutsch', '4', ['2', '3', '4', '5', '6'], true),
-    createCurriculumSubject('Mathematik', '4', ['2', '3', '4', '5'], true),
-    createCurriculumSubject('Englisch', '4', ['2', '3', '4', '5', '6'], true),
-
-    createCurriculumSubject('Französisch', '4', ['2', '3', '4', '5']),
-    createCurriculumSubject('Biologie', '4', ['2', '3', '4']),
-    createCurriculumSubject('Chemie', '4', ['2', '3', '4', '5']),
-    createCurriculumSubject('Physik', '4', ['2', '3', '4', '5', '6']),
-
-    createCurriculumSubject('Geschichte', '4', ['2', '3', '4']),
-    createCurriculumSubject('Geografie', '4', ['2', '3', '4', '5']),
-
-    createCurriculumSubject('Musik', '3', ['2', '3', '3', '4']),
-    createCurriculumSubject('Informatik und Medienbildung', '3', [
-      '2',
-      '3',
-      '3',
-    ]),
-
-    createCurriculumSubject('Sport', '3', ['2', '2', '3', '4']),
-
-    createCurriculumSubject('Philosophieren mit Kindern', '3', [
-      '2',
-      '3',
-      '3',
+    createCurriculumSubject(
+      'Deutsch',
       '4',
-    ]),
+      ['2', '3', '4', '5', '6'],
+      'LANGUAGE_ART',
+      true
+    ),
+    createCurriculumSubject(
+      'Mathematik',
+      '4',
+      ['2', '3', '4', '5'],
+      'STEM',
+      true
+    ),
+    createCurriculumSubject(
+      'Englisch',
+      '4',
+      ['2', '3', '4', '5', '6'],
+      'LANGUAGE_ART',
+      true
+    ),
+
+    createCurriculumSubject(
+      'Französisch',
+      '4',
+      ['2', '3', '4', '5'],
+      'LANGUAGE_ART'
+    ),
+    createCurriculumSubject('Biologie', '4', ['2', '3', '4'], 'STEM'),
+    createCurriculumSubject('Chemie', '4', ['2', '3', '4', '5'], 'STEM'),
+    createCurriculumSubject('Physik', '4', ['2', '3', '4', '5', '6'], 'STEM'),
+
+    createCurriculumSubject('Geschichte', '4', ['2', '3', '4'], 'SOCIAL'),
+    createCurriculumSubject('Geografie', '4', ['2', '3', '4', '5'], 'SOCIAL'),
+
+    createCurriculumSubject(
+      'Musik',
+      '3',
+      ['2', '3', '3', '4'],
+      'LANGUAGE_ART'
+    ),
+    createCurriculumSubject(
+      'Informatik und Medienbildung',
+      '3',
+      ['2', '3', '3'],
+      'STEM'
+    ),
+
+    createCurriculumSubject('Sport', '3', ['2', '2', '3', '4'], 'NONE'),
+
+    createCurriculumSubject(
+      'Philosophieren mit Kindern',
+      '3',
+      ['2', '3', '3', '4'],
+      'SOCIAL'
+    ),
   ]
 
   const text = (str: string): DocumentText => str as DocumentText
