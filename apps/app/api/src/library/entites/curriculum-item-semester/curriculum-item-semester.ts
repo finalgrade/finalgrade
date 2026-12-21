@@ -5,6 +5,7 @@ import type { Semester } from '../semester/semester.js'
 import type { EducationTrack } from '../settings/education-tracks.js'
 import type { DocumentText } from '../text-template/document-text.js'
 import type { CurriculumItemSemesterId } from './curriculum-item-semester-id.js'
+import type { SubjectArea } from './subject-area.js'
 
 export const GroupingModeSchema = z.enum(['class', 'group'])
 export type GroupingMode = z.infer<typeof GroupingModeSchema>
@@ -18,6 +19,7 @@ export interface CurriculumItemSemester {
   semesterId: Semester['id']
   educationTrack: EducationTrack
   gradeLevel: GradeLevel
+  subjectArea: SubjectArea
   active: boolean
   category: SubjectCategory
   isMandatory: boolean

@@ -45,6 +45,7 @@ export class CurriculumItemSemesterService extends Service {
         reportComment: curriculumItemSemester.reportComment,
         schoolYearId: semester.schoolYearId,
         semesterId: curriculumItemSemester.semesterId,
+        subjectArea: curriculumItemSemester.subjectArea,
       } satisfies CurriculumItemSemesterOutput
     })
   }

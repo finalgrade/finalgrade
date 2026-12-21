@@ -12,6 +12,7 @@ export interface CurriculumItemGradeLevelValue {
   active: CurriculumItemSemesterOutput['active']
   isMandatory: CurriculumItemSemesterOutput['isMandatory']
   category: CurriculumItemSemesterOutput['category']
+  subjectArea: CurriculumItemSemesterOutput['subjectArea']
   groupingMode: CurriculumItemSemesterOutput['groupingMode']
   reportComment: CurriculumItemSemesterOutput['reportComment']
 }

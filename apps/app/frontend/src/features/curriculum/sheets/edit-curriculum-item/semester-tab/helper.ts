@@ -70,6 +70,8 @@ export const getCurriculumFormValue = ({
               existing?.isMandatory ?? defaultItemGradeLevel.isMandatory,
             reportComment:
               existing?.reportComment ?? defaultItemGradeLevel.reportComment,
+            subjectArea:
+              existing?.subjectArea ?? defaultItemGradeLevel.subjectArea,
           }
         }),
         offeredGradeLevels,
@@ -91,8 +93,8 @@ export const getCurriculumFormValue = ({
               )
 
               return {
-                bilingual: existing?.bilingual
-                  ?? defaultSubjectGradeLevel.bilingual,
+                bilingual:
+                  existing?.bilingual ?? defaultSubjectGradeLevel.bilingual,
                 calculationScope:
                   existing?.calculationScope ??
                   defaultSubjectGradeLevel.calculationScope,
@@ -163,6 +165,7 @@ export const getCurriculumItemUpsertData = ({
           isMandatory: itemGradeLevel.isMandatory,
           reportComment: itemGradeLevel.reportComment,
           schoolYearId,
+          subjectArea: itemGradeLevel.subjectArea,
         })
 
         track.subjects.forEach((subject) => {

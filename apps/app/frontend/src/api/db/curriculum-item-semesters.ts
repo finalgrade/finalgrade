@@ -54,6 +54,7 @@ const mutationFn: MutationFn<CurriculumItemSemesterOutput> = async ({
           isMandatory: modified.isMandatory,
           reportComment: modified.reportComment,
           semesterId: modified.semesterId,
+          subjectArea: modified.subjectArea,
         } satisfies CurriculumItemSemesterUpsertInput
       })
     )

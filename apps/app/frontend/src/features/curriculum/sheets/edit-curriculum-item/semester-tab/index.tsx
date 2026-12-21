@@ -88,6 +88,7 @@ export const SemesterTab = ({
       groupingMode: 'class',
       isMandatory: true,
       reportComment: '' as DocumentText,
+      subjectArea: 'NONE',
     },
     defaultSubjectGradeLevel: {
       bilingual: null,

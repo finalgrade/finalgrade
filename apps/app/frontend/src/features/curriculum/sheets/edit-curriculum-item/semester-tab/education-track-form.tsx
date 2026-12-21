@@ -1,4 +1,9 @@
 import type { GroupingMode } from '@repo/api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
+import {
+  SUBJECT_AREAS,
+  type SubjectArea,
+  SubjectAreaSchema,
+} from '@repo/api/library/entites/curriculum-item-semester/subject-area.js'
 import type { EducationTrack } from '@repo/api/library/entites/settings/education-tracks.js'
 import type { DocumentText } from '@repo/api/library/entites/text-template/document-text.js'
 import { SelectInput } from '@repo/ui/components/forms/inputs/select.js'
@@ -21,9 +26,24 @@ const groupingModeOptions: Array<{
   value: GroupingMode
   label: string
 }> = [
-  { label: 'Klasse', value: 'class' },
-  { label: 'Kurs', value: 'group' },
-]
+    { label: 'Klasse', value: 'class' },
+    { label: 'Kurs', value: 'group' },
+  ]
+
+const SUBJECT_AREA_SHORTS: Record<SubjectArea, string> = {
+  LANGUAGE_ART: 'Sprache',
+  NONE: 'kein',
+  SOCIAL: 'Gesellschaft',
+  STEM: 'Naturwissenschaft',
+}
+
+const SUBJECT_AREA_OPTIONS = Object.entries(SUBJECT_AREAS).map(
+  ([value, label]) => ({
+    description: label,
+    label: SUBJECT_AREA_SHORTS[value as SubjectArea],
+    value: value as SubjectArea,
+  })
+)
 
 // the curriculum item settings and its subjects of one education track
 export const EducationTrackForm = withForm({
@@ -89,6 +109,9 @@ export const EducationTrackForm = withForm({
                 <th className="px-3 py-2 text-left font-medium">Stufe</th>
                 <th className="px-3 py-2 text-left font-medium">Pflicht</th>
                 <th className="px-3 py-2 text-left font-medium">Hauptfach</th>
+                <th className="px-3 py-2 text-left font-medium">
+                  Aufgabenfeld
+                </th>
                 <th className="px-3 py-2 text-left font-medium">Gruppe</th>
                 <th className="px-3 py-2 text-left font-medium">Kommentar</th>
               </tr>
@@ -121,6 +144,23 @@ export const EducationTrackForm = withForm({
                           onChange={(checked) =>
                             field.setValue(checked ? 'major' : 'minor')
                           }
+                        />
+                      )}
+                    </form.Field>
+                  </td>
+                  <td>
+                    <form.Field
+                      name={`${path}.gradeLevels[${index}].subjectArea`}
+                    >
+                      {(field) => (
+                        <SelectInput
+                          placeholder="Aufgabenfeld"
+                          required
+                          value={field.state.value}
+                          onChange={([next]) =>
+                            field.setValue(SubjectAreaSchema.parse(next))
+                          }
+                          options={SUBJECT_AREA_OPTIONS}
                         />
                       )}
                     </form.Field>

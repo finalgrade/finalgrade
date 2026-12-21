@@ -4,6 +4,7 @@ import {
   GroupingModeSchema,
   SubjectCategorySchema,
 } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
+import { SubjectAreaSchema } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
 import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
 import { EducationTrackSchema } from '#api/library/entites/settings/education-tracks.js'
@@ -27,6 +28,7 @@ export const CurriculumItemSemesterUpsertInputSchema =
     groupingMode: GroupingModeSchema,
     isMandatory: z.boolean(),
     reportComment: DocumentTextSchema,
+    subjectArea: SubjectAreaSchema,
   })
 
 export type CurriculumItemSemesterUpsertInput = z.infer<

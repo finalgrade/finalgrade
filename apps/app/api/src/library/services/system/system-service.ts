@@ -7,6 +7,7 @@ import { DEFAULT_CALCULATION_CONFIG } from '#api/library/entites/calculation-set
 import type { CurriculumItem } from '#api/library/entites/curriculum-item/curriculum-item.js'
 import type { CurriculumItemSemester } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
 import { createCurriculumItemSemesterId } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester-id.js'
+import type { SubjectArea } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { DEFAULT_GRADE_SCALE } from '#api/library/entites/grade-scale/default-grade-labels.js'
 import { createGradeLevelRange } from '#api/library/entites/gradelevel/create-gradelevel-range.js'
 import type { EducationTrack } from '#api/library/entites/settings/education-tracks.js'
@@ -140,6 +141,7 @@ export class SystemService extends Service {
 
     const curriculumItems: (CurriculumItem & {
       major: boolean
+      subjectArea: SubjectArea
       subjects: (typeof DEFAULT_CURRICULUM)[number]['subjects']
     })[] = DEFAULT_CURRICULUM.filter((curriculum) =>
       curriculum.subjects.some((s) =>
@@ -154,6 +156,7 @@ export class SystemService extends Service {
       displayName: curriculum.displayName,
       id: createNanoId(),
       major: curriculum.major ?? false,
+      subjectArea: curriculum.subjectArea,
       subjects: curriculum.subjects,
       updatedAt: new Date(),
     }))
@@ -229,6 +232,7 @@ export class SystemService extends Service {
                 isMandatory: true,
                 reportComment: '' as DocumentText,
                 semesterId: semester.id,
+                subjectArea: curriculumItem.subjectArea,
                 updatedAt: new Date(),
               } satisfies CurriculumItemSemester,
               itemSubjects,

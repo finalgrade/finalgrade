@@ -54,6 +54,7 @@ const mapRow = (row: SqliteCurriculumItemSemester): CurriculumItemSemester => {
     isMandatory: data.isMandatory,
     reportComment: data.reportComment,
     semesterId,
+    subjectArea: data.subjectArea,
     updatedAt: new Date(row.updatedAt),
   }
 }
@@ -130,6 +131,7 @@ export const createCurriculumItemSemesterStore = (db: KyselyDbConnection) => {
                   groupingMode: i.groupingMode,
                   isMandatory: i.isMandatory,
                   reportComment: i.reportComment,
+                  subjectArea: i.subjectArea,
                 }),
                 deletedAt: i.deletedAt ? new Date(i.deletedAt).getTime() : null,
                 educationTrack: i.educationTrack,

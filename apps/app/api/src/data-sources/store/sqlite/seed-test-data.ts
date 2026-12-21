@@ -19,6 +19,7 @@ import type { CalculationConfig } from '#api/library/entites/calculation-setting
 import type { ClassGroup } from '#api/library/entites/class-group/class-group.js'
 import type { CurriculumItem } from '#api/library/entites/curriculum-item/curriculum-item.js'
 import type { GroupingMode } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
+import type { SubjectArea } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { DEFAULT_GRADE_SCALE } from '#api/library/entites/grade-scale/default-grade-labels.js'
 import { createGradeLevelRange } from '#api/library/entites/gradelevel/create-gradelevel-range.js'
 import type { GradeLevel } from '#api/library/entites/gradelevel/gradelevel.js'
@@ -232,29 +233,34 @@ const CURRICULUM_ITEMS: Record<
   {
     displayName: string
     subjects: Record<string, string>
+    subjectArea: SubjectArea
     isMajor?: boolean
   }
 > = {
   awt: {
     displayName: 'Arbeit-Wirtschaft-Technik',
+    subjectArea: 'SOCIAL',
     subjects: {
       awt: 'Arbeit-Wirtschaft-Technik',
     },
   },
   bio: {
     displayName: 'Biologie',
+    subjectArea: 'STEM',
     subjects: {
       bio: 'Biologie',
     },
   },
   ch: {
     displayName: 'Chemie',
+    subjectArea: 'STEM',
     subjects: {
       ch: 'Chemie',
     },
   },
   das: {
     displayName: 'Darstellendes Spiel',
+    subjectArea: 'LANGUAGE_ART',
     subjects: {
       das: 'Darstellendes Spiel',
     },
@@ -262,6 +268,7 @@ const CURRICULUM_ITEMS: Record<
   de: {
     displayName: 'Deutsch',
     isMajor: true,
+    subjectArea: 'LANGUAGE_ART',
     subjects: {
       de: 'Deutsch',
     },
@@ -269,30 +276,35 @@ const CURRICULUM_ITEMS: Record<
   'first-foreign-lang': {
     displayName: 'Erste Fremdsprache',
     isMajor: true,
+    subjectArea: 'LANGUAGE_ART',
     subjects: {
       eng: 'Englisch',
     },
   },
   ge: {
     displayName: 'Geschichte',
+    subjectArea: 'SOCIAL',
     subjects: {
       ge: 'Geschichte',
     },
   },
   geo: {
     displayName: 'Geografie',
+    subjectArea: 'SOCIAL',
     subjects: {
       geo: 'Geografie',
     },
   },
   inf: {
     displayName: 'Informatik',
+    subjectArea: 'STEM',
     subjects: {
       inf: 'Informatik und Medienbildung',
     },
   },
   ku: {
     displayName: 'Kunst und Gestaltung',
+    subjectArea: 'LANGUAGE_ART',
     subjects: {
       ku: 'Kunst und Gestaltung',
     },
@@ -300,24 +312,28 @@ const CURRICULUM_ITEMS: Record<
   ma: {
     displayName: 'Mathematik',
     isMajor: true,
+    subjectArea: 'STEM',
     subjects: {
       ma: 'Mathematik',
     },
   },
   mu: {
     displayName: 'Musik',
+    subjectArea: 'LANGUAGE_ART',
     subjects: {
       mu: 'Musik',
     },
   },
   ph: {
     displayName: 'Physik',
+    subjectArea: 'STEM',
     subjects: {
       ph: 'Physik',
     },
   },
   'rel/phil': {
     displayName: 'Religion/Philosophie',
+    subjectArea: 'SOCIAL',
     subjects: {
       phil: 'Philosophieren mit Kindern',
       rel: 'Religion',
@@ -326,6 +342,7 @@ const CURRICULUM_ITEMS: Record<
   'second-foreign-lang': {
     displayName: 'Zweite Fremdsprache',
     isMajor: true,
+    subjectArea: 'LANGUAGE_ART',
     subjects: {
       fr: 'Französisch',
       lat: 'Latein',
@@ -334,18 +351,21 @@ const CURRICULUM_ITEMS: Record<
   },
   sk: {
     displayName: 'Sozialkunde',
+    subjectArea: 'SOCIAL',
     subjects: {
       sk: 'Sozialkunde',
     },
   },
   sp: {
     displayName: 'Sport',
+    subjectArea: 'NONE',
     subjects: {
       sp: 'Sport',
     },
   },
   wi: {
     displayName: 'Wirtschaft',
+    subjectArea: 'SOCIAL',
     subjects: {
       wi: 'Wirtschaft',
     },
@@ -370,7 +390,7 @@ const checkCurriculumItemHasMultipleSubjects = (
   return Object.keys(curriculumItem.subjects).length > 1
 }
 
-const checkIsSubjectMajor = (subjectId: Subject['id']): boolean => {
+const getIsSubjectMajor = (subjectId: Subject['id']): boolean => {
   const curriculumItemKey = subjectIdtoCurriculumItemKeyMap.get(subjectId)
   if (!curriculumItemKey) {
     return false
@@ -381,6 +401,19 @@ const checkIsSubjectMajor = (subjectId: Subject['id']): boolean => {
     return false
   }
   return curriculumItem.isMajor === true
+}
+
+const getSubjectArea = (subjectId: Subject['id']): SubjectArea => {
+  const curriculumItemKey = subjectIdtoCurriculumItemKeyMap.get(subjectId)
+  if (!curriculumItemKey) {
+    throw new Error(`Subject ${subjectId} not found`)
+  }
+  const curriculumItem = getByKey(CURRICULUM_ITEMS, curriculumItemKey)
+
+  if (!curriculumItem) {
+    throw new Error(`Subject ${subjectId} not found`)
+  }
+  return curriculumItem.subjectArea
 }
 
 const getRandomGrade = () => {
@@ -1439,7 +1472,8 @@ const seedRegularCurriculumAndSubjects = async (
       ? COURSE_GRADE_LEVELS
       : REGULAR_GRADE_LEVELS
 
-    const isMajor = checkIsSubjectMajor(firstSubject.id as Subject['id'])
+    const subjectArea = getSubjectArea(firstSubject.id as Subject['id'])
+    const isMajor = getIsSubjectMajor(firstSubject.id as Subject['id'])
     const groupingMode = curriculumItemHasMultipleSubjects ? 'group' : 'class'
 
     seededSemesters.forEach((semester) => {
@@ -1453,6 +1487,7 @@ const seedRegularCurriculumAndSubjects = async (
             groupingMode,
             isMandatory: true,
             reportComment: '',
+            subjectArea,
           }),
           deletedAt: null,
           educationTrack: 'GYMNASIAL' satisfies EducationTrack,

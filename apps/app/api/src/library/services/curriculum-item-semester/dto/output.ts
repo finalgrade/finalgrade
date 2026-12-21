@@ -5,6 +5,7 @@ import {
   SubjectCategorySchema,
 } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
 import { CurriculumItemSemesterIdSchema } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester-id.js'
+import { SubjectAreaSchema } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
 import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id.js'
 import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
@@ -23,6 +24,7 @@ export const CurriculumItemSemesterOutputSchema = z.object({
   reportComment: DocumentTextSchema,
   schoolYearId: SchoolYearIdSchema,
   semesterId: SemesterIdSchema,
+  subjectArea: SubjectAreaSchema,
 })
 
 export type CurriculumItemSemesterOutput = z.infer<
