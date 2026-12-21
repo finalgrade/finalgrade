@@ -83,7 +83,7 @@ export const DocumentsPageContent = () => {
         .where(({ s }) => eq(s.id, studentId))
         .findOne()
         .select(({ s }) => ({
-          dateOfBirth: s.dateOfBirth,
+          birthDate: s.birthDate,
           firstName: s.firstName,
           lastName: s.lastName,
         }))

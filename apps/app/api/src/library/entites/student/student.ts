@@ -1,4 +1,4 @@
-import type { Brand } from '@repo/utils'
+import type { Brand, CountryCode } from '@repo/utils'
 import { NanoIdSchema } from '@repo/utils'
 import type { IsoDate } from '#api/library/helper/schema.js'
 import type { User } from '../user/user.js'
@@ -12,8 +12,10 @@ export interface Student {
   userId: User['id'] | null
   firstName: string
   lastName: string
-  dateOfBirth: IsoDate | null
-  placeOfBirth: string | null
+  birthDate: IsoDate | null
+  birthPlace: string | null
+  birthCountry: CountryCode | null
+  nationality: CountryCode | null
   active: boolean
   createdAt: Date
   updatedAt: Date

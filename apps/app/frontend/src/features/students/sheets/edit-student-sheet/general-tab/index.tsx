@@ -30,19 +30,25 @@ export const GeneralTabContent = () => {
   const form = useAppForm({
     defaultValues: {
       active: student?.active ?? true,
-      dateOfBirth: student?.dateOfBirth || null,
+      birthCountry: student?.birthCountry || null,
+      birthDate: student?.birthDate || null,
+      birthPlace: student?.birthPlace || '',
       firstName: student?.firstName || '',
       lastName: student?.lastName || '',
+      nationality: student?.nationality || null,
     },
     onSubmit: async ({ value }) => {
       const nextStudent: Omit<StudentOutput, 'createdAt' | 'updatedAt'> = {
         active: value.active,
-        dateOfBirth: value.dateOfBirth || null,
+        birthCountry: value.birthCountry,
+        birthDate: value.birthDate,
+        birthPlace: value.birthPlace,
         firstName: value.firstName,
         id: studentId,
         lastName: value.lastName,
-        placeOfBirth: student?.placeOfBirth || null,
+        nationality: value.nationality,
       }
+
       const now = new Date().toISOString()
 
       if (mode === 'insert') {
@@ -108,7 +114,7 @@ export const GeneralTabContent = () => {
                   )}
                 </form.AppField>
 
-                <form.AppField name="dateOfBirth">
+                <form.AppField name="birthDate">
                   {(field) => (
                     <field.DatePicker
                       label="Geburtsdatum"
@@ -116,6 +122,35 @@ export const GeneralTabContent = () => {
                     />
                   )}
                 </form.AppField>
+
+                <form.AppField name="birthPlace">
+                  {(field) => (
+                    <field.TextInput
+                      label="Geburtsort"
+                      description="Geburtsort des Schülers"
+                    />
+                  )}
+                </form.AppField>
+                <div className="flex gap-4">
+
+                  <form.AppField name="birthCountry">
+                    {(field) => (
+                      <field.CountrySelect
+                        label="Geburtsland"
+                        description="Geburtsland des Schülers"
+                      />
+                    )}
+                  </form.AppField>
+
+                  <form.AppField name="nationality">
+                    {(field) => (
+                      <field.CountrySelect
+                        label="Nationalität"
+                        description="Nationalität des Schülers"
+                      />
+                    )}
+                  </form.AppField>
+                </div>
               </FieldSet.Content>
             </FieldSet.Root>
           </Section.Body>

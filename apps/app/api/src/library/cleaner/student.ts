@@ -15,7 +15,7 @@ export const cleanStudent = (s: Student): Student => {
 
   return {
     ...s,
-    dateOfBirth: s.dateOfBirth || null,
+    birthDate: s.birthDate || null,
     firstName,
     lastName,
   }

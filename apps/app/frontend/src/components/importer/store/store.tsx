@@ -415,12 +415,12 @@ export const createImporterStore = ({ name }: { name: string }) =>
 
                 const classGroupId = rawCourse.classGroupId
                   ? (classGroupMap.get(rawCourse.classGroupId)
-                      ?.id as ClassGroup['id']) || null
+                    ?.id as ClassGroup['id']) || null
                   : null
 
                 const teachingGroupId = rawCourse.teachingGroupId
                   ? (teachingGroupMap.get(rawCourse.teachingGroupId)
-                      ?.id as TeachingGroup['id']) || null
+                    ?.id as TeachingGroup['id']) || null
                   : null
 
                 const includeInImport = mappedCourse?.includeInImport ?? true
@@ -588,30 +588,30 @@ export const createImporterStore = ({ name }: { name: string }) =>
               state.entities.teachers.includeInExport === false
                 ? []
                 : state
-                    .getTeachers()
-                    .filter((t) => t.includeInImport && t.includeInExport)
-                    .map((t) => ({
-                      academicTitle: t.academicTitle,
-                      alias: t.alias,
-                      firstName: t.firstName,
-                      id: t.id,
-                      lastName: t.lastName,
-                      salutation: t.salutation,
-                      subjectIds: t.subjectIds,
-                    }))
+                  .getTeachers()
+                  .filter((t) => t.includeInImport && t.includeInExport)
+                  .map((t) => ({
+                    academicTitle: t.academicTitle,
+                    alias: t.alias,
+                    firstName: t.firstName,
+                    id: t.id,
+                    lastName: t.lastName,
+                    salutation: t.salutation,
+                    subjectIds: t.subjectIds,
+                  }))
 
             const classGroups: ImportDataInput['classGroups'] =
               state.entities.classGroups.includeInExport === false
                 ? []
                 : state
-                    .getClassGroups()
-                    .filter((t) => t.includeInImport && t.includeInExport)
-                    .map((t) => ({
-                      gradeLevel: t.gradeLevel,
-                      id: t.id,
-                      index: t.index,
-                      schoolYearId: t.schoolYearId,
-                    }))
+                  .getClassGroups()
+                  .filter((t) => t.includeInImport && t.includeInExport)
+                  .map((t) => ({
+                    gradeLevel: t.gradeLevel,
+                    id: t.id,
+                    index: t.index,
+                    schoolYearId: t.schoolYearId,
+                  }))
 
             const teachingGroupsResult = state.getTeachingGroups()
 
@@ -619,16 +619,16 @@ export const createImporterStore = ({ name }: { name: string }) =>
               state.entities.teachingGroups.includeInExport === false
                 ? []
                 : teachingGroupsResult
-                    .filter((t) => t.includeInImport && t.includeInExport)
-                    .map(
-                      (t) =>
-                        ({
-                          gradeLevels: t.gradeLevels,
-                          id: t.id,
-                          index: t.index,
-                          subjectId: t.subjectId,
-                        }) satisfies ImportDataInput['teachingGroups'][number]
-                    )
+                  .filter((t) => t.includeInImport && t.includeInExport)
+                  .map(
+                    (t) =>
+                      ({
+                        gradeLevels: t.gradeLevels,
+                        id: t.id,
+                        index: t.index,
+                        subjectId: t.subjectId,
+                      }) satisfies ImportDataInput['teachingGroups'][number]
+                  )
 
             const studentSubjectSemesters: ImportDataInput['studentSubjectSemesters'] =
               teachingGroupsResult
@@ -648,16 +648,26 @@ export const createImporterStore = ({ name }: { name: string }) =>
               state.entities.students.includeInExport === false
                 ? []
                 : state
-                    .getStudents()
-                    .filter((t) => t.includeInImport && t.includeInExport)
+                  .getStudents()
+                  .filter((t) => t.includeInImport && t.includeInExport)
 
             const students: ImportDataInput['students'] = studentResults.map(
-              ({ dateOfBirth, firstName, id, lastName, placeOfBirth }) => ({
-                dateOfBirth,
+              ({
+                birthDate,
                 firstName,
                 id,
                 lastName,
-                placeOfBirth,
+                birthPlace,
+                nationality,
+                birthCountry,
+              }) => ({
+                birthCountry,
+                birthDate,
+                birthPlace,
+                firstName,
+                id,
+                lastName,
+                nationality,
               })
             )
             const studentSemesters: ImportDataInput['studentSemesters'] =
@@ -689,16 +699,16 @@ export const createImporterStore = ({ name }: { name: string }) =>
               state.entities.courseSemesters.includeInExport === false
                 ? []
                 : state
-                    .getSubjectTeachers()
-                    .filter((t) => t.includeInImport && t.includeInExport)
-                    .map((t) => ({
-                      classGroupId: t.classGroupId,
-                      id: t.id,
-                      semesterId: t.semesterId,
-                      subjectId: t.subjectId,
-                      teacherId: t.teacherId,
-                      teachingGroupId: t.teachingGroupId,
-                    }))
+                  .getSubjectTeachers()
+                  .filter((t) => t.includeInImport && t.includeInExport)
+                  .map((t) => ({
+                    classGroupId: t.classGroupId,
+                    id: t.id,
+                    semesterId: t.semesterId,
+                    subjectId: t.subjectId,
+                    teacherId: t.teacherId,
+                    teachingGroupId: t.teachingGroupId,
+                  }))
 
             const result: ImportDataInput = {
               classGroups,
@@ -800,14 +810,16 @@ export const createImporterStore = ({ name }: { name: string }) =>
                 })
 
                 resultMap.set(rawStudent.id, {
+                  birthCountry: rawStudent.birthCountry,
+                  birthDate: rawStudent.birthDate,
+                  birthPlace: rawStudent.birthPlace,
                   curriculumConfig: [],
-                  dateOfBirth: rawStudent.dateOfBirth,
                   firstName: rawStudent.firstName,
                   id: resultId,
                   includeInExport,
                   includeInImport,
                   lastName: rawStudent.lastName,
-                  placeOfBirth: rawStudent.placeOfBirth,
+                  nationality: rawStudent.nationality,
                   semesters,
                   sourceId: rawStudent.id,
                   targetId,
@@ -996,7 +1008,7 @@ export const createImporterStore = ({ name }: { name: string }) =>
 
                 const mappedTeachingGroup = teachingGroupMap.get(
                   rawSubjectTeacher.teachingGroupId ||
-                    ('' as SourceTeachingGroupId)
+                  ('' as SourceTeachingGroupId)
                 )
 
                 const mappedTeachingGroupId = rawSubjectTeacher.teachingGroupId
@@ -1253,11 +1265,11 @@ export const createImporterStore = ({ name }: { name: string }) =>
                 )
                   ? rawTeachingGroup.students.filter((t) => !!t.semesterId)
                   : state.existing?.semesters.flatMap((semester) =>
-                      rawTeachingGroup.students.map((t) => ({
-                        semesterId: semester.id,
-                        studentId: t.studentId,
-                      }))
-                    ) || []
+                    rawTeachingGroup.students.map((t) => ({
+                      semesterId: semester.id,
+                      studentId: t.studentId,
+                    }))
+                  ) || []
 
                 const mappedStudentsPerSemester = studentsPerSemester.flatMap(
                   ({ semesterId, studentId }) => {
@@ -1267,11 +1279,11 @@ export const createImporterStore = ({ name }: { name: string }) =>
                     const s = studentMap.get(studentId)
                     return s?.includeInImport
                       ? [
-                          {
-                            semesterId: semesterId as Semester['id'],
-                            studentId: s.id,
-                          },
-                        ]
+                        {
+                          semesterId: semesterId as Semester['id'],
+                          studentId: s.id,
+                        },
+                      ]
                       : []
                   }
                 )
@@ -1611,8 +1623,8 @@ export const useIncludeEntityInExport = () => {
 
 type EntitySliceOverride<K extends EntityKeys> =
   ImporterState['entities'][K] extends EntitySlice<any, any, any, infer O>
-    ? O
-    : never
+  ? O
+  : never
 
 export const useUpdateEntityOverrides = () => {
   const rawStore = useRawImporterStore()

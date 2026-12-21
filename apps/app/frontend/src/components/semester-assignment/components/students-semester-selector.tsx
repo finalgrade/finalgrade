@@ -58,8 +58,8 @@ const useStudentRows = () => {
 const toStudentPickerOption = (
   student: ReturnType<typeof useStudentRows>[number]
 ): SemesterAssignmentPickerOption => {
-  const birthDate = student.student.dateOfBirth
-    ? formatDate(new Date(student.student.dateOfBirth))
+  const birthDate = student.student.birthDate
+    ? formatDate(new Date(student.student.birthDate))
     : null
 
   const classGroupDisplayName = student.studentSemester?.cg

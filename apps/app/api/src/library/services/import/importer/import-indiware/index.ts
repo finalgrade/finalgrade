@@ -454,11 +454,13 @@ export const parseIndiwareData = async (
     })
 
     studentMap.set(studentId, {
-      dateOfBirth: null,
+      birthCountry: null,
+      birthDate: null,
+      birthPlace: null,
       firstName: su.su_vorname?.trim() || '',
       id: studentId,
       lastName: su.su_nachname?.trim() || '',
-      placeOfBirth: null,
+      nationality: null,
     })
 
     schoolYear.semesters.forEach((semester) => {

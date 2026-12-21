@@ -15,8 +15,8 @@ import {
 import type { DocumentData, ReportData } from './types.js'
 
 export const createReportData = (data: DocumentData): ReportData => {
-  const dateOfBirth = data.student.dateOfBirth
-    ? formatDate(data.student.dateOfBirth)
+  const birthDate = data.student.birthDate
+    ? formatDate(data.student.birthDate)
     : '-'
 
   const reportContext = getReportContext(data)
@@ -112,7 +112,7 @@ export const createReportData = (data: DocumentData): ReportData => {
       index: data.activeSemester.semester.index,
     },
     student: {
-      dateOfBirth,
+      birthDate,
       educationTrack: data.activeSemester.educationTrack,
       firstName: data.student.firstName,
       firstNameShort: data.student.firstNameShort,

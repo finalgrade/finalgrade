@@ -1,4 +1,4 @@
-import { getByKey } from '@repo/utils'
+import { COUNTRIES, getByKey } from '@repo/utils'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import { GERMAN_STATE_DISPLAY_NAME_MAP } from '#api/library/entites/settings/german-states.js'
 import {
@@ -110,6 +110,19 @@ export const toDocumentDataV1 = (
   documentData: DocumentData,
   options: DocumentDataVersionOptions
 ): DocumentDataV1 => {
+  const birthDate = createDate(documentData.student.birthDate)
+  const birthCountry = {
+    code: documentData.student.birthCountry,
+    displayName:
+      getByKey(COUNTRIES, documentData.student.birthCountry || '') || '',
+  }
+
+  const nationality = {
+    code: documentData.student.nationality,
+    displayName:
+      getByKey(COUNTRIES, documentData.student.nationality || '') || '',
+  }
+
   const semestersBySchoolYear = new Map<number, DocumentData['semesters']>()
 
   documentData.semesters.forEach((semester) => {
@@ -309,7 +322,9 @@ export const toDocumentDataV1 = (
     semesters,
     student: {
       ...documentData.student,
-      dateOfBirth: createDate(documentData.student.dateOfBirth),
+      birthCountry,
+      birthDate,
+      nationality,
     },
     version: 'v1',
   } satisfies DocumentDataV1

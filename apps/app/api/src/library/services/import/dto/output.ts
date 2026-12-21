@@ -59,7 +59,7 @@ export const ImporterExistingDataOutputSchema = z.object({
   ),
   students: z.array(
     z.object({
-      dateOfBirth: z.string().nullable(),
+      birthDate: z.string().nullable(),
       firstName: NameSchema,
       id: StudentIdSchema,
       lastName: NameSchema,

@@ -78,7 +78,13 @@ export type MinimalSubject = Pick<
 
 export type MinimalStudent = Pick<
   Student,
-  'id' | 'firstName' | 'lastName' | 'dateOfBirth' | 'placeOfBirth'
+  | 'id'
+  | 'firstName'
+  | 'lastName'
+  | 'birthDate'
+  | 'birthPlace'
+  | 'birthCountry'
+  | 'nationality'
 >
 
 export type MinimalStudentSubjectSemester = Pick<
@@ -796,12 +802,14 @@ export const getClassGroupsDocumentData = ({
       },
       semesters: semesterData,
       student: {
-        dateOfBirth: student.dateOfBirth,
+        birthCountry: student.birthCountry,
+        birthDate: student.birthDate,
+        birthPlace: student.birthPlace || '',
         firstName: student.firstName,
         firstNameShort: studentFirstNameShort,
         id: student.id,
         lastName: student.lastName,
-        placeOfBirth: student.placeOfBirth || '',
+        nationality: student.nationality,
       },
       template: {
         name: template.name,

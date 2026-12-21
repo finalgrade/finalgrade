@@ -17,13 +17,15 @@ export const mapStudentSqliteData = (row: SqliteStudent): Student => {
 
   return {
     active: row.active !== 0,
+    birthCountry: data.birthCountry,
+    birthDate: row.birthDate,
+    birthPlace: data.birthPlace,
     createdAt: new Date(row.createdAt),
-    dateOfBirth: row.dateOfBirth,
     deletedAt: row.deletedAt ? new Date(row.deletedAt) : null,
     firstName: row.firstName,
     id: row.id as Student['id'],
     lastName: row.lastName,
-    placeOfBirth: data.birthPlace,
+    nationality: data.nationality,
     updatedAt: new Date(row.updatedAt),
     userId: row.userId as Student['userId'],
   }
@@ -158,11 +160,13 @@ export const createStudentStore = (db: KyselyDbConnection) => {
           .values(
             batch.map((s) => ({
               active: s.active ? 1 : 0,
+              birthDate: s.birthDate ?? null,
               createdAt: s.createdAt.getTime?.() ?? Date.now(),
               data: StudentDataSchema.toStore({
-                birthPlace: s.placeOfBirth,
+                birthCountry: s.birthCountry,
+                birthPlace: s.birthPlace,
+                nationality: s.nationality,
               }),
-              dateOfBirth: s.dateOfBirth ?? null,
               deletedAt: s.deletedAt ? new Date(s.deletedAt).getTime() : null,
               firstName: s.firstName,
               id: s.id,
@@ -174,8 +178,8 @@ export const createStudentStore = (db: KyselyDbConnection) => {
           .onConflict((oc) =>
             oc.column('id').doUpdateSet({
               active: (eb) => eb.ref('excluded.active'),
+              birthDate: (eb) => eb.ref('excluded.birthDate'),
               data: (eb) => eb.ref('excluded.data'),
-              dateOfBirth: (eb) => eb.ref('excluded.dateOfBirth'),
               deletedAt: (eb) => eb.ref('excluded.deletedAt'),
               firstName: (eb) => eb.ref('excluded.firstName'),
               lastName: (eb) => eb.ref('excluded.lastName'),

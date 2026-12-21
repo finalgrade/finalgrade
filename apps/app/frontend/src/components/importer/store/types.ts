@@ -19,7 +19,7 @@ import type {
   SourceTeacherId,
   SourceTeachingGroupId,
 } from '@repo/api/library/services/import/importer/types.js'
-import type { Saluation } from '@repo/utils'
+import type { CountryCode, Saluation } from '@repo/utils'
 
 interface ImportResultBase<
   TargetId extends string,
@@ -71,8 +71,10 @@ export interface ImporterStudentResult
   extends ImportResultBase<Student['id'], SourceStudentId> {
   firstName: string
   lastName: string
-  dateOfBirth: string | null
-  placeOfBirth: string | null
+  birthDate: string | null
+  birthPlace: string | null
+  birthCountry: CountryCode | null
+  nationality: CountryCode | null
   semesters: Array<{
     semesterId: Semester['id']
     classGroupId: ClassGroup['id'] | null

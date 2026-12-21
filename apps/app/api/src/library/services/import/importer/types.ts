@@ -1,4 +1,9 @@
-import { type Brand, NameSchema, SalutationSchema } from '@repo/utils'
+import {
+  type Brand,
+  CountryCodeSchema,
+  NameSchema,
+  SalutationSchema,
+} from '@repo/utils'
 import z from 'zod'
 import { GroupingModeSchema } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
@@ -100,11 +105,13 @@ export const ImporterClassGroupSchema = z.object({
 export type ImporterClassGroup = z.infer<typeof ImporterClassGroupSchema>
 
 export const ImporterStudentSchema = z.object({
-  dateOfBirth: z.string().nullable(),
+  birthCountry: CountryCodeSchema.nullable(),
+  birthDate: z.string().nullable(),
+  birthPlace: z.string().nullable(),
   firstName: NameSchema,
   id: SourceStudentIdSchema,
   lastName: NameSchema,
-  placeOfBirth: z.string().nullable(),
+  nationality: CountryCodeSchema.nullable(),
 })
 
 export type ImporterStudent = z.infer<typeof ImporterStudentSchema>

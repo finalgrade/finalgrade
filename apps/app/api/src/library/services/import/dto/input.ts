@@ -1,4 +1,4 @@
-import { NameSchema, SalutationSchema } from '@repo/utils'
+import { CountryCodeSchema, NameSchema, SalutationSchema } from '@repo/utils'
 import z from 'zod'
 import { ClassGroupIdSchema } from '#api/library/entites/class-group/class-group.js'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
@@ -13,11 +13,13 @@ import { TeachingGroupIdSchema } from '#api/library/entites/teaching-groups/teac
 import { createFormDataFileSchema } from '#api/library/helper/schema.js'
 
 const StudentSchema = z.object({
-  dateOfBirth: z.string().nullable(),
+  birthCountry: CountryCodeSchema.nullable(),
+  birthDate: z.string().nullable(),
+  birthPlace: z.string().nullable(),
   firstName: NameSchema.min(1),
   id: StudentIdSchema,
   lastName: NameSchema.min(1),
-  placeOfBirth: z.string().nullable(),
+  nationality: CountryCodeSchema.nullable(),
 })
 
 const StudentSemesterSchema = z.object({

@@ -131,7 +131,7 @@ export class ImportService {
       }),
       students: students.map((student) => {
         return {
-          dateOfBirth: student.dateOfBirth,
+          birthDate: student.birthDate,
           firstName: student.firstName,
           id: student.id,
           lastName: student.lastName,
@@ -409,13 +409,15 @@ export class ImportService {
 
           return cleanStudent({
             active: true,
+            birthCountry: studentInput.birthCountry,
+            birthDate: studentInput.birthDate,
+            birthPlace: studentInput.birthPlace,
             createdAt: existingStudent?.createdAt ?? now,
-            dateOfBirth: studentInput.dateOfBirth,
             deletedAt: null,
             firstName: studentInput.firstName,
             id: studentInput.id,
             lastName: studentInput.lastName,
-            placeOfBirth: studentInput.placeOfBirth,
+            nationality: studentInput.nationality,
             updatedAt: now,
             userId: existingStudent?.userId ?? null,
           })

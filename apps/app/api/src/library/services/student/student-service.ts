@@ -19,12 +19,14 @@ export class StudentService extends Service {
     const result = filteredStudents.map((student) => {
       return {
         active: student.active,
+        birthCountry: student.birthCountry,
+        birthDate: student.birthDate,
+        birthPlace: student.birthPlace,
         createdAt: student.createdAt.toISOString(),
-        dateOfBirth: student.dateOfBirth,
         firstName: student.firstName,
         id: student.id,
         lastName: student.lastName,
-        placeOfBirth: student.placeOfBirth,
+        nationality: student.nationality,
         updatedAt: student.updatedAt.toISOString(),
       }
     })
@@ -47,19 +49,27 @@ export class StudentService extends Service {
 
         return cleanStudent({
           active: input.active ?? existing?.active ?? true,
+          birthCountry:
+            input.birthCountry === null
+              ? input.birthCountry
+              : input.birthCountry || existing?.birthCountry || null,
+          birthDate:
+            input.birthDate === null
+              ? input.birthDate
+              : input.birthDate || existing?.birthDate || null,
+          birthPlace:
+            input.birthPlace === null
+              ? input.birthPlace
+              : input.birthPlace || existing?.birthPlace || null,
           createdAt: existing?.createdAt || now,
-          dateOfBirth:
-            input.dateOfBirth === null
-              ? input.dateOfBirth
-              : input.dateOfBirth || existing?.dateOfBirth || null,
           deletedAt: null,
           firstName: input.firstName ?? existing?.firstName ?? '',
           id: existing?.id || input.id || createNanoId(),
           lastName: input.lastName ?? existing?.lastName ?? '',
-          placeOfBirth:
-            input.birthPlace === null
-              ? input.birthPlace
-              : input.birthPlace || existing?.placeOfBirth || null,
+          nationality:
+            input.nationality === null
+              ? input.nationality
+              : input.nationality || existing?.nationality || null,
           updatedAt: now,
           userId: existing?.userId ?? null,
         })

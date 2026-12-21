@@ -30,15 +30,15 @@ export const matchStudent = (
     return true
   }
 
-  const dateOfBirthA = studentA.dateOfBirth
-    ? toIsoDateString(new Date(studentA.dateOfBirth))
+  const birthDateA = studentA.birthDate
+    ? toIsoDateString(new Date(studentA.birthDate))
     : null
 
-  const dateOfBirthB = studentB.dateOfBirth
-    ? toIsoDateString(new Date(studentB.dateOfBirth))
+  const birthDateB = studentB.birthDate
+    ? toIsoDateString(new Date(studentB.birthDate))
     : null
 
-  if (dateOfBirthA && dateOfBirthB && dateOfBirthA !== dateOfBirthB) {
+  if (birthDateA && birthDateB && birthDateA !== birthDateB) {
     return false
   }
 
@@ -69,9 +69,9 @@ export const matchStudent = (
 
   if (
     similarity >= 0.8 &&
-    dateOfBirthA &&
-    dateOfBirthB &&
-    dateOfBirthA === dateOfBirthB
+    birthDateA &&
+    birthDateB &&
+    birthDateA === birthDateB
   ) {
     return true
   }

@@ -165,9 +165,9 @@ export interface SqliteSettings {
 
 export interface SqliteStudents {
   active: Generated<number>;
+  birthDate: string | null;
   createdAt: number;
   data: string;
-  dateOfBirth: string | null;
   deletedAt: number | null;
   firstName: string;
   id: string;

@@ -39,7 +39,7 @@ interface TableData {
   id: string
   firstName: string
   lastName: string
-  dateOfBirth: string
+  birthDate: string
   gradeLevel: number
   classGroupDisplayName: string
   targetId: Student['id'] | null
@@ -60,7 +60,7 @@ const columns = [
     cell: (info) => info.getValue(),
     header: 'Nachname',
   }),
-  columnHelper.accessor('dateOfBirth', {
+  columnHelper.accessor('birthDate', {
     cell: (info) => info.getValue(),
     header: 'Geburtsdatum',
   }),
@@ -225,13 +225,13 @@ export const StudentMapper: FC<StudentMapperProps> = () => {
           : null
 
         return {
+          birthDate: s.birthDate || '',
           classGroupDisplayName: classGroup
             ? createClassGroupDisplayName({
-                gradeLevel: classGroup.gradeLevel,
-                index: classGroup.index,
-              })
+              gradeLevel: classGroup.gradeLevel,
+              index: classGroup.index,
+            })
             : '',
-          dateOfBirth: s.dateOfBirth || '',
           existingStudents,
           firstName: s.firstName,
           gradeLevel: classGroup?.gradeLevel || 0,
@@ -243,8 +243,8 @@ export const StudentMapper: FC<StudentMapperProps> = () => {
           targetLabel: !existingStudent
             ? ''
             : `${shortenHumanFirstName(
-                existingStudent.firstName
-              )} ${existingStudent.lastName}`,
+              existingStudent.firstName
+            )} ${existingStudent.lastName}`,
         } satisfies TableData
       })
   }, shallowArray)

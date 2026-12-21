@@ -31,10 +31,13 @@ const mutationFn: MutationFn<StudentOutput> = async ({ transaction }) => {
       upserts.map(({ modified }) => {
         return {
           active: modified.active,
-          dateOfBirth: modified.dateOfBirth,
+          birthCountry: modified.birthCountry,
+          birthDate: modified.birthDate,
+          birthPlace: modified.birthPlace,
           firstName: modified.firstName,
           id: modified.id,
           lastName: modified.lastName,
+          nationality: modified.nationality,
         } satisfies UpsertStudentInput
       })
     )

@@ -17,7 +17,7 @@ export interface ReportData {
     firstName: string
     firstNameShort: string
     lastName: string
-    dateOfBirth: string
+    birthDate: string
     educationTrack: DocumentData['activeSemester']['educationTrack']
   }
   classGroup: {

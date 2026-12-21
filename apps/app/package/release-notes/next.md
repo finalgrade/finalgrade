@@ -2,3 +2,4 @@
 - Fix: ensure permissions when upserting/deleting assessments
 - Feat: ensure permissions when upserting grades
 - Feat: add bilingual field to curriculum item semester and subject semester
+- Feat: add nationality and birth country to student entity

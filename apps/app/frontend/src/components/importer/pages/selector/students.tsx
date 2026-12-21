@@ -33,7 +33,7 @@ interface TableData {
   id: string
   firstName: string
   lastName: string
-  dateOfBirth: string | null
+  birthDate: string | null
   semesters: ImporterStudentResult['semesters']
   classGroupDisplayName: string
   includeInExport: boolean
@@ -184,21 +184,21 @@ const columns = [
     header: 'Klasse',
     size: 120,
   }),
-  columnHelper.accessor('dateOfBirth', {
+  columnHelper.accessor('birthDate', {
     cell: (info) => {
       const updateEntityOverrides = useUpdateEntityOverrides()
-      const dateOfBirth = info.getValue()
+      const birthDate = info.getValue()
 
       return (
         <DatePicker
-          value={dateOfBirth || ''}
+          value={birthDate || ''}
           onChange={(value) => {
             updateEntityOverrides({
               batch: [
                 {
                   entityId: info.row.original.sourceId,
                   overrides: {
-                    dateOfBirth: value || null,
+                    birthDate: value || null,
                   },
                 },
               ],
@@ -261,8 +261,8 @@ export const StudentSelector = () => {
         .join(', ')
 
       return {
+        birthDate: student.birthDate || null,
         classGroupDisplayName,
-        dateOfBirth: student.dateOfBirth || null,
         firstName: student.firstName,
         id: student.sourceId,
         includeInExport: student.includeInExport,

@@ -1,4 +1,4 @@
-import { NameSchema, SalutationSchema } from '@repo/utils'
+import { CountryCodeSchema, NameSchema, SalutationSchema } from '@repo/utils'
 import { z } from 'zod'
 import { GradeLevelSchema } from '#api/library/entites/gradelevel/gradelevel.js'
 import { IsoDateSchema } from '#api/library/helper/schema.js'
@@ -139,12 +139,14 @@ export const DocumentDataSchema = z.object({
   }),
   semesters: z.array(SemesterData),
   student: z.object({
-    dateOfBirth: z.string().nullable(),
+    birthCountry: CountryCodeSchema.nullable(),
+    birthDate: z.string().nullable(),
+    birthPlace: z.string(),
     firstName: NameSchema,
     firstNameShort: z.string(),
     id: StudentIdSchema,
     lastName: NameSchema,
-    placeOfBirth: z.string(),
+    nationality: CountryCodeSchema.nullable(),
   }),
   template: z.object({
     name: TemplateNameSchema,

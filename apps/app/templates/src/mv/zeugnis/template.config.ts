@@ -312,7 +312,7 @@ export default createTemplate({
     title: 'Geburtsdatum fehlt',
     when: {
       empty: true,
-      path: 'student.dateOfBirth',
+      path: 'student.birthDate',
     },
   })
   .addValidator({

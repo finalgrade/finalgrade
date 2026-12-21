@@ -383,7 +383,7 @@
           "title": "Geburtsdatum fehlt",
           "when": {
             "empty": true,
-            "path": "student.dateOfBirth"
+            "path": "student.birthDate"
           }
         },
         {

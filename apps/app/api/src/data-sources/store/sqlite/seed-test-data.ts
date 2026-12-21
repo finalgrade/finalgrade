@@ -1218,13 +1218,15 @@ const seedStudentsAndMemberships = async (
   const allStudents = await asyncFlatMap(seededClassGroups, async (group) => {
     const created = range(0, STUDENTS_PER_CLASS).map(() => ({
       active: 1 as unknown as SqliteEnhancedStudent['active'],
-      createdAt: now,
-      data: StudentDataSchema.currentSchema.decode({
-        birthPlace: faker.location.city(),
-      }),
-      dateOfBirth: toIsoDateString(
+      birthDate: toIsoDateString(
         faker.date.birthdate({ max: 18, min: 11, mode: 'age' })
       ),
+      createdAt: now,
+      data: StudentDataSchema.currentSchema.decode({
+        birthCountry: 'DE',
+        birthPlace: faker.location.city(),
+        nationality: 'DE',
+      }),
       deletedAt: null,
       firstName: faker.person.firstName(),
       id: createNanoId<Student['id']>(),

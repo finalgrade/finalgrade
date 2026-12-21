@@ -333,12 +333,14 @@ Für ihre weitere Lernentwicklung ist es sinnvoll, dass Maxima ihre Arbeitsergeb
     ],
 
     student: {
-      dateOfBirth: new Date(schoolYearId - 15, 5, 20).toISOString(),
+      birthCountry: 'DE',
+      birthDate: new Date(schoolYearId - 15, 5, 20).toISOString(),
+      birthPlace: 'Admannshagen-Bargeshagen',
       firstName: 'Maximilia Emma Dorothea',
       firstNameShort: 'Maximilia ',
       id: createNanoId<Student['id']>(),
       lastName: 'von Krusenhagen',
-      placeOfBirth: 'Admannshagen-Bargeshagen',
+      nationality: 'DE',
     },
 
     template: {

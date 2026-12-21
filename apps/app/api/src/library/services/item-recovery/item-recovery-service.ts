@@ -110,7 +110,7 @@ export class ItemRecoveryService {
         return [
           {
             deletedAt: item.deletedAt.toISOString(),
-            description: item.dateOfBirth || '',
+            description: item.birthDate || '',
             displayName: `${item.firstName} ${item.lastName}`,
             id: item.id,
           },

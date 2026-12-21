@@ -31,7 +31,7 @@ export const HeaderPage2: FC = () => {
 
       <Field.Root>
         <Field.Label>geb. am:</Field.Label>
-        <Field.Content>{student.dateOfBirth}</Field.Content>
+        <Field.Content>{student.birthDate}</Field.Content>
       </Field.Root>
     </div>
   )

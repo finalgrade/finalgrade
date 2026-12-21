@@ -57,7 +57,7 @@ interface StudentTableData {
   lastName: string
   gradeLevel: number | null
   classGroupDisplayNames: string[]
-  dateOfBirth: string
+  birthDate: string
   educationTracks: string[]
 }
 
@@ -118,7 +118,7 @@ const columns = [
       headerIcon: <PiBookOpenBold />,
     },
   }),
-  columnHelper.accessor('dateOfBirth', {
+  columnHelper.accessor('birthDate', {
     cell: (info) => {
       const date = info.getValue()
       if (!date) {
@@ -195,7 +195,7 @@ const studentTableFilterItems = createDataTableFilterItems<StudentTableData>([
   },
   {
     getUniqueValue: (data) => ({
-      uniqueValue: new Date(data.dateOfBirth).getFullYear(),
+      uniqueValue: new Date(data.birthDate).getFullYear(),
     }),
     label: 'Geburtsjahr',
     sortOrder: 'desc',
@@ -271,6 +271,7 @@ export const StudentTable: React.FC = () => {
         ).map((track) => EDUCATION_TRACK_DISPLAY_NAMES[track])
 
         return {
+          birthDate: student.birthDate || '',
           classGroupDisplayNames: unique(
             classGroups.map((classGroup) =>
               createClassGroupDisplayName({
@@ -279,7 +280,6 @@ export const StudentTable: React.FC = () => {
               })
             )
           ),
-          dateOfBirth: student.dateOfBirth || '',
           educationTracks,
           firstName: student.firstName,
           gradeLevel: first(classGroups)?.gradeLevel || null,

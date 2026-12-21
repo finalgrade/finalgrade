@@ -191,7 +191,7 @@ export const up = async (db: Kysely<any>): Promise<void> => {
     )
     .addColumn('firstName', 'text', (col) => col.notNull())
     .addColumn('lastName', 'text', (col) => col.notNull())
-    .addColumn('dateOfBirth', 'text')
+    .addColumn('birthDate', 'text')
     .addColumn('active', 'integer', (col) => col.defaultTo(1).notNull())
     .addColumn('data', 'text', (col) => col.notNull())
     .addColumn('createdAt', 'integer', (col) => col.notNull())

@@ -1,4 +1,5 @@
 import { createFormHook } from '@tanstack/react-form'
+import { CountrySelectAppField } from './app-fields/country-select.jsx'
 import { DatePickerAppField } from './app-fields/date-picker.jsx'
 import { DelimiterInputAppField } from './app-fields/delimiter.js'
 import { DocumentCommentAppField } from './app-fields/document-comment.jsx'
@@ -25,6 +26,7 @@ import { SubmitButton } from './submit.js'
 
 export const { useAppForm, withForm, withFieldGroup } = createFormHook({
   fieldComponents: {
+    CountrySelect: CountrySelectAppField,
     DatePicker: DatePickerAppField,
     DelimiterInput: DelimiterInputAppField,
     DocumentComment: DocumentCommentAppField,
