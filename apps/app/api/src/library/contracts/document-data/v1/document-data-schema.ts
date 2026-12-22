@@ -78,6 +78,7 @@ export const SemesterDataV1 = z.object({
               id: AssessmentIdSchema,
             })
           ),
+          description: z.string(),
           displayName: NameSchema,
           enabledAchievementLevel: z.boolean(),
           id: SubjectIdSchema,

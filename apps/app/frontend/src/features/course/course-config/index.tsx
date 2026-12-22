@@ -13,6 +13,8 @@ import type { TeachingGroup } from '@repo/api/library/entites/teaching-groups/te
 import type { StudentSubjectAssignmentOutput } from '@repo/api/library/services/student-subject-assigments/dto/output.js'
 import type { TeacherSubjectAssignmentListOutput } from '@repo/api/library/services/teacher-subject-assignment/dto/output.js'
 import { FormWrapper } from '@repo/ui/components/form-wrapper.js'
+import { Field } from '@repo/ui/components/forms/field/index.jsx'
+import { TextInput } from '@repo/ui/components/forms/inputs/text.jsx'
 import { Render } from '@repo/ui/components/render.jsx'
 import { Section } from '@repo/ui/components/section.jsx'
 import { useSelector } from '@tanstack/react-store'
@@ -47,6 +49,7 @@ import {
   useStudentsPerSemesterOfTeachingGroup,
   useTeachersPerSemesterOfCourse,
 } from '@/components/semester-assignment/initial-value-hooks.js'
+import { getSemesterDisplayName } from '@/features/documents/helper.js'
 import { useUnsavedChangesGuard } from '@/hooks/use-unsafed-changes-guard.jsx'
 import {
   useCourseConfigEntityQueries,
@@ -146,6 +149,7 @@ export const CourseConfig = ({
       settings: {
         epochalSemesterId: courseConfig?.settings.epochalSemesterId || null,
         isCancelled: courseConfig?.settings.cancelled || false,
+        semesterDescriptions: courseConfig?.settings.semesterDescriptions || {},
       },
       students: studentsPerSemester,
       studentsAchievementLevel: {
@@ -180,6 +184,8 @@ export const CourseConfig = ({
 
         if (courseConfigCollection.has(id)) {
           courseConfigCollection.update(id, (draft) => {
+            draft.settings.semesterDescriptions =
+              value.settings.semesterDescriptions
             draft.settings.cancelled = value.settings.isCancelled || false
             draft.settings.epochalSemesterId =
               value.settings.epochalSemesterId || null
@@ -197,6 +203,7 @@ export const CourseConfig = ({
               enabledAchievementLevel:
                 value.studentsAchievementLevel.enabledAchievementLevel,
               epochalSemesterId: value.settings.epochalSemesterId || null,
+              semesterDescriptions: value.settings.semesterDescriptions || {},
             },
             subjectId,
             teachingGroupId: isTeachingGroup ? teachingGroupId : null,
@@ -446,7 +453,9 @@ export const CourseConfig = ({
 
   const studentIdsOfTeachingGroup = useSelector(form.store, (s) =>
     unique(
-      s.values.students.filter((s) => s.semesterIds.length > 0).map((s) => s.id)
+      s.values.students
+        .filter((std) => std.semesterIds.length > 0)
+        .map((sem) => sem.id)
     )
   )
 
@@ -469,13 +478,18 @@ export const CourseConfig = ({
       classGroupId || ('' as ClassGroup['id'])
     ) || 'GYMNASIAL'
 
+  const highestGradeLevel = useMemo(
+    () => (gradeLevels.length > 0 ? Math.max(...gradeLevels) : 0) as GradeLevel,
+    [gradeLevels]
+  )
+
   const semesterOptions = useMemo(
     () =>
       activeSchoolYear.semesters
         .map((s) =>
           getSemesterOfGradeLevel({
             educationTrack: highestEducationTrack,
-            gradeLevel: (Math.max(...gradeLevels) ?? 0) as GradeLevel,
+            gradeLevel: highestGradeLevel,
             semester: s,
           })
         )
@@ -483,7 +497,7 @@ export const CourseConfig = ({
           label: s.displayName,
           value: s.id,
         })),
-    [activeSchoolYear.semesters, gradeLevels]
+    [activeSchoolYear.semesters, highestGradeLevel, highestEducationTrack]
   )
 
   const onlyGymEducationTrack = useMemo(() => {
@@ -519,6 +533,52 @@ export const CourseConfig = ({
                   />
                 )}
               </form.AppField>
+
+              <form.Field name="settings.semesterDescriptions">
+                {(field) => {
+                  return (
+                    <Field.Root orientation="vertical">
+                      <Field.Content>
+                        <Field.Label>
+                          Themen
+                        </Field.Label>
+                        <Field.Description>
+                          Die Themen-Beschreibung der Halbjahre für die Abitur-Zeugnisse
+                        </Field.Description>
+                      </Field.Content>
+                      <Field.Input className="flex flex-col gap-4">
+                        {activeSchoolYear.semesters.map((semester) => {
+                          return (
+                            <div
+                              key={semester.id}
+                              className="flex items-center gap-2"
+                            >
+                              <div className="w-30 flex-nowrap text-sm">
+                                {getSemesterDisplayName({
+                                  educationTrack: highestEducationTrack,
+                                  gradeLevel: highestGradeLevel,
+                                  semester,
+                                })}
+                              </div>
+                              <TextInput
+                                id={`semester-description-${semester.id}`}
+                                value={field.state.value[semester.id] || ''}
+                                onChange={(nextValue) => {
+                                  field.setValue({
+                                    ...field.state.value,
+                                    [semester.id]: nextValue,
+                                  })
+                                }}
+                                className="w-full"
+                              />
+                            </div>
+                          )
+                        })}
+                      </Field.Input>
+                    </Field.Root>
+                  )
+                }}
+              </form.Field>
             </Section.Body>
           </Section.Root>
         </Render>
@@ -529,7 +589,7 @@ export const CourseConfig = ({
               <form.AppField name="teachers">
                 {(field) => (
                   <TeacherPerSemesterSelector
-                    gradeLevelofSemester={gradeLevels[0]}
+                    gradeLevelofSemester={highestGradeLevel}
                     value={field.state.value}
                     onChange={(nextValue) => {
                       field.setValue(nextValue)

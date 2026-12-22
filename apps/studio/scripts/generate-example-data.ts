@@ -68,6 +68,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
         grades,
         isMajorSubject ? 'Klassenarbeiten' : 'sonstige Noten'
       ),
+      description: '',
       displayName,
       enabledAchievementLevel: isMajorSubject,
       id: createNanoId<Subject['id']>(),
@@ -118,12 +119,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
     createCurriculumSubject('Geschichte', '3', ['1', '2', '3'], 'SOCIAL'),
     createCurriculumSubject('Geografie', '3', ['1', '2', '3', '4'], 'SOCIAL'),
 
-    createCurriculumSubject(
-      'Musik',
-      '2',
-      ['1', '2', '2', '3'],
-      'LANGUAGE_ART'
-    ),
+    createCurriculumSubject('Musik', '2', ['1', '2', '2', '3'], 'LANGUAGE_ART'),
     createCurriculumSubject(
       'Kunst und Gestaltung',
       '1',
@@ -183,12 +179,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
     createCurriculumSubject('Geschichte', '4', ['2', '3', '4'], 'SOCIAL'),
     createCurriculumSubject('Geografie', '4', ['2', '3', '4', '5'], 'SOCIAL'),
 
-    createCurriculumSubject(
-      'Musik',
-      '3',
-      ['2', '3', '3', '4'],
-      'LANGUAGE_ART'
-    ),
+    createCurriculumSubject('Musik', '3', ['2', '3', '3', '4'], 'LANGUAGE_ART'),
     createCurriculumSubject(
       'Informatik und Medienbildung',
       '3',

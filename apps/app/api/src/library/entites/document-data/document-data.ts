@@ -88,6 +88,7 @@ export const SemesterData = z.object({
               id: AssessmentIdSchema,
             })
           ),
+          description: z.string(),
           displayName: NameSchema,
           enabledAchievementLevel: z.boolean(), // true if the achievement level is enabled for this subject in this semester
           id: SubjectIdSchema,

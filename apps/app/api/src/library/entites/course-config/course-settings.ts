@@ -13,6 +13,7 @@ export const CourseSettingsSchema = z.object({
   enabledAchievementLevel: z.boolean(),
   // The semester in which the course is teached epochally. If null, the course is not taught epochally.
   epochalSemesterId: SemesterIdSchema.nullable(),
+  semesterDescriptions: z.partialRecord(SemesterIdSchema, z.string()),
 })
 
 export type CourseSettings = z.infer<typeof CourseSettingsSchema>
@@ -21,4 +22,5 @@ export const DEFAULT_COURSE_SETTINGS = CourseSettingsSchema.decode({
   cancelled: false,
   enabledAchievementLevel: false,
   epochalSemesterId: null,
+  semesterDescriptions: {},
 })

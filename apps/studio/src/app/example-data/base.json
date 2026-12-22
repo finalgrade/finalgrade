@@ -1,5 +1,5 @@
 {
-  "activeSemesterId": "782vUamJjzjZ",
+  "activeSemesterId": "nFP2cvhLgjDz",
   "school": {
     "address": {
       "city": "Admannshagen-Bargeshagen",
@@ -27,13 +27,13 @@
         "classGroupTeachers": [
           {
             "firstName": "Dorothee",
-            "id": "iGghH4kvdbNt",
+            "id": "7HJbd2GSIa8U",
             "lastName": "Müller",
             "salutation": "ms"
           },
           {
             "firstName": "Tobias",
-            "id": "TyvB6W54M9DJ",
+            "id": "33H9spwo5MvA",
             "lastName": "Schneider",
             "salutation": "mr"
           }
@@ -50,7 +50,7 @@
         },
         "displayName": "3b",
         "gradeLevel": 3,
-        "id": "j0c6yS3GLGpO",
+        "id": "FVQC5lmIi2ZG",
         "index": 1,
         "selectedStylePreset": null,
         "semesterOptions": {}
@@ -70,7 +70,7 @@
           "category": "major",
           "description": "",
           "displayName": "",
-          "id": "75BXElNJrva9",
+          "id": "ojrZUsO8x5x2",
           "isMandatory": true,
           "subject": {
             "achievementLevel": "extended",
@@ -83,7 +83,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "lGa4PjrpbhkZ"
+                "id": "ma0nrsEmczPz"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -93,7 +93,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "Uxm05IKUG7aA"
+                "id": "Z29NXRuwV2jm"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -103,7 +103,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "xGVDP2kxnT7M"
+                "id": "9ItW9Ul0U7iw"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -113,7 +113,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "C0zeZBUzC6Yr"
+                "id": "TnDER3Xdhzr2"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -123,12 +123,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "6VXR0NvCE4xK"
+                "id": "dDriyopqlsLj"
               }
             ],
+            "description": "",
             "displayName": "Deutsch",
             "enabledAchievementLevel": true,
-            "id": "1IqOGemPNeJi",
+            "id": "kCK12RMaDDMh",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -143,7 +144,7 @@
           "category": "major",
           "description": "",
           "displayName": "",
-          "id": "UIwh54gEYzoy",
+          "id": "ilTJrimzRooF",
           "isMandatory": true,
           "subject": {
             "achievementLevel": "extended",
@@ -156,7 +157,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "zcv856BrScn6"
+                "id": "7OkvRRezBYWY"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -166,7 +167,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "DWcT7oqB2yQi"
+                "id": "YILJgCFoyp6r"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -176,7 +177,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "3kCSuOllr0wu"
+                "id": "WZ6MXek65lW3"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -186,12 +187,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "oOg6yDZ4D6m1"
+                "id": "apmNIxRYE0Kl"
               }
             ],
+            "description": "",
             "displayName": "Mathematik",
             "enabledAchievementLevel": true,
-            "id": "VFb5yl5rrxEo",
+            "id": "NhFH5XCKWxvt",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -206,7 +208,7 @@
           "category": "major",
           "description": "",
           "displayName": "",
-          "id": "DNXdf2qfKB3V",
+          "id": "A1cKBTNS4f4i",
           "isMandatory": true,
           "subject": {
             "achievementLevel": "extended",
@@ -219,7 +221,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "PvjSTydXwVEi"
+                "id": "MmaVRln9he2p"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -229,7 +231,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "T1yZHzfrbJHI"
+                "id": "tjPJhbvugkZJ"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -239,7 +241,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "10MUDOnk03jZ"
+                "id": "mmMJsNzCQPvG"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -249,7 +251,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "r1nLz2vWcioh"
+                "id": "4IY0PxYIGL66"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -259,12 +261,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "H155OeJUpBSh"
+                "id": "KPG6yAV3xCSS"
               }
             ],
+            "description": "",
             "displayName": "Englisch",
             "enabledAchievementLevel": true,
-            "id": "uQclqogX8pOP",
+            "id": "Al6oDGNS82pF",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -279,7 +282,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "QldZ9ildP7Iw",
+          "id": "Hq6EAtbhQt95",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -292,7 +295,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "IarwW5uHLyFF"
+                "id": "XKXFpYUFrn1y"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -302,7 +305,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "Mj6NspFKIkT2"
+                "id": "6MM9SzT6adYg"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -312,7 +315,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "7HHEE68J9Qgr"
+                "id": "sa3rIGGhBwXo"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -322,12 +325,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "HDO8s9kVGAl6"
+                "id": "IvBsCnYA3jjq"
               }
             ],
+            "description": "",
             "displayName": "Französisch",
             "enabledAchievementLevel": false,
-            "id": "ripVBCiyIkMm",
+            "id": "dSyyhCPOLYOv",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -342,7 +346,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "nCcTltp9F8yT",
+          "id": "a1B3B0xEI7Kl",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -355,7 +359,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "qA4nQqzwGruN"
+                "id": "wrS6JinfQYIy"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -365,7 +369,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "s32uKChN4jCK"
+                "id": "msF2kSpNIx8c"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -375,12 +379,13 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "FWObSrP2TyHI"
+                "id": "m32C3ovM5B89"
               }
             ],
+            "description": "",
             "displayName": "Biologie",
             "enabledAchievementLevel": false,
-            "id": "SAh7KGXyrJ79",
+            "id": "iSluQo3bTARq",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -395,7 +400,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "JIBUJ38rbKGb",
+          "id": "bwJ3NlukvWuL",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -408,7 +413,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "3Y0VOdXPKVoI"
+                "id": "B96AQXwDcDIo"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -418,7 +423,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "oxS5GJfa2bzW"
+                "id": "15krKsbJabkE"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -428,7 +433,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "pX2jzTHtFbSi"
+                "id": "vQBDksNnTN0O"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -438,12 +443,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "jkHa5y86dNQZ"
+                "id": "vaCu3NNJZLLd"
               }
             ],
+            "description": "",
             "displayName": "Chemie",
             "enabledAchievementLevel": false,
-            "id": "AmuZMcaMnvOU",
+            "id": "hg7kUQnhEY3I",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -458,7 +464,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "gTVvgJ61qaRN",
+          "id": "vLXU6GWS8EMo",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -471,7 +477,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "Y1OzEhgfLN3H"
+                "id": "M9b0X5A2mp3B"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -481,7 +487,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "xpylckANxnKV"
+                "id": "V3XEcQnzozsB"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -491,7 +497,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "hpnvQp4yOjFu"
+                "id": "caX4RS6Lyc73"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -501,7 +507,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "a4oXqDVnSsbL"
+                "id": "fO9EFgXahcOF"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -511,12 +517,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "lZwlXGMECYVA"
+                "id": "5RWkluwlqiej"
               }
             ],
+            "description": "",
             "displayName": "Physik",
             "enabledAchievementLevel": false,
-            "id": "wYw25u5SENQ8",
+            "id": "e2POiBAlkQ6E",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -531,7 +538,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "iBGTXvmwarpA",
+          "id": "7NuGQ9PKZgpa",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -544,7 +551,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "rWVYRBdzueun"
+                "id": "xj5DDCfJD2jQ"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -554,7 +561,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "uKNDQi2IKHkf"
+                "id": "FpnqJsQ0YpgX"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -564,12 +571,13 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "bAmRawrvKgl5"
+                "id": "rYp0YU5Gwa2E"
               }
             ],
+            "description": "",
             "displayName": "Geschichte",
             "enabledAchievementLevel": false,
-            "id": "rhr2fCWw367T",
+            "id": "qkOQRQWsVZzp",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -584,7 +592,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "wnaVtQJ0yTua",
+          "id": "RCcIIkZ56E48",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -597,7 +605,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "lAi7tpqjh4UO"
+                "id": "c3fbXcvhaXhB"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -607,7 +615,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "dy8yX6YBjiVh"
+                "id": "GLNLR6hTFQzO"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -617,7 +625,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "A8ClhEmhpOYp"
+                "id": "8LlfckOm9mTv"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -627,12 +635,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "Y5NkjZwBqVaf"
+                "id": "M3Dze7rDSOwB"
               }
             ],
+            "description": "",
             "displayName": "Geografie",
             "enabledAchievementLevel": false,
-            "id": "HSsGmD9OkPr6",
+            "id": "Sz0mnhZqQSnQ",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -647,7 +656,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "2dISxRUvGQDW",
+          "id": "pb9EJKR4wmUY",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -660,7 +669,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "koY3gKhyAXDx"
+                "id": "CjiawfHRclF2"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -670,7 +679,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "Nea1THwqpMBT"
+                "id": "1jX7DHTZnnkg"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -680,7 +689,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "j85CphV3W5K5"
+                "id": "kkC3y788aoNu"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -690,12 +699,13 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "Upua8r1ZnHm3"
+                "id": "8d4vEWvY2dEh"
               }
             ],
+            "description": "",
             "displayName": "Musik",
             "enabledAchievementLevel": false,
-            "id": "weCxlMnfVI6f",
+            "id": "AA5smA7MUq9I",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -710,7 +720,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "KjwFWIWtrCxY",
+          "id": "KYoXgYGJlgMN",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -723,7 +733,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "zdvA5VNkj60y"
+                "id": "3rDNbZvByr7X"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -733,7 +743,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "mSvkvI1hqkIw"
+                "id": "cYq0YfCPYeZx"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -743,12 +753,13 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "t6DVhXVQgmi9"
+                "id": "roxJO6O6GXH8"
               }
             ],
+            "description": "",
             "displayName": "Kunst und Gestaltung",
             "enabledAchievementLevel": false,
-            "id": "EWL9Hfy5BWPh",
+            "id": "6iSqJLK12Fo2",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -763,7 +774,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "bmv6hKesLkFZ",
+          "id": "8DbMFrOuVgkz",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -776,7 +787,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "uW6GRuf6TSMp"
+                "id": "yUlQwPOBx5g4"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -786,7 +797,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "H9HwygSkhLlr"
+                "id": "lNFhy1sW8QCd"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -796,12 +807,13 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "5TmzvBghlFMg"
+                "id": "5rbCCHtPn7AC"
               }
             ],
+            "description": "",
             "displayName": "Informatik und Medienbildung",
             "enabledAchievementLevel": false,
-            "id": "YUH1iWf4dhV4",
+            "id": "zwBdUtdNHjvp",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -816,7 +828,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "PrgLHUsvjsCf",
+          "id": "q80lZPO0agSO",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -829,7 +841,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "KjPb4rjakxBM"
+                "id": "n2wm9jX56JFi"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -839,7 +851,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "8y3yYMX9x08N"
+                "id": "uKmgxozHYZAC"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -849,7 +861,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "MhZZAhpw6veP"
+                "id": "knmqkEZuIdgd"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -859,12 +871,13 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "fDWiWdZ5S64D"
+                "id": "P6Bn8Z2bzaqX"
               }
             ],
+            "description": "",
             "displayName": "Sport",
             "enabledAchievementLevel": false,
-            "id": "00oiCPM9jPlo",
+            "id": "6LwSWlQQdtAF",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -879,7 +892,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "wCnW2sO12pc9",
+          "id": "k76xJxQteaBS",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -892,7 +905,7 @@
                   "type": "REGULAR",
                   "value": "1"
                 },
-                "id": "rs3sP9wS6H3C"
+                "id": "fTNbTY5E4glh"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -902,7 +915,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "UByDC8x0PY9m"
+                "id": "7vDQsiuakO24"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -912,7 +925,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "Cb0J345IqsYb"
+                "id": "yOTTVoyoEPDu"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -922,12 +935,13 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "bcVLFeWKMhtw"
+                "id": "m9CryJaF0Gh2"
               }
             ],
+            "description": "",
             "displayName": "Philosophieren mit Kindern",
             "enabledAchievementLevel": false,
-            "id": "6eicYeYFArUl",
+            "id": "kUENZqke00Qb",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -948,7 +962,7 @@
       "semester": {
         "displayName": "1. Halbjahr 2026/2027",
         "endDate": "2027-01-30T23:00:00.000Z",
-        "id": "4xZjFgj5qAIY",
+        "id": "IwyFPijQn8w5",
         "index": 0,
         "schoolYearId": 2026,
         "startDate": "2026-07-31T22:00:00.000Z"
@@ -964,13 +978,13 @@
         "classGroupTeachers": [
           {
             "firstName": "Dorothee",
-            "id": "z5VX6bXVmXT6",
+            "id": "W3aJjdpMvOcZ",
             "lastName": "Müller",
             "salutation": "ms"
           },
           {
             "firstName": "Tobias",
-            "id": "UlvIbndu1QvV",
+            "id": "2Yw4iH9tjylj",
             "lastName": "Schneider",
             "salutation": "mr"
           }
@@ -987,7 +1001,7 @@
         },
         "displayName": "3b",
         "gradeLevel": 3,
-        "id": "j0c6yS3GLGpO",
+        "id": "FVQC5lmIi2ZG",
         "index": 1,
         "selectedStylePreset": null,
         "semesterOptions": {}
@@ -1007,10 +1021,10 @@
           "category": "major",
           "description": "",
           "displayName": "",
-          "id": "RVKWtxIzut34",
+          "id": "b9M5sAyhwtmN",
           "isMandatory": true,
           "subject": {
-            "achievementLevel": "basic",
+            "achievementLevel": "extended",
             "assessments": [
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1020,7 +1034,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "NNYX0Nh8xSrl"
+                "id": "5vMOplQv98fP"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1030,7 +1044,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "7aYcdCQ6TpPu"
+                "id": "QTJpUPDdveOG"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1040,7 +1054,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "TUhnNCwQ4Iw4"
+                "id": "bhpCcuE5PgHj"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1050,7 +1064,7 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "xyvw9zD749Cq"
+                "id": "AYcFG8AS4jh4"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1060,12 +1074,13 @@
                   "type": "REGULAR",
                   "value": "6"
                 },
-                "id": "oUfE4DR5QYKa"
+                "id": "GlUQzzAj0Wlb"
               }
             ],
+            "description": "",
             "displayName": "Deutsch",
             "enabledAchievementLevel": true,
-            "id": "i6sjs98Mgv2j",
+            "id": "IeyTndwhyRnd",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1080,10 +1095,10 @@
           "category": "major",
           "description": "",
           "displayName": "",
-          "id": "Ny8egQGLklwd",
+          "id": "LecTP88hJcFE",
           "isMandatory": true,
           "subject": {
-            "achievementLevel": "extended",
+            "achievementLevel": "basic",
             "assessments": [
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1093,7 +1108,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "uRzmtBWW2xWc"
+                "id": "7XMMdlSZS4xQ"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1103,7 +1118,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "nHMIlcm7TlDU"
+                "id": "z5M0ZZ3U9GzH"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1113,7 +1128,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "WMEdK9EnqQa7"
+                "id": "SX9vIPrQwpfn"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1123,12 +1138,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "Xwxy4BYe1vyd"
+                "id": "awTRsFRJohbd"
               }
             ],
+            "description": "",
             "displayName": "Mathematik",
             "enabledAchievementLevel": true,
-            "id": "WA07rY9Q0bWT",
+            "id": "eDUlmOff6Trr",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1143,7 +1159,7 @@
           "category": "major",
           "description": "",
           "displayName": "",
-          "id": "vWxFcH8SiGH7",
+          "id": "gCLpSW2GMyKq",
           "isMandatory": true,
           "subject": {
             "achievementLevel": "basic",
@@ -1156,7 +1172,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "WwtCphMOXAgy"
+                "id": "uBWHBfYtskdp"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1166,7 +1182,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "qymHMFfik4J6"
+                "id": "Kjo1USeqPLE1"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1176,7 +1192,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "J33PuswcXTMR"
+                "id": "YAM6NfV9upCu"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1186,7 +1202,7 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "zCTbKQcxDvvV"
+                "id": "aYzJwHHVPKGb"
               },
               {
                 "categoryDisplayName": "Klassenarbeiten",
@@ -1196,12 +1212,13 @@
                   "type": "REGULAR",
                   "value": "6"
                 },
-                "id": "feaIr8fOIsM9"
+                "id": "3TzKNSGPaR3a"
               }
             ],
+            "description": "",
             "displayName": "Englisch",
             "enabledAchievementLevel": true,
-            "id": "62wuzuwiOHIS",
+            "id": "QqO7QNMUpdLV",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1216,7 +1233,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "8ZOsgHokDVtN",
+          "id": "GvnLUuZD9BJr",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1229,7 +1246,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "acswDWxHRL76"
+                "id": "v3WosbD4kfgs"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1239,7 +1256,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "iwGMPcDwkraM"
+                "id": "KkTwOUkOQxdJ"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1249,7 +1266,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "Riscn3Je7BeK"
+                "id": "TEYWNIMlTP2B"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1259,12 +1276,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "a9WkDFWpolQO"
+                "id": "mgryhqDENruv"
               }
             ],
+            "description": "",
             "displayName": "Französisch",
             "enabledAchievementLevel": false,
-            "id": "VvF2SU1rsZ33",
+            "id": "8d1VS01DpD0S",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1279,7 +1297,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "M7JOXhsuZ326",
+          "id": "ETp0OkKQy5Rd",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1292,7 +1310,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "KRJ0vOdTSz3H"
+                "id": "5uWFY0O7FkdS"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1302,7 +1320,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "1aczVVLdj3Xf"
+                "id": "zs3SAKdVNgn2"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1312,12 +1330,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "KxpGrMsEpdBo"
+                "id": "9XZth8uDYrVy"
               }
             ],
+            "description": "",
             "displayName": "Biologie",
             "enabledAchievementLevel": false,
-            "id": "68hxOJbDFf4C",
+            "id": "22nvZcC9jh2B",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1332,7 +1351,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "ttcyHCYXNq6c",
+          "id": "YBccWm3HIX04",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1345,7 +1364,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "BvRJ4gSR1Tly"
+                "id": "dZ1Gm50tqtnQ"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1355,7 +1374,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "ojNAIpLUvgfK"
+                "id": "Z2PZ6LywTTUM"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1365,7 +1384,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "Bu1XbOocn8Xt"
+                "id": "kZ0zvTUrS1xD"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1375,12 +1394,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "MP7HrARLNTts"
+                "id": "TKlaOx49k2Z1"
               }
             ],
+            "description": "",
             "displayName": "Chemie",
             "enabledAchievementLevel": false,
-            "id": "TtWQsEXMHSAl",
+            "id": "inlHwS7Kq1JY",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1395,7 +1415,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "JjVCInnDnv6N",
+          "id": "QtwRxloKy1Xz",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1408,7 +1428,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "ipubf9HCCmCo"
+                "id": "MZ5gnMQ5v2n2"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1418,7 +1438,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "k1YIZjXGmeli"
+                "id": "KKj6IOYviCY9"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1428,7 +1448,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "KGEVvxI97veE"
+                "id": "GAdNW4Ti7JUb"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1438,7 +1458,7 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "mmFsAzbHIGKL"
+                "id": "3gtJdNewioNQ"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1448,12 +1468,13 @@
                   "type": "REGULAR",
                   "value": "6"
                 },
-                "id": "hiWutnc05I2Z"
+                "id": "2aO44gAOdafz"
               }
             ],
+            "description": "",
             "displayName": "Physik",
             "enabledAchievementLevel": false,
-            "id": "PMumKKDIlzw6",
+            "id": "TEkSsjXzlMDh",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1468,7 +1489,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "5zzm34etJUjW",
+          "id": "LdnEApW8w0aE",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1481,7 +1502,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "FzI958b3IQJb"
+                "id": "TetZk9UhJ5Jq"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1491,7 +1512,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "HcVxi5RF6d5v"
+                "id": "89VZ6VE893Fn"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1501,12 +1522,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "SZpUhOTvsX4t"
+                "id": "i3AV5MJAE9eR"
               }
             ],
+            "description": "",
             "displayName": "Geschichte",
             "enabledAchievementLevel": false,
-            "id": "U1QKYB3U8wWf",
+            "id": "2Bg75WCNaluG",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1521,7 +1543,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "t7jugf4mqdAv",
+          "id": "0VyTeswJZqv3",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1534,7 +1556,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "eV1Scnhef5iw"
+                "id": "cJRYtG1iIVJS"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1544,7 +1566,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "BxtwztHDeIWH"
+                "id": "VkhjHjwjHhEW"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1554,7 +1576,7 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "WTnhvBntKx9N"
+                "id": "zQ8ZN73ugFdQ"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1564,12 +1586,13 @@
                   "type": "REGULAR",
                   "value": "5"
                 },
-                "id": "SaSreyBgat0n"
+                "id": "k7sj11AvZrOe"
               }
             ],
+            "description": "",
             "displayName": "Geografie",
             "enabledAchievementLevel": false,
-            "id": "gh2pC2bUdKn2",
+            "id": "sFmhve1ohsaY",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1584,7 +1607,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "EPayUlXA8Qmh",
+          "id": "U58RsDuWQLay",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1597,7 +1620,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "QUOTHHJPFp6d"
+                "id": "SKUdOJopWbxi"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1607,7 +1630,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "qMFedzH5pX5y"
+                "id": "CyUMFGqvQaO9"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1617,7 +1640,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "6wOmtuVbAzCQ"
+                "id": "241AUDL8IAta"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1627,12 +1650,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "xgFm8pz4JBbA"
+                "id": "U4D5zO6OfW1z"
               }
             ],
+            "description": "",
             "displayName": "Musik",
             "enabledAchievementLevel": false,
-            "id": "J5xWeyAgl38I",
+            "id": "cbk2jVt1osg0",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1647,7 +1671,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "z3X1NfLfs435",
+          "id": "DLrYaxnUcNJa",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1660,7 +1684,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "7kAg1xFLlKw2"
+                "id": "KleOVVDAL8b9"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1670,7 +1694,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "bzwSIyt74jN7"
+                "id": "DSmUCCXj8qDl"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1680,12 +1704,13 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "mKzNZYsDeXGn"
+                "id": "8xccxNoC9kuv"
               }
             ],
+            "description": "",
             "displayName": "Informatik und Medienbildung",
             "enabledAchievementLevel": false,
-            "id": "AqpNz9M9EIrf",
+            "id": "eijsf3XY64xK",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1700,7 +1725,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "cQY76U9TUuoe",
+          "id": "fWTwTZQq53CA",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1713,7 +1738,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "L1JcofaBsScd"
+                "id": "1rJCO8bEG8FG"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1723,7 +1748,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "3Hp8vphvsmGt"
+                "id": "QgACuuR0IUrF"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1733,7 +1758,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "EkSCaHeWp63L"
+                "id": "Xs18MWicgLo9"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1743,12 +1768,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "eQOBsvCgd8F7"
+                "id": "aWUUWT3ZlEl5"
               }
             ],
+            "description": "",
             "displayName": "Sport",
             "enabledAchievementLevel": false,
-            "id": "u3qFyomsOBur",
+            "id": "Pq1xP5bTToRO",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1763,7 +1789,7 @@
           "category": "minor",
           "description": "",
           "displayName": "",
-          "id": "Jq1ZmaBkeupa",
+          "id": "PekjSlGG1Web",
           "isMandatory": true,
           "subject": {
             "achievementLevel": null,
@@ -1776,7 +1802,7 @@
                   "type": "REGULAR",
                   "value": "2"
                 },
-                "id": "yqJGaYtO0HsD"
+                "id": "sUzFXxUKV9CE"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1786,7 +1812,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "e8mB5VGvuP7s"
+                "id": "lbgwMbGYTkdL"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1796,7 +1822,7 @@
                   "type": "REGULAR",
                   "value": "3"
                 },
-                "id": "UG35wzqnJTiY"
+                "id": "vf3YcDqSomzc"
               },
               {
                 "categoryDisplayName": "sonstige Noten",
@@ -1806,12 +1832,13 @@
                   "type": "REGULAR",
                   "value": "4"
                 },
-                "id": "1Azgp3cJNPHy"
+                "id": "ju1wSnBd7gEq"
               }
             ],
+            "description": "",
             "displayName": "Philosophieren mit Kindern",
             "enabledAchievementLevel": false,
-            "id": "y7eIPaIPpVeb",
+            "id": "e31nY9pkETgm",
             "isCancelled": false,
             "isEpochal": false,
             "isEpochalActive": false,
@@ -1832,7 +1859,7 @@
       "semester": {
         "displayName": "2. Halbjahr 2026/2027",
         "endDate": "2027-07-29T22:00:00.000Z",
-        "id": "782vUamJjzjZ",
+        "id": "nFP2cvhLgjDz",
         "index": 1,
         "schoolYearId": 2026,
         "startDate": "2027-01-31T23:00:00.000Z"
@@ -1846,7 +1873,7 @@
     "birthPlace": "Admannshagen-Bargeshagen",
     "firstName": "Maximilia Emma Dorothea",
     "firstNameShort": "Maximilia ",
-    "id": "4lbJolmwlu6S",
+    "id": "LRkszM0aPHWL",
     "lastName": "von Krusenhagen",
     "nationality": "DE"
   },

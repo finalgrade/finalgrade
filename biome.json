@@ -22,7 +22,7 @@
 		}
 	},
 	"files": {
-		"includes": ["**", "!**/dist/*.js"]
+		"includes": ["**", "!!**/dist", "!!**/build", "!!**/node_modules"]
 	},
 	"formatter": {
 		"formatWithErrors": false

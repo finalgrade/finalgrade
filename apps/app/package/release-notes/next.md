@@ -5,3 +5,4 @@
 - Feat: add nationality and birth country to student entity
 - Fix: select component scrolling and keyboard navigation
 - Feat: add subject area to curriculum item semester and subject semester
+- Feat: add course description

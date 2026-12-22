@@ -10,6 +10,7 @@ export const CourseConfigDataSchema = new VersionedSchema(
       cancelled: z.boolean(),
       enabledAchievementLevel: z.boolean(),
       epochalSemesterId: SemesterIdSchema.nullable(),
+      semesterDescriptions: z.partialRecord(SemesterIdSchema, z.string()),
     }),
   })
 )

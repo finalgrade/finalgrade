@@ -638,6 +638,12 @@ export const getClassGroupsDocumentData = ({
             const isEpochalActive =
               courseConfig?.settings.epochalSemesterId === semester.id
 
+            const subjectSemesterDescription =
+              getByKey(
+                courseConfig?.settings.semesterDescriptions,
+                semester.id
+              ) || ''
+
             const semesterReportGrade: StudentSubjectSemesterGrades['reportGrade'] =
               // ensure empty reportGrade on cancelled courses
               isCancelled
@@ -709,6 +715,7 @@ export const getClassGroupsDocumentData = ({
                           }
                         }
                       ),
+                      description: subjectSemesterDescription,
                       displayName: subject.subject.displayName,
                       enabledAchievementLevel:
                         courseConfig?.settings.enabledAchievementLevel || false,
