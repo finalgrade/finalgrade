@@ -1,4 +1,4 @@
-import { deprecated_createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
+import { createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import { IconButton } from '@repo/ui/components/icon-button.jsx'
 import { Section } from '@repo/ui/components/section.js'
@@ -29,7 +29,7 @@ export const SemesterPage = () => {
 
     const id = createNanoId<Semester['id']>()
 
-    const displayName = deprecated_createSemesterDisplayName(
+    const displayName = createSemesterDisplayName(
       activeSchoolYear.semesters.length
     )
 

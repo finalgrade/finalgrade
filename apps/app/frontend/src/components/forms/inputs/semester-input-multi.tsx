@@ -1,4 +1,4 @@
-import { deprecated_createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
+import { createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
 import { CollapsableField } from '@repo/ui/components/forms/field/collapsable-field.jsx'
 import { IconButton } from '@repo/ui/components/icon-button.jsx'
 import { tw } from '@repo/ui/lib/tw.js'
@@ -29,8 +29,7 @@ export const MultiSemesterInput: FC<MultiSemesterInputProps> = ({
           <div key={semester.id} className="flex items-start gap-2 space-y-2">
             <CollapsableField.Root className="w-full">
               <CollapsableField.Trigger>
-                {semester.displayName ||
-                  deprecated_createSemesterDisplayName(index)}
+                {semester.displayName || createSemesterDisplayName(index)}
               </CollapsableField.Trigger>
 
               <CollapsableField.Content>

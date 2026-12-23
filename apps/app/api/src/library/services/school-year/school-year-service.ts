@@ -17,6 +17,7 @@ import { createClassGroupTeacherId } from '#api/library/entites/class-group-teac
 import type { CurriculumItemSemester } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester.js'
 import { createCurriculumItemSemesterId } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester-id.js'
 import type { GradeLevel } from '#api/library/entites/gradelevel/gradelevel.js'
+import { createSemesterDisplayName } from '#api/library/entites/semester/helper/semester-displayname.js'
 import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import type { Student } from '#api/library/entites/student/student.js'
@@ -39,6 +40,7 @@ import { getCurrentSemester } from '../semesters/helper.js'
 import type { StudentSemsterTemplateOptionOverrides } from '../student-semester/helper/parse-template-options.js'
 import type { CreateSchoolYearInput } from './dto/input.js'
 import { createNextYearTemplateOptionValues } from './helper/create-next-year-template-settings.js'
+import { sortSemesters } from './helper/sort-semesters.js'
 
 export class SchoolYearService {
   public constructor(private ctx: Context) {
@@ -174,12 +176,13 @@ export class SchoolYearService {
 
       // create semesters
       const _upsertedNewSemesters = await this.ctx.store.semesters.upsert(
-        input.semesters.map((semester) =>
+        input.semesters.toSorted(sortSemesters).map((semester, index) =>
           cleanSemester({
             createdAt: new Date(),
             dateOfReportIssue: semester.dateOfReportIssue || null,
             deletedAt: null,
-            displayName: semester.displayName,
+            displayName:
+              semester.displayName || createSemesterDisplayName(index),
             endsAt: semester.endsAt,
             gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
             id: semester.id,

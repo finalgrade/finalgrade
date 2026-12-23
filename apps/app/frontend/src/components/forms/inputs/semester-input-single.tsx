@@ -1,5 +1,5 @@
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
-import { deprecated_createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
+import { createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import {
   EDUCATION_TRACK_DISPLAY_NAMES,
@@ -50,7 +50,7 @@ export const SemesterConfigInput: FC<SemesterConfigInputProps> = ({
           onChange={(nextValue) =>
             onChange({ ...value, displayName: nextValue })
           }
-          placeholder={deprecated_createSemesterDisplayName(semesterIndex)}
+          placeholder={createSemesterDisplayName(semesterIndex)}
           required={required}
         />
       </div>

@@ -183,7 +183,7 @@ export const useActiveSchoolYear = (): {
     isLoading: isAllSemestersLoading,
     schoolYearDisplayName,
     schoolYearId: activeSchoolYearId,
-    semester: currentActiveSemester || null,
+    semester: currentActiveSemester || activeSemesters[0] || null,
     semesterId:
       currentActiveSemester?.id ||
       getByIndex(activeSemesters, 0)?.id ||
@@ -425,7 +425,9 @@ export const useCourseConfig = ({
 
       return q
         .from({ g: courseConfigCollection })
-        .where(({ g }) => and(eq(g.id, id), eq(g.schoolYearId, activeSchoolYear.schoolYearId)))
+        .where(({ g }) =>
+          and(eq(g.id, id), eq(g.schoolYearId, activeSchoolYear.schoolYearId))
+        )
         .findOne()
     },
   })

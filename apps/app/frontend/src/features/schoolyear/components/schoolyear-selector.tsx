@@ -126,7 +126,10 @@ export const SchoolYearSelector = () => {
               <Button
                 variant="link"
                 onClick={() => {
-                  if (latestSchoolYearId) {
+                  if (
+                    latestSchoolYearId &&
+                    latestSchoolYearId !== activeSchoolYear.schoolYearId
+                  ) {
                     handleChangeSchoolYear(latestSchoolYearId)
                   }
                   // ensure sidebar is closed
