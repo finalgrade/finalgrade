@@ -24,7 +24,6 @@ import {
 } from 'react-icons/pi'
 import { unique } from 'remeda'
 import { classGroupCollection } from '@/api/db/class-group.js'
-import { useSettings } from '@/api/db/settings.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { useActiveSchoolYear, useClassGroups } from '@/api/queries.js'
 import { BulkActionBar } from '@/components/data-table/bulk-actions-bar/index.js'
@@ -81,12 +80,6 @@ const columns = [
   }),
   columnHelper.accessor('educationTracks', {
     cell: (info) => {
-      const settings = useSettings()
-
-      if (!settings) {
-        return null
-      }
-
       const educationTracks = info.getValue()
 
       if (educationTracks.length === 0) {
@@ -232,7 +225,7 @@ export const GroupTable: React.FC = () => {
   const activeSchoolYear = useActiveSchoolYear()
 
   const { data: classGroups = [], isLoading: classGroupsIsLoading } =
-    useClassGroups(activeSchoolYear.schoolYearId)
+    useClassGroups()
 
   const classGroupIds = useMemo(
     () => classGroups.map((group) => group.id),

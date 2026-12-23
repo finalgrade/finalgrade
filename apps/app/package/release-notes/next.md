@@ -6,3 +6,4 @@
 - Fix: select component scrolling and keyboard navigation
 - Feat: add subject area to curriculum item semester and subject semester
 - Feat: add course description
+- Feat: settings are now semester based, and can be set for each semester individually

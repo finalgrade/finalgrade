@@ -45,13 +45,14 @@ export const CourseContent = () => {
   const { data: teacherSubjectAssignments } = useTeacherSubjectAssignments()
   const courseSemesters = useCourseSemesters()
   const courseStudents = useCourseStudents()
-  const { isLoading: isActiveSchoolYearLoading } = useActiveSchoolYear()
+  const { isLoading: isActiveSchoolYearLoading, schoolYearId } =
+    useActiveSchoolYear()
 
   const gradeLevelsThatCanGetGrades = useGradeLevelsThatCanGetGrades()
 
   const courseIsGraded = gradeLevelsThatCanGetGrades.length > 0
 
-  const { subjectId, classGroupId, teachingGroupId, schoolYearId, semesterId } =
+  const { subjectId, classGroupId, teachingGroupId, semesterId } =
     useCourseParams()
 
   const showExamDialogButton = useShowExamDialogButton()

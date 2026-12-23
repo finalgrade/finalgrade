@@ -14,7 +14,7 @@ import { PiGraduationCap } from 'react-icons/pi'
 import { unique } from 'remeda'
 import { classGroupCollection } from '@/api/db/class-group.js'
 import { teachingGroupCollection } from '@/api/db/teaching-group.js'
-import { useIsAdmin } from '@/api/queries.jsx'
+import { useActiveSchoolYear, useIsAdmin } from '@/api/queries.jsx'
 import { formatDate } from '@/lib/date.js'
 import { useAssessmentGradesDialog } from '../assessments-grades-dialog/use-assessment-dialog.js'
 import {
@@ -117,30 +117,29 @@ export const CourseTableCenterHeader = ({
   calculationConfigs: GradeLevelCalculationConfig[]
   averagesByAssessment: Map<string, string | null>
 }) => {
-  const { semesterId, schoolYearId, classGroupId, teachingGroupId } =
-    useCourseParams()
+  const { semesterId, classGroupId, teachingGroupId } = useCourseParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
 
   const { data: subject } = useCourseSubject()
 
   const { data: classGroups = [] } = useLiveQuery({
     query: (q) => {
-      if (!schoolYearId) {
-        return undefined
-      }
       return q
         .from({ group: classGroupCollection })
-        .where(({ group }) => eq(group.schoolYearId, schoolYearId))
+        .where(({ group }) =>
+          eq(group.schoolYearId, activeSchoolYear.schoolYearId)
+        )
     },
   })
 
   const { data: teachingGroups = [] } = useLiveQuery({
     query: (q) => {
-      if (!schoolYearId) {
-        return undefined
-      }
       return q
         .from({ group: teachingGroupCollection })
-        .where(({ group }) => eq(group.schoolYearId, schoolYearId))
+        .where(({ group }) =>
+          eq(group.schoolYearId, activeSchoolYear.schoolYearId)
+        )
     },
   })
 

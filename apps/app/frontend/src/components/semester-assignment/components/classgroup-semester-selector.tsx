@@ -12,11 +12,7 @@ import {
 import type { SemesterPickerValue } from '../types.js'
 
 const useClassGroupPickerOptions = () => {
-  const activeSchoolYear = useActiveSchoolYear()
-
-  const { data: classGroups = [] } = useClassGroups(
-    activeSchoolYear.schoolYearId
-  )
+  const { data: classGroups = [] } = useClassGroups()
 
   const classGroupPickerOptions = useMemo<SemesterAssignmentPickerOption[]>(
     () =>
@@ -58,13 +54,9 @@ export const ClassGroupsPerSemesterSelector: FC<
 > = ({ value, onChange }) => {
   const activeSchoolYear = useActiveSchoolYear()
 
-  const { data: classGroups = [] } = useClassGroups(
-    activeSchoolYear.schoolYearId
-  )
+  const { data: classGroups = [] } = useClassGroups()
 
-  const classGroupHighestEducationTrack = useClassGroupHighestEducationTrack(
-    activeSchoolYear.schoolYearId
-  )
+  const classGroupHighestEducationTrack = useClassGroupHighestEducationTrack()
 
   const classGroupPickerOptions = useClassGroupPickerOptions()
 

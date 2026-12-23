@@ -17,7 +17,7 @@ export interface Hint {
 }
 
 export const useHints = (): Hint[] => {
-  const { studentId, semesterId, templateName, schoolYearId, classGroupId } =
+  const { studentId, semesterId, templateName, classGroupId } =
     useDocumentPageParams()
 
   const activeSchoolYear = useActiveSchoolYear()
@@ -139,7 +139,7 @@ export const useHints = (): Hint[] => {
         )
       }
     },
-    schoolYearId,
+    schoolYearId: activeSchoolYear.schoolYearId,
     semesterId,
     studentId,
     templateName,

@@ -25,8 +25,11 @@ import { createGradeLevelRange } from '#api/library/entites/gradelevel/create-gr
 import type { GradeLevel } from '#api/library/entites/gradelevel/gradelevel.js'
 import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
+import {
+  DEFAULT_SEMESTER_SETTINGS,
+  type SemesterSettings,
+} from '#api/library/entites/semester/semester-settings.js'
 import type { EducationTrack } from '#api/library/entites/settings/education-tracks.js'
-import type { Settings } from '#api/library/entites/settings/settings.js'
 import type { Student } from '#api/library/entites/student/student.js'
 import type { StudentSemesterConfig } from '#api/library/entites/student-semester/student-semester-config.js'
 import type { Subject } from '#api/library/entites/subject/subject.js'
@@ -202,6 +205,24 @@ type SqliteEnhancedTeachingGroup = SqliteWithData<
 const MIN_GRADE_LEVEL = 5 as GradeLevel
 const COURSE_MIN_GRADE_LEVEL = 7 as GradeLevel
 const MAX_GRADE_LEVEL = 12 as GradeLevel
+const SEED_SEMESTER_SETTINGS: SemesterSettings = {
+  ...DEFAULT_SEMESTER_SETTINGS,
+  educationTracks: ['GYMNASIAL'],
+  maxGradeLevel: MAX_GRADE_LEVEL,
+  minGradeLevel: MIN_GRADE_LEVEL,
+  school_address_city: 'Entenhausen',
+  school_address_country: 'DE',
+  school_address_postalCode: '12345',
+  school_address_state: 'MV',
+  school_address_street: 'Entenstraße 1',
+  school_contact_email: 'contact@goethe-entenhausen.de',
+  school_contact_phone: '01234 567890',
+  school_contact_website: 'https://www.goethe-entenhausen.de',
+  school_displayName: 'Goethe Gymnasium Entenhausen',
+  school_principal_displayName: 'Müller-Oberstein',
+  school_principal_salutation: 'ms',
+}
+
 const REGULAR_GRADE_LEVELS = createGradeLevelRange(
   MIN_GRADE_LEVEL,
   MAX_GRADE_LEVEL
@@ -781,22 +802,8 @@ const seedSettingsTable = async (
 ): Promise<void> => {
   const data = SettingsDataSchema.currentSchema.decode({
     settings: {
-      educationTracks: ['GYMNASIAL'],
       isInitialSetupCompleted: true,
-      maxGradeLevel: MAX_GRADE_LEVEL,
-      minGradeLevel: MIN_GRADE_LEVEL,
-      school_address_city: 'Entenhausen',
-      school_address_country: 'DE',
-      school_address_postalCode: '12345',
-      school_address_state: 'MV',
-      school_address_street: 'Entenstraße 1',
-      school_contact_email: 'contact@goethe-entenhausen.de',
-      school_contact_phone: '01234 567890',
-      school_contact_website: 'https://www.goethe-entenhausen.de',
-      school_displayName: 'Goethe Gymnasium Entenhausen',
-      school_principal_displayName: 'Müller-Oberstein',
-      school_principal_salutation: 'ms',
-    } satisfies Partial<Settings>,
+    },
   })
   await db
     .insertInto('settings')
@@ -977,6 +984,7 @@ const seedSchoolYearAndSemesters = async (
       data: SemesterDataSchema.currentSchema.decode({
         dateOfReportIssue: toIsoDateString(new Date(year + 1, 0, 30)),
         gradeLevelConfigByTrack: {},
+        settings: SEED_SEMESTER_SETTINGS,
       }),
       deletedAt: null,
       displayName: '1. Halbjahr',
@@ -991,6 +999,7 @@ const seedSchoolYearAndSemesters = async (
       data: SemesterDataSchema.currentSchema.decode({
         dateOfReportIssue: toIsoDateString(new Date(year + 1, 6, 28)),
         gradeLevelConfigByTrack: {},
+        settings: SEED_SEMESTER_SETTINGS,
       }),
       deletedAt: null,
       displayName: '2. Halbjahr',

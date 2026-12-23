@@ -7,7 +7,7 @@ import type { SortingState } from '@tanstack/react-table'
 import React from 'react'
 import { PiCaretRight } from 'react-icons/pi'
 import { teacherCollection } from '@/api/db/teacher.js'
-import { useActiveSchoolYear, useIsAdmin } from '@/api/queries.js'
+import { useIsAdmin } from '@/api/queries.js'
 import { createDataTableFilterItems } from '@/components/data-table/data-table-filter/index.js'
 import { fuzzySort } from '@/components/data-table/helper.js'
 import {
@@ -164,13 +164,8 @@ export const CourseTable: React.FC = () => {
     ? searchParams.sort
     : EMPTY_SORTING_STATE
 
-  const activeSchoolYear = useActiveSchoolYear()
-
   const isAdmin = useIsAdmin()
-  const courseList = useCourseList(
-    activeSchoolYear.schoolYearId,
-    isAdmin ? 'ALL' : 'MY_COURSES'
-  )
+  const courseList = useCourseList(isAdmin ? 'ALL' : 'MY_COURSES')
 
   return (
     <DataTable

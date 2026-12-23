@@ -28,7 +28,6 @@ import { PiPlus, PiX } from 'react-icons/pi'
 import { trpc } from '@/api/adapters/trpc.js'
 import { semesterCollection } from '@/api/db/semester.js'
 import { updateSessionPreferences } from '@/api/db/session-preferences.js'
-import { useSettings } from '@/api/db/settings.js'
 import { useActiveSchoolYear, useClassGroups } from '@/api/queries.jsx'
 import { useAppForm } from '@/components/forms/form.jsx'
 import { MultiSemesterInput } from '@/components/forms/inputs/semester-input-multi.jsx'
@@ -48,8 +47,10 @@ interface ClassGroupOption {
 export const CreateSchoolYearDialog = () => {
   const isOpen = useCreateSchoolYearDialog((s) => s.isOpen)
 
-  const settings = useSettings()
   const activeSchoolYear = useActiveSchoolYear()
+  const settings = activeSchoolYear.semesters.toSorted((a, b) =>
+    b.endsAt.localeCompare(a.endsAt)
+  )[0]?.settings
 
   const nextSchoolYearCheck = useNextSchoolYearCheck()
   const targetSchoolYearId = nextSchoolYearCheck.nextSchoolYearId
@@ -90,6 +91,10 @@ export const CreateSchoolYearDialog = () => {
 
     onSubmit: async ({ value }) => {
       try {
+        if (!settings) {
+          throw new Error('School year settings not found.')
+        }
+
         await trpc.schoolYears.create.mutate({
           enableCopyClassGroupTeachers: value.enableCopyClassGroupTeachers,
           enableCopyTeachingGroups: value.enableCopyTeachingGroups,
@@ -108,6 +113,7 @@ export const CreateSchoolYearDialog = () => {
             gradeLevelConfigByTrack: s.gradeLevelConfigByTrack,
             id: s.id,
             schoolYearId: targetSchoolYearId,
+            settings,
             startsAt: s.startsAt || '',
           })),
           studentsWithChanges: value.studentsWithChanges,
@@ -146,9 +152,7 @@ export const CreateSchoolYearDialog = () => {
     form.reset()
   }
 
-  const { data: classGroups = [] } = useClassGroups(
-    activeSchoolYear.schoolYearId
-  )
+  const { data: classGroups = [] } = useClassGroups()
 
   const studentMap = useMemo(() => {
     const map = new Map<

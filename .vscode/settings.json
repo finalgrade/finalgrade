@@ -27,8 +27,5 @@
 	"tailwindCSS.classAttributes": ["class", "className"],
 	"tailwindCSS.classFunctions": ["tv", "tw", "clsx"],
 	"tailwindCSS.colorDecorators": false,
-	"tailwindCSS.rootFontSize": 16,
-	"[typescriptreact]": {
-		"editor.defaultFormatter": "vscode.typescript-language-features"
-	}
+	"tailwindCSS.rootFontSize": 16
 }

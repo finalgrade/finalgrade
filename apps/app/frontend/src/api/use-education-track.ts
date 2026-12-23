@@ -1,11 +1,10 @@
 import type { ClassGroup } from '@repo/api/library/entites/class-group/class-group.js'
-import type { SchoolYearId } from '@repo/api/library/entites/semester/school-year-id.js'
 import type { EducationTrack } from '@repo/api/library/entites/settings/education-tracks.js'
 import { eq } from '@tanstack/db'
 import { useLiveQuery } from '@tanstack/react-db'
 import { useMemo } from 'react'
-import { useSettings } from './db/settings.js'
 import { studentSemesterCollection } from './db/student-semester.js'
+import { useActiveSchoolYear, useSemester } from './queries.jsx'
 
 export const getHighestEducationTrack = (
   educationTrackSettings: EducationTrack[],
@@ -49,20 +48,19 @@ export const getHighestEducationTrack = (
   return result
 }
 
-export const useClassGroupHighestEducationTrack = (
-  schoolYearId: SchoolYearId
-): Map<ClassGroup['id'], EducationTrack> => {
-  const settings = useSettings()
+export const useClassGroupHighestEducationTrack = (): Map<
+  ClassGroup['id'],
+  EducationTrack
+> => {
+  const activeSchoolYear = useActiveSchoolYear()
+
+  const { data: semester } = useSemester(activeSchoolYear.semesterId)
 
   const { data } = useLiveQuery({
     query: (q) => {
-      if (!schoolYearId) {
-        return null
-      }
-
       return q
         .from({ ss: studentSemesterCollection })
-        .where(({ ss }) => eq(ss.schoolYearId, schoolYearId))
+        .where(({ ss }) => eq(ss.schoolYearId, activeSchoolYear.schoolYearId))
     },
   })
 
@@ -83,7 +81,7 @@ export const useClassGroupHighestEducationTrack = (
       const uniqueEducationTracks = Array.from(new Set(educationTracks))
 
       const highestEducationTrack = getHighestEducationTrack(
-        settings?.educationTracks || [],
+        semester?.settings.educationTracks || [],
         uniqueEducationTracks
       )
 
@@ -93,5 +91,5 @@ export const useClassGroupHighestEducationTrack = (
 
       return acc
     }, new Map<ClassGroup['id'], EducationTrack>())
-  }, [data, settings?.educationTracks])
+  }, [data, semester])
 }

@@ -25,7 +25,6 @@ import {
 } from 'react-icons/pi'
 import { first, unique } from 'remeda'
 import { classGroupCollection } from '@/api/db/class-group.js'
-import { useSettings } from '@/api/db/settings.js'
 import { studentCollection } from '@/api/db/student.js'
 import {
   createStudentSemesterTransaction,
@@ -217,7 +216,6 @@ export const StudentTable: React.FC = () => {
     : EMPTY_SORTING_STATE
 
   const activeSchoolYear = useActiveSchoolYear()
-  const settings = useSettings()
 
   const { data: students = [], isLoading: studentsIsLoading } = useLiveQuery({
     query: (q) =>
@@ -384,33 +382,36 @@ export const StudentTable: React.FC = () => {
       {({ selectedRows, table }) => {
         return (
           <BulkActionBar.Root table={table} selectedRows={selectedRows}>
-            {settings && settings.educationTracks.length > 1 && (
-              <BulkActionBar.Actions>
-                <BulkActionBar.ActionItemSelect
-                  options={
-                    settings?.educationTracks.map((track) => ({
-                      label: EDUCATION_TRACK_DISPLAY_NAMES[track],
-                      value: track,
-                    })) || []
-                  }
-                  icon={<PiGraduationCap />}
-                  onSelect={(value) => {
-                    showAlertDialog({
-                      description: `Bildungsgang von ${selectedRows.length} Schüler ändern?`,
-                      onConfirm: async () => {
-                        handleChangeEducationTrack({
-                          newEducationTrack: value as EducationTrack,
-                          studentIds: selectedRows.map((r) => r.id),
+            {activeSchoolYear.semester &&
+              activeSchoolYear.semester.settings.educationTracks.length > 1 && (
+                <BulkActionBar.Actions>
+                  <BulkActionBar.ActionItemSelect
+                    options={
+                      activeSchoolYear.semester.settings.educationTracks.map(
+                        (track) => ({
+                          label: EDUCATION_TRACK_DISPLAY_NAMES[track],
+                          value: track,
                         })
+                      ) || []
+                    }
+                    icon={<PiGraduationCap />}
+                    onSelect={(value) => {
+                      showAlertDialog({
+                        description: `Bildungsgang von ${selectedRows.length} Schüler ändern?`,
+                        onConfirm: async () => {
+                          handleChangeEducationTrack({
+                            newEducationTrack: value as EducationTrack,
+                            studentIds: selectedRows.map((r) => r.id),
+                          })
 
-                        table.resetRowSelection()
-                      },
-                      title: 'Bildungsgang ändern',
-                    })
-                  }}
-                />
-              </BulkActionBar.Actions>
-            )}
+                          table.resetRowSelection()
+                        },
+                        title: 'Bildungsgang ändern',
+                      })
+                    }}
+                  />
+                </BulkActionBar.Actions>
+              )}
 
             <BulkActionBar.Delete
               onClick={() => {

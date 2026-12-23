@@ -1,5 +1,5 @@
 import React from 'react'
-import { useActiveSchoolYear, useClassGroups } from '@/api/queries.jsx'
+import { useClassGroups } from '@/api/queries.jsx'
 import { CreateButton, ImportButton } from '@/components/buttons.jsx'
 import { Header } from '@/components/header.js'
 import { Page } from '@/components/page.js'
@@ -9,10 +9,7 @@ import { createNewClassGroup } from './sheets/edit-classgroup-sheet/use-edit-cla
 import { GroupTable } from './table.js'
 
 export const ClassGroupsContent = () => {
-  const activeSchoolYear = useActiveSchoolYear()
-  const { data: groupsList = [] } = useClassGroups(
-    activeSchoolYear.schoolYearId
-  )
+  const { data: groupsList = [] } = useClassGroups()
 
   return (
     <Page.Root>

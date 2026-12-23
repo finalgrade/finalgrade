@@ -81,13 +81,7 @@ export const useSchoolYears = () => {
   }, [semesters])
 }
 
-export const useCurrentSemester = (): {
-  id: SemesterOutput['id']
-  schoolYearId: SemesterOutput['schoolYearId']
-  startsAt: string
-  endsAt: string
-  dateOfReportIssue: string | null
-} | null => {
+export const useCurrentSemester = (): SemesterOutput | null => {
   const { data: semesters = [] } = useLiveQuery({
     pool: pooledLiveQueries,
     query: (q) => q.from({ semester: semesterCollection }),
@@ -98,9 +92,7 @@ export const useCurrentSemester = (): {
   return useMemo(() => {
     return getCurrentSemester(
       semesters.map((s) => ({
-        dateOfReportIssue: s.dateOfReportIssue,
-        endsAt: s.endsAt,
-        id: s.id,
+        ...s,
         schoolYearId: s.schoolYearId,
         startsAt: s.startsAt,
       })),
@@ -119,6 +111,7 @@ export const useActiveSchoolYear = (): {
   schoolYearId: SchoolYearId
   schoolYearDisplayName: string
   semesterId: Semester['id']
+  semester: SemesterOutput | null
   semesters: SemesterOutput[]
   isLoading: boolean
 } => {
@@ -180,10 +173,7 @@ export const useActiveSchoolYear = (): {
   const currentActiveSemester = useMemo(() => {
     return getCurrentSemester(
       activeSemesters.map((s) => ({
-        endsAt: s.endsAt,
-        id: s.id,
-        schoolYearId: s.schoolYearId,
-        startsAt: s.startsAt,
+        ...s,
       })),
       now
     )
@@ -193,22 +183,13 @@ export const useActiveSchoolYear = (): {
     isLoading: isAllSemestersLoading,
     schoolYearDisplayName,
     schoolYearId: activeSchoolYearId,
+    semester: currentActiveSemester || null,
     semesterId:
       currentActiveSemester?.id ||
       getByIndex(activeSemesters, 0)?.id ||
       ('' as Semester['id']),
     semesters: activeSemesters,
   }
-}
-
-export const useSemesters = (schoolYearId: SchoolYearId) => {
-  return useLiveQuery({
-    query: (q) =>
-      q
-        .from({ semester: semesterCollection })
-        .where(({ semester }) => eq(semester.schoolYearId, schoolYearId))
-        .orderBy(({ semester }) => semester.startsAt, 'asc'),
-  })
 }
 
 export const useSemester = (semesterId: Semester['id']) => {
@@ -226,16 +207,15 @@ export const useSemester = (semesterId: Semester['id']) => {
   })
 }
 
-export const useClassGroups = (schoolYearId: SchoolYearId) => {
+export const useClassGroups = () => {
+  const activeSchoolYear = useActiveSchoolYear()
   return useLiveQuery({
     query: (q) => {
-      if (!schoolYearId) {
-        return null
-      }
-
       return q
         .from({ classGroup: classGroupCollection })
-        .where(({ classGroup }) => eq(classGroup.schoolYearId, schoolYearId))
+        .where(({ classGroup }) =>
+          eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId)
+        )
         .orderBy(({ classGroup }) => classGroup.gradeLevel, 'asc')
         .orderBy(({ classGroup }) => classGroup.index, 'asc')
     },
@@ -267,12 +247,13 @@ export const useTeachingGroups = (schoolYearId: SchoolYearId) => {
 }
 
 export const useClassGroup = (
-  classGroupId: ClassGroup['id'] | null | undefined,
-  schoolYearId: SchoolYearId
+  classGroupId: ClassGroup['id'] | null | undefined
 ) => {
+  const activeSchoolYear = useActiveSchoolYear()
+
   return useLiveQuery({
     query: (q) => {
-      if (!classGroupId || !schoolYearId) {
+      if (!classGroupId) {
         return undefined
       }
 
@@ -281,7 +262,7 @@ export const useClassGroup = (
         .where(({ classGroup }) =>
           and(
             eq(classGroup?.id, classGroupId),
-            eq(classGroup?.schoolYearId, schoolYearId)
+            eq(classGroup?.schoolYearId, activeSchoolYear.schoolYearId)
           )
         )
         .orderBy(({ classGroup }) => classGroup.gradeLevel, 'asc')
@@ -422,29 +403,29 @@ export const useCourseConfig = ({
   groupId,
   subjectId,
   type,
-  schoolYearId,
 }: {
   subjectId: Subject['id']
   type: 'teachingGroup' | 'classGroup'
   groupId: TeachingGroup['id'] | ClassGroup['id']
-  schoolYearId: SchoolYearId
 }) => {
+  const activeSchoolYear = useActiveSchoolYear()
+
   return useLiveQuery({
     query: (q) => {
-      if (!groupId || !subjectId || !schoolYearId) {
+      if (!groupId || !subjectId) {
         return undefined
       }
 
       const id = createCourseConfigId({
         groupId,
-        schoolYearId,
+        schoolYearId: activeSchoolYear.schoolYearId,
         subjectId,
         type,
       })
 
       return q
         .from({ g: courseConfigCollection })
-        .where(({ g }) => and(eq(g.id, id), eq(g.schoolYearId, schoolYearId)))
+        .where(({ g }) => and(eq(g.id, id), eq(g.schoolYearId, activeSchoolYear.schoolYearId)))
         .findOne()
     },
   })

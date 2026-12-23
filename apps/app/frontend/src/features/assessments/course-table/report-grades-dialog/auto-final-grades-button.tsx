@@ -2,6 +2,7 @@ import { ReportGradeTypeSchema } from '@repo/api/library/entites/student-subject
 import { IconButton } from '@repo/ui/components/icon-button.js'
 import { useCallback } from 'react'
 import { PiCalculator } from 'react-icons/pi'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import { withFieldGroup } from '@/components/forms/form.jsx'
 import { gradeFormOpts } from '../../grade-selector-table/form.js'
 import { calculateAverageForStudentSubjectSemester } from '../../helper/calculate-average.js'
@@ -23,18 +24,12 @@ export const AutoStudentSubjectSemestersButton = withFieldGroup({
     const teachingGroupId = useStudentSubjectSemestersDialog(
       (s) => s.props?.teachingGroupId
     )
-    const schoolYearId = useStudentSubjectSemestersDialog(
-      (s) => s.props?.schoolYearId
-    )
+
+    const activeSchoolYear = useActiveSchoolYear()
 
     const handleSetStudentSubjectSemestersAutomatically =
       useCallback(async () => {
-        if (
-          !semesterId ||
-          !subjectId ||
-          (!classGroupId && !teachingGroupId) ||
-          !schoolYearId
-        ) {
+        if (!semesterId || !subjectId || (!classGroupId && !teachingGroupId)) {
           return
         }
 
@@ -42,7 +37,7 @@ export const AutoStudentSubjectSemestersButton = withFieldGroup({
 
         const result = await calculateAverageForStudentSubjectSemester({
           classGroupId: classGroupId || null,
-          schoolYearId,
+          schoolYearId: activeSchoolYear.schoolYearId,
           semesterId,
           studentSubjectSemesters: studentSubjectSemesters.map((g) => ({
             studentId: g.studentId,
@@ -72,8 +67,8 @@ export const AutoStudentSubjectSemestersButton = withFieldGroup({
         subjectId,
         classGroupId,
         teachingGroupId,
-        schoolYearId,
         group,
+        activeSchoolYear.schoolYearId,
       ])
 
     return (

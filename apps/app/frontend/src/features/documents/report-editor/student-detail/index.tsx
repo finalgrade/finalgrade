@@ -21,11 +21,7 @@ import { type FC, useEffect, useId, useMemo, useState } from 'react'
 import { PiX } from 'react-icons/pi'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { textTemplateCollection } from '@/api/db/text-template.js'
-import {
-  useActiveSchoolYear,
-  useCurrentSemester,
-  useIsAdmin,
-} from '@/api/queries.jsx'
+import { useActiveSchoolYear, useIsAdmin } from '@/api/queries.jsx'
 import { useSemesterOptionsResolver } from '@/api/template-hooks.js'
 import { useAppForm } from '@/components/forms/form.js'
 import { TemplateOptionMapField } from '@/components/forms/template-options/template-option-field.jsx'
@@ -79,7 +75,7 @@ export const StudentReportDetail: FC<{
   const isAdmin = useIsAdmin()
 
   const activeSchoolYear = useActiveSchoolYear()
-  const currentSemester = useCurrentSemester()
+  const currentSemester = activeSchoolYear.semester
 
   const { data: studentData } = useStudent(studentId)
   const { data: classGroup } = useClassGroup()

@@ -10,7 +10,6 @@ import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
 import { FileUploadDropzone } from '@repo/ui/components/forms/inputs/file-upload.js'
 import { type FC, useMemo, useState } from 'react'
 import { trpc } from '@/api/adapters/trpc.js'
-import { useSettings } from '@/api/db/settings.js'
 import { useActiveSchoolYear } from '@/api/queries.js'
 import { Content } from '../parts/content.jsx'
 import { Heading } from '../parts/header.jsx'
@@ -29,13 +28,13 @@ export const Upload: FC<ImporterUploadProps> = () => {
   const activeSchoolYear = useActiveSchoolYear()
   const setImporterData = useSetImporterData()
   const updateUploadState = useUpdateUploadState()
-  const settings = useSettings()
+
   const [selectedEducationTrackFallback, setSelectedEducationTrackFallback] =
     useState<EducationTrack | null>(null)
 
   const educationTracks = useMemo(
-    () => settings?.educationTracks ?? [],
-    [settings]
+    () => activeSchoolYear.semester?.settings.educationTracks ?? [],
+    [activeSchoolYear]
   )
 
   const eductionTrackFallback = useMemo(

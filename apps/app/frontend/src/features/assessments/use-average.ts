@@ -8,6 +8,7 @@ import { useMemo } from 'react'
 import { calculationSettingsCollection } from '@/api/db/calculation-settings.js'
 import { gradeCollection } from '@/api/db/grade.js'
 import { gradeScaleCollection } from '@/api/db/gradescale.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import {
   type AssessmentOverride,
   computeAverageFromData,
@@ -32,7 +33,8 @@ export const useAverage = ({
   const assessmentsOfSchoolYear = useAssessments()
   const courseSemesters = useCourseSemesters()
 
-  const { subjectId, schoolYearId } = useCourseParams()
+  const { subjectId } = useCourseParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   const selectedSemesterIndex =
     courseSemesters.find((s) => s.id === semesterId)?.index || 0
@@ -59,7 +61,7 @@ export const useAverage = ({
   const { data: subjectSemester } = useSubjectSemester({
     educationTrack,
     gradeLevel,
-    schoolYearId,
+    schoolYearId: activeSchoolYear.schoolYearId,
     semesterId,
     subjectId,
   })

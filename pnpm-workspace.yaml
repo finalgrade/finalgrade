@@ -54,7 +54,3 @@ permissions:
     skills: true
   "@trpc/server":
     skills: true
-
-skills:
-  dirs:
-    - .skills

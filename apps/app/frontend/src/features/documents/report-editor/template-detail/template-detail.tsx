@@ -38,7 +38,7 @@ import { GradeLevelStylePresetSelectorField } from './gradelevel-style-preset-se
 import { TemplateOptionConfigField } from './template-option-config-field.jsx'
 
 export const TemplateDetail = () => {
-  const { templateName, semesterId, schoolYearId } = useDocumentPageParams()
+  const { templateName, semesterId } = useDocumentPageParams()
 
   const activeSchoolYear = useActiveSchoolYear()
 
@@ -97,7 +97,7 @@ export const TemplateDetail = () => {
               await templateSemesterCollection.insert({
                 config: nextConfig,
                 id: templateSemesterId,
-                schoolYearId,
+                schoolYearId: activeSchoolYear.schoolYearId,
                 semesterId: semester.id,
                 templateName,
               })

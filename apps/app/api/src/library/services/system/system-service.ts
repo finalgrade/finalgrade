@@ -10,6 +10,10 @@ import { createCurriculumItemSemesterId } from '#api/library/entites/curriculum-
 import type { SubjectArea } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { DEFAULT_GRADE_SCALE } from '#api/library/entites/grade-scale/default-grade-labels.js'
 import { createGradeLevelRange } from '#api/library/entites/gradelevel/create-gradelevel-range.js'
+import {
+  DEFAULT_SEMESTER_SETTINGS,
+  type SemesterSettings,
+} from '#api/library/entites/semester/semester-settings.js'
 import type { EducationTrack } from '#api/library/entites/settings/education-tracks.js'
 import type { Subject } from '#api/library/entites/subject/subject.js'
 import type { SubjectSemester } from '#api/library/entites/subject-semester/subject-semester.js'
@@ -56,12 +60,12 @@ export class SystemService extends Service {
       },
     ])
 
-    const settings = await this.ctx.store.settings.update({
+    const settings: SemesterSettings = {
+      ...DEFAULT_SEMESTER_SETTINGS,
       educationTracks: input.educationTracks,
-      isInitialSetupCompleted: true,
       school_address_state: input.germanState,
       school_displayName: input.schoolName,
-    })
+    }
 
     // Create defaults
     // --------------------------------------------------------
@@ -80,6 +84,7 @@ export class SystemService extends Service {
         gradeLevelConfigByTrack: {},
         id: createNanoId(),
         schoolYearId: currentSchoolYear.id,
+        settings,
         startsAt: toIsoDateString(currentSchoolYear.startsAt),
         updatedAt: new Date(),
       },
@@ -92,6 +97,7 @@ export class SystemService extends Service {
         gradeLevelConfigByTrack: {},
         id: createNanoId(),
         schoolYearId: currentSchoolYear.id,
+        settings,
         startsAt: toIsoDateString(
           new Date(currentSchoolYear.startsAt.getFullYear(), 2, 1)
         ), // 01.03. of the school year
@@ -278,6 +284,8 @@ export class SystemService extends Service {
           )
       )
     )
+
+    await this.ctx.store.settings.update({ isInitialSetupCompleted: true })
   }
 
   public async checkHealth(): Promise<boolean> {

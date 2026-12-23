@@ -17,7 +17,6 @@ import type { TabName } from './const.js'
 
 export const useDocumentPageParams = (): {
   semesterId: Semester['id']
-  schoolYearId: Semester['schoolYearId']
   isUiCollapsed: boolean
   studentId: Student['id']
   templateName: Template['name']
@@ -57,6 +56,13 @@ export const useDocumentPageParams = (): {
 
   const activeSchoolYear = useActiveSchoolYear()
 
+  if (
+    semester?.schoolYearId &&
+    activeSchoolYear.schoolYearId !== semester?.schoolYearId
+  ) {
+    throw new Error('Semester does not belong to the active school year')
+  }
+
   return {
     activeBatchDialogTab,
     batchDialogIsOpen,
@@ -65,7 +71,6 @@ export const useDocumentPageParams = (): {
     mode: mode || 'document',
     pagesPerRow,
     printDialogIsOpen,
-    schoolYearId: semester?.schoolYearId || activeSchoolYear.schoolYearId,
     semesterId,
     studentDetailsIsOpen,
     studentId,
@@ -163,18 +168,21 @@ export const useStudent = (studentId: Student['id']) => {
 }
 
 export const useClassGroup = () => {
-  const { classGroupId: classgroupId, schoolYearId } = useDocumentPageParams()
+  const { classGroupId: classgroupId } = useDocumentPageParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   return useLiveQuery({
     query: (q) => {
-      if (!classgroupId || !schoolYearId) {
+      if (!classgroupId) {
         return undefined
       }
 
       return q
         .from({ classGroup: classGroupCollection })
         .where(({ classGroup }) => eq(classGroup.id, classgroupId))
-        .where(({ classGroup }) => eq(classGroup.schoolYearId, schoolYearId))
+        .where(({ classGroup }) =>
+          eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId)
+        )
         .findOne()
     },
   })

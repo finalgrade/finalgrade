@@ -34,6 +34,7 @@ export const semesterCollectionMutationFn: MutationFn<SemesterOutput> = async ({
           gradeLevelConfigByTrack: modified.gradeLevelConfigByTrack,
           id: modified.id,
           schoolYearId: modified.schoolYearId,
+          settings: modified.settings,
           startsAt: modified.startsAt,
         } satisfies UpsertSemesterInput
       })

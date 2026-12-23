@@ -29,14 +29,12 @@ export const getCurriculumItemAggregates = async (
   }
 ): Promise<CurriculumItemAggregate[]> => {
   const [
-    settings,
     curriculumItems,
     allSubjects,
     curriculumItemSemesters,
     subjectSemesters,
     semesters,
   ] = await Promise.all([
-    ctx.settings.get(),
     ctx.curriculumItems.getAll(),
     ctx.subjects.getAll({
       includeDeleted: opts?.includeDeleted || false,
@@ -70,12 +68,19 @@ export const getCurriculumItemAggregates = async (
     CurriculumItemSemesterAggregate[]
   >()
 
+  const semestersById = new Map(
+    semesters.map((semester) => [semester.id, semester])
+  )
+
   curriculumItemSemesters
-    .filter(
-      (cis) =>
-        cis.gradeLevel >= settings.minGradeLevel &&
-        cis.gradeLevel <= settings.maxGradeLevel
-    )
+    .filter((cis) => {
+      const semester = semestersById.get(cis.semesterId)
+      return (
+        semester &&
+        cis.gradeLevel >= semester.settings.minGradeLevel &&
+        cis.gradeLevel <= semester.settings.maxGradeLevel
+      )
+    })
     .toSorted((a, b) => a.gradeLevel - b.gradeLevel)
     .forEach((cis) => {
       curriculumItemSemestersMap

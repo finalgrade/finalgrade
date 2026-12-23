@@ -17,11 +17,13 @@ import {
 import { trpc } from '@/api/adapters/trpc.js'
 import { templateCollection } from '@/api/db/template.js'
 import { templateContentCollection } from '@/api/db/template-content.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import { SearchInput } from '@/components/search-input.js'
 import { useDocumentPageParams } from '../hooks.js'
 
 export const TemplateList = () => {
-  const { templateName, schoolYearId, semesterId } = useDocumentPageParams()
+  const { templateName, semesterId } = useDocumentPageParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   const [searchTerm, setSearchTerm] = useState('')
 
@@ -31,7 +33,10 @@ export const TemplateList = () => {
         t: templateCollection,
       })
       .where(({ t }) =>
-        and(eq(t.schoolYearId, schoolYearId), eq(t.semesterId, semesterId))
+        and(
+          eq(t.schoolYearId, activeSchoolYear.schoolYearId),
+          eq(t.semesterId, semesterId)
+        )
       )
       .orderBy(({ t }) => t.displayName, 'asc')
   )

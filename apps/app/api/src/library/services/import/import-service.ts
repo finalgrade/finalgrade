@@ -24,6 +24,7 @@ import {
 } from '#api/library/entites/student-semester/student-semester-config.js'
 import { createStudentSubjectAssignmentId } from '#api/library/entites/student-subject-assignment/subject-assignment.js'
 import type { Subject } from '#api/library/entites/subject/subject.js'
+import { getCurrentSemester } from '../semesters/helper.js'
 import { createTeachingGroupDisplayName } from '../teaching-groups/helper.js'
 import type { ImportDataInput, ParseImporterFileInput } from './dto/input.js'
 import type {
@@ -53,6 +54,17 @@ export class ImportService {
         'NOT_FOUND'
       )
     }
+
+    const currentSemester = getCurrentSemester(semesters, new Date())
+
+    if (!currentSemester) {
+      throw new SystemError(
+        'No current semester found for the provided school year',
+        'NOT_FOUND'
+      )
+    }
+
+    const settings = currentSemester.settings
 
     const semesterIds = semesters.map((s) => s.id)
 
@@ -94,8 +106,6 @@ export class ImportService {
       this.ctx.store,
       semesterIds
     )
-
-    const settings = await this.ctx.store.settings.get()
 
     return {
       classGroups: classGroups.map((classGroup) => {
@@ -328,8 +338,6 @@ export class ImportService {
 
     const now = new Date()
 
-    const settings = await this.ctx.store.settings.get()
-
     await this.ctx.store.transactions.start(async () => {
       // Create or update teachers
       await this.ctx.store.teachers.upsert(
@@ -467,22 +475,16 @@ export class ImportService {
             (t) => t.id === tg.id
           )
 
-          return cleanTeachingGroup(
-            {
-              createdAt: existingTeachingGroup?.createdAt ?? now,
-              deletedAt: null,
-              gradeLevels: tg.gradeLevels,
-              id: tg.id,
-              index: tg.index,
-              schoolYearId: input.schoolYearId,
-              subjectId: tg.subjectId,
-              updatedAt: now,
-            },
-            {
-              maxGradeLevel: settings.maxGradeLevel,
-              minGradeLevel: settings.minGradeLevel,
-            }
-          )
+          return cleanTeachingGroup({
+            createdAt: existingTeachingGroup?.createdAt ?? now,
+            deletedAt: null,
+            gradeLevels: tg.gradeLevels,
+            id: tg.id,
+            index: tg.index,
+            schoolYearId: input.schoolYearId,
+            subjectId: tg.subjectId,
+            updatedAt: now,
+          })
         })
       )
 

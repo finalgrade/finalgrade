@@ -3,12 +3,14 @@ import { Sheet } from '@repo/ui/components/sheet.js'
 import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { useNavigate } from '@tanstack/react-router'
 import { teachingGroupCollection } from '@/api/db/teaching-group.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import type { CourseRouteSearch } from '@/routes/_authenticated/courses/course.jsx'
 import { useCourseParams, useCourseSubject } from '../hooks.js'
 import { StudentsTabContent } from './student-tab.jsx'
 
 export const EditCourseConfigSheet = () => {
-  const { groupSheetTabId, teachingGroupId, schoolYearId } = useCourseParams()
+  const { groupSheetTabId, teachingGroupId } = useCourseParams()
+  const activeSchoolYear = useActiveSchoolYear()
   const isOpen = !!groupSheetTabId
 
   const navigate = useNavigate({
@@ -29,7 +31,7 @@ export const EditCourseConfigSheet = () => {
         })
         .where(({ group }) =>
           and(
-            eq(group.schoolYearId, schoolYearId),
+            eq(group.schoolYearId, activeSchoolYear.schoolYearId),
             eq(group.id, teachingGroupId)
           )
         )
@@ -39,9 +41,9 @@ export const EditCourseConfigSheet = () => {
 
   const teachingGroupDisplayName = teachingGroup
     ? createTeachingGroupSuffix({
-        gradeLevels: teachingGroup.gradeLevels,
-        teachingGroupIndex: teachingGroup.index,
-      })
+      gradeLevels: teachingGroup.gradeLevels,
+      teachingGroupIndex: teachingGroup.index,
+    })
     : ''
 
   return (

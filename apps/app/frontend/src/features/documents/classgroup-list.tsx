@@ -50,8 +50,8 @@ const FinalizedBadge: FC<{
 }
 
 export const ClassGroupList = () => {
-  const { schoolYearId, classGroupId } = useDocumentPageParams()
-  const { data: classGroups = [] } = useClassGroups(schoolYearId)
+  const { classGroupId } = useDocumentPageParams()
+  const { data: classGroups = [] } = useClassGroups()
 
   const { data: session } = useSession()
 

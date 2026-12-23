@@ -51,8 +51,7 @@ export const CourseFinalGradeButton = memo(
       | StudentSubjectSemesterOutput['grades']['reportGrade']
       | undefined
   }) => {
-    const { subjectId, classGroupId, teachingGroupId, schoolYearId } =
-      useCourseParams()
+    const { subjectId, classGroupId, teachingGroupId } = useCourseParams()
 
     const gradeIsTextLabel = reportGrade?.type && reportGrade.type !== 'REGULAR'
 
@@ -98,7 +97,6 @@ export const CourseFinalGradeButton = memo(
         onClick={() => {
           useStudentSubjectSemestersDialog.open({
             classGroupId,
-            schoolYearId,
             semesterId,
             studentId,
             subjectId,

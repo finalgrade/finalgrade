@@ -13,7 +13,7 @@ import { Tooltip } from '@repo/ui/components/tooltip.jsx'
 import { tw } from '@repo/ui/lib/tw.js'
 import { type FC, type ReactNode, useEffect, useState } from 'react'
 import { PiCaretDownBold, PiCheckBold, PiEraser, PiTrash } from 'react-icons/pi'
-import { useSemesters } from '@/api/queries.js'
+import { useActiveSchoolYear } from '@/api/queries.js'
 import { getSemesterDisplayName } from '@/features/documents/helper.js'
 import type { SemesterPickerValue } from './types.js'
 
@@ -206,61 +206,61 @@ const Item: FC<{
   index,
   ...props
 }) => {
-  const { data: semesters } = useSemesters(schoolYearId)
+    const activeSchoolYear = useActiveSchoolYear()
 
-  return (
-    <li className="flex items-center justify-between" {...props}>
-      <div className="w-10 text-gray-600">
-        {(index + 1).toString().padStart(2, '0')}{' '}
-      </div>
-      <div className="w-full">{children}</div>
-      <div className="flex items-center gap-4">
-        {semesters.map((sem) => (
-          <div key={sem.id}>
-            <Tooltip.Root>
-              <Tooltip.Trigger asChild>
-                <span>
-                  <CheckBox
-                    isChecked={selectedSemesters.includes(sem.id)}
-                    onChange={(checked) => {
-                      const semesterSet = new Set(selectedSemesters)
-                      if (checked) {
-                        semesterSet.add(sem.id)
-                      } else {
-                        semesterSet.delete(sem.id)
-                      }
+    return (
+      <li className="flex items-center justify-between" {...props}>
+        <div className="w-10 text-gray-600">
+          {(index + 1).toString().padStart(2, '0')}{' '}
+        </div>
+        <div className="w-full">{children}</div>
+        <div className="flex items-center gap-4">
+          {activeSchoolYear.semesters.map((sem) => (
+            <div key={sem.id}>
+              <Tooltip.Root>
+                <Tooltip.Trigger asChild>
+                  <span>
+                    <CheckBox
+                      isChecked={selectedSemesters.includes(sem.id)}
+                      onChange={(checked) => {
+                        const semesterSet = new Set(selectedSemesters)
+                        if (checked) {
+                          semesterSet.add(sem.id)
+                        } else {
+                          semesterSet.delete(sem.id)
+                        }
 
-                      onChangeSemesters(Array.from(semesterSet))
-                    }}
-                  />
-                </span>
-              </Tooltip.Trigger>
-              <Tooltip.Content>
-                {getSemesterDisplayName({
-                  educationTrack,
-                  gradeLevel,
-                  semester: sem,
-                })}
-              </Tooltip.Content>
-            </Tooltip.Root>
-          </div>
-        ))}
+                        onChangeSemesters(Array.from(semesterSet))
+                      }}
+                    />
+                  </span>
+                </Tooltip.Trigger>
+                <Tooltip.Content>
+                  {getSemesterDisplayName({
+                    educationTrack,
+                    gradeLevel,
+                    semester: sem,
+                  })}
+                </Tooltip.Content>
+              </Tooltip.Root>
+            </div>
+          ))}
 
-        <IconButton
-          label="entfernen"
-          colorMode="red"
-          size="sm"
-          variant="decent"
-          onClick={() => {
-            onDelete()
-          }}
-        >
-          <PiTrash />
-        </IconButton>
-      </div>
-    </li>
-  )
-}
+          <IconButton
+            label="entfernen"
+            colorMode="red"
+            size="sm"
+            variant="decent"
+            onClick={() => {
+              onDelete()
+            }}
+          >
+            <PiTrash />
+          </IconButton>
+        </div>
+      </li>
+    )
+  }
 
 const ItemLabel: FC<{ children?: ReactNode; className?: string }> = ({
   children,

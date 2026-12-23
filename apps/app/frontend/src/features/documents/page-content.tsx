@@ -23,11 +23,9 @@ import { templateCollection } from '@/api/db/template.js'
 import { usePermissions } from '@/api/permissions.js'
 import {
   useActiveSchoolYear,
-  useClassGroup,
   useClassGroupIdsOfSessionTeacher,
   useClassGroups,
   useSemester,
-  useSemesters,
 } from '@/api/queries.js'
 import { useClassGroupHighestEducationTrack } from '@/api/use-education-track.js'
 import { Header } from '@/components/header.js'
@@ -46,14 +44,9 @@ export const DocumentsPageContent = () => {
   const navigate = useNavigate({
     from: '/documents',
   })
-  const {
-    classGroupId,
-    semesterId,
-    templateName,
-    schoolYearId,
-    studentId,
-    isUiCollapsed,
-  } = useDocumentPageParams()
+
+  const { classGroupId, semesterId, templateName, studentId, isUiCollapsed } =
+    useDocumentPageParams()
 
   const permissions = usePermissions()
 
@@ -64,12 +57,18 @@ export const DocumentsPageContent = () => {
     semesterId,
   })
 
-  const { data: classGroups = [] } = useClassGroups(schoolYearId)
+  const { data: classGroups = [] } = useClassGroups()
 
-  const { data: classGroup } = useClassGroup(classGroupId, schoolYearId)
+  const classGroup = useMemo(() => {
+    if (!classGroupId) {
+      return undefined
+    }
+
+    return classGroups.find((cg) => cg.id === classGroupId)
+  }, [classGroupId, classGroups])
+
   const classGroupIdsOfSessionTeacher = useClassGroupIdsOfSessionTeacher()
 
-  const { data: semesters } = useSemesters(schoolYearId)
   const { data: semester } = useSemester(semesterId)
 
   const { data: student } = useLiveQuery({
@@ -96,7 +95,7 @@ export const DocumentsPageContent = () => {
         .from({ t: templateCollection })
         .where(({ t }) =>
           and(
-            eq(t.schoolYearId, schoolYearId),
+            eq(t.schoolYearId, activeSchoolYear.schoolYearId),
             eq(t.semesterId, semesterId),
             eq(t.isVisible, true)
           )
@@ -109,7 +108,10 @@ export const DocumentsPageContent = () => {
       q
         .from({ t: templateCollection })
         .where(({ t }) =>
-          and(eq(t.name, templateName), eq(t.schoolYearId, schoolYearId))
+          and(
+            eq(t.name, templateName),
+            eq(t.schoolYearId, activeSchoolYear.schoolYearId)
+          )
         )
         .findOne(),
   })
@@ -164,9 +166,7 @@ export const DocumentsPageContent = () => {
     classGroupIdsOfSessionTeacher,
   ])
 
-  const classGroupHighestEducationTrack = useClassGroupHighestEducationTrack(
-    activeSchoolYear.schoolYearId
-  )
+  const classGroupHighestEducationTrack = useClassGroupHighestEducationTrack()
 
   const educationTrack = useMemo(() => {
     if (!classGroup) {
@@ -321,7 +321,7 @@ export const DocumentsPageContent = () => {
                         </Breadcrumbs.ItemButton>
                       </NavSelect.Trigger>
                       <NavSelect.Content>
-                        {semesters.map((sem) => (
+                        {activeSchoolYear.semesters.map((sem) => (
                           <NavSelect.Item key={sem.id} value={sem.id}>
                             {getSemesterDisplayName({
                               educationTrack,

@@ -3,8 +3,8 @@ import type {
   PublicSettingsOutput,
   SettingsOutput,
 } from '#api/library/services/settings/output/settings.js'
+import { getCurrentSemester } from '../semesters/helper.js'
 import { Service } from '../service.js'
-import { parseSettings } from './parse-settings.js'
 
 export class SettingsService extends Service {
   public async get(): Promise<SettingsOutput> {
@@ -16,19 +16,19 @@ export class SettingsService extends Service {
   public async update(input: SettingsInput): Promise<SettingsOutput> {
     const oldSettings = await this.ctx.store.settings.get()
 
-    const parsedSettings = parseSettings({ ...oldSettings, ...input })
-
-    await this.ctx.store.settings.update(parsedSettings)
+    await this.ctx.store.settings.update({ ...oldSettings, ...input })
 
     return this.get()
   }
 
   public async getPublicSettings(): Promise<PublicSettingsOutput> {
     const settings = await this.ctx.store.settings.get()
+    const semesters = await this.ctx.store.semesters.getAll()
+    const currentSemester = getCurrentSemester(semesters, new Date())
 
     return {
       isInitialSetupCompleted: settings.isInitialSetupCompleted,
-      schoolName: settings.school_displayName,
+      schoolName: currentSemester?.settings.school_displayName ?? '',
     }
   }
 }

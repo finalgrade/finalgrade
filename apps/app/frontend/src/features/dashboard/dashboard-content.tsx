@@ -6,15 +6,13 @@ import { Link } from '@tanstack/react-router'
 import { matchSorter } from 'match-sorter'
 import { Suspense, useMemo, useState } from 'react'
 import { PiGraduationCap } from 'react-icons/pi'
-import { useActiveSchoolYear } from '@/api/queries.js'
 import { Header } from '@/components/header.js'
 import { Page } from '@/components/page.js'
 import { SearchInput } from '@/components/search-input.js'
 import { type CourseListItem, useCourseList } from '../course/hook.js'
 
 const DashboardCourseList = ({ searchTerm }: { searchTerm: string }) => {
-  const activeSchoolYear = useActiveSchoolYear()
-  const courses = useCourseList(activeSchoolYear.schoolYearId, 'MY_COURSES')
+  const courses = useCourseList('MY_COURSES')
 
   const filteredCourses = matchSorter(courses, searchTerm, {
     keys: ['displayName'],

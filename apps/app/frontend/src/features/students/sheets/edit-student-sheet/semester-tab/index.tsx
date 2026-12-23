@@ -21,7 +21,6 @@ import { and, eq, useLiveQuery } from '@tanstack/react-db'
 import { useSelector } from '@tanstack/react-store'
 import { useCallback, useMemo } from 'react'
 import { unique } from 'remeda'
-import { useSettings } from '@/api/db/settings.js'
 import {
   createStudentSemesterTransaction,
   studentSemesterCollection,
@@ -51,16 +50,16 @@ export const useEducationTrackOptions = (): Array<{
   value: EducationTrack
   label: string
 }> => {
-  const settings = useSettings()
+  const { semester } = useActiveSchoolYear()
 
   const educationTrackOptions = useMemo(() => {
     return (
-      settings?.educationTracks?.map((educationTrack) => ({
+      semester?.settings?.educationTracks?.map((educationTrack) => ({
         label: EDUCATION_TRACK_DISPLAY_NAMES[educationTrack],
         value: educationTrack,
       })) || []
     )
-  }, [settings])
+  }, [semester])
 
   return educationTrackOptions
 }
@@ -71,7 +70,6 @@ export const SemesterTabContent = () => {
   )
 
   const activeSchoolYear = useActiveSchoolYear()
-  const settings = useSettings()
 
   const classGroupsPerSemester = useClassGroupsPerSemesterOfStudent(
     studentId,
@@ -94,9 +92,7 @@ export const SemesterTabContent = () => {
     }, new Map<TeachingGroupOutput['id'], TeachingGroupOutput>())
   }, [teachingGroups])
 
-  const { data: classGroups = [] } = useClassGroups(
-    activeSchoolYear.schoolYearId
-  )
+  const { data: classGroups = [] } = useClassGroups()
 
   const classGroupMap = useMemo(() => {
     return classGroups.reduce((acc, classGroup) => {
@@ -167,7 +163,7 @@ export const SemesterTabContent = () => {
             value.educationTracksPerSemester.find(
               (e) => e.semesterId === semester.id
             )?.value ||
-            settings?.educationTracks?.[0] ||
+            semester?.settings.educationTracks[0] ||
             'PRIMARY'
 
           return {
@@ -321,11 +317,13 @@ export const SemesterTabContent = () => {
 
   const educationTrackOptions = useEducationTrackOptions()
 
-  const oneEducationTrack = getByIndex(educationTrackOptions, 0)?.value || ('PRIMARY' as EducationTrack)
+  const oneEducationTrack =
+    getByIndex(educationTrackOptions, 0)?.value || ('PRIMARY' as EducationTrack)
 
   const oneGradeLevel = getByIndex(studentGradeLevels, 0) || (0 as GradeLevel)
 
-  const totalEducationTracks = settings?.educationTracks?.length || 0
+  const totalEducationTracks =
+    activeSchoolYear.semester?.settings.educationTracks.length || 0
 
   return (
     <Sheet.Tab
@@ -340,7 +338,8 @@ export const SemesterTabContent = () => {
             <Section.Body>
               <form.AppField name="educationTracksPerSemester">
                 {(field) => (
-                  <SemesterField.Root gradeLevel={oneGradeLevel}
+                  <SemesterField.Root
+                    gradeLevel={oneGradeLevel}
                     educationTrack={oneEducationTrack}
                   >
                     <SemesterField.Item

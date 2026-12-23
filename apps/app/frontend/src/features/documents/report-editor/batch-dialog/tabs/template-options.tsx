@@ -38,7 +38,6 @@ export const TemplateOptionsForm = () => {
 
   const { data: classGroup } = useClassGroup(
     classgroupId,
-    activeSchoolYear.schoolYearId
   )
 
   const gradeLevel = classGroup?.gradeLevel ?? (0 as GradeLevel)

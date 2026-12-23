@@ -94,7 +94,6 @@ export class DocumentService {
       subjects,
       subjectSemesters,
       curriculumItemSemesters,
-      settings,
       templateSemesters,
       textTemplates,
       calculationSettings,
@@ -110,7 +109,6 @@ export class DocumentService {
       this.ctx.store.subjects.getAll(),
       this.ctx.store.subjectSemesters.getAll({ semesterIds }),
       this.ctx.store.curriculumItemSemesters.getAll({ semesterIds }),
-      this.ctx.store.settings.get(),
       this.ctx.store.templateSemesters.getAll({
         semesterIds,
         templateNames: [template.name],
@@ -165,7 +163,6 @@ export class DocumentService {
       curriculumItems,
       grades,
       semesters,
-      settings,
       studentSemesters,
       studentSubjectAssignments,
       studentSubjectSemesters,

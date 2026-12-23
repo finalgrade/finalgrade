@@ -15,12 +15,12 @@ import { useMemo } from 'react'
 import { classGroupCollection } from '@/api/db/class-group.js'
 import { curriculumItemCollection } from '@/api/db/curriculum-item.js'
 import { curriculumItemSemesterCollection } from '@/api/db/curriculum-item-semesters.js'
-import { useSettings } from '@/api/db/settings.js'
 import { subjectSemesterCollection } from '@/api/db/subject-semesters.js'
 import { subjectCollection } from '@/api/db/subjects.js'
 import { teacherCollection } from '@/api/db/teacher.js'
 import { teacherSubjectAssignmentCollection } from '@/api/db/teacher-subject-assignment.js'
 import { teachingGroupCollection } from '@/api/db/teaching-group.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import { useSession } from '@/api/session.js'
 
 const compare = {
@@ -70,18 +70,15 @@ const createCourseId = ({
   return `${subjectId}/${type === 'classGroup' ? 'c' : 't'}/${groupId}` as CourseListItem['id']
 }
 
-export const useCourseList = (
-  schoolYearId: SchoolYearId,
-  mode: 'ALL' | 'MY_COURSES'
-): CourseListItem[] => {
-  const settings = useSettings()
+export const useCourseList = (mode: 'ALL' | 'MY_COURSES'): CourseListItem[] => {
+  const activeSchoolYear = useActiveSchoolYear()
   const { data: session } = useSession()
 
   const { data: subjectSemesters } = useLiveSuspenseQuery({
     query: (q) =>
       q
         .from({ ss: subjectSemesterCollection })
-        .where(({ ss }) => eq(ss.schoolYearId, schoolYearId))
+        .where(({ ss }) => eq(ss.schoolYearId, activeSchoolYear.schoolYearId))
         .where(({ ss }) => eq(ss.active, true)),
   })
 
@@ -90,7 +87,10 @@ export const useCourseList = (
       q
         .from({ cis: curriculumItemSemesterCollection })
         .where(({ cis }) =>
-          and(eq(cis.schoolYearId, schoolYearId), eq(cis.active, true))
+          and(
+            eq(cis.schoolYearId, activeSchoolYear.schoolYearId),
+            eq(cis.active, true)
+          )
         ),
   })
 
@@ -106,21 +106,21 @@ export const useCourseList = (
     query: (q) =>
       q
         .from({ tg: teachingGroupCollection })
-        .where(({ tg }) => eq(tg.schoolYearId, schoolYearId)),
+        .where(({ tg }) => eq(tg.schoolYearId, activeSchoolYear.schoolYearId)),
   })
 
   const { data: classGroups } = useLiveSuspenseQuery({
     query: (q) =>
       q
         .from({ cg: classGroupCollection })
-        .where(({ cg }) => eq(cg.schoolYearId, schoolYearId)),
+        .where(({ cg }) => eq(cg.schoolYearId, activeSchoolYear.schoolYearId)),
   })
 
   const { data: teacherSubjectAssignments } = useLiveSuspenseQuery({
     query: (q) =>
       q
         .from({ ct: teacherSubjectAssignmentCollection })
-        .where(({ ct }) => eq(ct.schoolYearId, schoolYearId)),
+        .where(({ ct }) => eq(ct.schoolYearId, activeSchoolYear.schoolYearId)),
   })
 
   const { data: teachers } = useLiveSuspenseQuery({
@@ -128,7 +128,9 @@ export const useCourseList = (
   })
 
   return useMemo(() => {
-    if (!settings) {
+    const semesterSettings = activeSchoolYear.semester?.settings
+
+    if (!semesterSettings) {
       return [] as CourseListItem[]
     }
 
@@ -186,8 +188,8 @@ export const useCourseList = (
       const gradeLevelSubjects = subjectSemestersForSubject
         .filter(
           (subjectSemester) =>
-            subjectSemester.gradeLevel >= settings.minGradeLevel &&
-            subjectSemester.gradeLevel <= settings.maxGradeLevel
+            subjectSemester.gradeLevel >= semesterSettings.minGradeLevel &&
+            subjectSemester.gradeLevel <= semesterSettings.maxGradeLevel
         )
         .flatMap((subjectSemester) => {
           const groupingMode = groupingModeByCurriculumItemSemesterId.get(
@@ -230,7 +232,7 @@ export const useCourseList = (
                     displayName,
                     gradeLevels: teachingGroup.gradeLevels,
                     id: courseId,
-                    schoolYearId,
+                    schoolYearId: activeSchoolYear.schoolYearId,
                     semesters: [],
                     singleGradeLevel: teachingGroup.gradeLevels.join(', '),
                     subject: {
@@ -299,7 +301,7 @@ export const useCourseList = (
                     displayName: `${subject.displayName} (${classGroupDisplayName})`,
                     gradeLevels: [gradeLevel],
                     id: courseId,
-                    schoolYearId,
+                    schoolYearId: activeSchoolYear.schoolYearId,
                     semesters: [],
                     singleGradeLevel: gradeLevel,
                     subject: {
@@ -378,7 +380,7 @@ export const useCourseList = (
 
     return sortedResults
   }, [
-    settings,
+    activeSchoolYear,
     subjectSemesters,
     curriculumItemSemesters,
     curriculumItems,
@@ -387,7 +389,6 @@ export const useCourseList = (
     teachingGroups,
     teacherSubjectAssignments,
     teachers,
-    schoolYearId,
     mode,
     session,
   ])

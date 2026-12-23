@@ -76,7 +76,7 @@ class TemplateBuilder<T extends TemplateBuilderGeneric> {
     >,
   >(
     name: N,
-    option: StrictSemesterOption<S>
+    option: S & (S extends StrictSemesterOption<S> ? unknown : never)
   ): TemplateBuilder<{
     base: T['base']
     styleOptions: T['styleOptions']

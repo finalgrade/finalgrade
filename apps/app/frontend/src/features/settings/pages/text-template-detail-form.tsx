@@ -23,11 +23,13 @@ export const TextTemplateDetailPage = () => {
     s.getPageDetail('text-templates')
   )
 
-  const { data: textTemplate } = useLiveQuery({ query: (q) =>
+  const { data: textTemplate } = useLiveQuery({
+    query: (q) =>
       q
         .from({ c: textTemplateCollection })
         .where(({ c }) => eq(c.id, textTemplateId))
-        .findOne() })
+        .findOne(),
+  })
 
   const form = useAppForm({
     defaultValues: {

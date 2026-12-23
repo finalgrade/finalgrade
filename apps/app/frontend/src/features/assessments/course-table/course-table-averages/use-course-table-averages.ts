@@ -8,6 +8,7 @@ import { classGroupCollection } from '@/api/db/class-group.js'
 import { gradeScaleCollection } from '@/api/db/gradescale.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { subjectSemesterCollection } from '@/api/db/subject-semesters.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
 import type { GradeTableGrade } from '../../grade-selector-table/form.js'
 import {
   type CourseSemester,
@@ -37,7 +38,10 @@ export const useCourseTableAverages = ({
     grades: GradeTableGrade[]
   } | null
 }) => {
-  const { schoolYearId, subjectId } = useCourseParams()
+  const { subjectId } = useCourseParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
+
   const studentIds = useMemo(
     () => students.map((student) => student.id),
     [students]
@@ -45,13 +49,15 @@ export const useCourseTableAverages = ({
 
   const { data: studentSemesters = [] } = useLiveQuery({
     query: (q) => {
-      if (!schoolYearId || studentIds.length === 0) {
+      if (studentIds.length === 0) {
         return undefined
       }
 
       const groups = q
         .from({ classGroup: classGroupCollection })
-        .where(({ classGroup }) => eq(classGroup.schoolYearId, schoolYearId))
+        .where(({ classGroup }) =>
+          eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId)
+        )
 
       return q
         .from({ studentSemester: studentSemesterCollection })
@@ -60,7 +66,7 @@ export const useCourseTableAverages = ({
         )
         .where(({ studentSemester }) =>
           and(
-            eq(studentSemester.schoolYearId, schoolYearId),
+            eq(studentSemester.schoolYearId, activeSchoolYear.schoolYearId),
             inArray(studentSemester.studentId, studentIds)
           )
         )
@@ -69,7 +75,7 @@ export const useCourseTableAverages = ({
 
   const { data: subjectSemesters = [] } = useLiveQuery({
     query: (q) => {
-      if (!schoolYearId || !subjectId) {
+      if (!subjectId) {
         return undefined
       }
 
@@ -77,7 +83,7 @@ export const useCourseTableAverages = ({
         .from({ subjectSemester: subjectSemesterCollection })
         .where(({ subjectSemester }) =>
           and(
-            eq(subjectSemester.schoolYearId, schoolYearId),
+            eq(subjectSemester.schoolYearId, activeSchoolYear.schoolYearId),
             eq(subjectSemester.subjectId, subjectId)
           )
         )

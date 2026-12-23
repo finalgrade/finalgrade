@@ -12,7 +12,7 @@ import { PiCaretDown, PiCheckCircle, PiX, PiXCircle } from 'react-icons/pi'
 import { studentCollection } from '@/api/db/student.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { templateCollection } from '@/api/db/template.js'
-import { useClassGroups } from '@/api/queries.js'
+import { useActiveSchoolYear, useClassGroups } from '@/api/queries.js'
 import { Header } from '@/components/header.jsx'
 import { hasReportFinalized } from '../fields/report-lock-button.jsx'
 import { useDocumentPageParams } from '../hooks.js'
@@ -26,17 +26,20 @@ import {
 } from './student-tree.js'
 
 const PrintDialogInner = ({ onClose }: { onClose: () => void }) => {
-  const { schoolYearId, semesterId, templateName, classGroupId } =
-    useDocumentPageParams()
+  const { semesterId, templateName, classGroupId } = useDocumentPageParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
+
   const navigate = useNavigate({ from: '/documents' })
 
-  const { data: classGroups = [] } = useClassGroups(schoolYearId)
+  const { data: classGroups = [] } = useClassGroups()
 
   const { data: allStudents } = useLiveQuery({
     query: (q) => {
-      if (!semesterId || !schoolYearId) {
+      if (!semesterId) {
         return undefined
       }
+
       return q
         .from({ studentSemester: studentSemesterCollection })
         .innerJoin(
@@ -47,7 +50,7 @@ const PrintDialogInner = ({ onClose }: { onClose: () => void }) => {
         .where(({ studentSemester }) =>
           and(
             eq(studentSemester.semesterId, semesterId),
-            eq(studentSemester.schoolYearId, schoolYearId)
+            eq(studentSemester.schoolYearId, activeSchoolYear.schoolYearId)
           )
         )
         .orderBy(({ student }) => student.lastName, 'asc')
@@ -60,7 +63,7 @@ const PrintDialogInner = ({ onClose }: { onClose: () => void }) => {
         .from({ t: templateCollection })
         .where(({ t }) =>
           and(
-            eq(t.schoolYearId, schoolYearId),
+            eq(t.schoolYearId, activeSchoolYear.schoolYearId),
             eq(t.isVisible, true),
             eq(t.semesterId, semesterId)
           )

@@ -20,6 +20,7 @@ const mapRow = (row: SqliteSemester): Semester => {
     gradeLevelConfigByTrack: data.gradeLevelConfigByTrack,
     id: row.id as Semester['id'],
     schoolYearId: row.schoolYearId as Semester['schoolYearId'],
+    settings: data.settings,
     startsAt: row.startDate,
     updatedAt,
   }
@@ -83,6 +84,7 @@ export const createSemesterStore = (db: KyselyDbConnection) => {
                 data: SemesterDataSchema.toStore({
                   dateOfReportIssue: s.dateOfReportIssue,
                   gradeLevelConfigByTrack: s.gradeLevelConfigByTrack,
+                  settings: s.settings,
                 }),
                 deletedAt: s.deletedAt ? new Date(s.deletedAt).getTime() : null,
                 displayName: s.displayName,

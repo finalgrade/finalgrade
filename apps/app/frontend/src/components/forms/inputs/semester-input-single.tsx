@@ -1,5 +1,6 @@
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import { deprecated_createSemesterDisplayName } from '@repo/api/library/entites/semester/helper/semester-displayname.js'
+import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import {
   EDUCATION_TRACK_DISPLAY_NAMES,
   type EducationTrack,
@@ -14,8 +15,8 @@ import { tw } from '@repo/ui/lib/tw.js'
 import { produce } from 'immer'
 import { type FC, useMemo, useState } from 'react'
 import { PiPlus, PiX } from 'react-icons/pi'
-import { useSettings } from '@/api/db/settings.js'
-import { useGradeLevelRange } from '../fields/gradelevels.js'
+import { useSemester } from '@/api/queries.jsx'
+import { useCreateGradeLevelRange } from '../fields/gradelevels.js'
 
 export interface SemesterConfigValue {
   displayName: string
@@ -91,7 +92,7 @@ export const SemesterConfigInput: FC<SemesterConfigInputProps> = ({
 }
 
 export interface SemesterInputValue {
-  id: UpsertSemesterInput['id']
+  id: Semester['id']
   dateOfReportIssue: string | null
   displayName: string
   gradeLevelConfigByTrack: UpsertSemesterInput['gradeLevelConfigByTrack']
@@ -112,9 +113,15 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
   onChange,
   className,
 }) => {
-  const { gradeLevels } = useGradeLevelRange()
-  const settings = useSettings()
-  const educationTracks = settings?.educationTracks ?? []
+  const { data: semester } = useSemester(value.id)
+
+  const gradeLevels = useCreateGradeLevelRange(
+    semester?.settings.minGradeLevel,
+    semester?.settings.maxGradeLevel
+  )
+
+  const educationTracks = semester?.settings.educationTracks ?? []
+
   const [selectedTrack, setSelectedTrack] = useState<EducationTrack | null>(
     null
   )
@@ -209,7 +216,9 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
                                       {}
                                   }
 
-                                  draft.gradeLevelConfigByTrack[activeTrack][gradeLevel] = {
+                                  draft.gradeLevelConfigByTrack[activeTrack][
+                                    gradeLevel
+                                  ] = {
                                     overrides: {
                                       dateOfReportIssue: null,
                                       displayName: null,
@@ -255,7 +264,8 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
                               value={{
                                 dateOfReportIssue:
                                   config?.overrides?.dateOfReportIssue || null,
-                                displayName: config?.overrides?.displayName || '',
+                                displayName:
+                                  config?.overrides?.displayName || '',
                                 endsAt: config?.overrides?.endsAt || null,
                                 startsAt: config?.overrides?.startsAt || null,
                               }}
@@ -268,11 +278,14 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
                                       {}
                                   }
 
-                                  draft.gradeLevelConfigByTrack[activeTrack][gradeLevel] = {
+                                  draft.gradeLevelConfigByTrack[activeTrack][
+                                    gradeLevel
+                                  ] = {
                                     overrides: {
                                       dateOfReportIssue:
                                         nextValue.dateOfReportIssue || null,
-                                      displayName: nextValue.displayName || null,
+                                      displayName:
+                                        nextValue.displayName || null,
                                       endsAt: nextValue.endsAt,
                                       startsAt: nextValue.startsAt,
                                     },
@@ -293,7 +306,9 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
                                     value,
                                     (draft) => {
                                       const trackConfig =
-                                        draft.gradeLevelConfigByTrack[activeTrack]
+                                        draft.gradeLevelConfigByTrack[
+                                          activeTrack
+                                        ]
                                       if (trackConfig) {
                                         delete trackConfig[gradeLevel]
                                       }

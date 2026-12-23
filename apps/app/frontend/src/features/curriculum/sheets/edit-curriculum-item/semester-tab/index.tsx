@@ -9,7 +9,6 @@ import {
   createCurriculumItemSemesterTransaction,
   curriculumItemSemesterCollection,
 } from '@/api/db/curriculum-item-semesters.js'
-import { useSettings } from '@/api/db/settings.js'
 import {
   createSubjectSemesterTransaction,
   subjectSemesterCollection,
@@ -46,7 +45,6 @@ export const SemesterTab = ({
   })
 
   const activeSchoolYear = useActiveSchoolYear()
-  const settings = useSettings()
 
   const { gradeLevels } = useGradeLevelRange()
 
@@ -98,7 +96,7 @@ export const SemesterTab = ({
       graded: true,
       reportComment: '' as DocumentText,
     },
-    educationTracks: settings?.educationTracks || [],
+    educationTracks: activeSchoolYear.semester?.settings.educationTracks || [],
     gradeLevels,
     subjectSemesters,
     subjects,

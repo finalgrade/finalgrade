@@ -54,7 +54,6 @@ export const useCourseParams = (): {
   subjectId: Subject['id']
   classGroupId: ClassGroup['id'] | null
   teachingGroupId: TeachingGroup['id'] | null
-  schoolYearId: SchoolYearId
   semesterId: Semester['id']
   groupSheetTabId: 'student' | null
 } => {
@@ -84,7 +83,6 @@ export const useCourseParams = (): {
     return {
       classGroupId: classGroupId || null,
       groupSheetTabId: groupSheetTabId || null,
-      schoolYearId: activeSchoolYear.schoolYearId,
       semesterId,
       subjectId: subjectId || ('' as Subject['id']),
       teachingGroupId: teachingGroupId || null,
@@ -114,7 +112,9 @@ export const useCourseSubject = () => {
 }
 
 export const useCourseGroup = () => {
-  const { classGroupId, teachingGroupId, schoolYearId } = useCourseParams()
+  const { classGroupId, teachingGroupId } = useCourseParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
 
   const { data: classGroup } = useLiveQuery({
     pool: pooledLiveQueries,
@@ -128,7 +128,10 @@ export const useCourseGroup = () => {
           group: classGroupCollection,
         })
         .where(({ group }) =>
-          and(eq(group.schoolYearId, schoolYearId), eq(group.id, classGroupId))
+          and(
+            eq(group.schoolYearId, activeSchoolYear.schoolYearId),
+            eq(group.id, classGroupId)
+          )
         )
         .findOne()
     },
@@ -147,7 +150,7 @@ export const useCourseGroup = () => {
         })
         .where(({ group }) =>
           and(
-            eq(group.schoolYearId, schoolYearId),
+            eq(group.schoolYearId, activeSchoolYear.schoolYearId),
             eq(group.id, teachingGroupId)
           )
         )
@@ -155,8 +158,7 @@ export const useCourseGroup = () => {
     },
   })
 
-  const highestEducationTrackMap =
-    useClassGroupHighestEducationTrack(schoolYearId)
+  const highestEducationTrackMap = useClassGroupHighestEducationTrack()
 
   return useMemo(() => {
     if (classGroupId) {
@@ -189,8 +191,10 @@ export const useCourseGroup = () => {
 }
 
 export const useTeacherSubjectAssignments = () => {
-  const { subjectId, classGroupId, teachingGroupId, schoolYearId, semesterId } =
+  const { subjectId, classGroupId, teachingGroupId, semesterId } =
     useCourseParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
 
   return useLiveQuery({
     query: (q) => {
@@ -207,7 +211,10 @@ export const useTeacherSubjectAssignments = () => {
         )
         .where(({ teacherSubjectAssignment }) =>
           and(
-            eq(teacherSubjectAssignment.schoolYearId, schoolYearId),
+            eq(
+              teacherSubjectAssignment.schoolYearId,
+              activeSchoolYear.schoolYearId
+            ),
             eq(teacherSubjectAssignment.semesterId, semesterId),
             eq(teacherSubjectAssignment.subjectId, subjectId)
           )
@@ -285,7 +292,8 @@ export const useSubjectSemestersOfStudent = ({
 export const useStudentsOfClassGroup = (
   classGroupId: ClassGroup['id'] | null
 ): CourseStudent[] => {
-  const { schoolYearId, semesterId, subjectId } = useCourseParams()
+  const { semesterId, subjectId } = useCourseParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   const hiddenStudents = useHiddenStudents({ semesterId })
 
@@ -303,7 +311,7 @@ export const useStudentsOfClassGroup = (
         .where(({ classGroup }) =>
           and(
             eq(classGroup.id, classGroupId),
-            eq(classGroup.schoolYearId, schoolYearId)
+            eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId)
           )
         )
 
@@ -327,7 +335,7 @@ export const useStudentsOfClassGroup = (
         )
         .where(({ studentSemester }) =>
           and(
-            eq(studentSemester.schoolYearId, schoolYearId),
+            eq(studentSemester.schoolYearId, activeSchoolYear.schoolYearId),
             eq(studentSemester.semesterId, semesterId),
             eq(studentSemester.classGroupId, classGroupId),
             not(inArray(studentSemester.studentId, hiddenStudents))
@@ -335,7 +343,7 @@ export const useStudentsOfClassGroup = (
         )
         .where(({ classGroup }) =>
           and(
-            eq(classGroup.schoolYearId, schoolYearId),
+            eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId),
             eq(classGroup.id, classGroupId)
           )
         )
@@ -387,7 +395,9 @@ export const useStudentsOfClassGroup = (
 export const useStudentsOfTeachingGroup = (
   teachingGroupId: TeachingGroup['id'] | null
 ): CourseStudent[] => {
-  const { schoolYearId, semesterId, subjectId } = useCourseParams()
+  const { semesterId, subjectId } = useCourseParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
 
   const hiddenStudents = useHiddenStudents({ semesterId })
 
@@ -402,7 +412,9 @@ export const useStudentsOfTeachingGroup = (
         .from({
           classGroup: classGroupCollection,
         })
-        .where(({ classGroup }) => eq(classGroup.schoolYearId, schoolYearId))
+        .where(({ classGroup }) =>
+          eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId)
+        )
 
       return (
         q
@@ -426,7 +438,7 @@ export const useStudentsOfTeachingGroup = (
           // workaround: and() in join conditions not yet supported by tanstack-db
           .where(({ studentSemester }) =>
             and(
-              eq(studentSemester.schoolYearId, schoolYearId),
+              eq(studentSemester.schoolYearId, activeSchoolYear.schoolYearId),
               eq(studentSemester.semesterId, semesterId)
             )
           )
@@ -452,13 +464,16 @@ export const useStudentsOfTeachingGroup = (
               teachingGroup,
             }) =>
               and(
-                eq(studentSubjectAssignment.schoolYearId, schoolYearId),
+                eq(
+                  studentSubjectAssignment.schoolYearId,
+                  activeSchoolYear.schoolYearId
+                ),
                 eq(studentSubjectAssignment.semesterId, semesterId),
 
                 eq(teachingGroup.id, teachingGroupId),
 
                 eq(studentSubjectAssignment.teachingGroupId, teachingGroupId),
-                eq(studentSemester.schoolYearId, schoolYearId),
+                eq(studentSemester.schoolYearId, activeSchoolYear.schoolYearId),
                 eq(studentSemester.semesterId, semesterId),
                 eq(classGroup.schoolYearId, studentSemester.schoolYearId),
                 eq(classGroup.id, studentSemester.classGroupId),
@@ -576,17 +591,17 @@ export const useSubjectSemester = ({
 
 export const useSubjectSemesters = ({
   subjectId,
-  schoolYearId,
   semesterId,
 }: {
   subjectId: Subject['id']
-  schoolYearId: SchoolYearId
   semesterId: Semester['id']
 }) => {
+  const activeSchoolYear = useActiveSchoolYear()
+
   return useLiveQuery({
     pool: pooledLiveQueries,
     query: (q) => {
-      if (!subjectId || !schoolYearId || !semesterId) {
+      if (!subjectId || !semesterId) {
         return undefined
       }
 
@@ -597,7 +612,7 @@ export const useSubjectSemesters = ({
         .where(({ subjectSemester }) =>
           and(
             eq(subjectSemester.subjectId, subjectId),
-            eq(subjectSemester.schoolYearId, schoolYearId),
+            eq(subjectSemester.schoolYearId, activeSchoolYear.schoolYearId),
             eq(subjectSemester.semesterId, semesterId),
             eq(subjectSemester.active, true)
           )
@@ -607,7 +622,9 @@ export const useSubjectSemesters = ({
 }
 
 const useAssessmentsOfStudents = (studentIds: Student['id'][]) => {
-  const { subjectId, schoolYearId } = useCourseParams()
+  const { subjectId } = useCourseParams()
+
+  const activeSchoolYear = useActiveSchoolYear()
 
   return useLiveQuery({
     query: (q) => {
@@ -615,7 +632,7 @@ const useAssessmentsOfStudents = (studentIds: Student['id'][]) => {
         return undefined
       }
 
-      if (!subjectId || !schoolYearId) {
+      if (!subjectId) {
         return undefined
       }
 
@@ -624,7 +641,7 @@ const useAssessmentsOfStudents = (studentIds: Student['id'][]) => {
           a: assessmentCollection,
         })
         .where(({ a }) => eq(a.subjectId, subjectId))
-        .where(({ a }) => eq(a.schoolYearId, schoolYearId))
+        .where(({ a }) => eq(a.schoolYearId, activeSchoolYear.schoolYearId))
 
       const query = q
         .from({
@@ -655,13 +672,13 @@ export const useAssessments = (): AssessmentOutput[] => {
 export const useAssessmentsForStudents = (
   courseStudents: CourseStudent[]
 ): AssessmentOutput[] => {
-  const { subjectId, classGroupId, teachingGroupId, schoolYearId } =
-    useCourseParams()
+  const { subjectId, classGroupId, teachingGroupId } = useCourseParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   const assessments = useLiveQuery({
     pool: pooledLiveQueries,
     query: (q) => {
-      if (!schoolYearId || !subjectId || (!classGroupId && !teachingGroupId)) {
+      if (!subjectId || (!classGroupId && !teachingGroupId)) {
         return null
       }
 
@@ -669,7 +686,7 @@ export const useAssessmentsForStudents = (
         .from({
           a: assessmentCollection,
         })
-        .where(({ a }) => eq(a.schoolYearId, schoolYearId))
+        .where(({ a }) => eq(a.schoolYearId, activeSchoolYear.schoolYearId))
         .where(({ a }) => eq(a.subjectId, subjectId))
 
       if (classGroupId) {
@@ -734,7 +751,7 @@ export const useAssessment = (assessmentId: Assessment['id'] | null) => {
 }
 
 export const useStudentSemesters = (studentId: Student['id']) => {
-  const { schoolYearId } = useCourseParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   return useLiveQuery({
     query: (q) => {
@@ -742,7 +759,9 @@ export const useStudentSemesters = (studentId: Student['id']) => {
         .from({
           classGroup: classGroupCollection,
         })
-        .where(({ classGroup }) => eq(classGroup.schoolYearId, schoolYearId))
+        .where(({ classGroup }) =>
+          eq(classGroup.schoolYearId, activeSchoolYear.schoolYearId)
+        )
 
       return q
         .from({
@@ -758,7 +777,7 @@ export const useStudentSemesters = (studentId: Student['id']) => {
         .where(({ studentSemester, classGroup }) =>
           and(
             eq(studentSemester.studentId, studentId),
-            eq(studentSemester.schoolYearId, schoolYearId),
+            eq(studentSemester.schoolYearId, activeSchoolYear.schoolYearId),
             eq(studentSemester.classGroupId, classGroup.id)
           )
         )
@@ -804,10 +823,9 @@ export const useCalculationConfigByGradeLevelAndEducationTrack =
   (): GradeLevelCalculationConfig[] => {
     const group = useCourseGroup()
 
-    const { subjectId, schoolYearId, semesterId } = useCourseParams()
+    const { subjectId, semesterId } = useCourseParams()
 
     const { data: subjectSemesters = [] } = useSubjectSemesters({
-      schoolYearId,
       semesterId,
       subjectId,
     })
@@ -980,7 +998,7 @@ export interface CourseSemester {
 }
 
 export const useCourseSemesters = (): CourseSemester[] => {
-  const { schoolYearId } = useCourseParams()
+  const activeSchoolYear = useActiveSchoolYear()
 
   const courseGroup = useCourseGroup()
 
@@ -991,7 +1009,7 @@ export const useCourseSemesters = (): CourseSemester[] => {
         .from({
           s: semesterCollection,
         })
-        .where(({ s }) => eq(s.schoolYearId, schoolYearId))
+        .where(({ s }) => eq(s.schoolYearId, activeSchoolYear.schoolYearId))
         .orderBy(({ s }) => s.startsAt, 'asc')
     },
   })
@@ -1022,7 +1040,7 @@ export const useCourseSemesters = (): CourseSemester[] => {
           startsAt: semester.startsAt,
         }
       }),
-    [semesters, courseGroup.gradeLevels]
+    [semesters, courseGroup.gradeLevels, courseGroup.educationTrack]
   )
 }
 
@@ -1166,7 +1184,7 @@ export const useGradeScaleByGradeLevel = ({
 }
 
 export const useShowExamDialogButton = (): boolean => {
-  const { subjectId, schoolYearId, semesterId } = useCourseParams()
+  const { subjectId, semesterId } = useCourseParams()
 
   const activeSchoolYear = useActiveSchoolYear()
 
@@ -1175,7 +1193,6 @@ export const useShowExamDialogButton = (): boolean => {
   const couseGroup = useCourseGroup()
 
   const { data: subjectSemesters = [] } = useSubjectSemesters({
-    schoolYearId,
     semesterId,
     subjectId,
   })
@@ -1192,12 +1209,11 @@ export const useShowExamDialogButton = (): boolean => {
 }
 
 export const useGradeLevelsThatCanGetGrades = (): Array<GradeLevel> => {
-  const { subjectId, schoolYearId, semesterId } = useCourseParams()
+  const { subjectId, semesterId } = useCourseParams()
 
   const couseGroup = useCourseGroup()
 
   const { data: subjectSemesters = [] } = useSubjectSemesters({
-    schoolYearId,
     semesterId,
     subjectId,
   })

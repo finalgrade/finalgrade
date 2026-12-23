@@ -213,8 +213,8 @@ export const MainSidebar = () => {
                 onClick={() => {
                   useSettingsHashRouter.getState().navigateTo({
                     page: !permissions.canCallService(
-                      'settingsService',
-                      'update'
+                      'semesterService',
+                      'upsert'
                     )
                       ? 'profile'
                       : 'school',

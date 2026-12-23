@@ -5,13 +5,12 @@ import { SettingsMenu } from '@repo/ui/components/settings-menu.js'
 import { Sheet } from '@repo/ui/components/sheet.js'
 import { PiDotsThreeBold } from 'react-icons/pi'
 import { classGroupCollection } from '@/api/db/class-group.js'
-import { useActiveSchoolYear, useClassGroup } from '@/api/queries.jsx'
+import { useClassGroup } from '@/api/queries.jsx'
 import { GeneralTabContent } from './general-tab/index.js'
 import { StudentsTabContent } from './semester-tab/index.jsx'
 import { useEditClassGroupSheet } from './use-edit-classgroup-sheet.js'
 
 export const EditClassGroupSheet = () => {
-  const activeSchoolYear = useActiveSchoolYear()
   const isOpen = useEditClassGroupSheet((s) => s.isOpen)
   const tabId = useEditClassGroupSheet((s) => s.props?.tabId || 'general')
   const mode = useEditClassGroupSheet((s) => s.props?.mode)
@@ -19,16 +18,13 @@ export const EditClassGroupSheet = () => {
     (s) => s.props?.classGroupId || ('' as ClassGroup['id'])
   )
 
-  const { data: classGroup } = useClassGroup(
-    groupId,
-    activeSchoolYear.schoolYearId
-  )
+  const { data: classGroup } = useClassGroup(groupId)
 
   const displayName = classGroup
     ? createClassGroupDisplayName({
-        gradeLevel: classGroup.gradeLevel,
-        index: classGroup.index,
-      })
+      gradeLevel: classGroup.gradeLevel,
+      index: classGroup.index,
+    })
     : 'Neue Klasse'
 
   return (

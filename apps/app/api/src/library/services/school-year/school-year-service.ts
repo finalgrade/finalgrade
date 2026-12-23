@@ -96,7 +96,6 @@ export class SchoolYearService {
     )
 
     const [
-      settings,
       existingClassGroups,
       existingStudentSubjectAssignments,
       existingStudentSubjectSemesters,
@@ -109,7 +108,6 @@ export class SchoolYearService {
       templates,
       existingTemplateSemesters,
     ] = await Promise.all([
-      this.ctx.store.settings.get(),
       this.ctx.store.classGroups.getAll({
         schoolYearIds: [sourceSchoolYearId],
       }),
@@ -165,29 +163,31 @@ export class SchoolYearService {
       const sortedSourceSemesters = sourceSchoolYearSemesters.toSorted(
         (a, b) => new Date(a.endsAt).getTime() - new Date(b.endsAt).getTime()
       )
-      const lastSourceSemesterId = last(sortedSourceSemesters)?.id
+
+      const lastSourceSemester = last(sortedSourceSemesters)
+
+      if (!lastSourceSemester) {
+        throw new SystemError('No source semester found.', 'NOT_FOUND')
+      }
+
+      const lastSourceSemesterId = lastSourceSemester.id
 
       // create semesters
       const _upsertedNewSemesters = await this.ctx.store.semesters.upsert(
-        input.semesters.map((semester, index) =>
-          cleanSemester(
-            {
-              createdAt: new Date(),
-              dateOfReportIssue: semester.dateOfReportIssue || null,
-              deletedAt: null,
-              displayName: semester.displayName,
-              endsAt: semester.endsAt,
-              gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
-              id: semester.id,
-              schoolYearId: targetSchoolYearId,
-              startsAt: semester.startsAt,
-              updatedAt: new Date(),
-            },
-            {
-              maxGradeLevel: settings.maxGradeLevel,
-              minGradeLevel: settings.minGradeLevel,
-            }
-          )
+        input.semesters.map((semester) =>
+          cleanSemester({
+            createdAt: new Date(),
+            dateOfReportIssue: semester.dateOfReportIssue || null,
+            deletedAt: null,
+            displayName: semester.displayName,
+            endsAt: semester.endsAt,
+            gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
+            id: semester.id,
+            schoolYearId: targetSchoolYearId,
+            settings: lastSourceSemester.settings,
+            startsAt: semester.startsAt,
+            updatedAt: new Date(),
+          })
         )
       )
 
@@ -336,7 +336,7 @@ export class SchoolYearService {
             const nextGradeLevels = teachingGroup.gradeLevels
               .filter(
                 (gradeLevel) =>
-                  gradeLevel < settings.maxGradeLevel &&
+                  gradeLevel < lastSourceSemester.settings.maxGradeLevel &&
                   newSubjectSemesters.some(
                     (config) =>
                       config.subjectId === subject.id &&
@@ -352,29 +352,24 @@ export class SchoolYearService {
             const id = createNanoId<TeachingGroup['id']>()
             newTeachingGroupMap.set(teachingGroup.id, id)
 
-            return cleanTeachingGroup(
-              {
-                createdAt: new Date(),
-                deletedAt: null,
-                gradeLevels: nextGradeLevels,
-                id,
-                index: teachingGroup.index,
-                schoolYearId: targetSchoolYearId,
-                subjectId: subject.id,
-                updatedAt: new Date(),
-              },
-              {
-                maxGradeLevel: settings.maxGradeLevel,
-                minGradeLevel: settings.minGradeLevel,
-              }
-            )
+            return cleanTeachingGroup({
+              createdAt: new Date(),
+              deletedAt: null,
+              gradeLevels: nextGradeLevels,
+              id,
+              index: teachingGroup.index,
+              schoolYearId: targetSchoolYearId,
+              subjectId: subject.id,
+              updatedAt: new Date(),
+            })
           })
         )
       }
 
       // create class groups for the next school year
       const nextClassGroups = existingClassGroups.filter(
-        (classGroup) => classGroup.gradeLevel < settings.maxGradeLevel
+        (classGroup) =>
+          classGroup.gradeLevel < lastSourceSemester.settings.maxGradeLevel
       )
 
       const newClassGroupMap = new Map<
@@ -416,7 +411,7 @@ export class SchoolYearService {
           const newClassGroup = cleanClassGroup({
             createdAt: new Date(),
             deletedAt: null,
-            gradeLevel: settings.minGradeLevel,
+            gradeLevel: lastSourceSemester.settings.minGradeLevel,
             id: classGroup.id,
             index: classGroup.index,
             schoolYearId: targetSchoolYearId,

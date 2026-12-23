@@ -5,22 +5,35 @@ import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
 import { ToggleGroupField } from '@repo/ui/components/forms/fields/toggle-group.js'
 import type { FC } from 'react'
 import { useMemo } from 'react'
-import { useSettings } from '@/api/db/settings.js'
+import { useActiveSchoolYear } from '@/api/queries.jsx'
+
+export const useCreateGradeLevelRange = (
+  min: GradeLevel | undefined,
+  max: GradeLevel | undefined
+): GradeLevel[] => {
+  return useMemo(() => {
+    if (min === undefined || max === undefined) {
+      return []
+    }
+
+    const gradeLevels = createGradeLevelRange(min, max)
+    return gradeLevels
+  }, [min, max])
+}
 
 export const useGradeLevelRange = (): {
   gradeLevels: GradeLevel[]
   minGradeLevel: GradeLevel
   maxGradeLevel: GradeLevel
 } => {
-  const settings = useSettings()
+  const activeSchoolYear = useActiveSchoolYear()
 
-  const minGradeLevel = settings?.minGradeLevel || (5 as GradeLevel)
-  const maxGradeLevel = settings?.maxGradeLevel || (10 as GradeLevel)
+  const minGradeLevel =
+    activeSchoolYear?.semester?.settings.minGradeLevel || (5 as GradeLevel)
+  const maxGradeLevel =
+    activeSchoolYear?.semester?.settings.maxGradeLevel || (10 as GradeLevel)
 
-  const gradeLevels = useMemo(
-    () => createGradeLevelRange(minGradeLevel, maxGradeLevel),
-    [minGradeLevel, maxGradeLevel]
-  )
+  const gradeLevels = useCreateGradeLevelRange(minGradeLevel, maxGradeLevel)
 
   return { gradeLevels, maxGradeLevel, minGradeLevel }
 }

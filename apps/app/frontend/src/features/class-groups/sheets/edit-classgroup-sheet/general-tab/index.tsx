@@ -11,7 +11,6 @@ import {
   classGroupTeacherCollection,
   createClassGroupTeacherTransaction,
 } from '@/api/db/classgroup-teacher.js'
-import { useSettings } from '@/api/db/settings.js'
 import { useActiveSchoolYear } from '@/api/queries.js'
 import { useAppForm } from '@/components/forms/form.js'
 import { classGroupLetterOptions } from '@/components/importer/pages/selector/classgroups.js'
@@ -27,8 +26,6 @@ export const GeneralTabContent = () => {
   )
 
   const mode = useEditClassGroupSheet((s) => s.props?.mode || 'update')
-
-  const settings = useSettings()
 
   const { data: classGroup } = useLiveQuery({
     query: (q) => {
@@ -52,7 +49,9 @@ export const GeneralTabContent = () => {
   const form = useAppForm({
     defaultValues: {
       gradeLevel:
-        classGroup?.gradeLevel || settings?.minGradeLevel || (0 as GradeLevel),
+        classGroup?.gradeLevel ??
+        activeSchoolYear?.semester?.settings?.minGradeLevel ??
+        (0 as GradeLevel),
       index: classGroup?.index.toString() || '0',
       teachers: classGroupTeachersPerSemester,
     },

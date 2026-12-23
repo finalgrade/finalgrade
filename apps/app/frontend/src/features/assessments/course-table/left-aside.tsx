@@ -34,12 +34,10 @@ export const CourseTableLeftAside = ({
 }: {
   students: CourseStudent[]
 }) => {
-  const { schoolYearId, semesterId, subjectId, classGroupId, teachingGroupId } =
-    useCourseParams()
+  const { subjectId, classGroupId, teachingGroupId } = useCourseParams()
 
   const { data: courseConfig } = useCourseConfig({
     groupId: teachingGroupId || classGroupId || ('' as ClassGroup['id']),
-    schoolYearId,
     subjectId,
     type: teachingGroupId ? 'teachingGroup' : 'classGroup',
   })

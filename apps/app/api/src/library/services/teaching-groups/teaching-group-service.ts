@@ -25,7 +25,6 @@ export class TeachingGroupService extends Service {
   public async upsert(
     inputs: UpsertTeachingGroupInput[]
   ): Promise<TeachingGroup['id'][]> {
-    const settings = await this.ctx.store.settings.get()
     const groups = await this.ctx.store.teachingGroups.getAll()
 
     const groupMap = new Map<TeachingGroup['id'], TeachingGroup>()
@@ -41,22 +40,16 @@ export class TeachingGroupService extends Service {
 
         const now = new Date()
 
-        return cleanTeachingGroup(
-          {
-            createdAt: existing?.createdAt ?? now,
-            deletedAt: null,
-            gradeLevels: input.gradeLevels,
-            id: teachingGroupId,
-            index: input.index,
-            schoolYearId: input.schoolYearId,
-            subjectId: input.subjectId,
-            updatedAt: now,
-          },
-          {
-            maxGradeLevel: settings.maxGradeLevel,
-            minGradeLevel: settings.minGradeLevel,
-          }
-        )
+        return cleanTeachingGroup({
+          createdAt: existing?.createdAt ?? now,
+          deletedAt: null,
+          gradeLevels: input.gradeLevels,
+          id: teachingGroupId,
+          index: input.index,
+          schoolYearId: input.schoolYearId,
+          subjectId: input.subjectId,
+          updatedAt: now,
+        })
       })
     )
 

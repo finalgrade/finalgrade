@@ -2,6 +2,7 @@ import { deprecated_createSemesterDisplayName } from '@repo/api/library/entites/
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import { IconButton } from '@repo/ui/components/icon-button.jsx'
 import { Section } from '@repo/ui/components/section.js'
+import { showToast } from '@repo/ui/components/toaster.js'
 import { createNanoId } from '@repo/utils'
 import { PiPlus } from 'react-icons/pi'
 import { semesterCollection } from '@/api/db/semester.js'
@@ -15,13 +16,24 @@ export const SemesterPage = () => {
   const activeSchoolYear = useActiveSchoolYear()
 
   const handleCreateSemester = async () => {
+    const sourceSemester = activeSchoolYear.semester
+    if (!sourceSemester) {
+      showToast({
+        description:
+          'Es sind keine Einstellungen für dieses Schuljahr verfügbar.',
+        title: 'Halbjahr kann nicht erstellt werden',
+        type: 'error',
+      })
+      return
+    }
+
     const id = createNanoId<Semester['id']>()
 
     const displayName = deprecated_createSemesterDisplayName(
       activeSchoolYear.semesters.length
     )
 
-    const tx = semesterCollection.insert({
+    semesterCollection.insert({
       dateOfReportIssue: null,
       displayName,
       endsAt: new Date().toISOString(),
@@ -29,6 +41,7 @@ export const SemesterPage = () => {
       id,
       index: activeSchoolYear.semesters.length,
       schoolYearId: activeSchoolYear.schoolYearId,
+      settings: sourceSemester.settings,
       startsAt: new Date().toISOString(),
     })
 

@@ -23,7 +23,10 @@ import { createCurriculumItemSemesterId } from '../../curriculum-item-semester/c
 import type { Grade } from '../../grade/grade.js'
 import { getSemesterOfGradeLevel } from '../../semester/helper/get-by-gradelevel.js'
 import type { Semester } from '../../semester/semester.js'
-import type { Settings } from '../../settings/settings.js'
+import {
+  DEFAULT_SEMESTER_SETTINGS,
+  type SemesterSettings,
+} from '../../semester/semester-settings.js'
 import type { Student } from '../../student/student.js'
 import {
   createStudentSemesterId,
@@ -59,6 +62,7 @@ export type MinimalSemester = Pick<
   | 'gradeLevelConfigByTrack'
   | 'displayName'
   | 'startsAt'
+  | 'settings'
   | 'endsAt'
   | 'dateOfReportIssue'
   | 'schoolYearId'
@@ -231,7 +235,6 @@ export const getClassGroupsDocumentData = ({
   studentSemesters,
   classGroupTeachers,
   teachers,
-  settings,
   template,
   textTemplates,
   assessments,
@@ -249,7 +252,6 @@ export const getClassGroupsDocumentData = ({
   curriculumItemSemesters: MinimalCurriculumItemSemester[]
   subjectSemesters: MinimalSubjectSemester[]
   courseConfigs: MinimalCourseConfig[]
-  settings: Settings
   template: MinimalTemplate
   templateSemesters: MinimalTemplateSemester[]
   textTemplates: MinimalTextTemplate[]
@@ -266,6 +268,11 @@ export const getClassGroupsDocumentData = ({
   }
 
   const activeSemester = semesters.find((s) => s.id === activeSemesterId)
+
+  const semesterSettings: SemesterSettings = {
+    ...DEFAULT_SEMESTER_SETTINGS,
+    ...activeSemester?.settings,
+  }
 
   const calculationSettingsMap = new Map<
     MinimalCalculationSetting['id'],
@@ -797,17 +804,17 @@ export const getClassGroupsDocumentData = ({
       activeSemesterId,
       school: {
         address: {
-          city: settings.school_address_city,
-          country: settings.school_address_country,
-          postalCode: settings.school_address_postalCode,
-          state: settings.school_address_state,
-          street: settings.school_address_street,
+          city: semesterSettings.school_address_city,
+          country: semesterSettings.school_address_country,
+          postalCode: semesterSettings.school_address_postalCode,
+          state: semesterSettings.school_address_state,
+          street: semesterSettings.school_address_street,
         },
-        displayName: settings.school_displayName,
-        educationTracks: settings.educationTracks,
+        displayName: semesterSettings.school_displayName,
+        educationTracks: semesterSettings.educationTracks,
         principale: {
-          displayName: settings.school_principal_displayName,
-          salutation: settings.school_principal_salutation,
+          displayName: semesterSettings.school_principal_displayName,
+          salutation: semesterSettings.school_principal_salutation,
         },
       },
       semesters: semesterData,

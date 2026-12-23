@@ -11,7 +11,6 @@ import { courseConfigCollection } from '@/api/db/course-config.js'
 import { curriculumItemCollection } from '@/api/db/curriculum-item.js'
 import { curriculumItemSemesterCollection } from '@/api/db/curriculum-item-semesters.js'
 import { gradeCollection } from '@/api/db/grade.js'
-import { useSettings } from '@/api/db/settings.js'
 import { studentCollection } from '@/api/db/student.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { studentSubjectAssignmentCollection } from '@/api/db/student-subject-assignment.js'
@@ -106,8 +105,6 @@ export const useClassGroupsDocumentData = ({
         )
     },
   })
-
-  const settings = useSettings()
 
   const { data: studentSemesters = [] } = useLiveQuery({
     query: (q) => {
@@ -271,7 +268,11 @@ export const useClassGroupsDocumentData = ({
   })
 
   return useMemo(() => {
-    if (!classGroup || !settings || !template) {
+    if (
+      !classGroup ||
+      !template ||
+      !semesters.some((s) => s.id === semesterId)
+    ) {
       return { data: [] }
     }
 
@@ -286,7 +287,6 @@ export const useClassGroupsDocumentData = ({
       curriculumItems,
       grades,
       semesters,
-      settings,
       studentSemesters,
       studentSubjectAssignments,
       studentSubjectSemesters,
@@ -317,7 +317,6 @@ export const useClassGroupsDocumentData = ({
     classGroup,
     grades,
     semesters,
-    settings,
     studentSemesters,
     studentSubjectAssignments,
     studentSubjectSemesters,

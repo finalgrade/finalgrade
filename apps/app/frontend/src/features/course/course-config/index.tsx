@@ -83,7 +83,6 @@ export const CourseConfig = ({
 
   const { data: courseConfig } = useCourseConfig({
     groupId: teachingGroupId || classGroupId || ('' as ClassGroup['id']),
-    schoolYearId: activeSchoolYear.schoolYearId,
     subjectId,
     type: teachingGroupId ? 'teachingGroup' : 'classGroup',
   })
@@ -474,7 +473,7 @@ export const CourseConfig = ({
   )
 
   const highestEducationTrack =
-    useClassGroupHighestEducationTrack(activeSchoolYear.schoolYearId).get(
+    useClassGroupHighestEducationTrack().get(
       classGroupId || ('' as ClassGroup['id'])
     ) || 'GYMNASIAL'
 

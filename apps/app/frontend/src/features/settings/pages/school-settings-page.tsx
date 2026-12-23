@@ -1,13 +1,17 @@
+import type { SemesterSettings } from '@repo/api/library/entites/semester/semester-settings.js'
 import {
   EDUCATION_TRACK_DISPLAY_NAMES,
   type EducationTrack,
 } from '@repo/api/library/entites/settings/education-tracks.js'
 import type { GermanState } from '@repo/api/library/entites/settings/german-states.js'
-import type { SettingsOutput } from '@repo/api/library/services/settings/output/settings.js'
 import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
 import { Section } from '@repo/ui/components/section.js'
 import { useCallback } from 'react'
-import { updateSettings, useSettings } from '@/api/db/settings.js'
+import {
+  createSemesterTransaction,
+  semesterCollection,
+} from '@/api/db/semester.js'
+import { useActiveSchoolYear } from '@/api/queries.js'
 import { useAppForm } from '@/components/forms/form.js'
 import { salutationOptions } from '@/features/teachers/sheets/edit-teacher-sheet/index.jsx'
 import { Line, Page } from '../components/page-components.jsx'
@@ -23,11 +27,13 @@ export const EDUCATION_TRACK_OPTIONS = Object.entries(
   .sort((a, b) => a.label.localeCompare(b.label))
 
 export const SchoolSettingsPage = () => {
-  const settings = useSettings()
+  const activeSchoolYear = useActiveSchoolYear()
+  const semester = activeSchoolYear.semester
+  const settings = semester?.settings
 
   const get = useCallback(
-    <K extends keyof SettingsOutput>(key: K): SettingsOutput[K] | undefined => {
-      return settings?.[key]
+    <K extends keyof SemesterSettings>(key: K): SemesterSettings[K] => {
+      return settings?.[key] as SemesterSettings[K]
     },
     [settings]
   )
@@ -52,24 +58,33 @@ export const SchoolSettingsPage = () => {
       web: get('school_contact_website') || '',
     },
     onSubmit: async ({ value }) => {
-      updateSettings({
+      const nextSettings: Partial<SemesterSettings> = {
         educationTracks: value.educationTracks,
         school_address_city: value.city,
         school_address_postalCode: value.postalCode,
         school_address_state: value.state,
-
         school_address_street: value.street,
         school_contact_email: value.email,
-
         school_contact_phone: value.phone,
         school_contact_website: value.web,
         school_displayName: value.displayName,
-
         school_principal_displayName: value.principal_displayName,
         school_principal_salutation: value.principal_salutation,
+      }
+
+      const upsertSemesterTx = createSemesterTransaction()
+
+      upsertSemesterTx.mutate(() => {
+        activeSchoolYear.semesters.forEach((item) => {
+          semesterCollection.update(item.id, (draft) => {
+            draft.settings = Object.assign({}, draft.settings, nextSettings)
+          })
+        })
       })
 
-      form.reset()
+      await (await upsertSemesterTx.commit()).when('settled')
+
+      form.reset(value)
     },
   })
 
@@ -79,7 +94,7 @@ export const SchoolSettingsPage = () => {
     <Page.Root>
       <Page.Header
         title="Grunddaten"
-        description="Kontakt- und Adressdaten der Schule"
+        description={`Kontakt- und Adressdaten der Schule für ${activeSchoolYear.schoolYearDisplayName}`}
       />
       <Page.Content>
         <Section.Root>

@@ -3,7 +3,6 @@ import { and, eq, isNull, useLiveQuery } from '@tanstack/react-db'
 import { last } from 'remeda'
 import { classGroupCollection } from '@/api/db/class-group.js'
 import { semesterCollection } from '@/api/db/semester.js'
-import { useSettings } from '@/api/db/settings.js'
 import { studentCollection } from '@/api/db/student.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import {
@@ -16,10 +15,6 @@ export const useNotPromotedStudents = () => {
   const activeSchoolYear = useActiveSchoolYear()
 
   const semesterId = last(activeSchoolYear.semesters)?.id
-
-  const settings = useSettings()
-
-  const maxGradeLevel = settings?.maxGradeLevel || 100
 
   return useLiveQuery({
     query: (q) => {

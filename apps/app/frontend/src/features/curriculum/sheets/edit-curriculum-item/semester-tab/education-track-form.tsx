@@ -26,9 +26,9 @@ const groupingModeOptions: Array<{
   value: GroupingMode
   label: string
 }> = [
-    { label: 'Klasse', value: 'class' },
-    { label: 'Kurs', value: 'group' },
-  ]
+  { label: 'Klasse', value: 'class' },
+  { label: 'Kurs', value: 'group' },
+]
 
 const SUBJECT_AREA_SHORTS: Record<SubjectArea, string> = {
   LANGUAGE_ART: 'Sprache',

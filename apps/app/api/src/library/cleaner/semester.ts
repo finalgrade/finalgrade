@@ -4,13 +4,7 @@ import type { Semester } from '../entites/semester/semester.js'
 import type { SemesterGradeLevelConfig } from '../entites/semester/semester-config.js'
 import { cleanDisplayName } from './helper/clean-display-name.js'
 
-export const cleanSemester = (
-  semester: Semester,
-  opts: {
-    minGradeLevel: number
-    maxGradeLevel: number
-  }
-): Semester => {
+export const cleanSemester = (semester: Semester): Semester => {
   const start = semester.startsAt
   const end = semester.endsAt
 
@@ -41,7 +35,11 @@ export const cleanSemester = (
         const gradeLevelNumber = Number(gradeLevel)
 
         if (
-          !inRange(gradeLevelNumber, opts.minGradeLevel, opts.maxGradeLevel + 1)
+          !inRange(
+            gradeLevelNumber,
+            semester.settings.minGradeLevel,
+            semester.settings.maxGradeLevel + 1
+          )
         ) {
           return
         }

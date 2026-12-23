@@ -68,7 +68,7 @@ export const SettingsDialog = () => {
             </SidebarItem>
           </Render>
 
-          <Render if={permissions.canCallService('settingsService', 'update')}>
+          <Render if={permissions.canCallService('semesterService', 'upsert')}>
             <SidebarItem
               pageId={getPageId('school')}
               icon={<PiBuildingsDuotone />}

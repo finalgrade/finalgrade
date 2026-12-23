@@ -17,16 +17,13 @@ export class SemesterService extends Service {
       id: semester.id,
       index: semester.index,
       schoolYearId: semester.schoolYearId,
+      settings: semester.settings,
       startsAt: semester.startsAt,
     }))
   }
 
   public async upsert(input: UpsertSemesterInput[]): Promise<Semester['id'][]> {
-    const semesters = await this.ctx.store.semesters.getAll({
-      schoolYearIds: input.map((semester) => semester.schoolYearId),
-    })
-
-    const settings = await this.ctx.store.settings.get()
+    const semesters = await this.ctx.store.semesters.getAll()
 
     const upsertedSemesters = await this.ctx.store.semesters.upsert(
       input
@@ -35,25 +32,22 @@ export class SemesterService extends Service {
         .map((semester) => {
           const existingSemester = semesters.find((s) => s.id === semester.id)
 
-          return cleanSemester(
-            {
-              createdAt: existingSemester?.createdAt ?? new Date(),
-              dateOfReportIssue: semester.dateOfReportIssue,
-              deletedAt: null,
-              displayName: semester.displayName,
-              endsAt: semester.endsAt,
-              gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
-              id: semester.id,
-              schoolYearId:
-                existingSemester?.schoolYearId ?? semester.schoolYearId,
-              startsAt: semester.startsAt,
-              updatedAt: new Date(),
-            },
-            {
-              maxGradeLevel: settings.maxGradeLevel,
-              minGradeLevel: settings.minGradeLevel,
-            }
-          )
+          const cleanedSemester = cleanSemester({
+            createdAt: existingSemester?.createdAt ?? new Date(),
+            dateOfReportIssue: semester.dateOfReportIssue,
+            deletedAt: null,
+            displayName: semester.displayName,
+            endsAt: semester.endsAt,
+            gradeLevelConfigByTrack: semester.gradeLevelConfigByTrack,
+            id: semester.id,
+            schoolYearId:
+              existingSemester?.schoolYearId ?? semester.schoolYearId,
+            settings: semester.settings,
+            startsAt: semester.startsAt,
+            updatedAt: new Date(),
+          })
+
+          return cleanedSemester
         })
     )
 
