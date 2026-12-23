@@ -168,6 +168,8 @@ export const StudentReportDetail: FC<{
         comments: value.comments,
         dateOfReportIssue: value.dateOfReportIssue,
         educationTrack: studentSemester.config.educationTrack,
+        excludedStudentSubjectSemesters:
+          studentSemester.config.excludedStudentSubjectSemesters,
         hasPromotionRisk: value.hasPromotionRisk,
         isLeaving: value.isLeaving
           ? (studentSemester.config.isLeaving ?? now)

@@ -199,30 +199,31 @@ const createBaseExampleDocumentData = (): DocumentData => {
 
   const text = (str: string): DocumentText => str as DocumentText
 
+  const school: DocumentData['semesters'][0]['school'] = {
+    abiturExamCommitteeChair: 'Dr. Martina Hoffmann',
+    address: {
+      city: 'Admannshagen-Bargeshagen',
+      country: 'Deutschland',
+      postalCode: '18211',
+      state: 'MV',
+      street: 'An der Schulstraße 123a',
+    },
+    displayName: 'Evangelische Gesamtschule "Johann Heinrich von Thünen"',
+    educationTracks: ['PRIMARY'],
+    principale: {
+      displayName: 'Dr. Martina Hoffmann',
+      salutation: 'ms',
+    },
+  }
+
   return {
     activeSemesterId: semester2Id,
-    school: {
-      address: {
-        city: 'Admannshagen-Bargeshagen',
-        country: 'Deutschland',
-        postalCode: '18211',
-        state: 'MV',
-        street: 'An der Schulstraße 123a',
-      },
-      displayName: 'Evangelische Gesamtschule "Johann Heinrich von Thünen"',
-      educationTracks: ['PRIMARY'],
-      principale: {
-        displayName: 'Dr. Martina Hoffmann',
-        salutation: 'ms',
-      },
-    },
     semesters: [
       {
         absence: {
           semesterExcused: 3,
           semesterUnexcused: 0,
         },
-
         classGroup: {
           classGroupTeachers: [
             {
@@ -280,6 +281,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
 
         dateOfReportIssue: new Date(schoolYearId + 1, 1, 15).toISOString(),
         educationTrack: 'PRIMARY',
+        excludedStudentSubjectSemesters: [],
         hasPromotionRisk: true,
 
         isPromoted: false,
@@ -287,6 +289,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
         narrativeEvaluation: text(
           'Emma arbeitet im Unterricht engagiert mit und zeigt eine positive Lernhaltung.'
         ),
+        school,
         semester: {
           displayName: `1. Halbjahr ${schoolYearId}/${schoolYearId + 1}`,
           endDate: new Date(schoolYearId + 1, 0, 31).toISOString(),
@@ -304,7 +307,6 @@ const createBaseExampleDocumentData = (): DocumentData => {
           semesterExcused: 4,
           semesterUnexcused: 1,
         },
-
         classGroup: {
           classGroupTeachers: [
             {
@@ -363,6 +365,7 @@ const createBaseExampleDocumentData = (): DocumentData => {
         dateOfReportIssue: new Date(schoolYearId + 1, 7, 15).toISOString(),
 
         educationTrack: 'PRIMARY',
+        excludedStudentSubjectSemesters: [],
         hasPromotionRisk: null,
 
         isPromoted: true,
@@ -376,6 +379,7 @@ Im Umgang mit Mitschülerinnen und Mitschülern verhält sich Maxima freundlich,
 Für ihre weitere Lernentwicklung ist es sinnvoll, dass Maxima ihre Arbeitsergebnisse weiterhin kritisch überprüft und ihre Selbstständigkeit konsequent ausbaut. Mit ihrer positiven Grundeinstellung und ihrer Bereitschaft, sich neuen Herausforderungen zu stellen, verfügt sie über gute Voraussetzungen, ihre Fähigkeiten weiterzuentwickeln und ihre Lernziele erfolgreich zu erreichen.
           `.trim()
         ),
+        school,
         semester: {
           displayName: `2. Halbjahr ${schoolYearId}/${schoolYearId + 1}`,
           endDate: new Date(schoolYearId + 1, 6, 30).toISOString(),

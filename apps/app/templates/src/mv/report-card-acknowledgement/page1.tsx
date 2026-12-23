@@ -5,10 +5,10 @@ import template from './template.config.js'
 const Line = () => <div className="my-20 border-t border-gray-500" />
 
 export default template.createPage((props) => {
-  const { school, student, activeSemester } = props
+  const { student, activeSemester } = props
 
-  const schoolName = school.displayName
-  const city = school.address.city
+  const schoolName = activeSemester.school.displayName
+  const city = activeSemester.school.address.city
 
   const schoolYear = props.activeSemester.semester.schoolYearId
 
@@ -82,10 +82,13 @@ export default template.createPage((props) => {
             Widerspruch bei der
           </p>
           <div className="my-4 ml-10 leading-relaxed">
-            <div className="font-medium">{school.displayName}</div>
-            <div>{school.address.street}</div>
+            <div className="font-medium">
+              {activeSemester.school.displayName}
+            </div>
+            <div>{activeSemester.school.address.street}</div>
             <div>
-              {school.address.postalCode} {school.address.city}
+              {activeSemester.school.address.postalCode}{' '}
+              {activeSemester.school.address.city}
             </div>
           </div>
           <p>erhoben werden.</p>

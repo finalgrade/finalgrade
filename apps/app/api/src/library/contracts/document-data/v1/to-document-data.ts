@@ -2,6 +2,7 @@ import { COUNTRIES, getByKey } from '@repo/utils'
 import { SUBJECT_AREAS } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
 import { GERMAN_STATE_DISPLAY_NAME_MAP } from '#api/library/entites/settings/german-states.js'
+import { createStudentSubjectSemesterId } from '#api/library/entites/student-subject-semester/student-subject-semester-id.js'
 import {
   type DocumentText,
   type DocumentTextInput,
@@ -289,6 +290,21 @@ export const toDocumentDataV1 = (
       },
       curriculumItems: semester.curriculumItems.map((item) => ({
         ...item,
+        subject: !item.subject
+          ? null
+          : {
+              ...item.subject,
+              reportGrade: {
+                ...item.subject.reportGrade,
+                excluded: semester.excludedStudentSubjectSemesters.includes(
+                  createStudentSubjectSemesterId({
+                    semesterId: semester.semester.id,
+                    studentId: documentData.student.id,
+                    subjectId: item.subject.id,
+                  })
+                ),
+              },
+            },
         subjectArea: {
           displayName: getByKey(SUBJECT_AREAS, item.subjectArea) || '',
           name: item.subjectArea,
@@ -298,7 +314,16 @@ export const toDocumentDataV1 = (
         semester.dateOfConferenceDecision
       ),
       dateOfIssue: createDate(semester.dateOfReportIssue),
+      excludedStudentSubjectSemesters: semester.excludedStudentSubjectSemesters,
       fontSlots,
+      school: {
+        ...semester.school,
+        address: {
+          ...semester.school.address,
+          stateDisplayName:
+            GERMAN_STATE_DISPLAY_NAME_MAP[semester.school.address.state] || '',
+        },
+      },
       semester: {
         ...semester.semester,
         endDate: semester.semester.endDate,
@@ -318,15 +343,6 @@ export const toDocumentDataV1 = (
   return {
     ...documentData,
     activeSemester,
-    school: {
-      ...documentData.school,
-      address: {
-        ...documentData.school.address,
-        stateDisplayName:
-          GERMAN_STATE_DISPLAY_NAME_MAP[documentData.school.address.state] ||
-          '',
-      },
-    },
     semesters,
     student: {
       ...documentData.student,

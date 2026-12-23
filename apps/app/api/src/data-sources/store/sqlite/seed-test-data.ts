@@ -1326,6 +1326,7 @@ const seedStudentsAndMemberships = async (
                 },
                 dateOfReportIssue: null,
                 educationTrack: 'GYMNASIAL',
+                excludedStudentSubjectSemesters: [],
                 hasPromotionRisk: false,
                 isLeaving: isLeaving ? nowDate.toISOString() : null,
                 isPromoted,

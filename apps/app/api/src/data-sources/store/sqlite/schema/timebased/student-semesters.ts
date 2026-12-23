@@ -1,5 +1,6 @@
 import { VersionedSchema } from '@repo/utils'
 import { z } from 'zod'
+import { StudentSubjectSemesterIdSchema } from '#api/library/entites/student-subject-semester/student-subject-semester-id.js'
 import { OptionIdSchema } from '#api/library/entites/templates/options/option-id.js'
 import { TemplateStylePresetIdentifierSchema } from '#api/library/entites/templates/style-presets/custom-style-preset.js'
 import { TemplateNameSchema } from '#api/library/entites/templates/template.js'
@@ -50,6 +51,7 @@ export const StudentSemesterDataSchema = new VersionedSchema(
         'INTERMEDIATE_SECONDARY',
         'GYMNASIAL',
       ]),
+      excludedStudentSubjectSemesters: StudentSubjectSemesterIdSchema.array(),
       hasPromotionRisk: z.boolean().nullable(),
       isLeaving: z.iso.datetime().nullable(),
       isPromoted: z.boolean().nullable(),

@@ -91,15 +91,15 @@ export const createReportData = (data: DocumentData): ReportData => {
     reportOverallGrade: semesterOptions.reportOverallGrade,
     school: {
       address: {
-        city: data.school.address.city,
+        city: data.activeSemester.school.address.city,
       },
-      displayName: data.school.displayName,
+      displayName: data.activeSemester.school.displayName,
       isIntegratedComprehensiveSchool:
         styleOptions.isIntegratedComprehensiveSchool,
       principale: {
-        displayName: data.school.principale.displayName,
+        displayName: data.activeSemester.school.principale.displayName,
         title:
-          data.school.principale.salutation === 'ms'
+          data.activeSemester.school.principale.salutation === 'ms'
             ? 'Schulleiterin'
             : 'Schulleiter',
       },

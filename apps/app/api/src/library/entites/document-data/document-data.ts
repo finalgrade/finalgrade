@@ -15,6 +15,7 @@ import { GermanStateSchema } from '../settings/german-states.js'
 import { StudentIdSchema } from '../student/student.js'
 import { ReportGradeTypeSchema } from '../student-subject-semester/final-grade-type.js'
 import { AchievementLevelSchema } from '../student-subject-semester/student-subject-semester.js'
+import { StudentSubjectSemesterIdSchema } from '../student-subject-semester/student-subject-semester-id.js'
 import { SubjectIdSchema } from '../subject/subject.js'
 import { TeacherIdSchema } from '../teacher/teacher.js'
 import { OptionDefinitionSchema } from '../templates/options/definitions/index.js'
@@ -107,9 +108,26 @@ export const SemesterData = z.object({
   dateOfConferenceDecision: z.string().nullable(), // Datum des Klassenkonferenzbeschlusses
   dateOfReportIssue: z.string().nullable(), // "Ausstellungsdatum"
   educationTrack: EducationTrackSchema,
+  excludedStudentSubjectSemesters: StudentSubjectSemesterIdSchema.array(),
   hasPromotionRisk: z.boolean().nullable(),
   isPromoted: z.boolean().nullable(),
   narrativeEvaluation: DocumentTextSchema,
+  school: z.object({
+    abiturExamCommitteeChair: z.string(),
+    address: z.object({
+      city: z.string(),
+      country: z.string(),
+      postalCode: z.string(),
+      state: GermanStateSchema,
+      street: z.string(),
+    }),
+    displayName: NameSchema,
+    educationTracks: EducationTrackSchema.array(),
+    principale: z.object({
+      displayName: NameSchema,
+      salutation: SalutationSchema,
+    }),
+  }),
   semester: z.object({
     displayName: NameSchema,
     endDate: IsoDateSchema,
@@ -125,21 +143,6 @@ export type SemesterData = z.infer<typeof SemesterData>
 
 export const DocumentDataSchema = z.object({
   activeSemesterId: SemesterIdSchema,
-  school: z.object({
-    address: z.object({
-      city: z.string(),
-      country: z.string(),
-      postalCode: z.string(),
-      state: GermanStateSchema,
-      street: z.string(),
-    }),
-    displayName: NameSchema,
-    educationTracks: EducationTrackSchema.array(),
-    principale: z.object({
-      displayName: NameSchema,
-      salutation: SalutationSchema,
-    }),
-  }),
   semesters: z.array(SemesterData),
   student: z.object({
     birthCountry: CountryCodeSchema.nullable(),

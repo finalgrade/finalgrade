@@ -745,9 +745,27 @@ export const getClassGroupsDocumentData = ({
           studentSemesterConfig.dateOfReportIssue ||
           semesterOfGradeLevel.dateOfReportIssue,
         educationTrack: studentSemesterConfig.educationTrack,
+        excludedStudentSubjectSemesters:
+          studentSemesterConfig.excludedStudentSubjectSemesters,
         hasPromotionRisk: studentSemesterConfig.hasPromotionRisk,
         isPromoted: studentSemesterConfig.isPromoted,
         narrativeEvaluation: studentSemesterConfig.narrativeEvaluation,
+        school: {
+          abiturExamCommitteeChair: semesterSettings.abitur_examCommitteeChair,
+          address: {
+            city: semesterSettings.school_address_city,
+            country: semesterSettings.school_address_country,
+            postalCode: semesterSettings.school_address_postalCode,
+            state: semesterSettings.school_address_state,
+            street: semesterSettings.school_address_street,
+          },
+          displayName: semesterSettings.school_displayName,
+          educationTracks: semesterSettings.educationTracks,
+          principale: {
+            displayName: semesterSettings.school_principal_displayName,
+            salutation: semesterSettings.school_principal_salutation,
+          },
+        },
         semester: {
           displayName: semesterOfGradeLevel.displayName,
           endDate: semesterOfGradeLevel.endsAt,
@@ -802,21 +820,6 @@ export const getClassGroupsDocumentData = ({
 
     return {
       activeSemesterId,
-      school: {
-        address: {
-          city: semesterSettings.school_address_city,
-          country: semesterSettings.school_address_country,
-          postalCode: semesterSettings.school_address_postalCode,
-          state: semesterSettings.school_address_state,
-          street: semesterSettings.school_address_street,
-        },
-        displayName: semesterSettings.school_displayName,
-        educationTracks: semesterSettings.educationTracks,
-        principale: {
-          displayName: semesterSettings.school_principal_displayName,
-          salutation: semesterSettings.school_principal_salutation,
-        },
-      },
       semesters: semesterData,
       student: {
         birthCountry: student.birthCountry,

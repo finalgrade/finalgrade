@@ -11,6 +11,7 @@ import { SchoolYearIdSchema } from '#api/library/entites/semester/school-year-id
 import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
 import { GermanStateSchema } from '#api/library/entites/settings/german-states.js'
 import { StudentIdSchema } from '#api/library/entites/student/student.js'
+import { StudentSubjectSemesterIdSchema } from '#api/library/entites/student-subject-semester/student-subject-semester-id.js'
 import { SubjectIdSchema } from '#api/library/entites/subject/subject.js'
 import { TeacherIdSchema } from '#api/library/entites/teacher/teacher.js'
 import { OptionIdSchema } from '#api/library/entites/templates/options/option-id.js'
@@ -86,6 +87,7 @@ export const SemesterDataV1 = z.object({
           isEpochal: z.boolean(),
           isEpochalActive: z.boolean(),
           reportGrade: z.object({
+            excluded: z.boolean(),
             type: z.enum(['REGULAR', 'NOT_ASSESSABLE']),
             value: z.string(),
           }),
@@ -105,6 +107,7 @@ export const SemesterDataV1 = z.object({
     'INTERMEDIATE_SECONDARY',
     'GYMNASIAL',
   ]),
+  excludedStudentSubjectSemesters: StudentSubjectSemesterIdSchema.array(),
   fontSlots: z.array(
     z.object({
       fontId: FontIdSchema,
@@ -114,24 +117,8 @@ export const SemesterDataV1 = z.object({
   hasPromotionRisk: z.boolean().nullable(),
   isPromoted: z.boolean().nullable(),
   narrativeEvaluation: z.string(),
-  semester: z.object({
-    displayName: NameSchema,
-    endDate: IsoDateSchema,
-    id: SemesterIdSchema,
-    index: z.number(),
-    schoolYearDisplayName: NameSchema,
-    schoolYearId: SchoolYearIdSchema,
-    startDate: IsoDateSchema,
-  }),
-  semesterOptions: z.record(OptionIdSchema, z.unknown()),
-  styleOptions: z.record(OptionIdSchema, z.unknown()),
-})
-
-export type SemesterDataV1 = z.infer<typeof SemesterDataV1>
-
-export const DocumentDataV1Schema = z.object({
-  activeSemester: SemesterDataV1.nullable(),
   school: z.object({
+    abiturExamCommitteeChair: z.string(),
     address: z.object({
       city: NameSchema,
       country: NameSchema,
@@ -154,6 +141,23 @@ export const DocumentDataV1Schema = z.object({
       salutation: SalutationSchema,
     }),
   }),
+  semester: z.object({
+    displayName: NameSchema,
+    endDate: IsoDateSchema,
+    id: SemesterIdSchema,
+    index: z.number(),
+    schoolYearDisplayName: NameSchema,
+    schoolYearId: SchoolYearIdSchema,
+    startDate: IsoDateSchema,
+  }),
+  semesterOptions: z.record(OptionIdSchema, z.unknown()),
+  styleOptions: z.record(OptionIdSchema, z.unknown()),
+})
+
+export type SemesterDataV1 = z.infer<typeof SemesterDataV1>
+
+export const DocumentDataV1Schema = z.object({
+  activeSemester: SemesterDataV1.nullable(),
   semesters: z.array(SemesterDataV1),
   student: z.object({
     birthCountry: z.object({

@@ -1,5 +1,6 @@
 import z from 'zod'
 import { EducationTrackSchema } from '../settings/education-tracks.js'
+import { StudentSubjectSemesterIdSchema } from '../student-subject-semester/student-subject-semester-id.js'
 import { OptionValueOverrideMapSchema } from '../templates/options/option-override.js'
 import { TemplateStylePresetIdentifierSchema } from '../templates/style-presets/custom-style-preset.js'
 import { TemplateNameSchema } from '../templates/template.js'
@@ -31,6 +32,7 @@ export const StudentSemesterConfigSchema = z.object({
   }),
   dateOfReportIssue: z.iso.date().nullable(),
   educationTrack: EducationTrackSchema,
+  excludedStudentSubjectSemesters: StudentSubjectSemesterIdSchema.array(), // list of final grade not included in the final grade calculation for this semester (e.g. abitur total grade)
   hasPromotionRisk: z.boolean().nullable(),
   isLeaving: z.iso.datetime().nullable(),
   isPromoted: z.boolean().nullable(),
@@ -62,6 +64,7 @@ export const DEFAULT_STUDENT_SEMESTER_CONFIG =
     },
     dateOfReportIssue: null,
     educationTrack: 'PRIMARY',
+    excludedStudentSubjectSemesters: [],
     hasPromotionRisk: null,
     isLeaving: null,
     isPromoted: null,
