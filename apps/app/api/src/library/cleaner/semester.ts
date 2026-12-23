@@ -1,8 +1,10 @@
-import { inRange, SystemError } from '@repo/utils'
+import { SystemError } from '@repo/utils'
 import { isSameDay } from 'date-fns'
+import type { GradeLevel } from '../entites/gradelevel/gradelevel.js'
 import type { Semester } from '../entites/semester/semester.js'
 import type { SemesterGradeLevelConfig } from '../entites/semester/semester-config.js'
 import { cleanDisplayName } from './helper/clean-display-name.js'
+import { cleanGradeLevels } from './helper/clean-grade-levels.js'
 
 export const cleanSemester = (semester: Semester): Semester => {
   const start = semester.startsAt
@@ -32,15 +34,9 @@ export const cleanSemester = (semester: Semester): Semester => {
   Object.entries(semester.gradeLevelConfigByTrack).forEach(
     ([educationTrack, educationTrackConfig]) => {
       Object.entries(educationTrackConfig).forEach(([gradeLevel, config]) => {
-        const gradeLevelNumber = Number(gradeLevel)
+        const gradeLevelNumber = Number(gradeLevel) as GradeLevel
 
-        if (
-          !inRange(
-            gradeLevelNumber,
-            semester.settings.minGradeLevel,
-            semester.settings.maxGradeLevel + 1
-          )
-        ) {
+        if (!semester.settings.gradeLevels.includes(gradeLevelNumber)) {
           return
         }
 
@@ -96,6 +92,10 @@ export const cleanSemester = (semester: Semester): Semester => {
     displayName,
     endsAt: end,
     gradeLevelConfigByTrack: cleanGradeLevelConfigByTrack,
+    settings: {
+      ...semester.settings,
+      gradeLevels: cleanGradeLevels(semester.settings.gradeLevels),
+    },
     startsAt: start,
   }
 }

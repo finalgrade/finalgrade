@@ -26,9 +26,9 @@ export const SemesterDataSchema = new VersionedSchema(
       )
     ),
     settings: z.object({
+      abitur_examCommitteeChair: NameSchema,
       educationTracks: EducationTrackSchema.array().min(1),
-      maxGradeLevel: GradeLevelSchema,
-      minGradeLevel: GradeLevelSchema,
+      gradeLevels: GradeLevelSchema.array().min(1),
       school_address_city: z.string(),
       school_address_country: CountrySchema,
       school_address_postalCode: z.string(),

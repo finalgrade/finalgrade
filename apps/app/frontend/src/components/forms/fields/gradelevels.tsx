@@ -1,41 +1,19 @@
-import { createGradeLevelRange } from '@repo/api/library/entites/gradelevel/create-gradelevel-range.js'
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
+import { DEFAULT_SEMESTER_SETTINGS } from '@repo/api/library/entites/semester/semester-settings.js'
 import type { FieldCommonProps } from '@repo/ui/components/forms/field/types.js'
 import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
 import { ToggleGroupField } from '@repo/ui/components/forms/fields/toggle-group.js'
 import type { FC } from 'react'
-import { useMemo } from 'react'
 import { useActiveSchoolYear } from '@/api/queries.jsx'
 
-export const useCreateGradeLevelRange = (
-  min: GradeLevel | undefined,
-  max: GradeLevel | undefined
-): GradeLevel[] => {
-  return useMemo(() => {
-    if (min === undefined || max === undefined) {
-      return []
-    }
-
-    const gradeLevels = createGradeLevelRange(min, max)
-    return gradeLevels
-  }, [min, max])
-}
-
-export const useGradeLevelRange = (): {
-  gradeLevels: GradeLevel[]
-  minGradeLevel: GradeLevel
-  maxGradeLevel: GradeLevel
-} => {
+export const useGradeLevelRange = (): GradeLevel[] => {
   const activeSchoolYear = useActiveSchoolYear()
 
-  const minGradeLevel =
-    activeSchoolYear?.semester?.settings.minGradeLevel || (5 as GradeLevel)
-  const maxGradeLevel =
-    activeSchoolYear?.semester?.settings.maxGradeLevel || (10 as GradeLevel)
+  const gradeLevels =
+    activeSchoolYear.semester?.settings.gradeLevels ??
+    DEFAULT_SEMESTER_SETTINGS.gradeLevels
 
-  const gradeLevels = useCreateGradeLevelRange(minGradeLevel, maxGradeLevel)
-
-  return { gradeLevels, maxGradeLevel, minGradeLevel }
+  return gradeLevels
 }
 
 export interface MultipleGradeLevelFieldProps extends FieldCommonProps {
@@ -52,7 +30,7 @@ export const MultipleGradeLevelField: FC<MultipleGradeLevelFieldProps> = ({
   gradeLevels: customGradeLevels,
   ...props
 }) => {
-  const { gradeLevels } = useGradeLevelRange()
+  const gradeLevels = useGradeLevelRange()
 
   const _gradeLevels = customGradeLevels?.sort((a, b) => a - b) ?? gradeLevels
 
@@ -86,7 +64,7 @@ export const SingleGradeLevelField: FC<SingleGradeLevelFieldProps> = ({
   gradeLevels: customGradeLevels,
   ...props
 }) => {
-  const { gradeLevels } = useGradeLevelRange()
+  const gradeLevels = useGradeLevelRange()
 
   const _gradeLevels = customGradeLevels?.sort((a, b) => a - b) ?? gradeLevels
 

@@ -19,7 +19,8 @@ const gap = 40
 const RootInner: FC<{
   children?: ReactNode
 }> = ({ children }) => {
-  const { pages, pagesPerRow, initialTransform } = useDocumentViewContext().props
+  const { pages, pagesPerRow, initialTransform } =
+    useDocumentViewContext().props
 
   const scrollPadding = 40
 
@@ -98,7 +99,7 @@ const Page: FC<{
   return (
     <div
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="pointer-events-none w-max shrink-0 grow-0 rounded-lg bg-white shadow-md"
+      className="pointer-events-none w-max shrink-0 grow-0 overflow-hidden rounded-lg bg-white shadow-md"
     >
       {children}
     </div>

@@ -48,9 +48,7 @@ export const CreateSchoolYearDialog = () => {
   const isOpen = useCreateSchoolYearDialog((s) => s.isOpen)
 
   const activeSchoolYear = useActiveSchoolYear()
-  const settings = activeSchoolYear.semesters.toSorted((a, b) =>
-    b.endsAt.localeCompare(a.endsAt)
-  )[0]?.settings
+  const settings = activeSchoolYear.semester?.settings
 
   const nextSchoolYearCheck = useNextSchoolYearCheck()
   const targetSchoolYearId = nextSchoolYearCheck.nextSchoolYearId
@@ -189,9 +187,9 @@ export const CreateSchoolYearDialog = () => {
         classGroupIds.map(
           (id, index) =>
             ({
-              gradeLevel: settings?.minGradeLevel || (0 as GradeLevel),
+              gradeLevel: MIN_GRADE_LEVEL,
               label: createClassGroupDisplayName({
-                gradeLevel: settings?.minGradeLevel || (0 as GradeLevel),
+                gradeLevel: MIN_GRADE_LEVEL,
                 index,
               }),
               value: id,
@@ -216,6 +214,10 @@ export const CreateSchoolYearDialog = () => {
       .concat(newClassGroupOptions)
       .sort((a, b) => a.label.localeCompare(b.label))
   }, [classGroups, newClassGroupOptions])
+
+  const MIN_GRADE_LEVEL = Math.min(
+    ...(settings?.gradeLevels || [0])
+  ) as GradeLevel
 
   return (
     <Dialog.Root
@@ -389,9 +391,7 @@ export const CreateSchoolYearDialog = () => {
                                     ).map((classGroupId, index) => {
                                       const classGroupDisplayName =
                                         createClassGroupDisplayName({
-                                          gradeLevel:
-                                            settings.minGradeLevel ||
-                                            (0 as GradeLevel),
+                                          gradeLevel: MIN_GRADE_LEVEL,
                                           index,
                                         })
 

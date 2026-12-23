@@ -186,10 +186,8 @@ export const useCourseList = (mode: 'ALL' | 'MY_COURSES'): CourseListItem[] => {
       }
 
       const gradeLevelSubjects = subjectSemestersForSubject
-        .filter(
-          (subjectSemester) =>
-            subjectSemester.gradeLevel >= semesterSettings.minGradeLevel &&
-            subjectSemester.gradeLevel <= semesterSettings.maxGradeLevel
+        .filter((subjectSemester) =>
+          semesterSettings.gradeLevels.includes(subjectSemester.gradeLevel)
         )
         .flatMap((subjectSemester) => {
           const groupingMode = groupingModeByCurriculumItemSemesterId.get(

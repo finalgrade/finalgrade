@@ -1,3 +1,5 @@
+import { createGradeLevelRange } from '@repo/api/library/entites/gradelevel/create-gradelevel-range.js'
+import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
 import type { SemesterSettings } from '@repo/api/library/entites/semester/semester-settings.js'
 import {
   EDUCATION_TRACK_DISPLAY_NAMES,
@@ -6,6 +8,7 @@ import {
 import type { GermanState } from '@repo/api/library/entites/settings/german-states.js'
 import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
 import { Section } from '@repo/ui/components/section.js'
+import { useSelector } from '@tanstack/react-store'
 import { useCallback } from 'react'
 import {
   createSemesterTransaction,
@@ -26,6 +29,8 @@ export const EDUCATION_TRACK_OPTIONS = Object.entries(
   }))
   .sort((a, b) => a.label.localeCompare(b.label))
 
+const MAX_GRADELEVELS = createGradeLevelRange(1 as GradeLevel, 13 as GradeLevel)
+
 export const SchoolSettingsPage = () => {
   const activeSchoolYear = useActiveSchoolYear()
   const semester = activeSchoolYear.semester
@@ -40,11 +45,13 @@ export const SchoolSettingsPage = () => {
 
   const form = useAppForm({
     defaultValues: {
+      abitur_examCommitteeChair: get('abitur_examCommitteeChair') || '',
       city: get('school_address_city') || '',
       displayName: get('school_displayName') || '',
 
       educationTracks: get('educationTracks') || [],
       email: get('school_contact_email') || '',
+      gradeLevels: get('gradeLevels') || [],
 
       phone: get('school_contact_phone') || '',
       postalCode: get('school_address_postalCode') || '',
@@ -59,7 +66,9 @@ export const SchoolSettingsPage = () => {
     },
     onSubmit: async ({ value }) => {
       const nextSettings: Partial<SemesterSettings> = {
+        abitur_examCommitteeChair: value.abitur_examCommitteeChair,
         educationTracks: value.educationTracks,
+        gradeLevels: value.gradeLevels,
         school_address_city: value.city,
         school_address_postalCode: value.postalCode,
         school_address_state: value.state,
@@ -89,6 +98,10 @@ export const SchoolSettingsPage = () => {
   })
 
   const germanStateOptions = useGermanStateOptions()
+
+  const maxGradeLevel = useSelector(form.store, (state) => {
+    return Math.max(...(state.values.gradeLevels || [0])) as GradeLevel
+  })
 
   return (
     <Page.Root>
@@ -212,7 +225,7 @@ export const SchoolSettingsPage = () => {
         </Section.Root>
 
         <Section.Root>
-          <Section.Header title="Schulleitung" />
+          <Section.Header title="Verantwortliche" />
           <Section.Body>
             <Line>
               <form.AppField name="principal_salutation">
@@ -231,12 +244,40 @@ export const SchoolSettingsPage = () => {
                 {(field) => (
                   <field.TextInput
                     label="Name der Schulleitung"
-                    placeholder="Herr/Frau ..."
+                    placeholder="Name"
                     className="w-full"
                   />
                 )}
               </form.AppField>
             </Line>
+
+            {maxGradeLevel >= 12 && (
+              <form.AppField name="abitur_examCommitteeChair">
+                {(field) => (
+                  <field.TextInput
+                    label="Name der Abitur-Prüfungskommission"
+                    placeholder="Name"
+                    className="w-full"
+                  />
+                )}
+              </form.AppField>
+            )}
+          </Section.Body>
+        </Section.Root>
+
+        <Section.Root>
+          <Section.Header title="Einstellungen" />
+          <Section.Body>
+            <form.AppField name="gradeLevels">
+              {(field) => (
+                <field.MultipleGradeLevel
+                  label="Klassenstufe"
+                  description="Klassenstufen, die in diesem Schuljahr unterrichtet werden"
+                  required
+                  gradeLevels={MAX_GRADELEVELS}
+                />
+              )}
+            </form.AppField>
           </Section.Body>
         </Section.Root>
       </Page.Content>

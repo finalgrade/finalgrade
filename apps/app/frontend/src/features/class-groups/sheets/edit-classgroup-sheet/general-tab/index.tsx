@@ -46,12 +46,13 @@ export const GeneralTabContent = () => {
       activeSchoolYear.schoolYearId
     )
 
+  const MIN_GRADE_LEVEL = Math.min(
+    ...(activeSchoolYear.semester?.settings.gradeLevels || [0])
+  ) as GradeLevel
+
   const form = useAppForm({
     defaultValues: {
-      gradeLevel:
-        classGroup?.gradeLevel ??
-        activeSchoolYear?.semester?.settings?.minGradeLevel ??
-        (0 as GradeLevel),
+      gradeLevel: classGroup?.gradeLevel ?? MIN_GRADE_LEVEL,
       index: classGroup?.index.toString() || '0',
       teachers: classGroupTeachersPerSemester,
     },

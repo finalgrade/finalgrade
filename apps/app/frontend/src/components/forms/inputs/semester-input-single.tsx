@@ -16,7 +16,6 @@ import { produce } from 'immer'
 import { type FC, useMemo, useState } from 'react'
 import { PiPlus, PiX } from 'react-icons/pi'
 import { useSemester } from '@/api/queries.jsx'
-import { useCreateGradeLevelRange } from '../fields/gradelevels.js'
 
 export interface SemesterConfigValue {
   displayName: string
@@ -115,11 +114,6 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
 }) => {
   const { data: semester } = useSemester(value.id)
 
-  const gradeLevels = useCreateGradeLevelRange(
-    semester?.settings.minGradeLevel,
-    semester?.settings.maxGradeLevel
-  )
-
   const educationTracks = semester?.settings.educationTracks ?? []
 
   const [selectedTrack, setSelectedTrack] = useState<EducationTrack | null>(
@@ -137,10 +131,12 @@ export const SingleSemesterInput: FC<SingleSemesterInputProps> = ({
 
   const unusedGradeLevels = useMemo(() => {
     const usedGradeLevels = Object.keys(gradeLevelConfig ?? {}).map(Number)
-    return gradeLevels.filter(
-      (gradeLevel) => !usedGradeLevels.includes(gradeLevel)
+    return (
+      semester?.settings.gradeLevels.filter(
+        (gradeLevel) => !usedGradeLevels.includes(gradeLevel)
+      ) || []
     )
-  }, [gradeLevelConfig, gradeLevels])
+  }, [gradeLevelConfig, semester?.settings.gradeLevels])
 
   return (
     <div className={tw('', className)}>

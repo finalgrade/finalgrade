@@ -75,11 +75,7 @@ export const getCurriculumItemAggregates = async (
   curriculumItemSemesters
     .filter((cis) => {
       const semester = semestersById.get(cis.semesterId)
-      return (
-        semester &&
-        cis.gradeLevel >= semester.settings.minGradeLevel &&
-        cis.gradeLevel <= semester.settings.maxGradeLevel
-      )
+      return semester?.settings.gradeLevels.includes(cis.gradeLevel)
     })
     .toSorted((a, b) => a.gradeLevel - b.gradeLevel)
     .forEach((cis) => {

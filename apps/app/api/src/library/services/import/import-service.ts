@@ -116,8 +116,7 @@ export class ImportService {
           schoolYearId: classGroup.schoolYearId,
         }
       }),
-      maxGradeLevel: settings.maxGradeLevel,
-      minGradeLevel: settings.minGradeLevel,
+      gradeLevels: settings.gradeLevels,
       schoolYearId,
       semesters: semesters.map((semester) => ({
         id: semester.id,

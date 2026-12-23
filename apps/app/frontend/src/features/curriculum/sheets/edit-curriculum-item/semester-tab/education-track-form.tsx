@@ -60,7 +60,7 @@ export const EducationTrackForm = withForm({
 
     const path = `educationTracks[${trackIndex}]` as const
 
-    const { gradeLevels } = useGradeLevelRange()
+    const gradeLevels = useGradeLevelRange()
 
     const subjects = useSelector(form.store, (state) =>
       (state.values.educationTracks[trackIndex]?.subjects ?? []).map(

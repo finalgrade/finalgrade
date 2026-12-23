@@ -9,7 +9,6 @@ import type { CurriculumItemSemester } from '#api/library/entites/curriculum-ite
 import { createCurriculumItemSemesterId } from '#api/library/entites/curriculum-item-semester/curriculum-item-semester-id.js'
 import type { SubjectArea } from '#api/library/entites/curriculum-item-semester/subject-area.js'
 import { DEFAULT_GRADE_SCALE } from '#api/library/entites/grade-scale/default-grade-labels.js'
-import { createGradeLevelRange } from '#api/library/entites/gradelevel/create-gradelevel-range.js'
 import {
   DEFAULT_SEMESTER_SETTINGS,
   type SemesterSettings,
@@ -196,14 +195,9 @@ export class SystemService extends Service {
       )
     )
 
-    const gradeLevels = createGradeLevelRange(
-      settings.minGradeLevel,
-      settings.maxGradeLevel
-    )
-
     const curriculumItemSemesters = settings.educationTracks.flatMap(
       (educationTrack) =>
-        gradeLevels.flatMap((gradeLevel) =>
+        settings.gradeLevels.flatMap((gradeLevel) =>
           curriculumItems.flatMap((curriculumItem) => {
             const itemSubjects = subjects.filter(
               ({ curriculumItem: ci, subject }) =>

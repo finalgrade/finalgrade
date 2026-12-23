@@ -1,19 +1,19 @@
 import { NameSchema, SalutationSchema } from '@repo/utils'
 import { z } from 'zod'
-import { type GradeLevel, GradeLevelSchema } from '../gradelevel/gradelevel.js'
+import { GradeLevelSchema } from '../gradelevel/gradelevel.js'
 import { CountrySchema } from '../settings/countries.js'
 import { EducationTrackSchema } from '../settings/education-tracks.js'
 import { GermanStateSchema } from '../settings/german-states.js'
 
 export const SemesterSettingsSchema = z.object({
+  abitur_examCommitteeChair: NameSchema, // Prüfungskommissions-Vorsitzender für die Abitur-Prüfung
   educationTracks: EducationTrackSchema.array().min(1),
-  maxGradeLevel: GradeLevelSchema,
-  minGradeLevel: GradeLevelSchema,
-  school_address_city: z.string(),
+  gradeLevels: GradeLevelSchema.array().min(1),
+  school_address_city: NameSchema,
   school_address_country: CountrySchema,
   school_address_postalCode: z.string(),
   school_address_state: GermanStateSchema,
-  school_address_street: z.string(),
+  school_address_street: NameSchema,
   school_contact_email: z.string(),
   school_contact_phone: z.string(),
   school_contact_website: z.string(),
@@ -25,9 +25,9 @@ export const SemesterSettingsSchema = z.object({
 export type SemesterSettings = z.infer<typeof SemesterSettingsSchema>
 
 export const DEFAULT_SEMESTER_SETTINGS = SemesterSettingsSchema.decode({
+  abitur_examCommitteeChair: '', // Prüfungskommissions-Vorsitzender für die Abitur-Prüfung
   educationTracks: ['PRIMARY'],
-  maxGradeLevel: 10 as GradeLevel,
-  minGradeLevel: 5 as GradeLevel,
+  gradeLevels: ['5', '6', '7', '8', '9', '10'],
   school_address_city: '',
   school_address_country: 'DE',
   school_address_postalCode: '',

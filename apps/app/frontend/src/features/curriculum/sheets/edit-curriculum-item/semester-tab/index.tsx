@@ -46,7 +46,7 @@ export const SemesterTab = ({
 
   const activeSchoolYear = useActiveSchoolYear()
 
-  const { gradeLevels } = useGradeLevelRange()
+  const gradeLevels = useGradeLevelRange()
 
   const { data: curriculumItemSemesters } = useLiveQuery({
     query: (q) =>

@@ -1,6 +1,6 @@
 import { createNanoId, mergeDefaults, SystemError } from '@repo/utils'
 import { produce } from 'immer'
-import { last } from 'remeda'
+import { first, last } from 'remeda'
 import { cleanClassGroup } from '#api/library/cleaner/class-group.js'
 import { cleanClassGroupTeacher } from '#api/library/cleaner/class-group-teacher.js'
 import { cleanSemester } from '#api/library/cleaner/semester.js'
@@ -20,6 +20,7 @@ import type { GradeLevel } from '#api/library/entites/gradelevel/gradelevel.js'
 import { createSemesterDisplayName } from '#api/library/entites/semester/helper/semester-displayname.js'
 import type { SchoolYearId } from '#api/library/entites/semester/school-year-id.js'
 import type { Semester } from '#api/library/entites/semester/semester.js'
+import { DEFAULT_SEMESTER_SETTINGS } from '#api/library/entites/semester/semester-settings.js'
 import type { Student } from '#api/library/entites/student/student.js'
 import {
   createStudentSemesterId,
@@ -339,7 +340,7 @@ export class SchoolYearService {
             const nextGradeLevels = teachingGroup.gradeLevels
               .filter(
                 (gradeLevel) =>
-                  gradeLevel < lastSourceSemester.settings.maxGradeLevel &&
+                  gradeLevel < maxGradeLevel &&
                   newSubjectSemesters.some(
                     (config) =>
                       config.subjectId === subject.id &&
@@ -369,10 +370,14 @@ export class SchoolYearService {
         )
       }
 
+      const maxGradeLevel = Math.max(
+        ...lastSourceSemester.settings.gradeLevels,
+        Math.max(...DEFAULT_SEMESTER_SETTINGS.gradeLevels)
+      )
+
       // create class groups for the next school year
       const nextClassGroups = existingClassGroups.filter(
-        (classGroup) =>
-          classGroup.gradeLevel < lastSourceSemester.settings.maxGradeLevel
+        (classGroup) => classGroup.gradeLevel < maxGradeLevel
       )
 
       const newClassGroupMap = new Map<
@@ -414,7 +419,9 @@ export class SchoolYearService {
           const newClassGroup = cleanClassGroup({
             createdAt: new Date(),
             deletedAt: null,
-            gradeLevel: lastSourceSemester.settings.minGradeLevel,
+            gradeLevel:
+              first(lastSourceSemester.settings.gradeLevels) ||
+              DEFAULT_SEMESTER_SETTINGS.gradeLevels[0],
             id: classGroup.id,
             index: classGroup.index,
             schoolYearId: targetSchoolYearId,

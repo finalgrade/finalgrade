@@ -16,7 +16,7 @@ export const GradeLevelStylePresetSelectorField: FC<{
   ) => void
   semesterId: Semester['id'] | null
 }> = ({ templateName, value, onChange, semesterId }) => {
-  const { gradeLevels } = useGradeLevelRange()
+  const gradeLevels = useGradeLevelRange()
 
   return (
     <FieldSet.Root orientation="vertical">

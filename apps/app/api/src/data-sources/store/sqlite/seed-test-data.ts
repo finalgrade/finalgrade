@@ -205,11 +205,13 @@ type SqliteEnhancedTeachingGroup = SqliteWithData<
 const MIN_GRADE_LEVEL = 5 as GradeLevel
 const COURSE_MIN_GRADE_LEVEL = 7 as GradeLevel
 const MAX_GRADE_LEVEL = 12 as GradeLevel
+
+const gradeLevels = createGradeLevelRange(MIN_GRADE_LEVEL, MAX_GRADE_LEVEL)
+
 const SEED_SEMESTER_SETTINGS: SemesterSettings = {
   ...DEFAULT_SEMESTER_SETTINGS,
   educationTracks: ['GYMNASIAL'],
-  maxGradeLevel: MAX_GRADE_LEVEL,
-  minGradeLevel: MIN_GRADE_LEVEL,
+  gradeLevels,
   school_address_city: 'Entenhausen',
   school_address_country: 'DE',
   school_address_postalCode: '12345',
@@ -1514,7 +1516,7 @@ const seedRegularCurriculumAndSubjects = async (
               active: true,
               bilingual: null,
               calculationScope: 'year',
-              examEnabled: gradeLevel === 10,
+              examEnabled: gradeLevel === 10 || gradeLevel === 12,
               graded: true,
               reportComment: '',
             }),

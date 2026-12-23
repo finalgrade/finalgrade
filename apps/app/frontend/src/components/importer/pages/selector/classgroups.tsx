@@ -41,7 +41,7 @@ const columns = [
   columnHelper.accessor('gradeLevel', {
     cell: (info) => {
       const updateEntityOverrides = useUpdateEntityOverrides()
-      const { gradeLevels } = useGradeLevelRange()
+      const gradeLevels = useGradeLevelRange()
 
       const options = gradeLevels.map((level) => ({
         label: level.toString(),

@@ -7,7 +7,10 @@ export const NumberAppField: FC<{
   description?: string
   placeholder?: string
   className?: string
-}> = ({ label, description, placeholder, className }) => {
+  min?: number
+  max?: number
+  step?: number
+}> = ({ label, description, placeholder, className, min, max, step }) => {
   const field = useFieldContext<number>()
 
   const error =
@@ -24,6 +27,9 @@ export const NumberAppField: FC<{
       className={className}
       value={field.state.value.toString()}
       placeholder={placeholder}
+      min={min}
+      max={max}
+      step={step}
       onChange={(val) => field.setValue(val.valueAsNumber)}
       onBlur={field.handleBlur}
     />

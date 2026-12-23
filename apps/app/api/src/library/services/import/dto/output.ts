@@ -32,8 +32,7 @@ export const ImporterExistingDataOutputSchema = z.object({
       schoolYearId: SchoolYearIdSchema,
     })
   ),
-  maxGradeLevel: GradeLevelSchema,
-  minGradeLevel: GradeLevelSchema,
+  gradeLevels: GradeLevelSchema.array().min(1),
   schoolYearId: SchoolYearIdSchema,
   semesters: z.array(
     z.object({
