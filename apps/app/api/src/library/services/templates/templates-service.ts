@@ -54,7 +54,7 @@ export class TemplateService extends Service {
               dir: release.dir,
               documentDataVersion: release.documentDataVersion,
               files: {
-                pages: release.files.pages,
+                component: release.files.component,
                 style: release.files.style,
               },
               semesterOptionDefinitions: release.semesterOptionDefinitions,
@@ -187,12 +187,9 @@ export class TemplateService extends Service {
 
         const templateRootDir = join(packageDistDir, templateRelease.dir)
 
-        const pageContents = await Promise.all(
-          templateRelease.files.pages.map(async (file) => {
-            return readFile(join(templateRootDir, file), {
-              encoding: 'utf-8',
-            })
-          })
+        const pageContent = await readFile(
+          join(templateRootDir, templateRelease.files.component),
+          'utf-8'
         )
 
         const cssContent = await readFile(
@@ -201,10 +198,10 @@ export class TemplateService extends Service {
         )
 
         return {
+          component: pageContent,
           css: cssContent,
           id: createTemplateId(template, semester.id),
           name: template.name,
-          pages: pageContents.filter((p) => p !== null),
           schoolYearId,
           semesterId: semester.id,
         }

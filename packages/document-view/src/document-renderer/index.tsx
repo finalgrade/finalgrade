@@ -1,39 +1,28 @@
-import type { DocumentDataOfAnyVersion } from '@repo/api/library/entites/document-data/output/types.js'
-import { useDebouncedCallback } from '@tanstack/react-pacer'
-import React, {
-  type FC,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import { renderDocumentTemplateReactComponent } from './render-template.js'
+import React, { type FC, useEffect, useMemo, useRef, useState } from 'react'
+import { DOCUMENT_PREVIEW_STYLES } from '../document-preview-styles.js'
 import type { IframeMessage, RendererMessage } from './types.js'
-
-export interface DocumentRendererRef {
-  postData: (data: DocumentDataOfAnyVersion) => void
-  postCss: (css: string) => void
-}
 
 export interface DocumentRendererProps {
   documentCss: string
-  pageHtml: string
-  ref: React.Ref<DocumentRendererRef>
+  html: string
+  fontCss: string
+  pagesPerRow: number
 }
 
 export const DocumentRenderer: FC<DocumentRendererProps> = ({
   documentCss,
-  pageHtml,
-  ref,
+  html,
+  fontCss,
+  pagesPerRow,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const renderChannel = useMemo(() => {
     return crypto.randomUUID()
   }, [])
   const readyRef = useRef(false)
-  const htmlRef = useRef<string | null>(null)
-  const cssRef = useRef<string | null>(null)
+  const htmlRef = useRef(html)
+  const cssRef = useRef(fontCss)
+  const pagesPerRowRef = useRef(pagesPerRow)
   const [size, setSize] = useState({ height: 0, width: 0 })
 
   useEffect(() => {
@@ -69,6 +58,15 @@ export const DocumentRenderer: FC<DocumentRendererProps> = ({
             '*'
           )
         }
+
+        iframeRef.current?.contentWindow?.postMessage(
+          {
+            renderChannel,
+            type: 'pagesPerRow',
+            value: pagesPerRowRef.current,
+          } satisfies RendererMessage,
+          '*'
+        )
       } else if (event.data.type === 'size') {
         const width = Math.ceil(event.data.width)
         const height = Math.ceil(event.data.height)
@@ -94,6 +92,7 @@ export const DocumentRenderer: FC<DocumentRendererProps> = ({
         <head>
           <style>
             ${documentCss}
+            ${DOCUMENT_PREVIEW_STYLES}
             body {
               margin: 0;
               padding: 0;
@@ -102,15 +101,15 @@ export const DocumentRenderer: FC<DocumentRendererProps> = ({
           </style>
           <style data-injected-css></style>
           <script type="module">
-            const page = document.getElementById('page')
+            const doc = document.getElementById('document')
             const renderChannel = '${renderChannel}'
            
             const handleReportSizeChange = () => {
-              const { width, height } = page.getBoundingClientRect()
+              const { width, height } = doc.getBoundingClientRect()
               window.parent.postMessage({ type: 'size', renderChannel, width, height }, '*')
             }
            
-            new ResizeObserver(handleReportSizeChange).observe(page, { box: 'border-box' })
+            new ResizeObserver(handleReportSizeChange).observe(doc, { box: 'border-box' })
            
             window.addEventListener('message', (event) => {
               const { type, value, renderChannel: incomingRenderChannel } = event.data || {};
@@ -120,7 +119,7 @@ export const DocumentRenderer: FC<DocumentRendererProps> = ({
               }
 
               if (type === 'html') {
-                page.innerHTML = value
+                doc.innerHTML = value
               }
               else if (type === 'css') {
                 const styleEl = document.querySelector('style[data-injected-css]')
@@ -128,75 +127,67 @@ export const DocumentRenderer: FC<DocumentRendererProps> = ({
                   styleEl.textContent = value
                 }
               }
+              else if (type === 'pagesPerRow') {
+                doc.style.setProperty('--document-pages-per-row', String(value))
+              }
             })
             window.parent.postMessage({ type: 'ready', renderChannel }, '*')
           </script>
         </head>
-        <body><div id="page" style="display: flow-root; width: max-content"></div></body>
+        <body><div id="document"></div></body>
       </html>
     `
+
     if (iframeRef.current.srcdoc !== fullHtml) {
       readyRef.current = false
       iframeRef.current.srcdoc = fullHtml
     }
   }, [documentCss, renderChannel])
 
-  const debouncedRender = useDebouncedCallback(
-    async (data: DocumentDataOfAnyVersion) => {
-      if (!data) {
-        return
-      }
+  useEffect(() => {
+    htmlRef.current = html
+    if (readyRef.current) {
+      iframeRef.current?.contentWindow?.postMessage(
+        { renderChannel, type: 'html', value: html } satisfies RendererMessage,
+        '*'
+      )
+    }
+  }, [html, renderChannel])
 
-      const content = await renderDocumentTemplateReactComponent(pageHtml, data)
+  useEffect(() => {
+    cssRef.current = fontCss
+    if (readyRef.current) {
+      iframeRef.current?.contentWindow?.postMessage(
+        {
+          renderChannel,
+          type: 'css',
+          value: fontCss,
+        } satisfies RendererMessage,
+        '*'
+      )
+    }
+  }, [fontCss, renderChannel])
 
-      htmlRef.current = content
-
-      if (readyRef.current) {
-        iframeRef.current?.contentWindow?.postMessage(
-          {
-            renderChannel,
-            type: 'html',
-            value: content,
-          } satisfies RendererMessage,
-          '*'
-        )
-      }
-    },
-    { leading: true, trailing: true, wait: 100 }
-  )
-
-  const debouncedCssInjector = useDebouncedCallback(
-    async (css: string) => {
-      cssRef.current = css
-      if (readyRef.current) {
-        iframeRef.current?.contentWindow?.postMessage(
-          { renderChannel, type: 'css', value: css } satisfies RendererMessage,
-          '*'
-        )
-      }
-    },
-    { leading: true, trailing: true, wait: 100 }
-  )
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      postCss: (css) => {
-        debouncedCssInjector(css || '')
-      },
-      postData: (data) => {
-        debouncedRender(data)
-      },
-    }),
-    [debouncedRender, debouncedCssInjector]
-  )
+  useEffect(() => {
+    pagesPerRowRef.current = pagesPerRow
+    if (readyRef.current) {
+      iframeRef.current?.contentWindow?.postMessage(
+        {
+          renderChannel,
+          type: 'pagesPerRow',
+          value: pagesPerRow,
+        } satisfies RendererMessage,
+        '*'
+      )
+    }
+  }, [pagesPerRow, renderChannel])
 
   return (
     <iframe
       ref={iframeRef}
       title="IframeRenderer"
       sandbox="allow-scripts"
-      className="overflow-hidden bg-white select-none"
+      className="overflow-hidden select-none"
       style={{
         border: 'none',
         display: 'block',

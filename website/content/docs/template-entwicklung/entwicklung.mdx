@@ -32,7 +32,7 @@ Zunächst sollte eine `package.json`-Datei erstellt werden und `finalgrade/studi
 
 Jedes Template besitzt ein eigenes Stylesheet (standardmäßig `style.css`) im Verzeichnis seiner `template.config.ts`.
 
-Um ein Template zu erstellen, legen Sie in einem Verzeichnis unter `src` eine `template.config.ts` und eine `page1.tsx` an. Beispiel:
+Um ein Template zu erstellen, lege in einem Verzeichnis unter `src` eine `template.config.ts` und eine `document.tsx` an. Beispiel:
 
 ```text
 my-template/
@@ -40,13 +40,13 @@ my-template/
   src/
     example/
       template.config.ts
-      page1.tsx
+      document.tsx
       style.css
 ```
 
 ## Ein einfaches Template
 
-Legen Sie beispielsweise unter `src/example/template.config.ts` an:
+Um ein einfaches Template zu erstellen, kann beispielsweise unter `src/example/template.config.ts` angelegt werden:
 
 ```ts
 import { createTemplate } from 'finalgrade/studio'
@@ -57,32 +57,27 @@ export default createTemplate({
   description: 'Ein Beispiel-Zeugnis für Mecklenburg-Vorpommern',
   documentType: 'report_card',
   germanState: 'MV',
-  pages: ['page1.tsx'],
-  size: 'A4',
-  orientation: 'portrait',
   validFromSemester: { schoolYearId: 2026, semesterIndex: 0 },
 })
 ```
 
 Der Wert unter `name` ist der Identifier des Templates. Er muss weltweit eindeutig und über einen langen Zeitraum stabil sein.
 
-Die Seiten-Pfade unter `pages` sind relativ zum Verzeichnis der `template.config.ts`. 
-
-Die Seite `src/example/page1.tsx` exportiert eine mit dem Builder erstellte Komponente:
+Die Datei `src/example/document.tsx` exportiert eine mit dem Builder erstellte Komponente:
 
 ```tsx
 import template from './template.config.js'
 
-export default template.createPage(({ school, student }) => (
-  <main className="report">
+export default template.createDocument(({ school, student }) => (
+  <Page size="A4" orientation="portrait" className="report">
     <h1>Zeugnis</h1>
     <p>{school.displayName}</p>
     <p>{student.firstName} {student.lastName}</p>
-  </main>
+  </Page>
 ))
 ```
 
-Jede Page-Componente erhält einen standardisierten Datensatz, der Daten über die Schule, den Schüler und die Template-Einstellungen enthält.
+Jede Document-Componente erhält einen standardisierten Datensatz, der Daten über die Schule, den Schüler und die Template-Einstellungen enthält. Die Komponente muss ein oder mehrere Page-Componenten zurückgeben, die jeweils eine Seite des Dokuments darstellen. Die Page-Komponente erhält die Props `size` und `orientation`, um die Seitengröße und -ausrichtung zu definieren.
 
 In der `src/example/style.css` können die Styles für das Template definiert werden. Beispiel:
 

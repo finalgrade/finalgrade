@@ -3661,13 +3661,13 @@ var TemplateBuilder = class {
       documentType: this.config.documentType,
       name: templateName,
       release: {
+        component: this.config.component ?? "document.tsx",
         dir: "",
         // this will be filled in by the template system
         documentDataVersion: "v1",
         name: templateName,
         orientation: this.config.orientation ?? "portrait",
         overflow: this.config.overflow ?? "hidden",
-        pages: this.config.pages,
         semesterOptions: this.semesterOptions,
         state: this.config.germanState,
         style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
@@ -3684,7 +3684,7 @@ var TemplateBuilder = class {
   toString() {
     return JSON.stringify(this.getTemplateReleaseManifest(), null, 2);
   }
-  createPage(fn) {
+  createDocument(fn) {
     return ((props) => {
       currentDocumentData = props;
       return fn(props);
@@ -23876,6 +23876,35 @@ ${PAGE_FORMAT_STYLES}
   .page-break { break-after: page; } 
 }
 `;
+var getPageStyle = ({
+  orientation,
+  pageSize,
+  overflow = "hidden"
+}) => {
+  const styleName = createPageStyleName(pageSize, orientation);
+  const { widthMm, heightMm } = getPageSize(pageSize, orientation);
+  const style = {
+    breakAfter: "page",
+    height: heightMm,
+    page: styleName,
+    width: widthMm
+  };
+  if (overflow === "hidden") {
+    style.overflow = "hidden";
+  }
+  return style;
+};
+
+// ../../studio/src/app/lib/page.tsx
+var Page = ({
+  orientation = "portrait",
+  size = "A4",
+  overflow = "hidden",
+  ...props
+}) => {
+  const style = getPageStyle({ orientation, overflow, pageSize: size });
+  return /* @__PURE__ */ React.createElement("div", { ...props, "data-document-page": "", style });
+};
 
 // src/mv/components/field.tsx
 var Root = ({ children, className, orientation = "horizontal", ...props }) => {
@@ -23941,7 +23970,6 @@ var template_config_default = createTemplate({
   germanState: "MV",
   name: "builtin.mv.report-card-acknowledgement",
   orientation: "portrait",
-  pages: ["page1.tsx"],
   validFromSemester: {
     schoolYearId: 2026,
     semesterIndex: 0
@@ -23958,12 +23986,12 @@ var template_config_default = createTemplate({
 
 // src/mv/report-card-acknowledgement/Component.tsx
 var Line = () => /* @__PURE__ */ React.createElement("div", { className: "my-20 border-t border-gray-500" });
-var Component_default = template_config_default.createPage((props) => {
+var Component_default = template_config_default.createDocument((props) => {
   const { student, activeSemester } = props;
   const schoolName = activeSemester.school.displayName;
   const city = activeSemester.school.address.city;
   const schoolYear = props.activeSemester.semester.schoolYearId;
-  return /* @__PURE__ */ React.createElement("div", { className: "p-10" }, /* @__PURE__ */ React.createElement("div", { className: "border-t border-gray-300 pt-2 text-center text-sm" }, schoolName, " / ", city), /* @__PURE__ */ React.createElement("div", { className: "mt-20" }, /* @__PURE__ */ React.createElement("h1", { className: "text-lg font-medium" }, "Empfangsbekenntnis/Rechtsbehelfsbelehrung (zweifach):")), /* @__PURE__ */ React.createElement("div", { className: "my-10 space-y-4" }, /* @__PURE__ */ React.createElement("div", null, "Anliegend \xFCbersende/\xFCbergebe ich Ihnen das Zeugnis \xFCber das"), /* @__PURE__ */ React.createElement("div", null, "Schuljahr", " ", /* @__PURE__ */ React.createElement("span", { className: "font-medium" }, schoolYear, "/", schoolYear + 1), " ", "von", " ", /* @__PURE__ */ React.createElement("span", { className: "font-medium" }, student.firstName, " ", student.lastName)), /* @__PURE__ */ React.createElement("div", null, "vom", " ", /* @__PURE__ */ React.createElement("span", { className: "font-medium" }, formatDate(activeSemester.dateOfIssue?.toString() || ""), "."))), /* @__PURE__ */ React.createElement("div", { className: "my-10" }, "Ein Exemplar des Empfangsbekenntnisses bitte ich unterschrieben zur\xFCckzugeben."), /* @__PURE__ */ React.createElement(Line, null), /* @__PURE__ */ React.createElement("div", null, "Das vorgenannte Zeugnis habe ich erhalten.", /* @__PURE__ */ React.createElement("div", { className: "mt-20 flex justify-between gap-20" }, /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical", className: "w-1/3" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, null, "Ort, Datum")), /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical", className: "w-2/3" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, null, /* @__PURE__ */ React.createElement("p", null, "Unterschrift der Erziehungsberechtigten/ des Erziehungsberechtigten"), /* @__PURE__ */ React.createElement("p", null, "bzw. der vollj\xE4hrigen Sch\xFClerin/ des vollj\xE4hrigen Sch\xFClers"))))), /* @__PURE__ */ React.createElement(Line, null), /* @__PURE__ */ React.createElement("div", { className: "mt-10 space-y-4" }, /* @__PURE__ */ React.createElement("div", null, "Rechtsbehelfsbelehrung:"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", null, "Gegen das Zeugnis kann innerhalb eines Monats nach Bekanntgabe Widerspruch bei der"), /* @__PURE__ */ React.createElement("div", { className: "my-4 ml-10 leading-relaxed" }, /* @__PURE__ */ React.createElement("div", { className: "font-medium" }, activeSemester.school.displayName), /* @__PURE__ */ React.createElement("div", null, activeSemester.school.address.street), /* @__PURE__ */ React.createElement("div", null, activeSemester.school.address.postalCode, " ", activeSemester.school.address.city)), /* @__PURE__ */ React.createElement("p", null, "erhoben werden."))));
+  return /* @__PURE__ */ React.createElement(Page, { size: "A4", orientation: "portrait" }, /* @__PURE__ */ React.createElement("div", { className: "p-10" }, /* @__PURE__ */ React.createElement("div", { className: "border-t border-gray-300 pt-2 text-center text-sm" }, schoolName, " / ", city), /* @__PURE__ */ React.createElement("div", { className: "mt-20" }, /* @__PURE__ */ React.createElement("h1", { className: "text-lg font-medium" }, "Empfangsbekenntnis/Rechtsbehelfsbelehrung (zweifach):")), /* @__PURE__ */ React.createElement("div", { className: "my-10 space-y-4" }, /* @__PURE__ */ React.createElement("div", null, "Anliegend \xFCbersende/\xFCbergebe ich Ihnen das Zeugnis \xFCber das"), /* @__PURE__ */ React.createElement("div", null, "Schuljahr", " ", /* @__PURE__ */ React.createElement("span", { className: "font-medium" }, schoolYear, "/", schoolYear + 1), " ", "von", " ", /* @__PURE__ */ React.createElement("span", { className: "font-medium" }, student.firstName, " ", student.lastName)), /* @__PURE__ */ React.createElement("div", null, "vom", " ", /* @__PURE__ */ React.createElement("span", { className: "font-medium" }, formatDate(activeSemester.dateOfIssue?.toString() || ""), "."))), /* @__PURE__ */ React.createElement("div", { className: "my-10" }, "Ein Exemplar des Empfangsbekenntnisses bitte ich unterschrieben zur\xFCckzugeben."), /* @__PURE__ */ React.createElement(Line, null), /* @__PURE__ */ React.createElement("div", null, "Das vorgenannte Zeugnis habe ich erhalten.", /* @__PURE__ */ React.createElement("div", { className: "mt-20 flex justify-between gap-20" }, /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical", className: "w-1/3" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, null, "Ort, Datum")), /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical", className: "w-2/3" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, null, /* @__PURE__ */ React.createElement("p", null, "Unterschrift der Erziehungsberechtigten/ des Erziehungsberechtigten"), /* @__PURE__ */ React.createElement("p", null, "bzw. der vollj\xE4hrigen Sch\xFClerin/ des vollj\xE4hrigen Sch\xFClers"))))), /* @__PURE__ */ React.createElement(Line, null), /* @__PURE__ */ React.createElement("div", { className: "mt-10 space-y-4" }, /* @__PURE__ */ React.createElement("div", null, "Rechtsbehelfsbelehrung:"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", null, "Gegen das Zeugnis kann innerhalb eines Monats nach Bekanntgabe Widerspruch bei der"), /* @__PURE__ */ React.createElement("div", { className: "my-4 ml-10 leading-relaxed" }, /* @__PURE__ */ React.createElement("div", { className: "font-medium" }, activeSemester.school.displayName), /* @__PURE__ */ React.createElement("div", null, activeSemester.school.address.street), /* @__PURE__ */ React.createElement("div", null, activeSemester.school.address.postalCode, " ", activeSemester.school.address.city)), /* @__PURE__ */ React.createElement("p", null, "erhoben werden.")))));
 });
 export {
   Component_default as default

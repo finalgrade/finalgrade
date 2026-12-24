@@ -8,7 +8,6 @@ export default createTemplate({
   germanState: 'MV',
   name: 'builtin.mv.report-card',
   orientation: 'portrait',
-  pages: ['page1.tsx', 'page2.tsx'],
   validFromSemester: {
     schoolYearId: 2026,
     semesterIndex: 0,

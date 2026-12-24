@@ -1,5 +1,5 @@
 import type { Font } from '@repo/api/library/entites/font/font.js'
-import { DocumentView } from '@repo/document-view'
+import { DOCUMENT_PREVIEW_STYLES, DocumentView } from '@repo/document-view'
 import {
   buildFontFaceCss,
   buildFontVarsCss,
@@ -49,33 +49,38 @@ const Root: FC<{
     documentData.activeSemester?.fontSlots || []
   )
 
+  const cssText = `
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    ${template?.css || ''}
+    ${DOCUMENT_PREVIEW_STYLES}
+    
+    #document {
+      --document-pages-per-row: 2;
+    }
+  `
+
+  const PageComponent = template?.component
+
   return (
     <DocumentView.Root
-      pages={
-        template?.pages.map((p) => {
-          const PageComponent = p.component
-
-          const cssText = `
-          html,
-          body {
-            margin: 0;
-            padding: 0;
-          }
-
-          ${template.css}
-        `
-
-          return {
-            component: (
-              <ShadowTemplateRoot cssText={cssText} templateFontCss={fontCss}>
-                <PageComponent {...(documentData as any)} />
-              </ShadowTemplateRoot>
-            ),
-            id: `${currentTemplateRelease?.dir}/${p.path}`,
-          }
-        }) || []
+      document={
+        PageComponent ? (
+          <ShadowTemplateRoot
+            key={currentTemplateRelease?.dir}
+            cssText={cssText}
+            templateFontCss={fontCss}
+          >
+            <div id="document">
+              <PageComponent {...documentData} />
+            </div>
+          </ShadowTemplateRoot>
+        ) : null
       }
-      pagesPerRow={2}
       leftSidebarWidth={0}
     >
       {children}

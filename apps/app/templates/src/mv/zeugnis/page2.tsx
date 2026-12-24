@@ -1,7 +1,7 @@
 import { ReportMV } from '../components/mv-report/index.jsx'
 import template from './template.config.js'
 
-export default template.createPage((props) => {
+export const Page2 = template.createDocument((props) => {
   return (
     <ReportMV.Root data={props}>
       <ReportMV.HeaderPage2 />

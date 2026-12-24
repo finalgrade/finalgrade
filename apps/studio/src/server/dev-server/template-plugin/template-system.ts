@@ -61,32 +61,28 @@ export class TemplateSystem {
     imports.push(`import packageJson from ${JSON.stringify(packageJson)}`)
 
     this.templateRegistry.getTemplates().forEach((template, templateIdx) => {
-      const pages: string[] = []
       const cssName = `Style_${templateIdx}`
+      const documentName = `Document_${templateIdx}`
+
       const cssPath = normalizePath(
         join(this.sourceDir(), template.release.dir, template.release.style)
       )
+
       imports.push(
         `import ${cssName} from ${JSON.stringify(`${cssPath}?inline`)}`
       )
 
-      template.release.pages.forEach((pageFile, pageIdx) => {
-        const importName = `Page_${templateIdx}_${pageIdx}`
-        const pagePath = normalizePath(
-          join(this.sourceDir(), template.release.dir, pageFile)
-        )
+      const pagePath = normalizePath(
+        join(this.sourceDir(), template.release.dir, template.release.component)
+      )
 
-        imports.push(`import ${importName} from ${JSON.stringify(pagePath)}`)
-        pages.push(
-          `{ path: ${JSON.stringify(pageFile)}, component: ${importName} }`
-        )
-      })
+      imports.push(`import ${documentName} from ${JSON.stringify(pagePath)}`)
 
       templateEntries.push(`
         ${JSON.stringify(template.name)}: {
           config: ${JSON.stringify(manifest.templates[template.name])},
           css: ${cssName},
-          pages: [${pages.join(', ')}],
+          component: ${documentName},
         }
       `)
     })

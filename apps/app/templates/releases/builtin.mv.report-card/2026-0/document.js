@@ -23804,13 +23804,13 @@ var TemplateBuilder = class {
       documentType: this.config.documentType,
       name: templateName,
       release: {
+        component: this.config.component ?? "document.tsx",
         dir: "",
         // this will be filled in by the template system
         documentDataVersion: "v1",
         name: templateName,
         orientation: this.config.orientation ?? "portrait",
         overflow: this.config.overflow ?? "hidden",
-        pages: this.config.pages,
         semesterOptions: this.semesterOptions,
         state: this.config.germanState,
         style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
@@ -23827,7 +23827,7 @@ var TemplateBuilder = class {
   toString() {
     return JSON.stringify(this.getTemplateReleaseManifest(), null, 2);
   }
-  createPage(fn) {
+  createDocument(fn) {
     return ((props) => {
       currentDocumentData = props;
       return fn(props);
@@ -23903,9 +23903,14 @@ var getPageStyle = ({
 };
 
 // ../../studio/src/app/lib/page.tsx
-var Page = ({ orientation, size, overflow = "hidden", ...props }) => {
+var Page = ({
+  orientation = "portrait",
+  size = "A4",
+  overflow = "hidden",
+  ...props
+}) => {
   const style = getPageStyle({ orientation, overflow, pageSize: size });
-  return /* @__PURE__ */ React.createElement("div", { ...props, style });
+  return /* @__PURE__ */ React.createElement("div", { ...props, "data-document-page": "", style });
 };
 
 // src/mv/lib/create-scope.ts
@@ -25112,7 +25117,6 @@ var template_config_default = createTemplate({
   germanState: "MV",
   name: "builtin.mv.report-card",
   orientation: "portrait",
-  pages: ["page1.tsx", "page2.tsx"],
   validFromSemester: {
     schoolYearId: 2026,
     semesterIndex: 0
@@ -25386,10 +25390,18 @@ var template_config_default = createTemplate({
   }
 });
 
-// src/mv/zeugnis/Component.tsx
-var Component_default = template_config_default.createPage((props) => {
+// src/mv/zeugnis/page1.tsx
+var Page1 = template_config_default.createDocument((props) => {
   return /* @__PURE__ */ React.createElement(ReportMV.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportMV.HeaderPage1, null), /* @__PURE__ */ React.createElement(ReportMV.Page1Title, null), /* @__PURE__ */ React.createElement("div", { className: "mt-20" }, /* @__PURE__ */ React.createElement(ReportMV.StudentInfo, null)), /* @__PURE__ */ React.createElement("div", { className: "mt-5 mb-6 flex-1" }, /* @__PURE__ */ React.createElement(ReportMV.BehaviorAssessment, null)), /* @__PURE__ */ React.createElement(ReportMV.Comment, { className: "mt-auto mb-6 h-[60mm]" }), /* @__PURE__ */ React.createElement(ReportMV.Page1Footer, null));
 });
+
+// src/mv/zeugnis/page2.tsx
+var Page2 = template_config_default.createDocument((props) => {
+  return /* @__PURE__ */ React.createElement(ReportMV.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportMV.HeaderPage2, null), /* @__PURE__ */ React.createElement(ReportMV.IntegratedComprehensiveSchoolBanner, null), /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement(ReportMV.MainGradeTable, null)), /* @__PURE__ */ React.createElement("div", { className: "mt-auto mb-6 space-y-10" }, /* @__PURE__ */ React.createElement(ReportMV.Attendance, null), /* @__PURE__ */ React.createElement(ReportMV.Signature, null), /* @__PURE__ */ React.createElement(ReportMV.Confirmation, null)), /* @__PURE__ */ React.createElement(ReportMV.Page2Footer, null));
+});
+
+// src/mv/zeugnis/Component.tsx
+var Component_default = template_config_default.createDocument((props) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Page1, { ...props }), /* @__PURE__ */ React.createElement(Page2, { ...props })));
 export {
   Component_default as default
 };

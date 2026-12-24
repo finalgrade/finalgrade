@@ -29,7 +29,7 @@ export interface TemplateRelease {
     schoolYearId: SchoolYearId
   }
   files: {
-    pages: string[] // paths to additional page files
+    component: string // path to the document component
     style: string // path to the style file
   }
 }

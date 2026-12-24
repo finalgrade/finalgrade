@@ -159,12 +159,12 @@ class TemplateBuilder<T extends TemplateBuilderGeneric> {
       documentType: this.config.documentType,
       name: templateName,
       release: {
+        component: this.config.component ?? 'document.tsx',
         dir: '', // this will be filled in by the template system
         documentDataVersion: 'v1',
         name: templateName,
         orientation: this.config.orientation ?? 'portrait',
         overflow: this.config.overflow ?? 'hidden',
-        pages: this.config.pages,
         semesterOptions: this.semesterOptions,
         state: this.config.germanState,
         style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
@@ -184,7 +184,7 @@ class TemplateBuilder<T extends TemplateBuilderGeneric> {
     return JSON.stringify(this.getTemplateReleaseManifest(), null, 2)
   }
 
-  public createPage(
+  public createDocument(
     fn: (
       props: DocumentData<{
         semesterOptions: OptionDefinitionInputTypeToOption<T['semesterOptions']>

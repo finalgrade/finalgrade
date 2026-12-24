@@ -8,3 +8,4 @@
 - Feat: add course description
 - Feat: settings are now semester based, and can be set for each semester individually
 - Feat: add abitur abiturExamCommitteeChair and excludedStudentSubjectSemesters
+- Feat: add dynamic page count per template

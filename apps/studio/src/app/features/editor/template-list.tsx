@@ -1,7 +1,6 @@
 import { ScrollArea } from '@repo/ui/components/scroll-area.js'
 import { tw } from '@repo/ui/lib/tw.js'
 import { PiFileCode } from 'react-icons/pi'
-import { last } from 'remeda'
 import { useSelectTemplateName } from './store/actions.js'
 import { useStudioStore } from './store/store.js'
 import { templatesManifest, useTemplateSubscription } from './templates.js'
@@ -27,8 +26,6 @@ export const TemplateList = () => {
             {sortedTemplates.map((template) => {
               const isActive = selectedTemplateName === template.name
 
-              const currentRelease = last(template.releases)
-
               return (
                 <li key={template.name} className="w-full">
                   <button
@@ -46,9 +43,6 @@ export const TemplateList = () => {
                     </div>
                     <div>
                       <div className="">{template.displayName}</div>
-                      <div className="text-sm text-gray-500">
-                        {currentRelease?.pages.length || 0} pages
-                      </div>
                     </div>
                   </button>
                 </li>

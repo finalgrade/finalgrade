@@ -23,7 +23,7 @@ export const TemplateDataSchema = new VersionedSchema(
         dir: z.string(),
         documentDataVersion: z.enum(['v1']),
         files: z.object({
-          pages: z.array(z.string()),
+          component: z.string(),
           style: z.string(),
         }),
         presets: TemplateStylePresetSchema.array(),

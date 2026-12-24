@@ -44,7 +44,7 @@ export interface StudioTemplateBaseInput {
   description: string
   displayName: string
   documentType: DocumentType
-  pages: TemplateReleaseV1Input['pages']
+  component?: TemplateReleaseV1Input['component']
   germanState: TemplateReleaseV1Input['state']
   validFromSemester: {
     schoolYearId: number

@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { buildTemplateFontCss } from '@repo/template-fonts'
-import { asyncFlatMap, SystemError } from '@repo/utils'
+import { SystemError } from '@repo/utils'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { first, truncate } from 'remeda'
@@ -299,45 +299,44 @@ export class DocumentService {
       new Map<Student['id'], DocumentDataOfAnyVersion>()
     )
 
-    const htmlPages = await asyncFlatMap(
-      classGroupDocumentData,
-      async (studentDocumentData) => {
-        const templateDistDir = getTemplatesDistDir(
-          template.package,
-          templateRelease
-        )
+    let htmlPages: string[]
+    try {
+      const templateDistDir = getTemplatesDistDir(
+        template.package,
+        templateRelease
+      )
+      const componentFile = join(
+        templateDistDir,
+        templateRelease.files.component
+      )
 
+      const fileUrl = `${pathToFileURL(componentFile).href}?v=${template.updatedAt.getTime()}`
+      const DocumentComponent = (await import(fileUrl))
+        .default as React.ComponentType<DocumentDataV1>
+
+      htmlPages = classGroupDocumentData.map((studentDocumentData) => {
         const studentDocumentDataVersion = studentDocumentDataMap.get(
           studentDocumentData.student.id
         )
 
-        return Promise.all(
-          templateRelease.files.pages.map(async (templatePage) => {
-            try {
-              const pageFile = join(templateDistDir, templatePage)
+        if (!studentDocumentDataVersion) {
+          throw new Error(
+            `Document data not found for student ${studentDocumentData.student.id}`
+          )
+        }
 
-              const fileUrl = `${pathToFileURL(pageFile).href}?v=${template.updatedAt.getTime()}`
-
-              const PageComponent = (await import(fileUrl))
-                .default as React.ComponentType<DocumentDataV1>
-
-              const element = React.createElement(
-                PageComponent,
-                studentDocumentDataVersion
-              )
-
-              return renderToStaticMarkup(element)
-            } catch (error) {
-              throw new Error(
-                error instanceof Error
-                  ? truncate(error.message, 100)
-                  : String(error)
-              )
-            }
-          })
+        const element = React.createElement(
+          DocumentComponent,
+          studentDocumentDataVersion
         )
-      }
-    )
+
+        return renderToStaticMarkup(element)
+      })
+    } catch (error) {
+      throw new Error(
+        error instanceof Error ? truncate(error.message, 100) : String(error)
+      )
+    }
 
     const renderingTimeEnd = performance.now()
 

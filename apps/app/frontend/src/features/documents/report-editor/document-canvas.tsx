@@ -1,13 +1,21 @@
-import type { ClassGroup } from '@repo/api/library/entites/class-group/class-group.js'
+/* eslint-disable @eslint-react/set-state-in-effect */
+import type { DocumentDataV1 } from '@repo/api/library/contracts/document-data/v1/document-data-schema.js'
+import type { Semester } from '@repo/api/library/entites/semester/semester.js'
+import type { Student } from '@repo/api/library/entites/student/student.js'
+import type { TemplateName } from '@repo/api/library/entites/templates/template.js'
 import { PAGE_STYLES } from '@repo/api/library/services/document/create-page-styles.js'
-import { DocumentView } from '@repo/document-view'
+import {
+  DocumentRenderer,
+  DocumentView,
+  renderDocumentTemplateReactComponent,
+} from '@repo/document-view'
 import { useSearch } from '@tanstack/react-router'
-import type { FC, ReactNode } from 'react'
+import { type FC, type ReactNode, useEffect, useState } from 'react'
 import { useActiveSchoolYear } from '@/api/queries.js'
-import { useTemplateByName, useTemplateContent } from '@/api/template-hooks.js'
+import { useTemplateContent } from '@/api/template-hooks.js'
 import { SIDEBAR_LEFT_WIDTH } from './const.js'
 import { useDocumentPageParams } from './hooks.js'
-import { ReportRenderer } from './report-renderer.jsx'
+import { useSubscribeToDocumentData } from './use-subscribe-to-document-data.jsx'
 
 const Root: FC<{
   children?: ReactNode
@@ -18,11 +26,6 @@ const Root: FC<{
 
   const { classGroupId: classgroupid } = useDocumentPageParams()
 
-  const { data: template } = useTemplateByName({
-    semesterId,
-    templateName,
-  })
-
   const { data: templateContent } = useTemplateContent({
     semesterId,
     templateName,
@@ -30,39 +33,94 @@ const Root: FC<{
 
   const activeSchoolYear = useActiveSchoolYear()
 
-  const pages = (templateContent?.pages || []).map((pageHtml, index) => {
-    // dont use a studentId for this id, because we dont want to rerender every iframe when switching between students
-    // to avoid flickering
-    const id = `${template?.id}-page-${index}`
+  const [input, setInput] = useState<{
+    studentId: Student['id']
+    templateName: TemplateName
+    semesterId: Semester['id']
+    documentData: DocumentDataV1
+    fontCss: string
+  } | null>(null)
 
-    const css = `
-      ${templateContent?.css || ''}
-      ${PAGE_STYLES}
-    `
+  const [rendered, setRendered] = useState<{
+    html: string | null
+    fontCss: string
+  }>({ fontCss: '', html: null })
 
-    const compontent = (
-      <ReportRenderer
-        key={id}
-        pageHtml={pageHtml}
-        css={css}
-        semesterId={semesterId}
-        studentId={studentId}
-        templateName={templateName}
-        schoolYearId={activeSchoolYear.schoolYearId}
-        classGroupId={classgroupid as ClassGroup['id']}
-      />
-    )
+  const [renderError, setRenderError] = useState<Error | null>(null)
 
-    return {
-      component: compontent,
-      id,
-    }
+  useSubscribeToDocumentData({
+    classGroupId: classgroupid,
+    onDocumentDataChange: ({ documentData, fontCss }) => {
+      setInput({ documentData, fontCss, semesterId, studentId, templateName })
+    },
+    schoolYearId: activeSchoolYear.schoolYearId,
+    semesterId,
+    studentId,
+    templateName,
   })
+
+  useEffect(() => {
+    let active = true
+    if (
+      !input ||
+      input.semesterId !== semesterId ||
+      input.templateName !== templateName ||
+      !templateContent
+    ) {
+      setRendered({ fontCss: '', html: null })
+      setRenderError(null)
+      return
+    }
+
+    if (input.studentId !== studentId) {
+      return
+    }
+
+    renderDocumentTemplateReactComponent(
+      templateContent.component,
+      input.documentData
+    )
+      .then((html) => {
+        if (active) {
+          setRendered({
+            fontCss: input.fontCss,
+            html,
+          })
+          setRenderError(null)
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setRenderError(
+            error instanceof Error ? error : new Error(String(error))
+          )
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [input, semesterId, studentId, templateContent, templateName])
+
+  if (renderError) {
+    throw renderError
+  }
+
+  const css = `${templateContent?.css || ''}\n${PAGE_STYLES}`
 
   return (
     <DocumentView.Root
-      pages={pages}
-      pagesPerRow={pagesPerRow || 2}
+      document={
+        rendered.html === null ? null : (
+          <DocumentRenderer
+            key={`${templateName}@${semesterId}`}
+            documentCss={css}
+            fontCss={rendered.fontCss}
+            html={rendered.html}
+            pagesPerRow={pagesPerRow || 2}
+          />
+        )
+      }
       leftSidebarWidth={SIDEBAR_LEFT_WIDTH}
       initialTransform={{ x: 24, y: 24, zoom: 1 }}
     >

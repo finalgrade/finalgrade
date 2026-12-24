@@ -20,7 +20,7 @@ export const fromManifestV1 = (
               dir: release.dir,
               documentDataVersion: release.documentDataVersion,
               files: {
-                pages: release.pages,
+                component: release.component,
                 style: release.style,
               },
               semesterOptionDefinitions: release.semesterOptions || [],

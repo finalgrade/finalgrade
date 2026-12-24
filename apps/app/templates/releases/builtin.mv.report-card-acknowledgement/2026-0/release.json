@@ -5,14 +5,12 @@
     "documentType": "report_card_acknowledgement",
     "name": "builtin.mv.report-card-acknowledgement",
     "release": {
+      "component": "document.js",
       "dir": "releases/builtin.mv.report-card-acknowledgement/2026-0",
       "documentDataVersion": "v1",
       "name": "builtin.mv.report-card-acknowledgement",
       "orientation": "portrait",
       "overflow": "hidden",
-      "pages": [
-        "page1.js"
-      ],
       "semesterOptions": [],
       "state": "MV",
       "style": "style.css",

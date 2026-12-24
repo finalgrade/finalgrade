@@ -68,13 +68,7 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
       const dir = normalizePath(join(RELEASES_DIR, dirName, releaseName))
       const target = join(cwd, dir)
       const staged = join(stagingDir, dirName, releaseName)
-      const pages = release.pages.map((file) => `${parse(file).name}.js`)
-
-      if (
-        new Set(pages.map((page) => page.toLowerCase())).size !== pages.length
-      ) {
-        throw new Error(`Conflicting page bundle names for template ${name}`)
-      }
+      const component = `${parse(release.component).name}.js`
 
       await ensureDir(staged)
 
@@ -85,25 +79,23 @@ export const buildTemplates = async ({ cwd }: { cwd: string }) => {
 
       await copyFile(sourceStyleFile, stagedStyleFile)
 
-      await runSequentially(release.pages, async (file, i) => {
-        const bundle = await bundleTemplatePageWithoutReact({
-          pageFile: file,
-          templateRootDir: join(sourceDir, release.dir),
-        })
-
-        if (!bundle) {
-          throw new Error(
-            `Error rendering template page ${file} for template ${name}`
-          )
-        }
-
-        await writeFile(join(staged, pages[i]), bundle, 'utf8')
+      const bundle = await bundleTemplatePageWithoutReact({
+        pageFile: release.component,
+        templateRootDir: join(sourceDir, release.dir),
       })
+
+      if (!bundle) {
+        throw new Error(
+          `Error rendering template page ${release.component} for template ${name}`
+        )
+      }
+
+      await writeFile(join(staged, component), bundle, 'utf8')
 
       const builtRelease = {
         ...release,
+        component,
         dir,
-        pages,
         style: release.style ?? TEMPLATE_STYLE_FILE_NAME,
       }
 

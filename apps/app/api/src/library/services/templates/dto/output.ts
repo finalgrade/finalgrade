@@ -49,10 +49,10 @@ export type GetTemplateContentArgs = z.infer<
 >
 
 export const TemplateContentOutputSchema = z.object({
+  component: z.string(),
   css: z.string(),
   id: z.string(),
   name: TemplateNameSchema,
-  pages: z.array(z.string()),
   schoolYearId: SchoolYearIdSchema,
   semesterId: SemesterIdSchema,
 })

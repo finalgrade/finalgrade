@@ -5,15 +5,12 @@
     "documentType": "report_card",
     "name": "builtin.mv.report-card",
     "release": {
+      "component": "document.js",
       "dir": "releases/builtin.mv.report-card/2026-0",
       "documentDataVersion": "v1",
       "name": "builtin.mv.report-card",
       "orientation": "portrait",
       "overflow": "hidden",
-      "pages": [
-        "page1.js",
-        "page2.js"
-      ],
       "semesterOptions": [
         {
           "defaultValue": "default",

@@ -16,12 +16,12 @@ export const TemplateReleaseManifestSchema = new VersionedSchema(
     documentType: DocumentTypeSchema,
     name: TemplateNameSchema,
     release: z.object({
+      component: z.string(),
       dir: z.string(),
       documentDataVersion: z.enum(['v1']),
       name: TemplateNameSchema,
       orientation: z.enum(['portrait', 'landscape']).default('portrait'),
       overflow: z.enum(['visible', 'hidden']).default('hidden'),
-      pages: z.array(z.string()),
       semesterOptions: OptionDefinitionV1InputSchema.array(),
       state: GermanStateSchema,
       style: z.string(),

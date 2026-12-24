@@ -8,9 +8,15 @@ interface FontCssMessage {
   value: string
 }
 
+interface LayoutMessage {
+  type: 'pagesPerRow'
+  value: number
+}
+
 export type RendererMessage = { renderChannel: string } & (
   | HtmlMessage
   | FontCssMessage
+  | LayoutMessage
 )
 
 interface ReadyMessage {

@@ -1,8 +1,8 @@
-import { createContext, use } from 'react'
-import type { DocumentViewProps } from './types.js'
+import { createContext, type ReactNode, use } from 'react'
 
 interface DocumentViewContextType {
-  props: DocumentViewProps
+  document?: ReactNode
+  setDocumentSize: (size: { width: number; height: number }) => void
 }
 
 export const DocumentViewContext =

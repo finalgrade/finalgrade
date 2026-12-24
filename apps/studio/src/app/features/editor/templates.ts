@@ -17,10 +17,7 @@ export type TemplatesMap = Record<
   {
     config: TemplateV1Input
     css: string
-    pages: Array<{
-      path: string
-      component: (props: DocumentDataV1) => JSX.Element
-    }>
+    component: (props: DocumentDataV1) => JSX.Element
   }
 >
 
