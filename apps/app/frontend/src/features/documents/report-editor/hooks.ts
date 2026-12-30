@@ -94,13 +94,13 @@ export const useTemplateSemesterOptions = ({
     templateName,
   })
 
-  const optionIds = templateSemester?.config.semesterOptionConfigs
-    .filter((o) => o.hidden === false)
+  const hiddenOptionIds = templateSemester?.config.semesterOptionConfigs
+    .filter((o) => o.hidden === true)
     .map((o) => o.optionId)
 
   return (
-    template?.semesterOptionDefinitions.filter((o) =>
-      optionIds?.includes(o.id)
+    template?.semesterOptionDefinitions.filter(
+      (o) => !hiddenOptionIds?.includes(o.id)
     ) || []
   )
 }
