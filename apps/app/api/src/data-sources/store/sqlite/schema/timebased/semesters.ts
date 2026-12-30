@@ -40,6 +40,8 @@ export const SemesterDataSchema = new VersionedSchema(
       school_displayName: NameSchema,
       school_principal_displayName: NameSchema,
       school_principal_salutation: z.enum(['mr', 'ms', 'none']),
+      school_sec2Coordinator_displayName: NameSchema,
+      school_sec2Coordinator_salutation: z.enum(['mr', 'ms', 'none']),
     }),
   })
 )

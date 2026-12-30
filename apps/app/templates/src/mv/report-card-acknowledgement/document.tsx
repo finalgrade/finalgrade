@@ -1,6 +1,6 @@
 import { Page } from 'finalgrade/studio'
-import { Field } from '../components/field.jsx'
-import { formatDate } from '../components/mv-report/helper/date.js'
+import { Field } from '../../components/field.jsx'
+import { formatDate } from '../helper/date.js'
 import template from './template.config.js'
 
 const Line = () => <div className="my-20 border-t border-gray-500" />

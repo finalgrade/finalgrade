@@ -1,6 +1,7 @@
 import type { Font } from '@repo/api/library/entites/font/font.js'
 import type { OptionDefinition } from '@repo/api/library/entites/templates/options/definitions/index.js'
 import { AllowedImageMimetypeSchema } from '@repo/api/library/services/uploads/const.js'
+import { DatePicker } from '@repo/ui/components/forms/inputs/date-picker.jsx'
 import { NumberInput } from '@repo/ui/components/forms/inputs/number.js'
 import { SelectInput } from '@repo/ui/components/forms/inputs/select.jsx'
 import { Switch } from '@repo/ui/components/forms/inputs/switch.js'
@@ -35,6 +36,17 @@ export const TemplateOptionValueInput: FC<{
   if (optionDefinition.type === 'text') {
     return (
       <TextInput
+        id={id}
+        value={(value as string) ?? optionDefinition.defaultValue}
+        onChange={onChange}
+        disabled={disabled}
+      />
+    )
+  }
+
+  if (optionDefinition.type === 'date') {
+    return (
+      <DatePicker
         id={id}
         value={(value as string) ?? optionDefinition.defaultValue}
         onChange={onChange}

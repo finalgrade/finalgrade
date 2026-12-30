@@ -2113,20 +2113,7 @@ const seedStudentSubjectSemesters = async (
           data: StudentSubjectSemesterDataSchema.currentSchema.decode({
             achievementLevel: null,
             grades: {
-              exam: {
-                finalGrade: {
-                  value: '',
-                },
-                oralExam: {
-                  value: '',
-                },
-                writtenExam: {
-                  value: '',
-                },
-                yearlyGrade: {
-                  value: '',
-                },
-              },
+              exam: null,
               reportGrade: {
                 type: 'REGULAR',
                 value: getRandomGrade(),

@@ -88,7 +88,7 @@ export const DocumentRenderer: FC<DocumentRendererProps> = ({
     }
 
     const fullHtml = `
-      <html>
+      <html lang="de">
         <head>
           <style>
             ${documentCss}

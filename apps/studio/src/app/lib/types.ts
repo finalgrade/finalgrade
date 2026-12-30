@@ -81,7 +81,9 @@ export type GetOptionType<T extends OptionDefinitionUnion> = T extends {
               ? ImageOptionValue
               : T extends { type: 'subjects' }
                 ? SubjectOptionValue
-                : unknown
+                : T extends { type: 'date' }
+                  ? string | null
+                  : never
 
 export type OptionDefinitionInputTypeToOption<
   T extends Record<string, OptionDefinitionUnion>,

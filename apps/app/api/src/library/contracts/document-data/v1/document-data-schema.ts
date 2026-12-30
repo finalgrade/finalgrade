@@ -79,15 +79,16 @@ export const SemesterDataV1 = z.object({
               id: AssessmentIdSchema,
             })
           ),
+          bilingual: z.enum(['en', 'es', 'fr', 'pl', 'ru', 'sv']).nullable(),
           description: z.string(),
           displayName: NameSchema,
           enabledAchievementLevel: z.boolean(),
+          excluded: z.boolean(),
           id: SubjectIdSchema,
           isCancelled: z.boolean(),
           isEpochal: z.boolean(),
           isEpochalActive: z.boolean(),
           reportGrade: z.object({
-            excluded: z.boolean(),
             type: z.enum(['REGULAR', 'NOT_ASSESSABLE']),
             value: z.string(),
           }),
@@ -137,6 +138,10 @@ export const SemesterDataV1 = z.object({
       ])
       .array(),
     principale: z.object({
+      displayName: NameSchema,
+      salutation: SalutationSchema,
+    }),
+    sec2Coordinator: z.object({
       displayName: NameSchema,
       salutation: SalutationSchema,
     }),

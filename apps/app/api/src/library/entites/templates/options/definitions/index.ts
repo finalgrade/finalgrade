@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { OptionId } from '../option-id.js'
 import { OptionTypeBaseSchema } from './base.js'
 import { BooleanOptionTypeSchema } from './boolean.js'
+import { DateOptionTypeSchema } from './date.js'
 import { FontOptionTypeSchema } from './font.js'
 import { ImageOptionTypeSchema } from './image.js'
 import { NumberOptionTypeSchema } from './number.js'
@@ -24,6 +25,7 @@ export const OptionDefinitionUnionSchema = z.discriminatedUnion('type', [
   ImageOptionTypeSchema,
   FontOptionTypeSchema,
   SubjectSelectOptionTypeSchema,
+  DateOptionTypeSchema,
 ])
 
 export type OptionDefinitionUnion = z.infer<typeof OptionDefinitionUnionSchema>
@@ -44,6 +46,7 @@ export const OptionDefinitionValueSchema: Record<
   z.ZodType
 > = {
   boolean: BooleanOptionTypeSchema.shape.defaultValue,
+  date: DateOptionTypeSchema.shape.defaultValue,
   font: FontOptionTypeSchema.shape.defaultValue,
   image: z.string(),
   'multi-select': MultiSelectOptionTypeSchema.shape.defaultValue,

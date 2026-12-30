@@ -7,5 +7,5 @@
 - Feat: add subject area to curriculum item semester and subject semester
 - Feat: add course description
 - Feat: settings are now semester based, and can be set for each semester individually
-- Feat: add abitur abiturExamCommitteeChair and excludedStudentSubjectSemesters
+- Feat: add abitur abiturExamCommitteeChair, excludedStudentSubjectSemesters and coordinator of sek2 settings
 - Feat: add dynamic page count per template

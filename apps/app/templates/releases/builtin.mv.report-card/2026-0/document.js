@@ -221,6 +221,3483 @@ var require_rfdc = __commonJS({
   }
 });
 
+// ../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+function r(e) {
+  var t, f, n = "";
+  if ("string" == typeof e || "number" == typeof e) n += e;
+  else if ("object" == typeof e) if (Array.isArray(e)) {
+    var o = e.length;
+    for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+  } else for (f in e) e[f] && (n && (n += " "), n += f);
+  return n;
+}
+function clsx() {
+  for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+  return n;
+}
+
+// ../../../node_modules/.pnpm/tailwind-merge@3.7.3/node_modules/tailwind-merge/dist/bundle-mjs.mjs
+var concatArrays = (array1, array2) => {
+  const combinedArray = new Array(array1.length + array2.length);
+  for (let i = 0; i < array1.length; i++) {
+    combinedArray[i] = array1[i];
+  }
+  for (let i = 0; i < array2.length; i++) {
+    combinedArray[array1.length + i] = array2[i];
+  }
+  return combinedArray;
+};
+var createClassValidatorObject = (classGroupId, validator) => ({
+  classGroupId,
+  validator
+});
+var createClassPartObject = (nextPart = /* @__PURE__ */ new Map(), validators = null, classGroupId) => ({
+  nextPart,
+  validators,
+  classGroupId
+});
+var CLASS_PART_SEPARATOR = "-";
+var EMPTY_CONFLICTS = [];
+var ARBITRARY_PROPERTY_PREFIX = "arbitrary..";
+var createClassGroupUtils = (config2) => {
+  const classMap = createClassMap(config2);
+  const {
+    conflictingClassGroups,
+    conflictingClassGroupModifiers
+  } = config2;
+  const getClassGroupId = (className) => {
+    if (className.startsWith("[") && className.endsWith("]")) {
+      return getGroupIdForArbitraryProperty(className);
+    }
+    const classParts = className.split(CLASS_PART_SEPARATOR);
+    const startIndex = classParts[0] === "" && classParts.length > 1 ? 1 : 0;
+    return getGroupRecursive(classParts, startIndex, classMap);
+  };
+  const getConflictingClassGroupIds = (classGroupId, hasPostfixModifier) => {
+    if (hasPostfixModifier) {
+      const modifierConflicts = conflictingClassGroupModifiers[classGroupId];
+      const baseConflicts = conflictingClassGroups[classGroupId];
+      if (modifierConflicts) {
+        if (baseConflicts) {
+          return concatArrays(baseConflicts, modifierConflicts);
+        }
+        return modifierConflicts;
+      }
+      return baseConflicts || EMPTY_CONFLICTS;
+    }
+    return conflictingClassGroups[classGroupId] || EMPTY_CONFLICTS;
+  };
+  return {
+    getClassGroupId,
+    getConflictingClassGroupIds
+  };
+};
+var getGroupRecursive = (classParts, startIndex, classPartObject) => {
+  const classPathsLength = classParts.length - startIndex;
+  if (classPathsLength === 0) {
+    return classPartObject.classGroupId;
+  }
+  const currentClassPart = classParts[startIndex];
+  const nextClassPartObject = classPartObject.nextPart.get(currentClassPart);
+  if (nextClassPartObject) {
+    const result = getGroupRecursive(classParts, startIndex + 1, nextClassPartObject);
+    if (result) return result;
+  }
+  const validators = classPartObject.validators;
+  if (validators === null) {
+    return void 0;
+  }
+  const classRest = startIndex === 0 ? classParts.join(CLASS_PART_SEPARATOR) : classParts.slice(startIndex).join(CLASS_PART_SEPARATOR);
+  const validatorsLength = validators.length;
+  for (let i = 0; i < validatorsLength; i++) {
+    const validatorObj = validators[i];
+    if (validatorObj.validator(classRest)) {
+      return validatorObj.classGroupId;
+    }
+  }
+  return void 0;
+};
+var getGroupIdForArbitraryProperty = (className) => className.slice(1, -1).indexOf(":") === -1 ? void 0 : (() => {
+  const content = className.slice(1, -1);
+  const colonIndex = content.indexOf(":");
+  const property = content.slice(0, colonIndex);
+  return property ? ARBITRARY_PROPERTY_PREFIX + property : void 0;
+})();
+var createClassMap = (config2) => {
+  const {
+    theme,
+    classGroups
+  } = config2;
+  return processClassGroups(classGroups, theme);
+};
+var processClassGroups = (classGroups, theme) => {
+  const classMap = createClassPartObject();
+  for (const classGroupId in classGroups) {
+    const group = classGroups[classGroupId];
+    processClassesRecursively(group, classMap, classGroupId, theme);
+  }
+  return classMap;
+};
+var processClassesRecursively = (classGroup, classPartObject, classGroupId, theme) => {
+  const len = classGroup.length;
+  for (let i = 0; i < len; i++) {
+    const classDefinition = classGroup[i];
+    processClassDefinition(classDefinition, classPartObject, classGroupId, theme);
+  }
+};
+var processClassDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
+  if (typeof classDefinition === "string") {
+    processStringDefinition(classDefinition, classPartObject, classGroupId);
+    return;
+  }
+  if (typeof classDefinition === "function") {
+    processFunctionDefinition(classDefinition, classPartObject, classGroupId, theme);
+    return;
+  }
+  processObjectDefinition(classDefinition, classPartObject, classGroupId, theme);
+};
+var processStringDefinition = (classDefinition, classPartObject, classGroupId) => {
+  const classPartObjectToEdit = classDefinition === "" ? classPartObject : getPart(classPartObject, classDefinition);
+  classPartObjectToEdit.classGroupId = classGroupId;
+};
+var processFunctionDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
+  if (isThemeGetter(classDefinition)) {
+    processClassesRecursively(classDefinition(theme), classPartObject, classGroupId, theme);
+    return;
+  }
+  if (classPartObject.validators === null) {
+    classPartObject.validators = [];
+  }
+  classPartObject.validators.push(createClassValidatorObject(classGroupId, classDefinition));
+};
+var processObjectDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
+  const entries = Object.entries(classDefinition);
+  const len = entries.length;
+  for (let i = 0; i < len; i++) {
+    const [key, value] = entries[i];
+    processClassesRecursively(value, getPart(classPartObject, key), classGroupId, theme);
+  }
+};
+var getPart = (classPartObject, path) => {
+  let current = classPartObject;
+  const parts = path.split(CLASS_PART_SEPARATOR);
+  const len = parts.length;
+  for (let i = 0; i < len; i++) {
+    const part = parts[i];
+    let next = current.nextPart.get(part);
+    if (!next) {
+      next = createClassPartObject();
+      current.nextPart.set(part, next);
+    }
+    current = next;
+  }
+  return current;
+};
+var isThemeGetter = (func) => "isThemeGetter" in func && func.isThemeGetter === true;
+var createLruCache = (maxCacheSize) => {
+  if (maxCacheSize < 1) {
+    return {
+      get: () => void 0,
+      set: () => {
+      }
+    };
+  }
+  let cacheSize = 0;
+  let cache = /* @__PURE__ */ Object.create(null);
+  let previousCache = /* @__PURE__ */ Object.create(null);
+  const update = (key, value) => {
+    cache[key] = value;
+    cacheSize++;
+    if (cacheSize > maxCacheSize) {
+      cacheSize = 0;
+      previousCache = cache;
+      cache = /* @__PURE__ */ Object.create(null);
+    }
+  };
+  return {
+    get(key) {
+      let value = cache[key];
+      if (value !== void 0) {
+        return value;
+      }
+      if ((value = previousCache[key]) !== void 0) {
+        update(key, value);
+        return value;
+      }
+    },
+    set(key, value) {
+      if (key in cache) {
+        cache[key] = value;
+      } else {
+        update(key, value);
+      }
+    }
+  };
+};
+var IMPORTANT_MODIFIER = "!";
+var MODIFIER_SEPARATOR = ":";
+var EMPTY_MODIFIERS = [];
+var createResultObject = (modifiers, hasImportantModifier, baseClassName, maybePostfixModifierPosition, isExternal) => ({
+  modifiers,
+  hasImportantModifier,
+  baseClassName,
+  maybePostfixModifierPosition,
+  isExternal
+});
+var createParseClassName = (config2) => {
+  const {
+    prefix,
+    experimentalParseClassName
+  } = config2;
+  let parseClassName = (className) => {
+    const modifiers = [];
+    let bracketDepth = 0;
+    let parenDepth = 0;
+    let modifierStart = 0;
+    let postfixModifierPosition;
+    const len = className.length;
+    for (let index = 0; index < len; index++) {
+      const currentCharacter = className[index];
+      if (bracketDepth === 0 && parenDepth === 0) {
+        if (currentCharacter === MODIFIER_SEPARATOR) {
+          modifiers.push(className.slice(modifierStart, index));
+          modifierStart = index + 1;
+          continue;
+        }
+        if (currentCharacter === "/") {
+          postfixModifierPosition = index;
+          continue;
+        }
+      }
+      if (currentCharacter === "[") bracketDepth++;
+      else if (currentCharacter === "]") bracketDepth--;
+      else if (currentCharacter === "(") parenDepth++;
+      else if (currentCharacter === ")") parenDepth--;
+      else if (currentCharacter === "\\") index++;
+      else if (currentCharacter === '"' || currentCharacter === "'") {
+        while (++index < len) {
+          const quotedCharacter = className[index];
+          if (quotedCharacter === "\\") index++;
+          else if (quotedCharacter === currentCharacter) break;
+        }
+      }
+    }
+    const baseClassNameWithImportantModifier = modifiers.length === 0 ? className : className.slice(modifierStart);
+    let baseClassName = baseClassNameWithImportantModifier;
+    let hasImportantModifier = false;
+    if (baseClassNameWithImportantModifier.endsWith(IMPORTANT_MODIFIER)) {
+      baseClassName = baseClassNameWithImportantModifier.slice(0, -1);
+      hasImportantModifier = true;
+    } else if (
+      /**
+       * In Tailwind CSS v3 the important modifier was at the start of the base class name. This is still supported for legacy reasons.
+       * @see https://github.com/dcastil/tailwind-merge/issues/513#issuecomment-2614029864
+       */
+      baseClassNameWithImportantModifier.startsWith(IMPORTANT_MODIFIER)
+    ) {
+      baseClassName = baseClassNameWithImportantModifier.slice(1);
+      hasImportantModifier = true;
+    }
+    const importantModifierOffset = hasImportantModifier && baseClassNameWithImportantModifier.startsWith(IMPORTANT_MODIFIER) ? IMPORTANT_MODIFIER.length : 0;
+    const maybePostfixModifierPosition = postfixModifierPosition && postfixModifierPosition > modifierStart ? postfixModifierPosition - modifierStart - importantModifierOffset : void 0;
+    return createResultObject(modifiers, hasImportantModifier, baseClassName, maybePostfixModifierPosition);
+  };
+  if (prefix) {
+    const fullPrefix = prefix + MODIFIER_SEPARATOR;
+    const parseClassNameOriginal = parseClassName;
+    parseClassName = (className) => className.startsWith(fullPrefix) ? parseClassNameOriginal(className.slice(fullPrefix.length)) : createResultObject(EMPTY_MODIFIERS, false, className, void 0, true);
+  }
+  if (experimentalParseClassName) {
+    const parseClassNameOriginal = parseClassName;
+    parseClassName = (className) => experimentalParseClassName({
+      className,
+      parseClassName: parseClassNameOriginal
+    });
+  }
+  return parseClassName;
+};
+var createSortModifiers = (config2) => {
+  const modifierWeights = /* @__PURE__ */ new Map();
+  config2.orderSensitiveModifiers.forEach((mod, index) => {
+    modifierWeights.set(mod, 1e6 + index);
+  });
+  return (modifiers) => {
+    const result = [];
+    let currentSegment = [];
+    for (let i = 0; i < modifiers.length; i++) {
+      const modifier = modifiers[i];
+      const isArbitrary = modifier[0] === "[";
+      const isOrderSensitive = modifierWeights.has(modifier);
+      if (isArbitrary || isOrderSensitive) {
+        if (currentSegment.length > 0) {
+          currentSegment.sort();
+          result.push(...currentSegment);
+          currentSegment = [];
+        }
+        result.push(modifier);
+      } else {
+        currentSegment.push(modifier);
+      }
+    }
+    if (currentSegment.length > 0) {
+      currentSegment.sort();
+      result.push(...currentSegment);
+    }
+    return result;
+  };
+};
+var createConfigUtils = (config2) => ({
+  cache: createLruCache(config2.cacheSize),
+  parseClassName: createParseClassName(config2),
+  sortModifiers: createSortModifiers(config2),
+  postfixLookupClassGroupIds: createPostfixLookupClassGroupIds(config2),
+  ...createClassGroupUtils(config2)
+});
+var createPostfixLookupClassGroupIds = (config2) => {
+  const lookup = /* @__PURE__ */ Object.create(null);
+  const classGroupIds = config2.postfixLookupClassGroups;
+  if (classGroupIds) {
+    for (let i = 0; i < classGroupIds.length; i++) {
+      lookup[classGroupIds[i]] = true;
+    }
+  }
+  return lookup;
+};
+var SPLIT_CLASSES_REGEX = /\s+/;
+var mergeClassList = (classList, configUtils) => {
+  const {
+    parseClassName,
+    getClassGroupId,
+    getConflictingClassGroupIds,
+    sortModifiers,
+    postfixLookupClassGroupIds
+  } = configUtils;
+  const classGroupsInConflict = [];
+  const classNames = classList.trim().split(SPLIT_CLASSES_REGEX);
+  let result = "";
+  for (let index = classNames.length - 1; index >= 0; index -= 1) {
+    const originalClassName = classNames[index];
+    const {
+      isExternal,
+      modifiers,
+      hasImportantModifier,
+      baseClassName,
+      maybePostfixModifierPosition
+    } = parseClassName(originalClassName);
+    if (isExternal) {
+      result = originalClassName + (result.length > 0 ? " " + result : result);
+      continue;
+    }
+    let hasPostfixModifier = !!maybePostfixModifierPosition;
+    let classGroupId;
+    if (hasPostfixModifier) {
+      const baseClassNameWithoutPostfix = baseClassName.substring(0, maybePostfixModifierPosition);
+      classGroupId = getClassGroupId(baseClassNameWithoutPostfix);
+      const classGroupIdWithPostfix = classGroupId && postfixLookupClassGroupIds[classGroupId] ? getClassGroupId(baseClassName) : void 0;
+      if (classGroupIdWithPostfix && classGroupIdWithPostfix !== classGroupId) {
+        classGroupId = classGroupIdWithPostfix;
+        hasPostfixModifier = false;
+      }
+    } else {
+      classGroupId = getClassGroupId(baseClassName);
+    }
+    if (!classGroupId) {
+      if (!hasPostfixModifier) {
+        result = originalClassName + (result.length > 0 ? " " + result : result);
+        continue;
+      }
+      classGroupId = getClassGroupId(baseClassName);
+      if (!classGroupId) {
+        result = originalClassName + (result.length > 0 ? " " + result : result);
+        continue;
+      }
+      hasPostfixModifier = false;
+    }
+    const variantModifier = modifiers.length === 0 ? "" : modifiers.length === 1 ? modifiers[0] : sortModifiers(modifiers).join(":");
+    const modifierId = hasImportantModifier ? variantModifier + IMPORTANT_MODIFIER : variantModifier;
+    const classId = modifierId + classGroupId;
+    if (classGroupsInConflict.indexOf(classId) > -1) {
+      continue;
+    }
+    classGroupsInConflict.push(classId);
+    const conflictGroups = getConflictingClassGroupIds(classGroupId, hasPostfixModifier);
+    for (let i = 0; i < conflictGroups.length; ++i) {
+      const group = conflictGroups[i];
+      classGroupsInConflict.push(modifierId + group);
+    }
+    result = originalClassName + (result.length > 0 ? " " + result : result);
+  }
+  return result;
+};
+var twJoin = (...classLists) => {
+  let index = 0;
+  let argument;
+  let resolvedValue;
+  let string4 = "";
+  while (index < classLists.length) {
+    if (argument = classLists[index++]) {
+      if (resolvedValue = toValue(argument)) {
+        string4 && (string4 += " ");
+        string4 += resolvedValue;
+      }
+    }
+  }
+  return string4;
+};
+var toValue = (mix) => {
+  if (typeof mix === "string") {
+    return mix;
+  }
+  let resolvedValue;
+  let string4 = "";
+  for (let k = 0; k < mix.length; k++) {
+    if (mix[k]) {
+      if (resolvedValue = toValue(mix[k])) {
+        string4 && (string4 += " ");
+        string4 += resolvedValue;
+      }
+    }
+  }
+  return string4;
+};
+var createTailwindMerge = (createConfigFirst, ...createConfigRest) => {
+  let configUtils;
+  let cacheGet;
+  let cacheSet;
+  let functionToCall;
+  const initTailwindMerge = (classList) => {
+    const config2 = createConfigRest.reduce((previousConfig, createConfigCurrent) => createConfigCurrent(previousConfig), createConfigFirst());
+    configUtils = createConfigUtils(config2);
+    cacheGet = configUtils.cache.get;
+    cacheSet = configUtils.cache.set;
+    functionToCall = tailwindMerge;
+    return tailwindMerge(classList);
+  };
+  const tailwindMerge = (classList) => {
+    const cachedResult = cacheGet(classList);
+    if (cachedResult) {
+      return cachedResult;
+    }
+    const result = mergeClassList(classList, configUtils);
+    cacheSet(classList, result);
+    return result;
+  };
+  functionToCall = initTailwindMerge;
+  return (...args) => functionToCall(twJoin(...args));
+};
+var fallbackThemeArr = [];
+var fromTheme = (key) => {
+  const themeGetter = (theme) => theme[key] || fallbackThemeArr;
+  themeGetter.isThemeGetter = true;
+  themeGetter.themeKey = key;
+  return themeGetter;
+};
+var arbitraryValueRegex = /^\[(?:(\w[\w-]*):)?(.+)\]$/i;
+var arbitraryVariableRegex = /^\((?:(\w[\w-]*):)?(.+)\)$/i;
+var fractionRegex = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/;
+var tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/;
+var lengthUnitRegex = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$/;
+var fontRelativeLengthRegex = /^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$/;
+var colorFunctionRegex = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i;
+var maskPositionRegex = /^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)/i;
+var shadowRegex = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/;
+var imageRegex = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/;
+var isFraction = (value) => fractionRegex.test(value);
+var isNumber = (value) => !!value && !Number.isNaN(Number(value));
+var isInteger = (value) => !!value && Number.isInteger(Number(value));
+var isPercent = (value) => value.endsWith("%") && isNumber(value.slice(0, -1));
+var isTshirtSize = (value) => tshirtUnitRegex.test(value);
+var isAny = () => true;
+var isLengthOnly = (value) => (
+  // `colorFunctionRegex` check is necessary because color functions can have percentages in them which which would be incorrectly classified as lengths.
+  // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
+  // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
+  (lengthUnitRegex.test(value) || fontRelativeLengthRegex.test(value)) && !colorFunctionRegex.test(value)
+);
+var isMaskPosition = (value) => (
+  // Mask stops default to positions for variables and non-color CSS functions, including angles, so color functions need to be excluded explicitly.
+  maskPositionRegex.test(value) && !colorFunctionRegex.test(value)
+);
+var isNever = () => false;
+var isShadow = (value) => shadowRegex.test(value);
+var isImage = (value) => imageRegex.test(value);
+var isAnyNonArbitrary = (value) => !isArbitraryValue(value) && !isArbitraryVariable(value);
+var isNamedContainerQuery = (value) => value.startsWith("@container") && (value[10] === "/" && value[11] !== void 0 || value[11] === "s" && value[16] !== void 0 && value.startsWith("-size/", 10) || value[11] === "n" && value[18] !== void 0 && value.startsWith("-normal/", 10));
+var isArbitrarySize = (value) => getIsArbitraryValue(value, isLabelSize, isNever);
+var isArbitraryValue = (value) => arbitraryValueRegex.test(value);
+var isArbitraryLength = (value) => getIsArbitraryValue(value, isLabelLength, isLengthOnly);
+var isArbitraryMaskPosition = (value) => getIsArbitraryValue(value, isLabelMaskPosition, isMaskPosition);
+var isArbitraryNumber = (value) => getIsArbitraryValue(value, isLabelNumber, isNumber);
+var isArbitraryWeight = (value) => getIsArbitraryValue(value, isLabelWeight, isAny);
+var isArbitraryFamilyName = (value) => getIsArbitraryValue(value, isLabelFamilyName, isNever);
+var isArbitraryPosition = (value) => getIsArbitraryValue(value, isLabelPosition, isNever);
+var isArbitraryImage = (value) => getIsArbitraryValue(value, isLabelImage, isImage);
+var isArbitraryShadow = (value) => getIsArbitraryValue(value, isLabelShadow, isShadow);
+var isArbitraryVariable = (value) => arbitraryVariableRegex.test(value);
+var isArbitraryVariableLength = (value) => getIsArbitraryVariable(value, isLabelLength);
+var isArbitraryVariableMaskPosition = (value) => getIsArbitraryVariable(value, isLabelMaskPosition, true);
+var isArbitraryVariableFamilyName = (value) => getIsArbitraryVariable(value, isLabelFamilyName);
+var isArbitraryVariablePosition = (value) => getIsArbitraryVariable(value, isLabelPosition);
+var isArbitraryVariableSize = (value) => getIsArbitraryVariable(value, isLabelSize);
+var isArbitraryVariableImage = (value) => getIsArbitraryVariable(value, isLabelImage);
+var isArbitraryVariableShadow = (value) => getIsArbitraryVariable(value, isLabelShadow, true);
+var isArbitraryVariableWeight = (value) => getIsArbitraryVariable(value, isLabelWeight, true);
+var getIsArbitraryValue = (value, testLabel, testValue) => {
+  const result = arbitraryValueRegex.exec(value);
+  if (result) {
+    if (result[1]) {
+      return testLabel(result[1]);
+    }
+    return testValue(result[2]);
+  }
+  return false;
+};
+var getIsArbitraryVariable = (value, testLabel, shouldMatchNoLabel = false) => {
+  const result = arbitraryVariableRegex.exec(value);
+  if (result) {
+    if (result[1]) {
+      return testLabel(result[1]);
+    }
+    return shouldMatchNoLabel;
+  }
+  return false;
+};
+var isLabelPosition = (label) => label === "position" || label === "percentage";
+var isLabelImage = (label) => label === "image" || label === "url";
+var isLabelSize = (label) => label === "length" || label === "size" || label === "bg-size";
+var isLabelLength = (label) => label === "length";
+var isLabelMaskPosition = (label) => label !== "color";
+var isLabelNumber = (label) => label === "number";
+var isLabelFamilyName = (label) => label === "family-name";
+var isLabelWeight = (label) => label === "number" || label === "weight";
+var isLabelShadow = (label) => label === "shadow";
+var getDefaultConfig = () => {
+  const themeColor = fromTheme("color");
+  const themeFont = fromTheme("font");
+  const themeText = fromTheme("text");
+  const themeFontWeight = fromTheme("font-weight");
+  const themeTracking = fromTheme("tracking");
+  const themeLeading = fromTheme("leading");
+  const themeBreakpoint = fromTheme("breakpoint");
+  const themeContainer = fromTheme("container");
+  const themeSpacing = fromTheme("spacing");
+  const themeRadius = fromTheme("radius");
+  const themeShadow = fromTheme("shadow");
+  const themeInsetShadow = fromTheme("inset-shadow");
+  const themeTextShadow = fromTheme("text-shadow");
+  const themeDropShadow = fromTheme("drop-shadow");
+  const themeBlur = fromTheme("blur");
+  const themePerspective = fromTheme("perspective");
+  const themeAspect = fromTheme("aspect");
+  const themeEase = fromTheme("ease");
+  const themeAnimate = fromTheme("animate");
+  const scaleBreak = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"];
+  const scalePosition = () => [
+    "center",
+    "top",
+    "bottom",
+    "left",
+    "right",
+    "top-left",
+    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+    "left-top",
+    "top-right",
+    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+    "right-top",
+    "bottom-right",
+    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+    "right-bottom",
+    "bottom-left",
+    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+    "left-bottom"
+  ];
+  const scalePositionWithArbitrary = () => [...scalePosition(), isArbitraryVariable, isArbitraryValue];
+  const scaleOverflow = () => ["auto", "hidden", "clip", "visible", "scroll"];
+  const scaleOverscroll = () => ["auto", "contain", "none"];
+  const scaleUnambiguousSpacing = () => [isArbitraryVariable, isArbitraryValue, themeSpacing];
+  const scaleInset = () => [isFraction, "full", "auto", ...scaleUnambiguousSpacing()];
+  const scaleGridTemplateColsRows = () => [isInteger, "none", "subgrid", isArbitraryVariable, isArbitraryValue];
+  const scaleGridColRowStartAndEnd = () => ["auto", {
+    span: ["full", isInteger, isArbitraryVariable, isArbitraryValue]
+  }, isInteger, isArbitraryVariable, isArbitraryValue];
+  const scaleGridColRowStartOrEnd = () => [isInteger, "auto", isArbitraryVariable, isArbitraryValue];
+  const scaleGridAutoColsRows = () => ["auto", "min", "max", "fr", isNumber, isArbitraryVariable, isArbitraryValue];
+  const scaleAlignPrimaryAxis = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"];
+  const scaleAlignSecondaryAxis = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"];
+  const scaleMargin = () => ["auto", ...scaleUnambiguousSpacing()];
+  const scaleSizing = () => [isFraction, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...scaleUnambiguousSpacing()];
+  const scaleSizingInline = () => [themeContainer, isFraction, "screen", "full", "dvw", "lvw", "svw", "min", "max", "fit", ...scaleUnambiguousSpacing()];
+  const scaleSizingBlock = () => [isFraction, "screen", "full", "lh", "dvh", "lvh", "svh", "min", "max", "fit", ...scaleUnambiguousSpacing()];
+  const scaleColor = () => [themeColor, isArbitraryVariable, isArbitraryValue];
+  const scaleBgPosition = () => [...scalePosition(), isArbitraryVariablePosition, isArbitraryPosition, {
+    position: [isArbitraryVariable, isArbitraryValue]
+  }];
+  const scaleBgRepeat = () => ["no-repeat", {
+    repeat: ["", "x", "y", "space", "round"]
+  }];
+  const scaleBgSize = () => ["auto", "cover", "contain", isArbitraryVariableSize, isArbitrarySize, {
+    size: [isArbitraryVariable, isArbitraryValue]
+  }];
+  const scaleGradientStopPosition = () => [isPercent, isArbitraryVariableLength, isArbitraryLength];
+  const scaleRadius = () => [
+    // Deprecated since Tailwind CSS v4.0.0
+    "",
+    "none",
+    "full",
+    themeRadius,
+    isArbitraryVariable,
+    isArbitraryValue
+  ];
+  const scaleBorderWidth = () => ["", isNumber, isArbitraryVariableLength, isArbitraryLength];
+  const scaleLineStyle = () => ["solid", "dashed", "dotted", "double"];
+  const scaleBlendMode = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"];
+  const scaleMaskImagePosition = () => [isNumber, isPercent, isArbitraryVariableMaskPosition, isArbitraryMaskPosition];
+  const scaleBlur = () => [
+    // Deprecated since Tailwind CSS v4.0.0
+    "",
+    "none",
+    themeBlur,
+    isArbitraryVariable,
+    isArbitraryValue
+  ];
+  const scaleRotate = () => ["none", isNumber, isArbitraryVariable, isArbitraryValue];
+  const scaleScale = () => ["none", isNumber, isArbitraryVariable, isArbitraryValue];
+  const scaleSkew = () => [isNumber, isArbitraryVariable, isArbitraryValue];
+  const scaleTranslate = () => [isFraction, "full", ...scaleUnambiguousSpacing()];
+  return {
+    cacheSize: 500,
+    theme: {
+      animate: ["spin", "ping", "pulse", "bounce"],
+      aspect: ["video"],
+      blur: [isTshirtSize],
+      breakpoint: [isTshirtSize],
+      color: [isAny],
+      container: [isTshirtSize],
+      "drop-shadow": [isTshirtSize],
+      ease: ["in", "out", "in-out"],
+      font: [isAnyNonArbitrary],
+      "font-weight": ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"],
+      "inset-shadow": [isTshirtSize],
+      leading: ["none", "tight", "snug", "normal", "relaxed", "loose"],
+      perspective: ["dramatic", "near", "normal", "midrange", "distant", "none"],
+      radius: [isTshirtSize],
+      shadow: [isTshirtSize],
+      spacing: ["px", isNumber],
+      text: [isTshirtSize],
+      "text-shadow": [isTshirtSize],
+      tracking: ["tighter", "tight", "normal", "wide", "wider", "widest"]
+    },
+    classGroups: {
+      // --------------
+      // --- Layout ---
+      // --------------
+      /**
+       * Aspect Ratio
+       * @see https://tailwindcss.com/docs/aspect-ratio
+       */
+      aspect: [{
+        aspect: ["auto", "square", isFraction, isArbitraryValue, isArbitraryVariable, themeAspect]
+      }],
+      /**
+       * Container
+       * @see https://tailwindcss.com/docs/container
+       * @deprecated since Tailwind CSS v4.0.0
+       */
+      container: ["container"],
+      /**
+       * Container Type
+       * @see https://tailwindcss.com/docs/responsive-design#container-queries
+       */
+      "container-type": [{
+        "@container": ["", "normal", "size", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Container Name
+       * @see https://tailwindcss.com/docs/responsive-design#named-containers
+       */
+      "container-named": [isNamedContainerQuery],
+      /**
+       * Columns
+       * @see https://tailwindcss.com/docs/columns
+       */
+      columns: [{
+        columns: [isNumber, "auto", isArbitraryValue, isArbitraryVariable, themeContainer]
+      }],
+      /**
+       * Break After
+       * @see https://tailwindcss.com/docs/break-after
+       */
+      "break-after": [{
+        "break-after": scaleBreak()
+      }],
+      /**
+       * Break Before
+       * @see https://tailwindcss.com/docs/break-before
+       */
+      "break-before": [{
+        "break-before": scaleBreak()
+      }],
+      /**
+       * Break Inside
+       * @see https://tailwindcss.com/docs/break-inside
+       */
+      "break-inside": [{
+        "break-inside": ["auto", "avoid", "avoid-page", "avoid-column"]
+      }],
+      /**
+       * Box Decoration Break
+       * @see https://tailwindcss.com/docs/box-decoration-break
+       */
+      "box-decoration": [{
+        "box-decoration": ["slice", "clone"]
+      }],
+      /**
+       * Box Sizing
+       * @see https://tailwindcss.com/docs/box-sizing
+       */
+      box: [{
+        box: ["border", "content"]
+      }],
+      /**
+       * Display
+       * @see https://tailwindcss.com/docs/display
+       */
+      display: ["block", "inline-block", "inline", "flex", "inline-flex", "table", "inline-table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row-group", "table-row", "flow-root", "grid", "inline-grid", "contents", "list-item", "hidden"],
+      /**
+       * Screen Reader Only
+       * @see https://tailwindcss.com/docs/display#screen-reader-only
+       */
+      sr: ["sr-only"],
+      /**
+       * Not Screen Reader Only
+       * @see https://tailwindcss.com/docs/display#screen-reader-only
+       */
+      "not-sr": ["not-sr-only"],
+      /**
+       * Floats
+       * @see https://tailwindcss.com/docs/float
+       */
+      float: [{
+        float: ["right", "left", "none", "start", "end"]
+      }],
+      /**
+       * Clear
+       * @see https://tailwindcss.com/docs/clear
+       */
+      clear: [{
+        clear: ["left", "right", "both", "none", "start", "end"]
+      }],
+      /**
+       * Isolation
+       * @see https://tailwindcss.com/docs/isolation
+       */
+      isolation: ["isolate", "isolation-auto"],
+      /**
+       * Contain
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+       */
+      contain: [{
+        contain: ["none", "content", "strict", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Contain Size
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+       */
+      "contain-size": [{
+        contain: ["size", "inline-size"]
+      }],
+      /**
+       * Contain Layout
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+       */
+      "contain-layout": ["contain-layout"],
+      /**
+       * Contain Paint
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+       */
+      "contain-paint": ["contain-paint"],
+      /**
+       * Contain Style
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+       */
+      "contain-style": ["contain-style"],
+      /**
+       * Object Fit
+       * @see https://tailwindcss.com/docs/object-fit
+       */
+      "object-fit": [{
+        object: ["contain", "cover", "fill", "none", "scale-down"]
+      }],
+      /**
+       * Object Position
+       * @see https://tailwindcss.com/docs/object-position
+       */
+      "object-position": [{
+        object: scalePositionWithArbitrary()
+      }],
+      /**
+       * Overflow
+       * @see https://tailwindcss.com/docs/overflow
+       */
+      overflow: [{
+        overflow: scaleOverflow()
+      }],
+      /**
+       * Overflow X
+       * @see https://tailwindcss.com/docs/overflow
+       */
+      "overflow-x": [{
+        "overflow-x": scaleOverflow()
+      }],
+      /**
+       * Overflow Y
+       * @see https://tailwindcss.com/docs/overflow
+       */
+      "overflow-y": [{
+        "overflow-y": scaleOverflow()
+      }],
+      /**
+       * Overscroll Behavior
+       * @see https://tailwindcss.com/docs/overscroll-behavior
+       */
+      overscroll: [{
+        overscroll: scaleOverscroll()
+      }],
+      /**
+       * Overscroll Behavior X
+       * @see https://tailwindcss.com/docs/overscroll-behavior
+       */
+      "overscroll-x": [{
+        "overscroll-x": scaleOverscroll()
+      }],
+      /**
+       * Overscroll Behavior Y
+       * @see https://tailwindcss.com/docs/overscroll-behavior
+       */
+      "overscroll-y": [{
+        "overscroll-y": scaleOverscroll()
+      }],
+      /**
+       * Position
+       * @see https://tailwindcss.com/docs/position
+       */
+      position: ["static", "fixed", "absolute", "relative", "sticky"],
+      /**
+       * Inset
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      inset: [{
+        inset: scaleInset()
+      }],
+      /**
+       * Inset Inline
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      "inset-x": [{
+        "inset-x": scaleInset()
+      }],
+      /**
+       * Inset Block
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      "inset-y": [{
+        "inset-y": scaleInset()
+      }],
+      /**
+       * Inset Inline Start
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       * @todo class group will be renamed to `inset-s` in next major release
+       */
+      start: [{
+        "inset-s": scaleInset(),
+        /**
+         * @deprecated since Tailwind CSS v4.2.0 in favor of `inset-s-*` utilities.
+         * @see https://github.com/tailwindlabs/tailwindcss/pull/19613
+         */
+        start: scaleInset()
+      }],
+      /**
+       * Inset Inline End
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       * @todo class group will be renamed to `inset-e` in next major release
+       */
+      end: [{
+        "inset-e": scaleInset(),
+        /**
+         * @deprecated since Tailwind CSS v4.2.0 in favor of `inset-e-*` utilities.
+         * @see https://github.com/tailwindlabs/tailwindcss/pull/19613
+         */
+        end: scaleInset()
+      }],
+      /**
+       * Inset Block Start
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      "inset-bs": [{
+        "inset-bs": scaleInset()
+      }],
+      /**
+       * Inset Block End
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      "inset-be": [{
+        "inset-be": scaleInset()
+      }],
+      /**
+       * Top
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      top: [{
+        top: scaleInset()
+      }],
+      /**
+       * Right
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      right: [{
+        right: scaleInset()
+      }],
+      /**
+       * Bottom
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      bottom: [{
+        bottom: scaleInset()
+      }],
+      /**
+       * Left
+       * @see https://tailwindcss.com/docs/top-right-bottom-left
+       */
+      left: [{
+        left: scaleInset()
+      }],
+      /**
+       * Visibility
+       * @see https://tailwindcss.com/docs/visibility
+       */
+      visibility: ["visible", "invisible", "collapse"],
+      /**
+       * Z-Index
+       * @see https://tailwindcss.com/docs/z-index
+       */
+      z: [{
+        z: [isInteger, "auto", isArbitraryVariable, isArbitraryValue]
+      }],
+      // ------------------------
+      // --- Flexbox and Grid ---
+      // ------------------------
+      /**
+       * Flex Basis
+       * @see https://tailwindcss.com/docs/flex-basis
+       */
+      basis: [{
+        basis: [isFraction, "full", "auto", themeContainer, ...scaleUnambiguousSpacing()]
+      }],
+      /**
+       * Flex Direction
+       * @see https://tailwindcss.com/docs/flex-direction
+       */
+      "flex-direction": [{
+        flex: ["row", "row-reverse", "col", "col-reverse"]
+      }],
+      /**
+       * Flex Wrap
+       * @see https://tailwindcss.com/docs/flex-wrap
+       */
+      "flex-wrap": [{
+        flex: ["nowrap", "wrap", "wrap-reverse"]
+      }],
+      /**
+       * Flex
+       * @see https://tailwindcss.com/docs/flex
+       */
+      flex: [{
+        flex: [isNumber, isFraction, "auto", "initial", "none", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Flex Grow
+       * @see https://tailwindcss.com/docs/flex-grow
+       */
+      grow: [{
+        grow: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Flex Shrink
+       * @see https://tailwindcss.com/docs/flex-shrink
+       */
+      shrink: [{
+        shrink: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Order
+       * @see https://tailwindcss.com/docs/order
+       */
+      order: [{
+        order: [isInteger, "first", "last", "none", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Grid Template Columns
+       * @see https://tailwindcss.com/docs/grid-template-columns
+       */
+      "grid-cols": [{
+        "grid-cols": scaleGridTemplateColsRows()
+      }],
+      /**
+       * Grid Column Start / End
+       * @see https://tailwindcss.com/docs/grid-column
+       */
+      "col-start-end": [{
+        col: scaleGridColRowStartAndEnd()
+      }],
+      /**
+       * Grid Column Start
+       * @see https://tailwindcss.com/docs/grid-column
+       */
+      "col-start": [{
+        "col-start": scaleGridColRowStartOrEnd()
+      }],
+      /**
+       * Grid Column End
+       * @see https://tailwindcss.com/docs/grid-column
+       */
+      "col-end": [{
+        "col-end": scaleGridColRowStartOrEnd()
+      }],
+      /**
+       * Grid Template Rows
+       * @see https://tailwindcss.com/docs/grid-template-rows
+       */
+      "grid-rows": [{
+        "grid-rows": scaleGridTemplateColsRows()
+      }],
+      /**
+       * Grid Row Start / End
+       * @see https://tailwindcss.com/docs/grid-row
+       */
+      "row-start-end": [{
+        row: scaleGridColRowStartAndEnd()
+      }],
+      /**
+       * Grid Row Start
+       * @see https://tailwindcss.com/docs/grid-row
+       */
+      "row-start": [{
+        "row-start": scaleGridColRowStartOrEnd()
+      }],
+      /**
+       * Grid Row End
+       * @see https://tailwindcss.com/docs/grid-row
+       */
+      "row-end": [{
+        "row-end": scaleGridColRowStartOrEnd()
+      }],
+      /**
+       * Grid Auto Flow
+       * @see https://tailwindcss.com/docs/grid-auto-flow
+       */
+      "grid-flow": [{
+        "grid-flow": ["row", "col", "dense", "row-dense", "col-dense"]
+      }],
+      /**
+       * Grid Auto Columns
+       * @see https://tailwindcss.com/docs/grid-auto-columns
+       */
+      "auto-cols": [{
+        "auto-cols": scaleGridAutoColsRows()
+      }],
+      /**
+       * Grid Auto Rows
+       * @see https://tailwindcss.com/docs/grid-auto-rows
+       */
+      "auto-rows": [{
+        "auto-rows": scaleGridAutoColsRows()
+      }],
+      /**
+       * Gap
+       * @see https://tailwindcss.com/docs/gap
+       */
+      gap: [{
+        gap: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Gap X
+       * @see https://tailwindcss.com/docs/gap
+       */
+      "gap-x": [{
+        "gap-x": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Gap Y
+       * @see https://tailwindcss.com/docs/gap
+       */
+      "gap-y": [{
+        "gap-y": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Justify Content
+       * @see https://tailwindcss.com/docs/justify-content
+       */
+      "justify-content": [{
+        justify: [...scaleAlignPrimaryAxis(), "normal"]
+      }],
+      /**
+       * Justify Items
+       * @see https://tailwindcss.com/docs/justify-items
+       */
+      "justify-items": [{
+        "justify-items": [...scaleAlignSecondaryAxis(), "normal"]
+      }],
+      /**
+       * Justify Self
+       * @see https://tailwindcss.com/docs/justify-self
+       */
+      "justify-self": [{
+        "justify-self": ["auto", ...scaleAlignSecondaryAxis()]
+      }],
+      /**
+       * Align Content
+       * @see https://tailwindcss.com/docs/align-content
+       */
+      "align-content": [{
+        content: ["normal", ...scaleAlignPrimaryAxis()]
+      }],
+      /**
+       * Align Items
+       * @see https://tailwindcss.com/docs/align-items
+       */
+      "align-items": [{
+        items: [...scaleAlignSecondaryAxis(), {
+          baseline: ["", "last"]
+        }]
+      }],
+      /**
+       * Align Self
+       * @see https://tailwindcss.com/docs/align-self
+       */
+      "align-self": [{
+        self: ["auto", ...scaleAlignSecondaryAxis(), {
+          baseline: ["", "last"]
+        }]
+      }],
+      /**
+       * Place Content
+       * @see https://tailwindcss.com/docs/place-content
+       */
+      "place-content": [{
+        "place-content": scaleAlignPrimaryAxis()
+      }],
+      /**
+       * Place Items
+       * @see https://tailwindcss.com/docs/place-items
+       */
+      "place-items": [{
+        "place-items": [...scaleAlignSecondaryAxis(), "baseline"]
+      }],
+      /**
+       * Place Self
+       * @see https://tailwindcss.com/docs/place-self
+       */
+      "place-self": [{
+        "place-self": ["auto", ...scaleAlignSecondaryAxis()]
+      }],
+      // Spacing
+      /**
+       * Padding
+       * @see https://tailwindcss.com/docs/padding
+       */
+      p: [{
+        p: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Inline
+       * @see https://tailwindcss.com/docs/padding
+       */
+      px: [{
+        px: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Block
+       * @see https://tailwindcss.com/docs/padding
+       */
+      py: [{
+        py: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Inline Start
+       * @see https://tailwindcss.com/docs/padding
+       */
+      ps: [{
+        ps: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Inline End
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pe: [{
+        pe: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Block Start
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pbs: [{
+        pbs: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Block End
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pbe: [{
+        pbe: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Top
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pt: [{
+        pt: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Right
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pr: [{
+        pr: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Bottom
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pb: [{
+        pb: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Padding Left
+       * @see https://tailwindcss.com/docs/padding
+       */
+      pl: [{
+        pl: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Margin
+       * @see https://tailwindcss.com/docs/margin
+       */
+      m: [{
+        m: scaleMargin()
+      }],
+      /**
+       * Margin Inline
+       * @see https://tailwindcss.com/docs/margin
+       */
+      mx: [{
+        mx: scaleMargin()
+      }],
+      /**
+       * Margin Block
+       * @see https://tailwindcss.com/docs/margin
+       */
+      my: [{
+        my: scaleMargin()
+      }],
+      /**
+       * Margin Inline Start
+       * @see https://tailwindcss.com/docs/margin
+       */
+      ms: [{
+        ms: scaleMargin()
+      }],
+      /**
+       * Margin Inline End
+       * @see https://tailwindcss.com/docs/margin
+       */
+      me: [{
+        me: scaleMargin()
+      }],
+      /**
+       * Margin Block Start
+       * @see https://tailwindcss.com/docs/margin
+       */
+      mbs: [{
+        mbs: scaleMargin()
+      }],
+      /**
+       * Margin Block End
+       * @see https://tailwindcss.com/docs/margin
+       */
+      mbe: [{
+        mbe: scaleMargin()
+      }],
+      /**
+       * Margin Top
+       * @see https://tailwindcss.com/docs/margin
+       */
+      mt: [{
+        mt: scaleMargin()
+      }],
+      /**
+       * Margin Right
+       * @see https://tailwindcss.com/docs/margin
+       */
+      mr: [{
+        mr: scaleMargin()
+      }],
+      /**
+       * Margin Bottom
+       * @see https://tailwindcss.com/docs/margin
+       */
+      mb: [{
+        mb: scaleMargin()
+      }],
+      /**
+       * Margin Left
+       * @see https://tailwindcss.com/docs/margin
+       */
+      ml: [{
+        ml: scaleMargin()
+      }],
+      /**
+       * Space Between X
+       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+       */
+      "space-x": [{
+        "space-x": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Space Between X Reverse
+       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+       */
+      "space-x-reverse": ["space-x-reverse"],
+      /**
+       * Space Between Y
+       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+       */
+      "space-y": [{
+        "space-y": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Space Between Y Reverse
+       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+       */
+      "space-y-reverse": ["space-y-reverse"],
+      // --------------
+      // --- Sizing ---
+      // --------------
+      /**
+       * Size
+       * @see https://tailwindcss.com/docs/width#setting-both-width-and-height
+       */
+      size: [{
+        size: scaleSizing()
+      }],
+      /**
+       * Inline Size
+       * @see https://tailwindcss.com/docs/inline-size
+       */
+      "inline-size": [{
+        inline: ["auto", ...scaleSizingInline()]
+      }],
+      /**
+       * Min-Inline Size
+       * @see https://tailwindcss.com/docs/min-inline-size
+       */
+      "min-inline-size": [{
+        "min-inline": ["auto", ...scaleSizingInline()]
+      }],
+      /**
+       * Max-Inline Size
+       * @see https://tailwindcss.com/docs/max-inline-size
+       */
+      "max-inline-size": [{
+        "max-inline": ["none", ...scaleSizingInline()]
+      }],
+      /**
+       * Block Size
+       * @see https://tailwindcss.com/docs/block-size
+       */
+      "block-size": [{
+        block: ["auto", ...scaleSizingBlock()]
+      }],
+      /**
+       * Min-Block Size
+       * @see https://tailwindcss.com/docs/min-block-size
+       */
+      "min-block-size": [{
+        "min-block": ["auto", ...scaleSizingBlock()]
+      }],
+      /**
+       * Max-Block Size
+       * @see https://tailwindcss.com/docs/max-block-size
+       */
+      "max-block-size": [{
+        "max-block": ["none", ...scaleSizingBlock()]
+      }],
+      /**
+       * Width
+       * @see https://tailwindcss.com/docs/width
+       */
+      w: [{
+        w: [themeContainer, "screen", ...scaleSizing()]
+      }],
+      /**
+       * Min-Width
+       * @see https://tailwindcss.com/docs/min-width
+       */
+      "min-w": [{
+        "min-w": [
+          themeContainer,
+          "screen",
+          /** Deprecated. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+          "none",
+          ...scaleSizing()
+        ]
+      }],
+      /**
+       * Max-Width
+       * @see https://tailwindcss.com/docs/max-width
+       */
+      "max-w": [{
+        "max-w": [
+          themeContainer,
+          "screen",
+          "none",
+          /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+          "prose",
+          /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+          {
+            screen: [themeBreakpoint]
+          },
+          ...scaleSizing()
+        ]
+      }],
+      /**
+       * Height
+       * @see https://tailwindcss.com/docs/height
+       */
+      h: [{
+        h: ["screen", "lh", ...scaleSizing()]
+      }],
+      /**
+       * Min-Height
+       * @see https://tailwindcss.com/docs/min-height
+       */
+      "min-h": [{
+        "min-h": ["screen", "lh", "none", ...scaleSizing()]
+      }],
+      /**
+       * Max-Height
+       * @see https://tailwindcss.com/docs/max-height
+       */
+      "max-h": [{
+        "max-h": ["screen", "lh", "none", ...scaleSizing()]
+      }],
+      // ------------------
+      // --- Typography ---
+      // ------------------
+      /**
+       * Font Size
+       * @see https://tailwindcss.com/docs/font-size
+       */
+      "font-size": [{
+        text: ["base", themeText, isArbitraryVariableLength, isArbitraryLength]
+      }],
+      /**
+       * Font Smoothing
+       * @see https://tailwindcss.com/docs/font-smoothing
+       */
+      "font-smoothing": ["antialiased", "subpixel-antialiased"],
+      /**
+       * Font Style
+       * @see https://tailwindcss.com/docs/font-style
+       */
+      "font-style": ["italic", "not-italic"],
+      /**
+       * Font Weight
+       * @see https://tailwindcss.com/docs/font-weight
+       */
+      "font-weight": [{
+        font: [themeFontWeight, isArbitraryVariableWeight, isArbitraryWeight]
+      }],
+      /**
+       * Font Stretch
+       * @see https://tailwindcss.com/docs/font-stretch
+       */
+      "font-stretch": [{
+        "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", isPercent, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Font Family
+       * @see https://tailwindcss.com/docs/font-family
+       */
+      "font-family": [{
+        font: [isArbitraryVariableFamilyName, isArbitraryFamilyName, themeFont]
+      }],
+      /**
+       * Font Feature Settings
+       * @see https://tailwindcss.com/docs/font-feature-settings
+       */
+      "font-features": [{
+        "font-features": [isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Font Variant Numeric
+       * @see https://tailwindcss.com/docs/font-variant-numeric
+       */
+      "fvn-normal": ["normal-nums"],
+      /**
+       * Font Variant Numeric
+       * @see https://tailwindcss.com/docs/font-variant-numeric
+       */
+      "fvn-ordinal": ["ordinal"],
+      /**
+       * Font Variant Numeric
+       * @see https://tailwindcss.com/docs/font-variant-numeric
+       */
+      "fvn-slashed-zero": ["slashed-zero"],
+      /**
+       * Font Variant Numeric
+       * @see https://tailwindcss.com/docs/font-variant-numeric
+       */
+      "fvn-figure": ["lining-nums", "oldstyle-nums"],
+      /**
+       * Font Variant Numeric
+       * @see https://tailwindcss.com/docs/font-variant-numeric
+       */
+      "fvn-spacing": ["proportional-nums", "tabular-nums"],
+      /**
+       * Font Variant Numeric
+       * @see https://tailwindcss.com/docs/font-variant-numeric
+       */
+      "fvn-fraction": ["diagonal-fractions", "stacked-fractions"],
+      /**
+       * Letter Spacing
+       * @see https://tailwindcss.com/docs/letter-spacing
+       */
+      tracking: [{
+        tracking: [themeTracking, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Line Clamp
+       * @see https://tailwindcss.com/docs/line-clamp
+       */
+      "line-clamp": [{
+        "line-clamp": [isNumber, "none", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Line Height
+       * @see https://tailwindcss.com/docs/line-height
+       */
+      leading: [{
+        leading: [
+          "none",
+          /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+          themeLeading,
+          ...scaleUnambiguousSpacing()
+        ]
+      }],
+      /**
+       * List Style Image
+       * @see https://tailwindcss.com/docs/list-style-image
+       */
+      "list-image": [{
+        "list-image": ["none", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * List Style Position
+       * @see https://tailwindcss.com/docs/list-style-position
+       */
+      "list-style-position": [{
+        list: ["inside", "outside"]
+      }],
+      /**
+       * List Style Type
+       * @see https://tailwindcss.com/docs/list-style-type
+       */
+      "list-style-type": [{
+        list: ["disc", "decimal", "none", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Text Alignment
+       * @see https://tailwindcss.com/docs/text-align
+       */
+      "text-alignment": [{
+        text: ["left", "center", "right", "justify", "start", "end"]
+      }],
+      /**
+       * Placeholder Color
+       * @deprecated since Tailwind CSS v3.0.0
+       * @see https://v3.tailwindcss.com/docs/placeholder-color
+       */
+      "placeholder-color": [{
+        placeholder: scaleColor()
+      }],
+      /**
+       * Text Color
+       * @see https://tailwindcss.com/docs/text-color
+       */
+      "text-color": [{
+        text: scaleColor()
+      }],
+      /**
+       * Text Decoration
+       * @see https://tailwindcss.com/docs/text-decoration
+       */
+      "text-decoration": ["underline", "overline", "line-through", "no-underline"],
+      /**
+       * Text Decoration Style
+       * @see https://tailwindcss.com/docs/text-decoration-style
+       */
+      "text-decoration-style": [{
+        decoration: [...scaleLineStyle(), "wavy"]
+      }],
+      /**
+       * Text Decoration Thickness
+       * @see https://tailwindcss.com/docs/text-decoration-thickness
+       */
+      "text-decoration-thickness": [{
+        decoration: [isNumber, "from-font", "auto", isArbitraryVariableLength, isArbitraryVariablePosition, isArbitraryLength]
+      }],
+      /**
+       * Text Decoration Color
+       * @see https://tailwindcss.com/docs/text-decoration-color
+       */
+      "text-decoration-color": [{
+        decoration: scaleColor()
+      }],
+      /**
+       * Text Underline Offset
+       * @see https://tailwindcss.com/docs/text-underline-offset
+       */
+      "underline-offset": [{
+        "underline-offset": [isNumber, "auto", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Text Transform
+       * @see https://tailwindcss.com/docs/text-transform
+       */
+      "text-transform": ["uppercase", "lowercase", "capitalize", "normal-case"],
+      /**
+       * Text Overflow
+       * @see https://tailwindcss.com/docs/text-overflow
+       */
+      "text-overflow": ["text-ellipsis", "text-clip"],
+      /**
+       * Truncate
+       * @see https://tailwindcss.com/docs/text-overflow
+       */
+      truncate: ["truncate"],
+      /**
+       * Text Wrap
+       * @see https://tailwindcss.com/docs/text-wrap
+       */
+      "text-wrap": [{
+        text: ["wrap", "nowrap", "balance", "pretty"]
+      }],
+      /**
+       * Text Indent
+       * @see https://tailwindcss.com/docs/text-indent
+       */
+      indent: [{
+        indent: scaleUnambiguousSpacing()
+      }],
+      /**
+       * Tab Size
+       * @see https://tailwindcss.com/docs/tab-size
+       */
+      "tab-size": [{
+        tab: [isInteger, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Vertical Alignment
+       * @see https://tailwindcss.com/docs/vertical-align
+       */
+      "vertical-align": [{
+        align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Whitespace
+       * @see https://tailwindcss.com/docs/whitespace
+       */
+      whitespace: [{
+        whitespace: ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"]
+      }],
+      /**
+       * Word Break
+       * @see https://tailwindcss.com/docs/word-break
+       */
+      break: [{
+        break: ["normal", "words", "all", "keep"]
+      }],
+      /**
+       * Overflow Wrap
+       * @see https://tailwindcss.com/docs/overflow-wrap
+       */
+      wrap: [{
+        wrap: ["break-word", "anywhere", "normal"]
+      }],
+      /**
+       * Hyphens
+       * @see https://tailwindcss.com/docs/hyphens
+       */
+      hyphens: [{
+        hyphens: ["none", "manual", "auto"]
+      }],
+      /**
+       * Content
+       * @see https://tailwindcss.com/docs/content
+       */
+      content: [{
+        content: ["none", isArbitraryVariable, isArbitraryValue]
+      }],
+      // -------------------
+      // --- Backgrounds ---
+      // -------------------
+      /**
+       * Background Attachment
+       * @see https://tailwindcss.com/docs/background-attachment
+       */
+      "bg-attachment": [{
+        bg: ["fixed", "local", "scroll"]
+      }],
+      /**
+       * Background Clip
+       * @see https://tailwindcss.com/docs/background-clip
+       */
+      "bg-clip": [{
+        "bg-clip": ["border", "padding", "content", "text"]
+      }],
+      /**
+       * Background Origin
+       * @see https://tailwindcss.com/docs/background-origin
+       */
+      "bg-origin": [{
+        "bg-origin": ["border", "padding", "content"]
+      }],
+      /**
+       * Background Position
+       * @see https://tailwindcss.com/docs/background-position
+       */
+      "bg-position": [{
+        bg: scaleBgPosition()
+      }],
+      /**
+       * Background Repeat
+       * @see https://tailwindcss.com/docs/background-repeat
+       */
+      "bg-repeat": [{
+        bg: scaleBgRepeat()
+      }],
+      /**
+       * Background Size
+       * @see https://tailwindcss.com/docs/background-size
+       */
+      "bg-size": [{
+        bg: scaleBgSize()
+      }],
+      /**
+       * Background Image
+       * @see https://tailwindcss.com/docs/background-image
+       */
+      "bg-image": [{
+        bg: ["none", {
+          linear: [{
+            to: ["t", "tr", "r", "br", "b", "bl", "l", "tl"]
+          }, isInteger, isArbitraryVariable, isArbitraryValue],
+          radial: ["", isArbitraryVariable, isArbitraryValue],
+          conic: ["", isInteger, isArbitraryVariable, isArbitraryValue]
+        }, isArbitraryVariableImage, isArbitraryImage]
+      }],
+      /**
+       * Background Color
+       * @see https://tailwindcss.com/docs/background-color
+       */
+      "bg-color": [{
+        bg: scaleColor()
+      }],
+      /**
+       * Gradient Color Stops From Position
+       * @see https://tailwindcss.com/docs/gradient-color-stops
+       */
+      "gradient-from-pos": [{
+        from: scaleGradientStopPosition()
+      }],
+      /**
+       * Gradient Color Stops Via Position
+       * @see https://tailwindcss.com/docs/gradient-color-stops
+       */
+      "gradient-via-pos": [{
+        via: scaleGradientStopPosition()
+      }],
+      /**
+       * Gradient Color Stops To Position
+       * @see https://tailwindcss.com/docs/gradient-color-stops
+       */
+      "gradient-to-pos": [{
+        to: scaleGradientStopPosition()
+      }],
+      /**
+       * Gradient Color Stops From
+       * @see https://tailwindcss.com/docs/gradient-color-stops
+       */
+      "gradient-from": [{
+        from: scaleColor()
+      }],
+      /**
+       * Gradient Color Stops Via
+       * @see https://tailwindcss.com/docs/gradient-color-stops
+       */
+      "gradient-via": [{
+        via: scaleColor()
+      }],
+      /**
+       * Gradient Color Stops To
+       * @see https://tailwindcss.com/docs/gradient-color-stops
+       */
+      "gradient-to": [{
+        to: scaleColor()
+      }],
+      // ---------------
+      // --- Borders ---
+      // ---------------
+      /**
+       * Border Radius
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      rounded: [{
+        rounded: scaleRadius()
+      }],
+      /**
+       * Border Radius Start
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-s": [{
+        "rounded-s": scaleRadius()
+      }],
+      /**
+       * Border Radius End
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-e": [{
+        "rounded-e": scaleRadius()
+      }],
+      /**
+       * Border Radius Top
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-t": [{
+        "rounded-t": scaleRadius()
+      }],
+      /**
+       * Border Radius Right
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-r": [{
+        "rounded-r": scaleRadius()
+      }],
+      /**
+       * Border Radius Bottom
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-b": [{
+        "rounded-b": scaleRadius()
+      }],
+      /**
+       * Border Radius Left
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-l": [{
+        "rounded-l": scaleRadius()
+      }],
+      /**
+       * Border Radius Start Start
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-ss": [{
+        "rounded-ss": scaleRadius()
+      }],
+      /**
+       * Border Radius Start End
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-se": [{
+        "rounded-se": scaleRadius()
+      }],
+      /**
+       * Border Radius End End
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-ee": [{
+        "rounded-ee": scaleRadius()
+      }],
+      /**
+       * Border Radius End Start
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-es": [{
+        "rounded-es": scaleRadius()
+      }],
+      /**
+       * Border Radius Top Left
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-tl": [{
+        "rounded-tl": scaleRadius()
+      }],
+      /**
+       * Border Radius Top Right
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-tr": [{
+        "rounded-tr": scaleRadius()
+      }],
+      /**
+       * Border Radius Bottom Right
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-br": [{
+        "rounded-br": scaleRadius()
+      }],
+      /**
+       * Border Radius Bottom Left
+       * @see https://tailwindcss.com/docs/border-radius
+       */
+      "rounded-bl": [{
+        "rounded-bl": scaleRadius()
+      }],
+      /**
+       * Border Width
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w": [{
+        border: scaleBorderWidth()
+      }],
+      /**
+       * Border Width Inline
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-x": [{
+        "border-x": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Block
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-y": [{
+        "border-y": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Inline Start
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-s": [{
+        "border-s": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Inline End
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-e": [{
+        "border-e": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Block Start
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-bs": [{
+        "border-bs": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Block End
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-be": [{
+        "border-be": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Top
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-t": [{
+        "border-t": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Right
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-r": [{
+        "border-r": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Bottom
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-b": [{
+        "border-b": scaleBorderWidth()
+      }],
+      /**
+       * Border Width Left
+       * @see https://tailwindcss.com/docs/border-width
+       */
+      "border-w-l": [{
+        "border-l": scaleBorderWidth()
+      }],
+      /**
+       * Divide Width X
+       * @see https://tailwindcss.com/docs/border-width#between-children
+       */
+      "divide-x": [{
+        "divide-x": scaleBorderWidth()
+      }],
+      /**
+       * Divide Width X Reverse
+       * @see https://tailwindcss.com/docs/border-width#between-children
+       */
+      "divide-x-reverse": ["divide-x-reverse"],
+      /**
+       * Divide Width Y
+       * @see https://tailwindcss.com/docs/border-width#between-children
+       */
+      "divide-y": [{
+        "divide-y": scaleBorderWidth()
+      }],
+      /**
+       * Divide Width Y Reverse
+       * @see https://tailwindcss.com/docs/border-width#between-children
+       */
+      "divide-y-reverse": ["divide-y-reverse"],
+      /**
+       * Border Style
+       * @see https://tailwindcss.com/docs/border-style
+       */
+      "border-style": [{
+        border: [...scaleLineStyle(), "hidden", "none"]
+      }],
+      /**
+       * Divide Style
+       * @see https://tailwindcss.com/docs/border-style#setting-the-divider-style
+       */
+      "divide-style": [{
+        divide: [...scaleLineStyle(), "hidden", "none"]
+      }],
+      /**
+       * Border Color
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color": [{
+        border: scaleColor()
+      }],
+      /**
+       * Border Color Inline
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-x": [{
+        "border-x": scaleColor()
+      }],
+      /**
+       * Border Color Block
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-y": [{
+        "border-y": scaleColor()
+      }],
+      /**
+       * Border Color Inline Start
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-s": [{
+        "border-s": scaleColor()
+      }],
+      /**
+       * Border Color Inline End
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-e": [{
+        "border-e": scaleColor()
+      }],
+      /**
+       * Border Color Block Start
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-bs": [{
+        "border-bs": scaleColor()
+      }],
+      /**
+       * Border Color Block End
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-be": [{
+        "border-be": scaleColor()
+      }],
+      /**
+       * Border Color Top
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-t": [{
+        "border-t": scaleColor()
+      }],
+      /**
+       * Border Color Right
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-r": [{
+        "border-r": scaleColor()
+      }],
+      /**
+       * Border Color Bottom
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-b": [{
+        "border-b": scaleColor()
+      }],
+      /**
+       * Border Color Left
+       * @see https://tailwindcss.com/docs/border-color
+       */
+      "border-color-l": [{
+        "border-l": scaleColor()
+      }],
+      /**
+       * Divide Color
+       * @see https://tailwindcss.com/docs/divide-color
+       */
+      "divide-color": [{
+        divide: scaleColor()
+      }],
+      /**
+       * Outline Style
+       * @see https://tailwindcss.com/docs/outline-style
+       */
+      "outline-style": [{
+        outline: [...scaleLineStyle(), "none", "hidden"]
+      }],
+      /**
+       * Outline Offset
+       * @see https://tailwindcss.com/docs/outline-offset
+       */
+      "outline-offset": [{
+        "outline-offset": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Outline Width
+       * @see https://tailwindcss.com/docs/outline-width
+       */
+      "outline-w": [{
+        outline: ["", isNumber, isArbitraryVariableLength, isArbitraryLength]
+      }],
+      /**
+       * Outline Color
+       * @see https://tailwindcss.com/docs/outline-color
+       */
+      "outline-color": [{
+        outline: scaleColor()
+      }],
+      // ---------------
+      // --- Effects ---
+      // ---------------
+      /**
+       * Box Shadow
+       * @see https://tailwindcss.com/docs/box-shadow
+       */
+      shadow: [{
+        shadow: [
+          // Deprecated since Tailwind CSS v4.0.0
+          "",
+          // Deprecated since Tailwind CSS v4.0.0
+          "inner",
+          "none",
+          themeShadow,
+          isArbitraryVariableShadow,
+          isArbitraryShadow
+        ]
+      }],
+      /**
+       * Box Shadow Color
+       * @see https://tailwindcss.com/docs/box-shadow#setting-the-shadow-color
+       */
+      "shadow-color": [{
+        shadow: scaleColor()
+      }],
+      /**
+       * Inset Box Shadow
+       * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-shadow
+       */
+      "inset-shadow": [{
+        "inset-shadow": ["none", themeInsetShadow, isArbitraryVariableShadow, isArbitraryShadow]
+      }],
+      /**
+       * Inset Box Shadow Color
+       * @see https://tailwindcss.com/docs/box-shadow#setting-the-inset-shadow-color
+       */
+      "inset-shadow-color": [{
+        "inset-shadow": scaleColor()
+      }],
+      /**
+       * Ring Width
+       * @see https://tailwindcss.com/docs/box-shadow#adding-a-ring
+       */
+      "ring-w": [{
+        ring: scaleBorderWidth()
+      }],
+      /**
+       * Ring Width Inset
+       * @see https://v3.tailwindcss.com/docs/ring-width#inset-rings
+       * @deprecated since Tailwind CSS v4.0.0
+       * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
+       */
+      "ring-w-inset": ["ring-inset"],
+      /**
+       * Ring Color
+       * @see https://tailwindcss.com/docs/box-shadow#setting-the-ring-color
+       */
+      "ring-color": [{
+        ring: scaleColor()
+      }],
+      /**
+       * Ring Offset Width
+       * @see https://v3.tailwindcss.com/docs/ring-offset-width
+       * @deprecated since Tailwind CSS v4.0.0
+       * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
+       */
+      "ring-offset-w": [{
+        "ring-offset": [isNumber, isArbitraryLength]
+      }],
+      /**
+       * Ring Offset Color
+       * @see https://v3.tailwindcss.com/docs/ring-offset-color
+       * @deprecated since Tailwind CSS v4.0.0
+       * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
+       */
+      "ring-offset-color": [{
+        "ring-offset": scaleColor()
+      }],
+      /**
+       * Inset Ring Width
+       * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-ring
+       */
+      "inset-ring-w": [{
+        "inset-ring": scaleBorderWidth()
+      }],
+      /**
+       * Inset Ring Color
+       * @see https://tailwindcss.com/docs/box-shadow#setting-the-inset-ring-color
+       */
+      "inset-ring-color": [{
+        "inset-ring": scaleColor()
+      }],
+      /**
+       * Text Shadow
+       * @see https://tailwindcss.com/docs/text-shadow
+       */
+      "text-shadow": [{
+        "text-shadow": ["none", themeTextShadow, isArbitraryVariableShadow, isArbitraryShadow]
+      }],
+      /**
+       * Text Shadow Color
+       * @see https://tailwindcss.com/docs/text-shadow#setting-the-shadow-color
+       */
+      "text-shadow-color": [{
+        "text-shadow": scaleColor()
+      }],
+      /**
+       * Opacity
+       * @see https://tailwindcss.com/docs/opacity
+       */
+      opacity: [{
+        opacity: [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Mix Blend Mode
+       * @see https://tailwindcss.com/docs/mix-blend-mode
+       */
+      "mix-blend": [{
+        "mix-blend": [...scaleBlendMode(), "plus-darker", "plus-lighter"]
+      }],
+      /**
+       * Background Blend Mode
+       * @see https://tailwindcss.com/docs/background-blend-mode
+       */
+      "bg-blend": [{
+        "bg-blend": scaleBlendMode()
+      }],
+      /**
+       * Mask Clip
+       * @see https://tailwindcss.com/docs/mask-clip
+       */
+      "mask-clip": [{
+        "mask-clip": ["border", "padding", "content", "fill", "stroke", "view"]
+      }, "mask-no-clip"],
+      /**
+       * Mask Composite
+       * @see https://tailwindcss.com/docs/mask-composite
+       */
+      "mask-composite": [{
+        mask: ["add", "subtract", "intersect", "exclude"]
+      }],
+      /**
+       * Mask Image
+       * @see https://tailwindcss.com/docs/mask-image
+       */
+      "mask-image-linear-pos": [{
+        "mask-linear": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      "mask-image-linear-from-pos": [{
+        "mask-linear-from": scaleMaskImagePosition()
+      }],
+      "mask-image-linear-to-pos": [{
+        "mask-linear-to": scaleMaskImagePosition()
+      }],
+      "mask-image-linear-from-color": [{
+        "mask-linear-from": scaleColor()
+      }],
+      "mask-image-linear-to-color": [{
+        "mask-linear-to": scaleColor()
+      }],
+      "mask-image-t-from-pos": [{
+        "mask-t-from": scaleMaskImagePosition()
+      }],
+      "mask-image-t-to-pos": [{
+        "mask-t-to": scaleMaskImagePosition()
+      }],
+      "mask-image-t-from-color": [{
+        "mask-t-from": scaleColor()
+      }],
+      "mask-image-t-to-color": [{
+        "mask-t-to": scaleColor()
+      }],
+      "mask-image-r-from-pos": [{
+        "mask-r-from": scaleMaskImagePosition()
+      }],
+      "mask-image-r-to-pos": [{
+        "mask-r-to": scaleMaskImagePosition()
+      }],
+      "mask-image-r-from-color": [{
+        "mask-r-from": scaleColor()
+      }],
+      "mask-image-r-to-color": [{
+        "mask-r-to": scaleColor()
+      }],
+      "mask-image-b-from-pos": [{
+        "mask-b-from": scaleMaskImagePosition()
+      }],
+      "mask-image-b-to-pos": [{
+        "mask-b-to": scaleMaskImagePosition()
+      }],
+      "mask-image-b-from-color": [{
+        "mask-b-from": scaleColor()
+      }],
+      "mask-image-b-to-color": [{
+        "mask-b-to": scaleColor()
+      }],
+      "mask-image-l-from-pos": [{
+        "mask-l-from": scaleMaskImagePosition()
+      }],
+      "mask-image-l-to-pos": [{
+        "mask-l-to": scaleMaskImagePosition()
+      }],
+      "mask-image-l-from-color": [{
+        "mask-l-from": scaleColor()
+      }],
+      "mask-image-l-to-color": [{
+        "mask-l-to": scaleColor()
+      }],
+      "mask-image-x-from-pos": [{
+        "mask-x-from": scaleMaskImagePosition()
+      }],
+      "mask-image-x-to-pos": [{
+        "mask-x-to": scaleMaskImagePosition()
+      }],
+      "mask-image-x-from-color": [{
+        "mask-x-from": scaleColor()
+      }],
+      "mask-image-x-to-color": [{
+        "mask-x-to": scaleColor()
+      }],
+      "mask-image-y-from-pos": [{
+        "mask-y-from": scaleMaskImagePosition()
+      }],
+      "mask-image-y-to-pos": [{
+        "mask-y-to": scaleMaskImagePosition()
+      }],
+      "mask-image-y-from-color": [{
+        "mask-y-from": scaleColor()
+      }],
+      "mask-image-y-to-color": [{
+        "mask-y-to": scaleColor()
+      }],
+      "mask-image-radial": [{
+        "mask-radial": [isArbitraryVariable, isArbitraryValue]
+      }],
+      "mask-image-radial-from-pos": [{
+        "mask-radial-from": scaleMaskImagePosition()
+      }],
+      "mask-image-radial-to-pos": [{
+        "mask-radial-to": scaleMaskImagePosition()
+      }],
+      "mask-image-radial-from-color": [{
+        "mask-radial-from": scaleColor()
+      }],
+      "mask-image-radial-to-color": [{
+        "mask-radial-to": scaleColor()
+      }],
+      "mask-image-radial-shape": [{
+        mask: ["circle", "ellipse"]
+      }],
+      "mask-image-radial-size": [{
+        "mask-radial": [{
+          closest: ["side", "corner"],
+          farthest: ["side", "corner"]
+        }]
+      }],
+      "mask-image-radial-pos": [{
+        "mask-radial-at": scalePositionWithArbitrary()
+      }],
+      "mask-image-conic-pos": [{
+        "mask-conic": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      "mask-image-conic-from-pos": [{
+        "mask-conic-from": scaleMaskImagePosition()
+      }],
+      "mask-image-conic-to-pos": [{
+        "mask-conic-to": scaleMaskImagePosition()
+      }],
+      "mask-image-conic-from-color": [{
+        "mask-conic-from": scaleColor()
+      }],
+      "mask-image-conic-to-color": [{
+        "mask-conic-to": scaleColor()
+      }],
+      /**
+       * Mask Mode
+       * @see https://tailwindcss.com/docs/mask-mode
+       */
+      "mask-mode": [{
+        mask: ["alpha", "luminance", "match"]
+      }],
+      /**
+       * Mask Origin
+       * @see https://tailwindcss.com/docs/mask-origin
+       */
+      "mask-origin": [{
+        "mask-origin": ["border", "padding", "content", "fill", "stroke", "view"]
+      }],
+      /**
+       * Mask Position
+       * @see https://tailwindcss.com/docs/mask-position
+       */
+      "mask-position": [{
+        mask: scaleBgPosition()
+      }],
+      /**
+       * Mask Repeat
+       * @see https://tailwindcss.com/docs/mask-repeat
+       */
+      "mask-repeat": [{
+        mask: scaleBgRepeat()
+      }],
+      /**
+       * Mask Size
+       * @see https://tailwindcss.com/docs/mask-size
+       */
+      "mask-size": [{
+        mask: scaleBgSize()
+      }],
+      /**
+       * Mask Type
+       * @see https://tailwindcss.com/docs/mask-type
+       */
+      "mask-type": [{
+        "mask-type": ["alpha", "luminance"]
+      }],
+      /**
+       * Mask Image
+       * @see https://tailwindcss.com/docs/mask-image
+       */
+      "mask-image": [{
+        mask: ["none", isArbitraryVariable, isArbitraryValue]
+      }],
+      // ---------------
+      // --- Filters ---
+      // ---------------
+      /**
+       * Filter
+       * @see https://tailwindcss.com/docs/filter
+       */
+      filter: [{
+        filter: [
+          // Deprecated since Tailwind CSS v3.0.0
+          "",
+          "none",
+          isArbitraryVariable,
+          isArbitraryValue
+        ]
+      }],
+      /**
+       * Blur
+       * @see https://tailwindcss.com/docs/blur
+       */
+      blur: [{
+        blur: scaleBlur()
+      }],
+      /**
+       * Brightness
+       * @see https://tailwindcss.com/docs/brightness
+       */
+      brightness: [{
+        brightness: [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Contrast
+       * @see https://tailwindcss.com/docs/contrast
+       */
+      contrast: [{
+        contrast: [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Drop Shadow
+       * @see https://tailwindcss.com/docs/drop-shadow
+       */
+      "drop-shadow": [{
+        "drop-shadow": [
+          // Deprecated since Tailwind CSS v4.0.0
+          "",
+          "none",
+          themeDropShadow,
+          isArbitraryVariableShadow,
+          isArbitraryShadow
+        ]
+      }],
+      /**
+       * Drop Shadow Color
+       * @see https://tailwindcss.com/docs/filter-drop-shadow#setting-the-shadow-color
+       */
+      "drop-shadow-color": [{
+        "drop-shadow": scaleColor()
+      }],
+      /**
+       * Grayscale
+       * @see https://tailwindcss.com/docs/grayscale
+       */
+      grayscale: [{
+        grayscale: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Hue Rotate
+       * @see https://tailwindcss.com/docs/hue-rotate
+       */
+      "hue-rotate": [{
+        "hue-rotate": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Invert
+       * @see https://tailwindcss.com/docs/invert
+       */
+      invert: [{
+        invert: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Saturate
+       * @see https://tailwindcss.com/docs/saturate
+       */
+      saturate: [{
+        saturate: [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Sepia
+       * @see https://tailwindcss.com/docs/sepia
+       */
+      sepia: [{
+        sepia: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Filter
+       * @see https://tailwindcss.com/docs/backdrop-filter
+       */
+      "backdrop-filter": [{
+        "backdrop-filter": [
+          // Deprecated since Tailwind CSS v3.0.0
+          "",
+          "none",
+          isArbitraryVariable,
+          isArbitraryValue
+        ]
+      }],
+      /**
+       * Backdrop Blur
+       * @see https://tailwindcss.com/docs/backdrop-blur
+       */
+      "backdrop-blur": [{
+        "backdrop-blur": scaleBlur()
+      }],
+      /**
+       * Backdrop Brightness
+       * @see https://tailwindcss.com/docs/backdrop-brightness
+       */
+      "backdrop-brightness": [{
+        "backdrop-brightness": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Contrast
+       * @see https://tailwindcss.com/docs/backdrop-contrast
+       */
+      "backdrop-contrast": [{
+        "backdrop-contrast": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Grayscale
+       * @see https://tailwindcss.com/docs/backdrop-grayscale
+       */
+      "backdrop-grayscale": [{
+        "backdrop-grayscale": ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Hue Rotate
+       * @see https://tailwindcss.com/docs/backdrop-hue-rotate
+       */
+      "backdrop-hue-rotate": [{
+        "backdrop-hue-rotate": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Invert
+       * @see https://tailwindcss.com/docs/backdrop-invert
+       */
+      "backdrop-invert": [{
+        "backdrop-invert": ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Opacity
+       * @see https://tailwindcss.com/docs/backdrop-opacity
+       */
+      "backdrop-opacity": [{
+        "backdrop-opacity": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Saturate
+       * @see https://tailwindcss.com/docs/backdrop-saturate
+       */
+      "backdrop-saturate": [{
+        "backdrop-saturate": [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Backdrop Sepia
+       * @see https://tailwindcss.com/docs/backdrop-sepia
+       */
+      "backdrop-sepia": [{
+        "backdrop-sepia": ["", isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      // --------------
+      // --- Tables ---
+      // --------------
+      /**
+       * Border Collapse
+       * @see https://tailwindcss.com/docs/border-collapse
+       */
+      "border-collapse": [{
+        border: ["collapse", "separate"]
+      }],
+      /**
+       * Border Spacing
+       * @see https://tailwindcss.com/docs/border-spacing
+       */
+      "border-spacing": [{
+        "border-spacing": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Border Spacing X
+       * @see https://tailwindcss.com/docs/border-spacing
+       */
+      "border-spacing-x": [{
+        "border-spacing-x": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Border Spacing Y
+       * @see https://tailwindcss.com/docs/border-spacing
+       */
+      "border-spacing-y": [{
+        "border-spacing-y": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Table Layout
+       * @see https://tailwindcss.com/docs/table-layout
+       */
+      "table-layout": [{
+        table: ["auto", "fixed"]
+      }],
+      /**
+       * Caption Side
+       * @see https://tailwindcss.com/docs/caption-side
+       */
+      caption: [{
+        caption: ["top", "bottom"]
+      }],
+      // ---------------------------------
+      // --- Transitions and Animation ---
+      // ---------------------------------
+      /**
+       * Transition Property
+       * @see https://tailwindcss.com/docs/transition-property
+       */
+      transition: [{
+        transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Transition Behavior
+       * @see https://tailwindcss.com/docs/transition-behavior
+       */
+      "transition-behavior": [{
+        transition: ["normal", "discrete"]
+      }],
+      /**
+       * Transition Duration
+       * @see https://tailwindcss.com/docs/transition-duration
+       */
+      duration: [{
+        duration: [isNumber, "initial", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Transition Timing Function
+       * @see https://tailwindcss.com/docs/transition-timing-function
+       */
+      ease: [{
+        ease: ["linear", "initial", themeEase, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Transition Delay
+       * @see https://tailwindcss.com/docs/transition-delay
+       */
+      delay: [{
+        delay: [isNumber, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Animation
+       * @see https://tailwindcss.com/docs/animation
+       */
+      animate: [{
+        animate: ["none", themeAnimate, isArbitraryVariable, isArbitraryValue]
+      }],
+      // ------------------
+      // --- Transforms ---
+      // ------------------
+      /**
+       * Backface Visibility
+       * @see https://tailwindcss.com/docs/backface-visibility
+       */
+      backface: [{
+        backface: ["hidden", "visible"]
+      }],
+      /**
+       * Perspective
+       * @see https://tailwindcss.com/docs/perspective
+       */
+      perspective: [{
+        perspective: [themePerspective, isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Perspective Origin
+       * @see https://tailwindcss.com/docs/perspective-origin
+       */
+      "perspective-origin": [{
+        "perspective-origin": scalePositionWithArbitrary()
+      }],
+      /**
+       * Rotate
+       * @see https://tailwindcss.com/docs/rotate
+       */
+      rotate: [{
+        rotate: scaleRotate()
+      }],
+      /**
+       * Rotate X
+       * @see https://tailwindcss.com/docs/rotate
+       */
+      "rotate-x": [{
+        "rotate-x": scaleRotate()
+      }],
+      /**
+       * Rotate Y
+       * @see https://tailwindcss.com/docs/rotate
+       */
+      "rotate-y": [{
+        "rotate-y": scaleRotate()
+      }],
+      /**
+       * Rotate Z
+       * @see https://tailwindcss.com/docs/rotate
+       */
+      "rotate-z": [{
+        "rotate-z": scaleRotate()
+      }],
+      /**
+       * Scale
+       * @see https://tailwindcss.com/docs/scale
+       */
+      scale: [{
+        scale: scaleScale()
+      }],
+      /**
+       * Scale X
+       * @see https://tailwindcss.com/docs/scale
+       */
+      "scale-x": [{
+        "scale-x": scaleScale()
+      }],
+      /**
+       * Scale Y
+       * @see https://tailwindcss.com/docs/scale
+       */
+      "scale-y": [{
+        "scale-y": scaleScale()
+      }],
+      /**
+       * Scale Z
+       * @see https://tailwindcss.com/docs/scale
+       */
+      "scale-z": [{
+        "scale-z": scaleScale()
+      }],
+      /**
+       * Scale 3D
+       * @see https://tailwindcss.com/docs/scale
+       */
+      "scale-3d": ["scale-3d"],
+      /**
+       * Skew
+       * @see https://tailwindcss.com/docs/skew
+       */
+      skew: [{
+        skew: scaleSkew()
+      }],
+      /**
+       * Skew X
+       * @see https://tailwindcss.com/docs/skew
+       */
+      "skew-x": [{
+        "skew-x": scaleSkew()
+      }],
+      /**
+       * Skew Y
+       * @see https://tailwindcss.com/docs/skew
+       */
+      "skew-y": [{
+        "skew-y": scaleSkew()
+      }],
+      /**
+       * Transform
+       * @see https://tailwindcss.com/docs/transform
+       */
+      transform: [{
+        transform: [isArbitraryVariable, isArbitraryValue, "", "none", "gpu", "cpu"]
+      }],
+      /**
+       * Transform Origin
+       * @see https://tailwindcss.com/docs/transform-origin
+       */
+      "transform-origin": [{
+        origin: scalePositionWithArbitrary()
+      }],
+      /**
+       * Transform Style
+       * @see https://tailwindcss.com/docs/transform-style
+       */
+      "transform-style": [{
+        transform: ["3d", "flat"]
+      }],
+      /**
+       * Transform Box
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
+       */
+      "transform-box": [{
+        transform: ["content", "border", "fill", "stroke", "view"]
+      }],
+      /**
+       * Translate
+       * @see https://tailwindcss.com/docs/translate
+       */
+      translate: [{
+        translate: scaleTranslate()
+      }],
+      /**
+       * Translate X
+       * @see https://tailwindcss.com/docs/translate
+       */
+      "translate-x": [{
+        "translate-x": scaleTranslate()
+      }],
+      /**
+       * Translate Y
+       * @see https://tailwindcss.com/docs/translate
+       */
+      "translate-y": [{
+        "translate-y": scaleTranslate()
+      }],
+      /**
+       * Translate Z
+       * @see https://tailwindcss.com/docs/translate
+       */
+      "translate-z": [{
+        "translate-z": scaleTranslate()
+      }],
+      /**
+       * Translate None
+       * @see https://tailwindcss.com/docs/translate
+       */
+      "translate-none": ["translate-none"],
+      /**
+       * Translate 3D
+       * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
+       */
+      "translate-3d": ["translate-3d"],
+      /**
+       * Zoom
+       * @see https://tailwindcss.com/docs/zoom
+       */
+      zoom: [{
+        zoom: [isInteger, isArbitraryVariable, isArbitraryValue]
+      }],
+      // ---------------------
+      // --- Interactivity ---
+      // ---------------------
+      /**
+       * Accent Color
+       * @see https://tailwindcss.com/docs/accent-color
+       */
+      accent: [{
+        accent: scaleColor()
+      }],
+      /**
+       * Appearance
+       * @see https://tailwindcss.com/docs/appearance
+       */
+      appearance: [{
+        appearance: ["none", "auto"]
+      }],
+      /**
+       * Caret Color
+       * @see https://tailwindcss.com/docs/just-in-time-mode#caret-color-utilities
+       */
+      "caret-color": [{
+        caret: scaleColor()
+      }],
+      /**
+       * Color Scheme
+       * @see https://tailwindcss.com/docs/color-scheme
+       */
+      "color-scheme": [{
+        scheme: ["normal", "dark", "light", "light-dark", "only-dark", "only-light"]
+      }],
+      /**
+       * Cursor
+       * @see https://tailwindcss.com/docs/cursor
+       */
+      cursor: [{
+        cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", isArbitraryVariable, isArbitraryValue]
+      }],
+      /**
+       * Field Sizing
+       * @see https://tailwindcss.com/docs/field-sizing
+       */
+      "field-sizing": [{
+        "field-sizing": ["fixed", "content"]
+      }],
+      /**
+       * Pointer Events
+       * @see https://tailwindcss.com/docs/pointer-events
+       */
+      "pointer-events": [{
+        "pointer-events": ["auto", "none"]
+      }],
+      /**
+       * Resize
+       * @see https://tailwindcss.com/docs/resize
+       */
+      resize: [{
+        resize: ["none", "", "y", "x"]
+      }],
+      /**
+       * Scroll Behavior
+       * @see https://tailwindcss.com/docs/scroll-behavior
+       */
+      "scroll-behavior": [{
+        scroll: ["auto", "smooth"]
+      }],
+      /**
+       * Scrollbar Thumb Color
+       * @see https://tailwindcss.com/docs/scrollbar-color
+       */
+      "scrollbar-thumb-color": [{
+        "scrollbar-thumb": scaleColor()
+      }],
+      /**
+       * Scrollbar Track Color
+       * @see https://tailwindcss.com/docs/scrollbar-color
+       */
+      "scrollbar-track-color": [{
+        "scrollbar-track": scaleColor()
+      }],
+      /**
+       * Scrollbar Gutter
+       * @see https://tailwindcss.com/docs/scrollbar-gutter
+       */
+      "scrollbar-gutter": [{
+        "scrollbar-gutter": ["auto", "stable", "both"]
+      }],
+      /**
+       * Scrollbar Width
+       * @see https://tailwindcss.com/docs/scrollbar-width
+       */
+      "scrollbar-w": [{
+        scrollbar: ["auto", "thin", "none"]
+      }],
+      /**
+       * Scroll Margin
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-m": [{
+        "scroll-m": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Inline
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-mx": [{
+        "scroll-mx": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Block
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-my": [{
+        "scroll-my": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Inline Start
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-ms": [{
+        "scroll-ms": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Inline End
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-me": [{
+        "scroll-me": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Block Start
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-mbs": [{
+        "scroll-mbs": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Block End
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-mbe": [{
+        "scroll-mbe": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Top
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-mt": [{
+        "scroll-mt": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Right
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-mr": [{
+        "scroll-mr": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Bottom
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-mb": [{
+        "scroll-mb": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Margin Left
+       * @see https://tailwindcss.com/docs/scroll-margin
+       */
+      "scroll-ml": [{
+        "scroll-ml": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-p": [{
+        "scroll-p": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Inline
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-px": [{
+        "scroll-px": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Block
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-py": [{
+        "scroll-py": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Inline Start
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-ps": [{
+        "scroll-ps": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Inline End
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pe": [{
+        "scroll-pe": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Block Start
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pbs": [{
+        "scroll-pbs": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Block End
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pbe": [{
+        "scroll-pbe": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Top
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pt": [{
+        "scroll-pt": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Right
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pr": [{
+        "scroll-pr": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Bottom
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pb": [{
+        "scroll-pb": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Padding Left
+       * @see https://tailwindcss.com/docs/scroll-padding
+       */
+      "scroll-pl": [{
+        "scroll-pl": scaleUnambiguousSpacing()
+      }],
+      /**
+       * Scroll Snap Align
+       * @see https://tailwindcss.com/docs/scroll-snap-align
+       */
+      "snap-align": [{
+        snap: ["start", "end", "center", "align-none"]
+      }],
+      /**
+       * Scroll Snap Stop
+       * @see https://tailwindcss.com/docs/scroll-snap-stop
+       */
+      "snap-stop": [{
+        snap: ["normal", "always"]
+      }],
+      /**
+       * Scroll Snap Type
+       * @see https://tailwindcss.com/docs/scroll-snap-type
+       */
+      "snap-type": [{
+        snap: ["none", "x", "y", "both"]
+      }],
+      /**
+       * Scroll Snap Type Strictness
+       * @see https://tailwindcss.com/docs/scroll-snap-type
+       */
+      "snap-strictness": [{
+        snap: ["mandatory", "proximity"]
+      }],
+      /**
+       * Touch Action
+       * @see https://tailwindcss.com/docs/touch-action
+       */
+      touch: [{
+        touch: ["auto", "none", "manipulation"]
+      }],
+      /**
+       * Touch Action X
+       * @see https://tailwindcss.com/docs/touch-action
+       */
+      "touch-x": [{
+        "touch-pan": ["x", "left", "right"]
+      }],
+      /**
+       * Touch Action Y
+       * @see https://tailwindcss.com/docs/touch-action
+       */
+      "touch-y": [{
+        "touch-pan": ["y", "up", "down"]
+      }],
+      /**
+       * Touch Action Pinch Zoom
+       * @see https://tailwindcss.com/docs/touch-action
+       */
+      "touch-pz": ["touch-pinch-zoom"],
+      /**
+       * User Select
+       * @see https://tailwindcss.com/docs/user-select
+       */
+      select: [{
+        select: ["none", "text", "all", "auto"]
+      }],
+      /**
+       * Will Change
+       * @see https://tailwindcss.com/docs/will-change
+       */
+      "will-change": [{
+        "will-change": ["auto", "scroll", "contents", "transform", isArbitraryVariable, isArbitraryValue]
+      }],
+      // -----------
+      // --- SVG ---
+      // -----------
+      /**
+       * Fill
+       * @see https://tailwindcss.com/docs/fill
+       */
+      fill: [{
+        fill: ["none", ...scaleColor()]
+      }],
+      /**
+       * Stroke Width
+       * @see https://tailwindcss.com/docs/stroke-width
+       */
+      "stroke-w": [{
+        stroke: [isNumber, isArbitraryVariableLength, isArbitraryLength, isArbitraryNumber]
+      }],
+      /**
+       * Stroke
+       * @see https://tailwindcss.com/docs/stroke
+       */
+      stroke: [{
+        stroke: ["none", ...scaleColor()]
+      }],
+      // ---------------------
+      // --- Accessibility ---
+      // ---------------------
+      /**
+       * Forced Color Adjust
+       * @see https://tailwindcss.com/docs/forced-color-adjust
+       */
+      "forced-color-adjust": [{
+        "forced-color-adjust": ["auto", "none"]
+      }]
+    },
+    conflictingClassGroups: {
+      "container-named": ["container-type"],
+      overflow: ["overflow-x", "overflow-y"],
+      overscroll: ["overscroll-x", "overscroll-y"],
+      inset: ["inset-x", "inset-y", "inset-bs", "inset-be", "start", "end", "top", "right", "bottom", "left"],
+      "inset-x": ["start", "end", "right", "left"],
+      "inset-y": ["inset-bs", "inset-be", "top", "bottom"],
+      flex: ["basis", "grow", "shrink"],
+      gap: ["gap-x", "gap-y"],
+      "place-content": ["align-content", "justify-content"],
+      "place-items": ["align-items", "justify-items"],
+      "place-self": ["align-self", "justify-self"],
+      p: ["px", "py", "ps", "pe", "pbs", "pbe", "pt", "pr", "pb", "pl"],
+      px: ["ps", "pe", "pr", "pl"],
+      py: ["pbs", "pbe", "pt", "pb"],
+      m: ["mx", "my", "ms", "me", "mbs", "mbe", "mt", "mr", "mb", "ml"],
+      mx: ["ms", "me", "mr", "ml"],
+      my: ["mbs", "mbe", "mt", "mb"],
+      size: ["w", "h"],
+      // Kept for compatibility although Tailwind CSS v4 doesn't need it: font sizes without a line-height modifier don't override an earlier `leading-*` class (see `conflictingClassGroupModifiers` below). Removing it in v3.7.1 changed merge results that projects relied on, so it was restored and stays until the next major version. Overriding it with an empty array opts into the Tailwind CSS v4 behavior, see the configuration docs.
+      "font-size": ["leading"],
+      "fvn-normal": ["fvn-ordinal", "fvn-slashed-zero", "fvn-figure", "fvn-spacing", "fvn-fraction"],
+      "fvn-ordinal": ["fvn-normal"],
+      "fvn-slashed-zero": ["fvn-normal"],
+      "fvn-figure": ["fvn-normal"],
+      "fvn-spacing": ["fvn-normal"],
+      "fvn-fraction": ["fvn-normal"],
+      "line-clamp": ["display", "overflow"],
+      // Tailwind emits `truncate` before the `overflow`, `text-overflow` and `whitespace` utilities, so keeping an earlier `overflow-x-auto` or `whitespace-normal` undoes part of it. A later one is meant to override just its own property.
+      truncate: ["text-overflow", "overflow", "overflow-x", "overflow-y", "whitespace"],
+      // Tailwind emits these utilities after `sr-only`, so keeping an earlier `relative` or `p-4` undoes the hide. Removing them is safe because `not-sr-only` resets the same properties when the element is revealed.
+      // Border width and min/max sizes stay independent because `not-sr-only` doesn't reset them, so they still apply once the element is revealed. While hidden they don't undo the hide: the element is absolutely positioned and clipped away.
+      // `not-sr-only` only conflicts with `sr-only`: Tailwind emits these utilities after it too, so an earlier `relative` or `p-4` is meant to apply once the element is visible.
+      sr: ["not-sr", "position", "size", "w", "h", "p", "px", "py", "ps", "pe", "pbs", "pbe", "pt", "pr", "pb", "pl", "m", "mx", "my", "ms", "me", "mbs", "mbe", "mt", "mr", "mb", "ml", "overflow", "overflow-x", "overflow-y", "whitespace"],
+      "not-sr": ["sr"],
+      rounded: ["rounded-s", "rounded-e", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-ss", "rounded-se", "rounded-ee", "rounded-es", "rounded-tl", "rounded-tr", "rounded-br", "rounded-bl"],
+      "rounded-s": ["rounded-ss", "rounded-es"],
+      "rounded-e": ["rounded-se", "rounded-ee"],
+      "rounded-t": ["rounded-tl", "rounded-tr"],
+      "rounded-r": ["rounded-tr", "rounded-br"],
+      "rounded-b": ["rounded-br", "rounded-bl"],
+      "rounded-l": ["rounded-tl", "rounded-bl"],
+      "border-spacing": ["border-spacing-x", "border-spacing-y"],
+      "border-w": ["border-w-x", "border-w-y", "border-w-s", "border-w-e", "border-w-bs", "border-w-be", "border-w-t", "border-w-r", "border-w-b", "border-w-l"],
+      "border-w-x": ["border-w-s", "border-w-e", "border-w-r", "border-w-l"],
+      "border-w-y": ["border-w-bs", "border-w-be", "border-w-t", "border-w-b"],
+      "border-color": ["border-color-x", "border-color-y", "border-color-s", "border-color-e", "border-color-bs", "border-color-be", "border-color-t", "border-color-r", "border-color-b", "border-color-l"],
+      "border-color-x": ["border-color-s", "border-color-e", "border-color-r", "border-color-l"],
+      "border-color-y": ["border-color-bs", "border-color-be", "border-color-t", "border-color-b"],
+      "mask-image-x-from-pos": ["mask-image-r-from-pos", "mask-image-l-from-pos"],
+      "mask-image-x-to-pos": ["mask-image-r-to-pos", "mask-image-l-to-pos"],
+      "mask-image-x-from-color": ["mask-image-r-from-color", "mask-image-l-from-color"],
+      "mask-image-x-to-color": ["mask-image-r-to-color", "mask-image-l-to-color"],
+      "mask-image-y-from-pos": ["mask-image-t-from-pos", "mask-image-b-from-pos"],
+      "mask-image-y-to-pos": ["mask-image-t-to-pos", "mask-image-b-to-pos"],
+      "mask-image-y-from-color": ["mask-image-t-from-color", "mask-image-b-from-color"],
+      "mask-image-y-to-color": ["mask-image-t-to-color", "mask-image-b-to-color"],
+      translate: ["translate-x", "translate-y", "translate-none"],
+      "translate-none": ["translate", "translate-x", "translate-y", "translate-z", "translate-3d"],
+      "translate-x": ["translate-none"],
+      "translate-y": ["translate-none"],
+      "translate-z": ["translate-none"],
+      // `translate-3d` only switches the `translate` property to all three axis variables, so it composes with the axis utilities like `scale-3d` does with the scale ones. Only `translate-none` sets the property to something else.
+      "translate-3d": ["translate-none"],
+      "scroll-m": ["scroll-mx", "scroll-my", "scroll-ms", "scroll-me", "scroll-mbs", "scroll-mbe", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"],
+      "scroll-mx": ["scroll-ms", "scroll-me", "scroll-mr", "scroll-ml"],
+      "scroll-my": ["scroll-mbs", "scroll-mbe", "scroll-mt", "scroll-mb"],
+      "scroll-p": ["scroll-px", "scroll-py", "scroll-ps", "scroll-pe", "scroll-pbs", "scroll-pbe", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"],
+      "scroll-px": ["scroll-ps", "scroll-pe", "scroll-pr", "scroll-pl"],
+      "scroll-py": ["scroll-pbs", "scroll-pbe", "scroll-pt", "scroll-pb"],
+      contain: ["contain-size", "contain-layout", "contain-paint", "contain-style"],
+      "contain-size": ["contain"],
+      "contain-layout": ["contain"],
+      "contain-paint": ["contain"],
+      "contain-style": ["contain"],
+      touch: ["touch-x", "touch-y", "touch-pz"],
+      "touch-x": ["touch"],
+      "touch-y": ["touch"],
+      "touch-pz": ["touch"]
+    },
+    conflictingClassGroupModifiers: {
+      // Only a font size with a line-height modifier like `text-lg/7` sets `line-height` directly. Without a modifier, font sizes don't conflict with `leading-*` in Tailwind CSS v4: arbitrary ones only set `font-size`, and the theme ones set `line-height: var(--tw-leading, …)`, so an earlier `leading-*` keeps applying. This entry is what's left when the `font-size` conflict in `conflictingClassGroups` is removed.
+      "font-size": ["leading"]
+    },
+    postfixLookupClassGroups: ["container-type"],
+    orderSensitiveModifiers: ["*", "**", "after", "backdrop", "before", "details-content", "file", "first-letter", "first-line", "marker", "placeholder", "selection"]
+  };
+};
+var twMerge = /* @__PURE__ */ createTailwindMerge(getDefaultConfig);
+
+// ../../../packages/ui/src/lib/tw.ts
+function tw(...inputs) {
+  return twMerge(clsx(inputs));
+}
+
+// ../../studio/src/app/lib/const.ts
+var TEMPLATE_STYLE_FILE_NAME = "style.css";
+
+// ../../studio/src/app/lib/create-template.ts
+var currentDocumentData = null;
+var useDocumentData = () => {
+  if (currentDocumentData === null) {
+    throw new Error(
+      "useDocumentData() must be called during template page render."
+    );
+  }
+  return currentDocumentData;
+};
+var TemplateBuilder = class {
+  config;
+  styleOptions = [];
+  semesterOptions = [];
+  validators = [];
+  stylePresets = [];
+  constructor(config2) {
+    this.config = config2;
+  }
+  addValidator(validator) {
+    this.validators.push(validator);
+    return this;
+  }
+  addSemesterOption(name, option) {
+    const fullOption = {
+      ...option,
+      id: name
+    };
+    this.semesterOptions.push(fullOption);
+    return this;
+  }
+  addStyleOption(name, option) {
+    const fullOption = {
+      ...option,
+      id: name
+    };
+    this.styleOptions.push(fullOption);
+    return this;
+  }
+  addStylePreset(name, preset) {
+    const fullPreset = {
+      ...preset,
+      name,
+      styleOptions: preset.styleOptions
+    };
+    this.stylePresets.push(fullPreset);
+    return this;
+  }
+  getTemplateReleaseManifest() {
+    const templateName = this.config.name;
+    const stylePresets = this.stylePresets?.map((preset) => ({
+      ...preset,
+      name: preset.name
+    }));
+    return {
+      description: this.config.description,
+      displayName: this.config.displayName,
+      documentType: this.config.documentType,
+      name: templateName,
+      release: {
+        component: this.config.component ?? "document.tsx",
+        dir: "",
+        // this will be filled in by the template system
+        documentDataVersion: "v1",
+        name: templateName,
+        orientation: this.config.orientation ?? "portrait",
+        overflow: this.config.overflow ?? "hidden",
+        semesterOptions: this.semesterOptions,
+        state: this.config.germanState,
+        style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
+        styleOptions: this.styleOptions,
+        stylePresets: stylePresets ?? [],
+        validations: this.validators,
+        validFrom: {
+          schoolYearId: this.config.validFromSemester.schoolYearId,
+          semesterIndex: this.config.validFromSemester.semesterIndex
+        }
+      }
+    };
+  }
+  toString() {
+    return JSON.stringify(this.getTemplateReleaseManifest(), null, 2);
+  }
+  createDocument(fn) {
+    return ((props) => {
+      currentDocumentData = props;
+      return fn(props);
+    });
+  }
+  useDocumentData = () => {
+    return useDocumentData();
+  };
+};
+var createTemplate = (config2) => {
+  return new TemplateBuilder(config2);
+};
+
 // ../../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
@@ -20364,3483 +23841,6 @@ var StoredDataSchema = external_exports.object({
   schemaVersion: external_exports.string()
 }).strict();
 
-// ../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
-function r(e) {
-  var t, f, n = "";
-  if ("string" == typeof e || "number" == typeof e) n += e;
-  else if ("object" == typeof e) if (Array.isArray(e)) {
-    var o = e.length;
-    for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
-  } else for (f in e) e[f] && (n && (n += " "), n += f);
-  return n;
-}
-function clsx() {
-  for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
-  return n;
-}
-
-// ../../../node_modules/.pnpm/tailwind-merge@3.7.3/node_modules/tailwind-merge/dist/bundle-mjs.mjs
-var concatArrays = (array1, array2) => {
-  const combinedArray = new Array(array1.length + array2.length);
-  for (let i = 0; i < array1.length; i++) {
-    combinedArray[i] = array1[i];
-  }
-  for (let i = 0; i < array2.length; i++) {
-    combinedArray[array1.length + i] = array2[i];
-  }
-  return combinedArray;
-};
-var createClassValidatorObject = (classGroupId, validator) => ({
-  classGroupId,
-  validator
-});
-var createClassPartObject = (nextPart = /* @__PURE__ */ new Map(), validators = null, classGroupId) => ({
-  nextPart,
-  validators,
-  classGroupId
-});
-var CLASS_PART_SEPARATOR = "-";
-var EMPTY_CONFLICTS = [];
-var ARBITRARY_PROPERTY_PREFIX = "arbitrary..";
-var createClassGroupUtils = (config2) => {
-  const classMap = createClassMap(config2);
-  const {
-    conflictingClassGroups,
-    conflictingClassGroupModifiers
-  } = config2;
-  const getClassGroupId = (className) => {
-    if (className.startsWith("[") && className.endsWith("]")) {
-      return getGroupIdForArbitraryProperty(className);
-    }
-    const classParts = className.split(CLASS_PART_SEPARATOR);
-    const startIndex = classParts[0] === "" && classParts.length > 1 ? 1 : 0;
-    return getGroupRecursive(classParts, startIndex, classMap);
-  };
-  const getConflictingClassGroupIds = (classGroupId, hasPostfixModifier) => {
-    if (hasPostfixModifier) {
-      const modifierConflicts = conflictingClassGroupModifiers[classGroupId];
-      const baseConflicts = conflictingClassGroups[classGroupId];
-      if (modifierConflicts) {
-        if (baseConflicts) {
-          return concatArrays(baseConflicts, modifierConflicts);
-        }
-        return modifierConflicts;
-      }
-      return baseConflicts || EMPTY_CONFLICTS;
-    }
-    return conflictingClassGroups[classGroupId] || EMPTY_CONFLICTS;
-  };
-  return {
-    getClassGroupId,
-    getConflictingClassGroupIds
-  };
-};
-var getGroupRecursive = (classParts, startIndex, classPartObject) => {
-  const classPathsLength = classParts.length - startIndex;
-  if (classPathsLength === 0) {
-    return classPartObject.classGroupId;
-  }
-  const currentClassPart = classParts[startIndex];
-  const nextClassPartObject = classPartObject.nextPart.get(currentClassPart);
-  if (nextClassPartObject) {
-    const result = getGroupRecursive(classParts, startIndex + 1, nextClassPartObject);
-    if (result) return result;
-  }
-  const validators = classPartObject.validators;
-  if (validators === null) {
-    return void 0;
-  }
-  const classRest = startIndex === 0 ? classParts.join(CLASS_PART_SEPARATOR) : classParts.slice(startIndex).join(CLASS_PART_SEPARATOR);
-  const validatorsLength = validators.length;
-  for (let i = 0; i < validatorsLength; i++) {
-    const validatorObj = validators[i];
-    if (validatorObj.validator(classRest)) {
-      return validatorObj.classGroupId;
-    }
-  }
-  return void 0;
-};
-var getGroupIdForArbitraryProperty = (className) => className.slice(1, -1).indexOf(":") === -1 ? void 0 : (() => {
-  const content = className.slice(1, -1);
-  const colonIndex = content.indexOf(":");
-  const property = content.slice(0, colonIndex);
-  return property ? ARBITRARY_PROPERTY_PREFIX + property : void 0;
-})();
-var createClassMap = (config2) => {
-  const {
-    theme,
-    classGroups
-  } = config2;
-  return processClassGroups(classGroups, theme);
-};
-var processClassGroups = (classGroups, theme) => {
-  const classMap = createClassPartObject();
-  for (const classGroupId in classGroups) {
-    const group = classGroups[classGroupId];
-    processClassesRecursively(group, classMap, classGroupId, theme);
-  }
-  return classMap;
-};
-var processClassesRecursively = (classGroup, classPartObject, classGroupId, theme) => {
-  const len = classGroup.length;
-  for (let i = 0; i < len; i++) {
-    const classDefinition = classGroup[i];
-    processClassDefinition(classDefinition, classPartObject, classGroupId, theme);
-  }
-};
-var processClassDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
-  if (typeof classDefinition === "string") {
-    processStringDefinition(classDefinition, classPartObject, classGroupId);
-    return;
-  }
-  if (typeof classDefinition === "function") {
-    processFunctionDefinition(classDefinition, classPartObject, classGroupId, theme);
-    return;
-  }
-  processObjectDefinition(classDefinition, classPartObject, classGroupId, theme);
-};
-var processStringDefinition = (classDefinition, classPartObject, classGroupId) => {
-  const classPartObjectToEdit = classDefinition === "" ? classPartObject : getPart(classPartObject, classDefinition);
-  classPartObjectToEdit.classGroupId = classGroupId;
-};
-var processFunctionDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
-  if (isThemeGetter(classDefinition)) {
-    processClassesRecursively(classDefinition(theme), classPartObject, classGroupId, theme);
-    return;
-  }
-  if (classPartObject.validators === null) {
-    classPartObject.validators = [];
-  }
-  classPartObject.validators.push(createClassValidatorObject(classGroupId, classDefinition));
-};
-var processObjectDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
-  const entries = Object.entries(classDefinition);
-  const len = entries.length;
-  for (let i = 0; i < len; i++) {
-    const [key, value] = entries[i];
-    processClassesRecursively(value, getPart(classPartObject, key), classGroupId, theme);
-  }
-};
-var getPart = (classPartObject, path) => {
-  let current = classPartObject;
-  const parts = path.split(CLASS_PART_SEPARATOR);
-  const len = parts.length;
-  for (let i = 0; i < len; i++) {
-    const part = parts[i];
-    let next = current.nextPart.get(part);
-    if (!next) {
-      next = createClassPartObject();
-      current.nextPart.set(part, next);
-    }
-    current = next;
-  }
-  return current;
-};
-var isThemeGetter = (func) => "isThemeGetter" in func && func.isThemeGetter === true;
-var createLruCache = (maxCacheSize) => {
-  if (maxCacheSize < 1) {
-    return {
-      get: () => void 0,
-      set: () => {
-      }
-    };
-  }
-  let cacheSize = 0;
-  let cache = /* @__PURE__ */ Object.create(null);
-  let previousCache = /* @__PURE__ */ Object.create(null);
-  const update = (key, value) => {
-    cache[key] = value;
-    cacheSize++;
-    if (cacheSize > maxCacheSize) {
-      cacheSize = 0;
-      previousCache = cache;
-      cache = /* @__PURE__ */ Object.create(null);
-    }
-  };
-  return {
-    get(key) {
-      let value = cache[key];
-      if (value !== void 0) {
-        return value;
-      }
-      if ((value = previousCache[key]) !== void 0) {
-        update(key, value);
-        return value;
-      }
-    },
-    set(key, value) {
-      if (key in cache) {
-        cache[key] = value;
-      } else {
-        update(key, value);
-      }
-    }
-  };
-};
-var IMPORTANT_MODIFIER = "!";
-var MODIFIER_SEPARATOR = ":";
-var EMPTY_MODIFIERS = [];
-var createResultObject = (modifiers, hasImportantModifier, baseClassName, maybePostfixModifierPosition, isExternal) => ({
-  modifiers,
-  hasImportantModifier,
-  baseClassName,
-  maybePostfixModifierPosition,
-  isExternal
-});
-var createParseClassName = (config2) => {
-  const {
-    prefix,
-    experimentalParseClassName
-  } = config2;
-  let parseClassName = (className) => {
-    const modifiers = [];
-    let bracketDepth = 0;
-    let parenDepth = 0;
-    let modifierStart = 0;
-    let postfixModifierPosition;
-    const len = className.length;
-    for (let index = 0; index < len; index++) {
-      const currentCharacter = className[index];
-      if (bracketDepth === 0 && parenDepth === 0) {
-        if (currentCharacter === MODIFIER_SEPARATOR) {
-          modifiers.push(className.slice(modifierStart, index));
-          modifierStart = index + 1;
-          continue;
-        }
-        if (currentCharacter === "/") {
-          postfixModifierPosition = index;
-          continue;
-        }
-      }
-      if (currentCharacter === "[") bracketDepth++;
-      else if (currentCharacter === "]") bracketDepth--;
-      else if (currentCharacter === "(") parenDepth++;
-      else if (currentCharacter === ")") parenDepth--;
-      else if (currentCharacter === "\\") index++;
-      else if (currentCharacter === '"' || currentCharacter === "'") {
-        while (++index < len) {
-          const quotedCharacter = className[index];
-          if (quotedCharacter === "\\") index++;
-          else if (quotedCharacter === currentCharacter) break;
-        }
-      }
-    }
-    const baseClassNameWithImportantModifier = modifiers.length === 0 ? className : className.slice(modifierStart);
-    let baseClassName = baseClassNameWithImportantModifier;
-    let hasImportantModifier = false;
-    if (baseClassNameWithImportantModifier.endsWith(IMPORTANT_MODIFIER)) {
-      baseClassName = baseClassNameWithImportantModifier.slice(0, -1);
-      hasImportantModifier = true;
-    } else if (
-      /**
-       * In Tailwind CSS v3 the important modifier was at the start of the base class name. This is still supported for legacy reasons.
-       * @see https://github.com/dcastil/tailwind-merge/issues/513#issuecomment-2614029864
-       */
-      baseClassNameWithImportantModifier.startsWith(IMPORTANT_MODIFIER)
-    ) {
-      baseClassName = baseClassNameWithImportantModifier.slice(1);
-      hasImportantModifier = true;
-    }
-    const importantModifierOffset = hasImportantModifier && baseClassNameWithImportantModifier.startsWith(IMPORTANT_MODIFIER) ? IMPORTANT_MODIFIER.length : 0;
-    const maybePostfixModifierPosition = postfixModifierPosition && postfixModifierPosition > modifierStart ? postfixModifierPosition - modifierStart - importantModifierOffset : void 0;
-    return createResultObject(modifiers, hasImportantModifier, baseClassName, maybePostfixModifierPosition);
-  };
-  if (prefix) {
-    const fullPrefix = prefix + MODIFIER_SEPARATOR;
-    const parseClassNameOriginal = parseClassName;
-    parseClassName = (className) => className.startsWith(fullPrefix) ? parseClassNameOriginal(className.slice(fullPrefix.length)) : createResultObject(EMPTY_MODIFIERS, false, className, void 0, true);
-  }
-  if (experimentalParseClassName) {
-    const parseClassNameOriginal = parseClassName;
-    parseClassName = (className) => experimentalParseClassName({
-      className,
-      parseClassName: parseClassNameOriginal
-    });
-  }
-  return parseClassName;
-};
-var createSortModifiers = (config2) => {
-  const modifierWeights = /* @__PURE__ */ new Map();
-  config2.orderSensitiveModifiers.forEach((mod, index) => {
-    modifierWeights.set(mod, 1e6 + index);
-  });
-  return (modifiers) => {
-    const result = [];
-    let currentSegment = [];
-    for (let i = 0; i < modifiers.length; i++) {
-      const modifier = modifiers[i];
-      const isArbitrary = modifier[0] === "[";
-      const isOrderSensitive = modifierWeights.has(modifier);
-      if (isArbitrary || isOrderSensitive) {
-        if (currentSegment.length > 0) {
-          currentSegment.sort();
-          result.push(...currentSegment);
-          currentSegment = [];
-        }
-        result.push(modifier);
-      } else {
-        currentSegment.push(modifier);
-      }
-    }
-    if (currentSegment.length > 0) {
-      currentSegment.sort();
-      result.push(...currentSegment);
-    }
-    return result;
-  };
-};
-var createConfigUtils = (config2) => ({
-  cache: createLruCache(config2.cacheSize),
-  parseClassName: createParseClassName(config2),
-  sortModifiers: createSortModifiers(config2),
-  postfixLookupClassGroupIds: createPostfixLookupClassGroupIds(config2),
-  ...createClassGroupUtils(config2)
-});
-var createPostfixLookupClassGroupIds = (config2) => {
-  const lookup = /* @__PURE__ */ Object.create(null);
-  const classGroupIds = config2.postfixLookupClassGroups;
-  if (classGroupIds) {
-    for (let i = 0; i < classGroupIds.length; i++) {
-      lookup[classGroupIds[i]] = true;
-    }
-  }
-  return lookup;
-};
-var SPLIT_CLASSES_REGEX = /\s+/;
-var mergeClassList = (classList, configUtils) => {
-  const {
-    parseClassName,
-    getClassGroupId,
-    getConflictingClassGroupIds,
-    sortModifiers,
-    postfixLookupClassGroupIds
-  } = configUtils;
-  const classGroupsInConflict = [];
-  const classNames = classList.trim().split(SPLIT_CLASSES_REGEX);
-  let result = "";
-  for (let index = classNames.length - 1; index >= 0; index -= 1) {
-    const originalClassName = classNames[index];
-    const {
-      isExternal,
-      modifiers,
-      hasImportantModifier,
-      baseClassName,
-      maybePostfixModifierPosition
-    } = parseClassName(originalClassName);
-    if (isExternal) {
-      result = originalClassName + (result.length > 0 ? " " + result : result);
-      continue;
-    }
-    let hasPostfixModifier = !!maybePostfixModifierPosition;
-    let classGroupId;
-    if (hasPostfixModifier) {
-      const baseClassNameWithoutPostfix = baseClassName.substring(0, maybePostfixModifierPosition);
-      classGroupId = getClassGroupId(baseClassNameWithoutPostfix);
-      const classGroupIdWithPostfix = classGroupId && postfixLookupClassGroupIds[classGroupId] ? getClassGroupId(baseClassName) : void 0;
-      if (classGroupIdWithPostfix && classGroupIdWithPostfix !== classGroupId) {
-        classGroupId = classGroupIdWithPostfix;
-        hasPostfixModifier = false;
-      }
-    } else {
-      classGroupId = getClassGroupId(baseClassName);
-    }
-    if (!classGroupId) {
-      if (!hasPostfixModifier) {
-        result = originalClassName + (result.length > 0 ? " " + result : result);
-        continue;
-      }
-      classGroupId = getClassGroupId(baseClassName);
-      if (!classGroupId) {
-        result = originalClassName + (result.length > 0 ? " " + result : result);
-        continue;
-      }
-      hasPostfixModifier = false;
-    }
-    const variantModifier = modifiers.length === 0 ? "" : modifiers.length === 1 ? modifiers[0] : sortModifiers(modifiers).join(":");
-    const modifierId = hasImportantModifier ? variantModifier + IMPORTANT_MODIFIER : variantModifier;
-    const classId = modifierId + classGroupId;
-    if (classGroupsInConflict.indexOf(classId) > -1) {
-      continue;
-    }
-    classGroupsInConflict.push(classId);
-    const conflictGroups = getConflictingClassGroupIds(classGroupId, hasPostfixModifier);
-    for (let i = 0; i < conflictGroups.length; ++i) {
-      const group = conflictGroups[i];
-      classGroupsInConflict.push(modifierId + group);
-    }
-    result = originalClassName + (result.length > 0 ? " " + result : result);
-  }
-  return result;
-};
-var twJoin = (...classLists) => {
-  let index = 0;
-  let argument;
-  let resolvedValue;
-  let string4 = "";
-  while (index < classLists.length) {
-    if (argument = classLists[index++]) {
-      if (resolvedValue = toValue(argument)) {
-        string4 && (string4 += " ");
-        string4 += resolvedValue;
-      }
-    }
-  }
-  return string4;
-};
-var toValue = (mix) => {
-  if (typeof mix === "string") {
-    return mix;
-  }
-  let resolvedValue;
-  let string4 = "";
-  for (let k = 0; k < mix.length; k++) {
-    if (mix[k]) {
-      if (resolvedValue = toValue(mix[k])) {
-        string4 && (string4 += " ");
-        string4 += resolvedValue;
-      }
-    }
-  }
-  return string4;
-};
-var createTailwindMerge = (createConfigFirst, ...createConfigRest) => {
-  let configUtils;
-  let cacheGet;
-  let cacheSet;
-  let functionToCall;
-  const initTailwindMerge = (classList) => {
-    const config2 = createConfigRest.reduce((previousConfig, createConfigCurrent) => createConfigCurrent(previousConfig), createConfigFirst());
-    configUtils = createConfigUtils(config2);
-    cacheGet = configUtils.cache.get;
-    cacheSet = configUtils.cache.set;
-    functionToCall = tailwindMerge;
-    return tailwindMerge(classList);
-  };
-  const tailwindMerge = (classList) => {
-    const cachedResult = cacheGet(classList);
-    if (cachedResult) {
-      return cachedResult;
-    }
-    const result = mergeClassList(classList, configUtils);
-    cacheSet(classList, result);
-    return result;
-  };
-  functionToCall = initTailwindMerge;
-  return (...args) => functionToCall(twJoin(...args));
-};
-var fallbackThemeArr = [];
-var fromTheme = (key) => {
-  const themeGetter = (theme) => theme[key] || fallbackThemeArr;
-  themeGetter.isThemeGetter = true;
-  themeGetter.themeKey = key;
-  return themeGetter;
-};
-var arbitraryValueRegex = /^\[(?:(\w[\w-]*):)?(.+)\]$/i;
-var arbitraryVariableRegex = /^\((?:(\w[\w-]*):)?(.+)\)$/i;
-var fractionRegex = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/;
-var tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/;
-var lengthUnitRegex = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$/;
-var fontRelativeLengthRegex = /^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$/;
-var colorFunctionRegex = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i;
-var maskPositionRegex = /^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)/i;
-var shadowRegex = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/;
-var imageRegex = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/;
-var isFraction = (value) => fractionRegex.test(value);
-var isNumber = (value) => !!value && !Number.isNaN(Number(value));
-var isInteger = (value) => !!value && Number.isInteger(Number(value));
-var isPercent = (value) => value.endsWith("%") && isNumber(value.slice(0, -1));
-var isTshirtSize = (value) => tshirtUnitRegex.test(value);
-var isAny = () => true;
-var isLengthOnly = (value) => (
-  // `colorFunctionRegex` check is necessary because color functions can have percentages in them which which would be incorrectly classified as lengths.
-  // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
-  // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
-  (lengthUnitRegex.test(value) || fontRelativeLengthRegex.test(value)) && !colorFunctionRegex.test(value)
-);
-var isMaskPosition = (value) => (
-  // Mask stops default to positions for variables and non-color CSS functions, including angles, so color functions need to be excluded explicitly.
-  maskPositionRegex.test(value) && !colorFunctionRegex.test(value)
-);
-var isNever = () => false;
-var isShadow = (value) => shadowRegex.test(value);
-var isImage = (value) => imageRegex.test(value);
-var isAnyNonArbitrary = (value) => !isArbitraryValue(value) && !isArbitraryVariable(value);
-var isNamedContainerQuery = (value) => value.startsWith("@container") && (value[10] === "/" && value[11] !== void 0 || value[11] === "s" && value[16] !== void 0 && value.startsWith("-size/", 10) || value[11] === "n" && value[18] !== void 0 && value.startsWith("-normal/", 10));
-var isArbitrarySize = (value) => getIsArbitraryValue(value, isLabelSize, isNever);
-var isArbitraryValue = (value) => arbitraryValueRegex.test(value);
-var isArbitraryLength = (value) => getIsArbitraryValue(value, isLabelLength, isLengthOnly);
-var isArbitraryMaskPosition = (value) => getIsArbitraryValue(value, isLabelMaskPosition, isMaskPosition);
-var isArbitraryNumber = (value) => getIsArbitraryValue(value, isLabelNumber, isNumber);
-var isArbitraryWeight = (value) => getIsArbitraryValue(value, isLabelWeight, isAny);
-var isArbitraryFamilyName = (value) => getIsArbitraryValue(value, isLabelFamilyName, isNever);
-var isArbitraryPosition = (value) => getIsArbitraryValue(value, isLabelPosition, isNever);
-var isArbitraryImage = (value) => getIsArbitraryValue(value, isLabelImage, isImage);
-var isArbitraryShadow = (value) => getIsArbitraryValue(value, isLabelShadow, isShadow);
-var isArbitraryVariable = (value) => arbitraryVariableRegex.test(value);
-var isArbitraryVariableLength = (value) => getIsArbitraryVariable(value, isLabelLength);
-var isArbitraryVariableMaskPosition = (value) => getIsArbitraryVariable(value, isLabelMaskPosition, true);
-var isArbitraryVariableFamilyName = (value) => getIsArbitraryVariable(value, isLabelFamilyName);
-var isArbitraryVariablePosition = (value) => getIsArbitraryVariable(value, isLabelPosition);
-var isArbitraryVariableSize = (value) => getIsArbitraryVariable(value, isLabelSize);
-var isArbitraryVariableImage = (value) => getIsArbitraryVariable(value, isLabelImage);
-var isArbitraryVariableShadow = (value) => getIsArbitraryVariable(value, isLabelShadow, true);
-var isArbitraryVariableWeight = (value) => getIsArbitraryVariable(value, isLabelWeight, true);
-var getIsArbitraryValue = (value, testLabel, testValue) => {
-  const result = arbitraryValueRegex.exec(value);
-  if (result) {
-    if (result[1]) {
-      return testLabel(result[1]);
-    }
-    return testValue(result[2]);
-  }
-  return false;
-};
-var getIsArbitraryVariable = (value, testLabel, shouldMatchNoLabel = false) => {
-  const result = arbitraryVariableRegex.exec(value);
-  if (result) {
-    if (result[1]) {
-      return testLabel(result[1]);
-    }
-    return shouldMatchNoLabel;
-  }
-  return false;
-};
-var isLabelPosition = (label) => label === "position" || label === "percentage";
-var isLabelImage = (label) => label === "image" || label === "url";
-var isLabelSize = (label) => label === "length" || label === "size" || label === "bg-size";
-var isLabelLength = (label) => label === "length";
-var isLabelMaskPosition = (label) => label !== "color";
-var isLabelNumber = (label) => label === "number";
-var isLabelFamilyName = (label) => label === "family-name";
-var isLabelWeight = (label) => label === "number" || label === "weight";
-var isLabelShadow = (label) => label === "shadow";
-var getDefaultConfig = () => {
-  const themeColor = fromTheme("color");
-  const themeFont = fromTheme("font");
-  const themeText = fromTheme("text");
-  const themeFontWeight = fromTheme("font-weight");
-  const themeTracking = fromTheme("tracking");
-  const themeLeading = fromTheme("leading");
-  const themeBreakpoint = fromTheme("breakpoint");
-  const themeContainer = fromTheme("container");
-  const themeSpacing = fromTheme("spacing");
-  const themeRadius = fromTheme("radius");
-  const themeShadow = fromTheme("shadow");
-  const themeInsetShadow = fromTheme("inset-shadow");
-  const themeTextShadow = fromTheme("text-shadow");
-  const themeDropShadow = fromTheme("drop-shadow");
-  const themeBlur = fromTheme("blur");
-  const themePerspective = fromTheme("perspective");
-  const themeAspect = fromTheme("aspect");
-  const themeEase = fromTheme("ease");
-  const themeAnimate = fromTheme("animate");
-  const scaleBreak = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"];
-  const scalePosition = () => [
-    "center",
-    "top",
-    "bottom",
-    "left",
-    "right",
-    "top-left",
-    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
-    "left-top",
-    "top-right",
-    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
-    "right-top",
-    "bottom-right",
-    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
-    "right-bottom",
-    "bottom-left",
-    // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
-    "left-bottom"
-  ];
-  const scalePositionWithArbitrary = () => [...scalePosition(), isArbitraryVariable, isArbitraryValue];
-  const scaleOverflow = () => ["auto", "hidden", "clip", "visible", "scroll"];
-  const scaleOverscroll = () => ["auto", "contain", "none"];
-  const scaleUnambiguousSpacing = () => [isArbitraryVariable, isArbitraryValue, themeSpacing];
-  const scaleInset = () => [isFraction, "full", "auto", ...scaleUnambiguousSpacing()];
-  const scaleGridTemplateColsRows = () => [isInteger, "none", "subgrid", isArbitraryVariable, isArbitraryValue];
-  const scaleGridColRowStartAndEnd = () => ["auto", {
-    span: ["full", isInteger, isArbitraryVariable, isArbitraryValue]
-  }, isInteger, isArbitraryVariable, isArbitraryValue];
-  const scaleGridColRowStartOrEnd = () => [isInteger, "auto", isArbitraryVariable, isArbitraryValue];
-  const scaleGridAutoColsRows = () => ["auto", "min", "max", "fr", isNumber, isArbitraryVariable, isArbitraryValue];
-  const scaleAlignPrimaryAxis = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"];
-  const scaleAlignSecondaryAxis = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"];
-  const scaleMargin = () => ["auto", ...scaleUnambiguousSpacing()];
-  const scaleSizing = () => [isFraction, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...scaleUnambiguousSpacing()];
-  const scaleSizingInline = () => [themeContainer, isFraction, "screen", "full", "dvw", "lvw", "svw", "min", "max", "fit", ...scaleUnambiguousSpacing()];
-  const scaleSizingBlock = () => [isFraction, "screen", "full", "lh", "dvh", "lvh", "svh", "min", "max", "fit", ...scaleUnambiguousSpacing()];
-  const scaleColor = () => [themeColor, isArbitraryVariable, isArbitraryValue];
-  const scaleBgPosition = () => [...scalePosition(), isArbitraryVariablePosition, isArbitraryPosition, {
-    position: [isArbitraryVariable, isArbitraryValue]
-  }];
-  const scaleBgRepeat = () => ["no-repeat", {
-    repeat: ["", "x", "y", "space", "round"]
-  }];
-  const scaleBgSize = () => ["auto", "cover", "contain", isArbitraryVariableSize, isArbitrarySize, {
-    size: [isArbitraryVariable, isArbitraryValue]
-  }];
-  const scaleGradientStopPosition = () => [isPercent, isArbitraryVariableLength, isArbitraryLength];
-  const scaleRadius = () => [
-    // Deprecated since Tailwind CSS v4.0.0
-    "",
-    "none",
-    "full",
-    themeRadius,
-    isArbitraryVariable,
-    isArbitraryValue
-  ];
-  const scaleBorderWidth = () => ["", isNumber, isArbitraryVariableLength, isArbitraryLength];
-  const scaleLineStyle = () => ["solid", "dashed", "dotted", "double"];
-  const scaleBlendMode = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"];
-  const scaleMaskImagePosition = () => [isNumber, isPercent, isArbitraryVariableMaskPosition, isArbitraryMaskPosition];
-  const scaleBlur = () => [
-    // Deprecated since Tailwind CSS v4.0.0
-    "",
-    "none",
-    themeBlur,
-    isArbitraryVariable,
-    isArbitraryValue
-  ];
-  const scaleRotate = () => ["none", isNumber, isArbitraryVariable, isArbitraryValue];
-  const scaleScale = () => ["none", isNumber, isArbitraryVariable, isArbitraryValue];
-  const scaleSkew = () => [isNumber, isArbitraryVariable, isArbitraryValue];
-  const scaleTranslate = () => [isFraction, "full", ...scaleUnambiguousSpacing()];
-  return {
-    cacheSize: 500,
-    theme: {
-      animate: ["spin", "ping", "pulse", "bounce"],
-      aspect: ["video"],
-      blur: [isTshirtSize],
-      breakpoint: [isTshirtSize],
-      color: [isAny],
-      container: [isTshirtSize],
-      "drop-shadow": [isTshirtSize],
-      ease: ["in", "out", "in-out"],
-      font: [isAnyNonArbitrary],
-      "font-weight": ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"],
-      "inset-shadow": [isTshirtSize],
-      leading: ["none", "tight", "snug", "normal", "relaxed", "loose"],
-      perspective: ["dramatic", "near", "normal", "midrange", "distant", "none"],
-      radius: [isTshirtSize],
-      shadow: [isTshirtSize],
-      spacing: ["px", isNumber],
-      text: [isTshirtSize],
-      "text-shadow": [isTshirtSize],
-      tracking: ["tighter", "tight", "normal", "wide", "wider", "widest"]
-    },
-    classGroups: {
-      // --------------
-      // --- Layout ---
-      // --------------
-      /**
-       * Aspect Ratio
-       * @see https://tailwindcss.com/docs/aspect-ratio
-       */
-      aspect: [{
-        aspect: ["auto", "square", isFraction, isArbitraryValue, isArbitraryVariable, themeAspect]
-      }],
-      /**
-       * Container
-       * @see https://tailwindcss.com/docs/container
-       * @deprecated since Tailwind CSS v4.0.0
-       */
-      container: ["container"],
-      /**
-       * Container Type
-       * @see https://tailwindcss.com/docs/responsive-design#container-queries
-       */
-      "container-type": [{
-        "@container": ["", "normal", "size", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Container Name
-       * @see https://tailwindcss.com/docs/responsive-design#named-containers
-       */
-      "container-named": [isNamedContainerQuery],
-      /**
-       * Columns
-       * @see https://tailwindcss.com/docs/columns
-       */
-      columns: [{
-        columns: [isNumber, "auto", isArbitraryValue, isArbitraryVariable, themeContainer]
-      }],
-      /**
-       * Break After
-       * @see https://tailwindcss.com/docs/break-after
-       */
-      "break-after": [{
-        "break-after": scaleBreak()
-      }],
-      /**
-       * Break Before
-       * @see https://tailwindcss.com/docs/break-before
-       */
-      "break-before": [{
-        "break-before": scaleBreak()
-      }],
-      /**
-       * Break Inside
-       * @see https://tailwindcss.com/docs/break-inside
-       */
-      "break-inside": [{
-        "break-inside": ["auto", "avoid", "avoid-page", "avoid-column"]
-      }],
-      /**
-       * Box Decoration Break
-       * @see https://tailwindcss.com/docs/box-decoration-break
-       */
-      "box-decoration": [{
-        "box-decoration": ["slice", "clone"]
-      }],
-      /**
-       * Box Sizing
-       * @see https://tailwindcss.com/docs/box-sizing
-       */
-      box: [{
-        box: ["border", "content"]
-      }],
-      /**
-       * Display
-       * @see https://tailwindcss.com/docs/display
-       */
-      display: ["block", "inline-block", "inline", "flex", "inline-flex", "table", "inline-table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row-group", "table-row", "flow-root", "grid", "inline-grid", "contents", "list-item", "hidden"],
-      /**
-       * Screen Reader Only
-       * @see https://tailwindcss.com/docs/display#screen-reader-only
-       */
-      sr: ["sr-only"],
-      /**
-       * Not Screen Reader Only
-       * @see https://tailwindcss.com/docs/display#screen-reader-only
-       */
-      "not-sr": ["not-sr-only"],
-      /**
-       * Floats
-       * @see https://tailwindcss.com/docs/float
-       */
-      float: [{
-        float: ["right", "left", "none", "start", "end"]
-      }],
-      /**
-       * Clear
-       * @see https://tailwindcss.com/docs/clear
-       */
-      clear: [{
-        clear: ["left", "right", "both", "none", "start", "end"]
-      }],
-      /**
-       * Isolation
-       * @see https://tailwindcss.com/docs/isolation
-       */
-      isolation: ["isolate", "isolation-auto"],
-      /**
-       * Contain
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
-       */
-      contain: [{
-        contain: ["none", "content", "strict", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Contain Size
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
-       */
-      "contain-size": [{
-        contain: ["size", "inline-size"]
-      }],
-      /**
-       * Contain Layout
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
-       */
-      "contain-layout": ["contain-layout"],
-      /**
-       * Contain Paint
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
-       */
-      "contain-paint": ["contain-paint"],
-      /**
-       * Contain Style
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
-       */
-      "contain-style": ["contain-style"],
-      /**
-       * Object Fit
-       * @see https://tailwindcss.com/docs/object-fit
-       */
-      "object-fit": [{
-        object: ["contain", "cover", "fill", "none", "scale-down"]
-      }],
-      /**
-       * Object Position
-       * @see https://tailwindcss.com/docs/object-position
-       */
-      "object-position": [{
-        object: scalePositionWithArbitrary()
-      }],
-      /**
-       * Overflow
-       * @see https://tailwindcss.com/docs/overflow
-       */
-      overflow: [{
-        overflow: scaleOverflow()
-      }],
-      /**
-       * Overflow X
-       * @see https://tailwindcss.com/docs/overflow
-       */
-      "overflow-x": [{
-        "overflow-x": scaleOverflow()
-      }],
-      /**
-       * Overflow Y
-       * @see https://tailwindcss.com/docs/overflow
-       */
-      "overflow-y": [{
-        "overflow-y": scaleOverflow()
-      }],
-      /**
-       * Overscroll Behavior
-       * @see https://tailwindcss.com/docs/overscroll-behavior
-       */
-      overscroll: [{
-        overscroll: scaleOverscroll()
-      }],
-      /**
-       * Overscroll Behavior X
-       * @see https://tailwindcss.com/docs/overscroll-behavior
-       */
-      "overscroll-x": [{
-        "overscroll-x": scaleOverscroll()
-      }],
-      /**
-       * Overscroll Behavior Y
-       * @see https://tailwindcss.com/docs/overscroll-behavior
-       */
-      "overscroll-y": [{
-        "overscroll-y": scaleOverscroll()
-      }],
-      /**
-       * Position
-       * @see https://tailwindcss.com/docs/position
-       */
-      position: ["static", "fixed", "absolute", "relative", "sticky"],
-      /**
-       * Inset
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      inset: [{
-        inset: scaleInset()
-      }],
-      /**
-       * Inset Inline
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      "inset-x": [{
-        "inset-x": scaleInset()
-      }],
-      /**
-       * Inset Block
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      "inset-y": [{
-        "inset-y": scaleInset()
-      }],
-      /**
-       * Inset Inline Start
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       * @todo class group will be renamed to `inset-s` in next major release
-       */
-      start: [{
-        "inset-s": scaleInset(),
-        /**
-         * @deprecated since Tailwind CSS v4.2.0 in favor of `inset-s-*` utilities.
-         * @see https://github.com/tailwindlabs/tailwindcss/pull/19613
-         */
-        start: scaleInset()
-      }],
-      /**
-       * Inset Inline End
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       * @todo class group will be renamed to `inset-e` in next major release
-       */
-      end: [{
-        "inset-e": scaleInset(),
-        /**
-         * @deprecated since Tailwind CSS v4.2.0 in favor of `inset-e-*` utilities.
-         * @see https://github.com/tailwindlabs/tailwindcss/pull/19613
-         */
-        end: scaleInset()
-      }],
-      /**
-       * Inset Block Start
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      "inset-bs": [{
-        "inset-bs": scaleInset()
-      }],
-      /**
-       * Inset Block End
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      "inset-be": [{
-        "inset-be": scaleInset()
-      }],
-      /**
-       * Top
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      top: [{
-        top: scaleInset()
-      }],
-      /**
-       * Right
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      right: [{
-        right: scaleInset()
-      }],
-      /**
-       * Bottom
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      bottom: [{
-        bottom: scaleInset()
-      }],
-      /**
-       * Left
-       * @see https://tailwindcss.com/docs/top-right-bottom-left
-       */
-      left: [{
-        left: scaleInset()
-      }],
-      /**
-       * Visibility
-       * @see https://tailwindcss.com/docs/visibility
-       */
-      visibility: ["visible", "invisible", "collapse"],
-      /**
-       * Z-Index
-       * @see https://tailwindcss.com/docs/z-index
-       */
-      z: [{
-        z: [isInteger, "auto", isArbitraryVariable, isArbitraryValue]
-      }],
-      // ------------------------
-      // --- Flexbox and Grid ---
-      // ------------------------
-      /**
-       * Flex Basis
-       * @see https://tailwindcss.com/docs/flex-basis
-       */
-      basis: [{
-        basis: [isFraction, "full", "auto", themeContainer, ...scaleUnambiguousSpacing()]
-      }],
-      /**
-       * Flex Direction
-       * @see https://tailwindcss.com/docs/flex-direction
-       */
-      "flex-direction": [{
-        flex: ["row", "row-reverse", "col", "col-reverse"]
-      }],
-      /**
-       * Flex Wrap
-       * @see https://tailwindcss.com/docs/flex-wrap
-       */
-      "flex-wrap": [{
-        flex: ["nowrap", "wrap", "wrap-reverse"]
-      }],
-      /**
-       * Flex
-       * @see https://tailwindcss.com/docs/flex
-       */
-      flex: [{
-        flex: [isNumber, isFraction, "auto", "initial", "none", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Flex Grow
-       * @see https://tailwindcss.com/docs/flex-grow
-       */
-      grow: [{
-        grow: ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Flex Shrink
-       * @see https://tailwindcss.com/docs/flex-shrink
-       */
-      shrink: [{
-        shrink: ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Order
-       * @see https://tailwindcss.com/docs/order
-       */
-      order: [{
-        order: [isInteger, "first", "last", "none", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Grid Template Columns
-       * @see https://tailwindcss.com/docs/grid-template-columns
-       */
-      "grid-cols": [{
-        "grid-cols": scaleGridTemplateColsRows()
-      }],
-      /**
-       * Grid Column Start / End
-       * @see https://tailwindcss.com/docs/grid-column
-       */
-      "col-start-end": [{
-        col: scaleGridColRowStartAndEnd()
-      }],
-      /**
-       * Grid Column Start
-       * @see https://tailwindcss.com/docs/grid-column
-       */
-      "col-start": [{
-        "col-start": scaleGridColRowStartOrEnd()
-      }],
-      /**
-       * Grid Column End
-       * @see https://tailwindcss.com/docs/grid-column
-       */
-      "col-end": [{
-        "col-end": scaleGridColRowStartOrEnd()
-      }],
-      /**
-       * Grid Template Rows
-       * @see https://tailwindcss.com/docs/grid-template-rows
-       */
-      "grid-rows": [{
-        "grid-rows": scaleGridTemplateColsRows()
-      }],
-      /**
-       * Grid Row Start / End
-       * @see https://tailwindcss.com/docs/grid-row
-       */
-      "row-start-end": [{
-        row: scaleGridColRowStartAndEnd()
-      }],
-      /**
-       * Grid Row Start
-       * @see https://tailwindcss.com/docs/grid-row
-       */
-      "row-start": [{
-        "row-start": scaleGridColRowStartOrEnd()
-      }],
-      /**
-       * Grid Row End
-       * @see https://tailwindcss.com/docs/grid-row
-       */
-      "row-end": [{
-        "row-end": scaleGridColRowStartOrEnd()
-      }],
-      /**
-       * Grid Auto Flow
-       * @see https://tailwindcss.com/docs/grid-auto-flow
-       */
-      "grid-flow": [{
-        "grid-flow": ["row", "col", "dense", "row-dense", "col-dense"]
-      }],
-      /**
-       * Grid Auto Columns
-       * @see https://tailwindcss.com/docs/grid-auto-columns
-       */
-      "auto-cols": [{
-        "auto-cols": scaleGridAutoColsRows()
-      }],
-      /**
-       * Grid Auto Rows
-       * @see https://tailwindcss.com/docs/grid-auto-rows
-       */
-      "auto-rows": [{
-        "auto-rows": scaleGridAutoColsRows()
-      }],
-      /**
-       * Gap
-       * @see https://tailwindcss.com/docs/gap
-       */
-      gap: [{
-        gap: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Gap X
-       * @see https://tailwindcss.com/docs/gap
-       */
-      "gap-x": [{
-        "gap-x": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Gap Y
-       * @see https://tailwindcss.com/docs/gap
-       */
-      "gap-y": [{
-        "gap-y": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Justify Content
-       * @see https://tailwindcss.com/docs/justify-content
-       */
-      "justify-content": [{
-        justify: [...scaleAlignPrimaryAxis(), "normal"]
-      }],
-      /**
-       * Justify Items
-       * @see https://tailwindcss.com/docs/justify-items
-       */
-      "justify-items": [{
-        "justify-items": [...scaleAlignSecondaryAxis(), "normal"]
-      }],
-      /**
-       * Justify Self
-       * @see https://tailwindcss.com/docs/justify-self
-       */
-      "justify-self": [{
-        "justify-self": ["auto", ...scaleAlignSecondaryAxis()]
-      }],
-      /**
-       * Align Content
-       * @see https://tailwindcss.com/docs/align-content
-       */
-      "align-content": [{
-        content: ["normal", ...scaleAlignPrimaryAxis()]
-      }],
-      /**
-       * Align Items
-       * @see https://tailwindcss.com/docs/align-items
-       */
-      "align-items": [{
-        items: [...scaleAlignSecondaryAxis(), {
-          baseline: ["", "last"]
-        }]
-      }],
-      /**
-       * Align Self
-       * @see https://tailwindcss.com/docs/align-self
-       */
-      "align-self": [{
-        self: ["auto", ...scaleAlignSecondaryAxis(), {
-          baseline: ["", "last"]
-        }]
-      }],
-      /**
-       * Place Content
-       * @see https://tailwindcss.com/docs/place-content
-       */
-      "place-content": [{
-        "place-content": scaleAlignPrimaryAxis()
-      }],
-      /**
-       * Place Items
-       * @see https://tailwindcss.com/docs/place-items
-       */
-      "place-items": [{
-        "place-items": [...scaleAlignSecondaryAxis(), "baseline"]
-      }],
-      /**
-       * Place Self
-       * @see https://tailwindcss.com/docs/place-self
-       */
-      "place-self": [{
-        "place-self": ["auto", ...scaleAlignSecondaryAxis()]
-      }],
-      // Spacing
-      /**
-       * Padding
-       * @see https://tailwindcss.com/docs/padding
-       */
-      p: [{
-        p: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Inline
-       * @see https://tailwindcss.com/docs/padding
-       */
-      px: [{
-        px: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Block
-       * @see https://tailwindcss.com/docs/padding
-       */
-      py: [{
-        py: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Inline Start
-       * @see https://tailwindcss.com/docs/padding
-       */
-      ps: [{
-        ps: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Inline End
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pe: [{
-        pe: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Block Start
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pbs: [{
-        pbs: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Block End
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pbe: [{
-        pbe: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Top
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pt: [{
-        pt: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Right
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pr: [{
-        pr: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Bottom
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pb: [{
-        pb: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Padding Left
-       * @see https://tailwindcss.com/docs/padding
-       */
-      pl: [{
-        pl: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Margin
-       * @see https://tailwindcss.com/docs/margin
-       */
-      m: [{
-        m: scaleMargin()
-      }],
-      /**
-       * Margin Inline
-       * @see https://tailwindcss.com/docs/margin
-       */
-      mx: [{
-        mx: scaleMargin()
-      }],
-      /**
-       * Margin Block
-       * @see https://tailwindcss.com/docs/margin
-       */
-      my: [{
-        my: scaleMargin()
-      }],
-      /**
-       * Margin Inline Start
-       * @see https://tailwindcss.com/docs/margin
-       */
-      ms: [{
-        ms: scaleMargin()
-      }],
-      /**
-       * Margin Inline End
-       * @see https://tailwindcss.com/docs/margin
-       */
-      me: [{
-        me: scaleMargin()
-      }],
-      /**
-       * Margin Block Start
-       * @see https://tailwindcss.com/docs/margin
-       */
-      mbs: [{
-        mbs: scaleMargin()
-      }],
-      /**
-       * Margin Block End
-       * @see https://tailwindcss.com/docs/margin
-       */
-      mbe: [{
-        mbe: scaleMargin()
-      }],
-      /**
-       * Margin Top
-       * @see https://tailwindcss.com/docs/margin
-       */
-      mt: [{
-        mt: scaleMargin()
-      }],
-      /**
-       * Margin Right
-       * @see https://tailwindcss.com/docs/margin
-       */
-      mr: [{
-        mr: scaleMargin()
-      }],
-      /**
-       * Margin Bottom
-       * @see https://tailwindcss.com/docs/margin
-       */
-      mb: [{
-        mb: scaleMargin()
-      }],
-      /**
-       * Margin Left
-       * @see https://tailwindcss.com/docs/margin
-       */
-      ml: [{
-        ml: scaleMargin()
-      }],
-      /**
-       * Space Between X
-       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
-       */
-      "space-x": [{
-        "space-x": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Space Between X Reverse
-       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
-       */
-      "space-x-reverse": ["space-x-reverse"],
-      /**
-       * Space Between Y
-       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
-       */
-      "space-y": [{
-        "space-y": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Space Between Y Reverse
-       * @see https://tailwindcss.com/docs/margin#adding-space-between-children
-       */
-      "space-y-reverse": ["space-y-reverse"],
-      // --------------
-      // --- Sizing ---
-      // --------------
-      /**
-       * Size
-       * @see https://tailwindcss.com/docs/width#setting-both-width-and-height
-       */
-      size: [{
-        size: scaleSizing()
-      }],
-      /**
-       * Inline Size
-       * @see https://tailwindcss.com/docs/inline-size
-       */
-      "inline-size": [{
-        inline: ["auto", ...scaleSizingInline()]
-      }],
-      /**
-       * Min-Inline Size
-       * @see https://tailwindcss.com/docs/min-inline-size
-       */
-      "min-inline-size": [{
-        "min-inline": ["auto", ...scaleSizingInline()]
-      }],
-      /**
-       * Max-Inline Size
-       * @see https://tailwindcss.com/docs/max-inline-size
-       */
-      "max-inline-size": [{
-        "max-inline": ["none", ...scaleSizingInline()]
-      }],
-      /**
-       * Block Size
-       * @see https://tailwindcss.com/docs/block-size
-       */
-      "block-size": [{
-        block: ["auto", ...scaleSizingBlock()]
-      }],
-      /**
-       * Min-Block Size
-       * @see https://tailwindcss.com/docs/min-block-size
-       */
-      "min-block-size": [{
-        "min-block": ["auto", ...scaleSizingBlock()]
-      }],
-      /**
-       * Max-Block Size
-       * @see https://tailwindcss.com/docs/max-block-size
-       */
-      "max-block-size": [{
-        "max-block": ["none", ...scaleSizingBlock()]
-      }],
-      /**
-       * Width
-       * @see https://tailwindcss.com/docs/width
-       */
-      w: [{
-        w: [themeContainer, "screen", ...scaleSizing()]
-      }],
-      /**
-       * Min-Width
-       * @see https://tailwindcss.com/docs/min-width
-       */
-      "min-w": [{
-        "min-w": [
-          themeContainer,
-          "screen",
-          /** Deprecated. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
-          "none",
-          ...scaleSizing()
-        ]
-      }],
-      /**
-       * Max-Width
-       * @see https://tailwindcss.com/docs/max-width
-       */
-      "max-w": [{
-        "max-w": [
-          themeContainer,
-          "screen",
-          "none",
-          /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
-          "prose",
-          /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
-          {
-            screen: [themeBreakpoint]
-          },
-          ...scaleSizing()
-        ]
-      }],
-      /**
-       * Height
-       * @see https://tailwindcss.com/docs/height
-       */
-      h: [{
-        h: ["screen", "lh", ...scaleSizing()]
-      }],
-      /**
-       * Min-Height
-       * @see https://tailwindcss.com/docs/min-height
-       */
-      "min-h": [{
-        "min-h": ["screen", "lh", "none", ...scaleSizing()]
-      }],
-      /**
-       * Max-Height
-       * @see https://tailwindcss.com/docs/max-height
-       */
-      "max-h": [{
-        "max-h": ["screen", "lh", "none", ...scaleSizing()]
-      }],
-      // ------------------
-      // --- Typography ---
-      // ------------------
-      /**
-       * Font Size
-       * @see https://tailwindcss.com/docs/font-size
-       */
-      "font-size": [{
-        text: ["base", themeText, isArbitraryVariableLength, isArbitraryLength]
-      }],
-      /**
-       * Font Smoothing
-       * @see https://tailwindcss.com/docs/font-smoothing
-       */
-      "font-smoothing": ["antialiased", "subpixel-antialiased"],
-      /**
-       * Font Style
-       * @see https://tailwindcss.com/docs/font-style
-       */
-      "font-style": ["italic", "not-italic"],
-      /**
-       * Font Weight
-       * @see https://tailwindcss.com/docs/font-weight
-       */
-      "font-weight": [{
-        font: [themeFontWeight, isArbitraryVariableWeight, isArbitraryWeight]
-      }],
-      /**
-       * Font Stretch
-       * @see https://tailwindcss.com/docs/font-stretch
-       */
-      "font-stretch": [{
-        "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", isPercent, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Font Family
-       * @see https://tailwindcss.com/docs/font-family
-       */
-      "font-family": [{
-        font: [isArbitraryVariableFamilyName, isArbitraryFamilyName, themeFont]
-      }],
-      /**
-       * Font Feature Settings
-       * @see https://tailwindcss.com/docs/font-feature-settings
-       */
-      "font-features": [{
-        "font-features": [isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Font Variant Numeric
-       * @see https://tailwindcss.com/docs/font-variant-numeric
-       */
-      "fvn-normal": ["normal-nums"],
-      /**
-       * Font Variant Numeric
-       * @see https://tailwindcss.com/docs/font-variant-numeric
-       */
-      "fvn-ordinal": ["ordinal"],
-      /**
-       * Font Variant Numeric
-       * @see https://tailwindcss.com/docs/font-variant-numeric
-       */
-      "fvn-slashed-zero": ["slashed-zero"],
-      /**
-       * Font Variant Numeric
-       * @see https://tailwindcss.com/docs/font-variant-numeric
-       */
-      "fvn-figure": ["lining-nums", "oldstyle-nums"],
-      /**
-       * Font Variant Numeric
-       * @see https://tailwindcss.com/docs/font-variant-numeric
-       */
-      "fvn-spacing": ["proportional-nums", "tabular-nums"],
-      /**
-       * Font Variant Numeric
-       * @see https://tailwindcss.com/docs/font-variant-numeric
-       */
-      "fvn-fraction": ["diagonal-fractions", "stacked-fractions"],
-      /**
-       * Letter Spacing
-       * @see https://tailwindcss.com/docs/letter-spacing
-       */
-      tracking: [{
-        tracking: [themeTracking, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Line Clamp
-       * @see https://tailwindcss.com/docs/line-clamp
-       */
-      "line-clamp": [{
-        "line-clamp": [isNumber, "none", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Line Height
-       * @see https://tailwindcss.com/docs/line-height
-       */
-      leading: [{
-        leading: [
-          "none",
-          /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
-          themeLeading,
-          ...scaleUnambiguousSpacing()
-        ]
-      }],
-      /**
-       * List Style Image
-       * @see https://tailwindcss.com/docs/list-style-image
-       */
-      "list-image": [{
-        "list-image": ["none", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * List Style Position
-       * @see https://tailwindcss.com/docs/list-style-position
-       */
-      "list-style-position": [{
-        list: ["inside", "outside"]
-      }],
-      /**
-       * List Style Type
-       * @see https://tailwindcss.com/docs/list-style-type
-       */
-      "list-style-type": [{
-        list: ["disc", "decimal", "none", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Text Alignment
-       * @see https://tailwindcss.com/docs/text-align
-       */
-      "text-alignment": [{
-        text: ["left", "center", "right", "justify", "start", "end"]
-      }],
-      /**
-       * Placeholder Color
-       * @deprecated since Tailwind CSS v3.0.0
-       * @see https://v3.tailwindcss.com/docs/placeholder-color
-       */
-      "placeholder-color": [{
-        placeholder: scaleColor()
-      }],
-      /**
-       * Text Color
-       * @see https://tailwindcss.com/docs/text-color
-       */
-      "text-color": [{
-        text: scaleColor()
-      }],
-      /**
-       * Text Decoration
-       * @see https://tailwindcss.com/docs/text-decoration
-       */
-      "text-decoration": ["underline", "overline", "line-through", "no-underline"],
-      /**
-       * Text Decoration Style
-       * @see https://tailwindcss.com/docs/text-decoration-style
-       */
-      "text-decoration-style": [{
-        decoration: [...scaleLineStyle(), "wavy"]
-      }],
-      /**
-       * Text Decoration Thickness
-       * @see https://tailwindcss.com/docs/text-decoration-thickness
-       */
-      "text-decoration-thickness": [{
-        decoration: [isNumber, "from-font", "auto", isArbitraryVariableLength, isArbitraryVariablePosition, isArbitraryLength]
-      }],
-      /**
-       * Text Decoration Color
-       * @see https://tailwindcss.com/docs/text-decoration-color
-       */
-      "text-decoration-color": [{
-        decoration: scaleColor()
-      }],
-      /**
-       * Text Underline Offset
-       * @see https://tailwindcss.com/docs/text-underline-offset
-       */
-      "underline-offset": [{
-        "underline-offset": [isNumber, "auto", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Text Transform
-       * @see https://tailwindcss.com/docs/text-transform
-       */
-      "text-transform": ["uppercase", "lowercase", "capitalize", "normal-case"],
-      /**
-       * Text Overflow
-       * @see https://tailwindcss.com/docs/text-overflow
-       */
-      "text-overflow": ["text-ellipsis", "text-clip"],
-      /**
-       * Truncate
-       * @see https://tailwindcss.com/docs/text-overflow
-       */
-      truncate: ["truncate"],
-      /**
-       * Text Wrap
-       * @see https://tailwindcss.com/docs/text-wrap
-       */
-      "text-wrap": [{
-        text: ["wrap", "nowrap", "balance", "pretty"]
-      }],
-      /**
-       * Text Indent
-       * @see https://tailwindcss.com/docs/text-indent
-       */
-      indent: [{
-        indent: scaleUnambiguousSpacing()
-      }],
-      /**
-       * Tab Size
-       * @see https://tailwindcss.com/docs/tab-size
-       */
-      "tab-size": [{
-        tab: [isInteger, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Vertical Alignment
-       * @see https://tailwindcss.com/docs/vertical-align
-       */
-      "vertical-align": [{
-        align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Whitespace
-       * @see https://tailwindcss.com/docs/whitespace
-       */
-      whitespace: [{
-        whitespace: ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"]
-      }],
-      /**
-       * Word Break
-       * @see https://tailwindcss.com/docs/word-break
-       */
-      break: [{
-        break: ["normal", "words", "all", "keep"]
-      }],
-      /**
-       * Overflow Wrap
-       * @see https://tailwindcss.com/docs/overflow-wrap
-       */
-      wrap: [{
-        wrap: ["break-word", "anywhere", "normal"]
-      }],
-      /**
-       * Hyphens
-       * @see https://tailwindcss.com/docs/hyphens
-       */
-      hyphens: [{
-        hyphens: ["none", "manual", "auto"]
-      }],
-      /**
-       * Content
-       * @see https://tailwindcss.com/docs/content
-       */
-      content: [{
-        content: ["none", isArbitraryVariable, isArbitraryValue]
-      }],
-      // -------------------
-      // --- Backgrounds ---
-      // -------------------
-      /**
-       * Background Attachment
-       * @see https://tailwindcss.com/docs/background-attachment
-       */
-      "bg-attachment": [{
-        bg: ["fixed", "local", "scroll"]
-      }],
-      /**
-       * Background Clip
-       * @see https://tailwindcss.com/docs/background-clip
-       */
-      "bg-clip": [{
-        "bg-clip": ["border", "padding", "content", "text"]
-      }],
-      /**
-       * Background Origin
-       * @see https://tailwindcss.com/docs/background-origin
-       */
-      "bg-origin": [{
-        "bg-origin": ["border", "padding", "content"]
-      }],
-      /**
-       * Background Position
-       * @see https://tailwindcss.com/docs/background-position
-       */
-      "bg-position": [{
-        bg: scaleBgPosition()
-      }],
-      /**
-       * Background Repeat
-       * @see https://tailwindcss.com/docs/background-repeat
-       */
-      "bg-repeat": [{
-        bg: scaleBgRepeat()
-      }],
-      /**
-       * Background Size
-       * @see https://tailwindcss.com/docs/background-size
-       */
-      "bg-size": [{
-        bg: scaleBgSize()
-      }],
-      /**
-       * Background Image
-       * @see https://tailwindcss.com/docs/background-image
-       */
-      "bg-image": [{
-        bg: ["none", {
-          linear: [{
-            to: ["t", "tr", "r", "br", "b", "bl", "l", "tl"]
-          }, isInteger, isArbitraryVariable, isArbitraryValue],
-          radial: ["", isArbitraryVariable, isArbitraryValue],
-          conic: ["", isInteger, isArbitraryVariable, isArbitraryValue]
-        }, isArbitraryVariableImage, isArbitraryImage]
-      }],
-      /**
-       * Background Color
-       * @see https://tailwindcss.com/docs/background-color
-       */
-      "bg-color": [{
-        bg: scaleColor()
-      }],
-      /**
-       * Gradient Color Stops From Position
-       * @see https://tailwindcss.com/docs/gradient-color-stops
-       */
-      "gradient-from-pos": [{
-        from: scaleGradientStopPosition()
-      }],
-      /**
-       * Gradient Color Stops Via Position
-       * @see https://tailwindcss.com/docs/gradient-color-stops
-       */
-      "gradient-via-pos": [{
-        via: scaleGradientStopPosition()
-      }],
-      /**
-       * Gradient Color Stops To Position
-       * @see https://tailwindcss.com/docs/gradient-color-stops
-       */
-      "gradient-to-pos": [{
-        to: scaleGradientStopPosition()
-      }],
-      /**
-       * Gradient Color Stops From
-       * @see https://tailwindcss.com/docs/gradient-color-stops
-       */
-      "gradient-from": [{
-        from: scaleColor()
-      }],
-      /**
-       * Gradient Color Stops Via
-       * @see https://tailwindcss.com/docs/gradient-color-stops
-       */
-      "gradient-via": [{
-        via: scaleColor()
-      }],
-      /**
-       * Gradient Color Stops To
-       * @see https://tailwindcss.com/docs/gradient-color-stops
-       */
-      "gradient-to": [{
-        to: scaleColor()
-      }],
-      // ---------------
-      // --- Borders ---
-      // ---------------
-      /**
-       * Border Radius
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      rounded: [{
-        rounded: scaleRadius()
-      }],
-      /**
-       * Border Radius Start
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-s": [{
-        "rounded-s": scaleRadius()
-      }],
-      /**
-       * Border Radius End
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-e": [{
-        "rounded-e": scaleRadius()
-      }],
-      /**
-       * Border Radius Top
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-t": [{
-        "rounded-t": scaleRadius()
-      }],
-      /**
-       * Border Radius Right
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-r": [{
-        "rounded-r": scaleRadius()
-      }],
-      /**
-       * Border Radius Bottom
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-b": [{
-        "rounded-b": scaleRadius()
-      }],
-      /**
-       * Border Radius Left
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-l": [{
-        "rounded-l": scaleRadius()
-      }],
-      /**
-       * Border Radius Start Start
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-ss": [{
-        "rounded-ss": scaleRadius()
-      }],
-      /**
-       * Border Radius Start End
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-se": [{
-        "rounded-se": scaleRadius()
-      }],
-      /**
-       * Border Radius End End
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-ee": [{
-        "rounded-ee": scaleRadius()
-      }],
-      /**
-       * Border Radius End Start
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-es": [{
-        "rounded-es": scaleRadius()
-      }],
-      /**
-       * Border Radius Top Left
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-tl": [{
-        "rounded-tl": scaleRadius()
-      }],
-      /**
-       * Border Radius Top Right
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-tr": [{
-        "rounded-tr": scaleRadius()
-      }],
-      /**
-       * Border Radius Bottom Right
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-br": [{
-        "rounded-br": scaleRadius()
-      }],
-      /**
-       * Border Radius Bottom Left
-       * @see https://tailwindcss.com/docs/border-radius
-       */
-      "rounded-bl": [{
-        "rounded-bl": scaleRadius()
-      }],
-      /**
-       * Border Width
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w": [{
-        border: scaleBorderWidth()
-      }],
-      /**
-       * Border Width Inline
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-x": [{
-        "border-x": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Block
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-y": [{
-        "border-y": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Inline Start
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-s": [{
-        "border-s": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Inline End
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-e": [{
-        "border-e": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Block Start
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-bs": [{
-        "border-bs": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Block End
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-be": [{
-        "border-be": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Top
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-t": [{
-        "border-t": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Right
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-r": [{
-        "border-r": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Bottom
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-b": [{
-        "border-b": scaleBorderWidth()
-      }],
-      /**
-       * Border Width Left
-       * @see https://tailwindcss.com/docs/border-width
-       */
-      "border-w-l": [{
-        "border-l": scaleBorderWidth()
-      }],
-      /**
-       * Divide Width X
-       * @see https://tailwindcss.com/docs/border-width#between-children
-       */
-      "divide-x": [{
-        "divide-x": scaleBorderWidth()
-      }],
-      /**
-       * Divide Width X Reverse
-       * @see https://tailwindcss.com/docs/border-width#between-children
-       */
-      "divide-x-reverse": ["divide-x-reverse"],
-      /**
-       * Divide Width Y
-       * @see https://tailwindcss.com/docs/border-width#between-children
-       */
-      "divide-y": [{
-        "divide-y": scaleBorderWidth()
-      }],
-      /**
-       * Divide Width Y Reverse
-       * @see https://tailwindcss.com/docs/border-width#between-children
-       */
-      "divide-y-reverse": ["divide-y-reverse"],
-      /**
-       * Border Style
-       * @see https://tailwindcss.com/docs/border-style
-       */
-      "border-style": [{
-        border: [...scaleLineStyle(), "hidden", "none"]
-      }],
-      /**
-       * Divide Style
-       * @see https://tailwindcss.com/docs/border-style#setting-the-divider-style
-       */
-      "divide-style": [{
-        divide: [...scaleLineStyle(), "hidden", "none"]
-      }],
-      /**
-       * Border Color
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color": [{
-        border: scaleColor()
-      }],
-      /**
-       * Border Color Inline
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-x": [{
-        "border-x": scaleColor()
-      }],
-      /**
-       * Border Color Block
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-y": [{
-        "border-y": scaleColor()
-      }],
-      /**
-       * Border Color Inline Start
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-s": [{
-        "border-s": scaleColor()
-      }],
-      /**
-       * Border Color Inline End
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-e": [{
-        "border-e": scaleColor()
-      }],
-      /**
-       * Border Color Block Start
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-bs": [{
-        "border-bs": scaleColor()
-      }],
-      /**
-       * Border Color Block End
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-be": [{
-        "border-be": scaleColor()
-      }],
-      /**
-       * Border Color Top
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-t": [{
-        "border-t": scaleColor()
-      }],
-      /**
-       * Border Color Right
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-r": [{
-        "border-r": scaleColor()
-      }],
-      /**
-       * Border Color Bottom
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-b": [{
-        "border-b": scaleColor()
-      }],
-      /**
-       * Border Color Left
-       * @see https://tailwindcss.com/docs/border-color
-       */
-      "border-color-l": [{
-        "border-l": scaleColor()
-      }],
-      /**
-       * Divide Color
-       * @see https://tailwindcss.com/docs/divide-color
-       */
-      "divide-color": [{
-        divide: scaleColor()
-      }],
-      /**
-       * Outline Style
-       * @see https://tailwindcss.com/docs/outline-style
-       */
-      "outline-style": [{
-        outline: [...scaleLineStyle(), "none", "hidden"]
-      }],
-      /**
-       * Outline Offset
-       * @see https://tailwindcss.com/docs/outline-offset
-       */
-      "outline-offset": [{
-        "outline-offset": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Outline Width
-       * @see https://tailwindcss.com/docs/outline-width
-       */
-      "outline-w": [{
-        outline: ["", isNumber, isArbitraryVariableLength, isArbitraryLength]
-      }],
-      /**
-       * Outline Color
-       * @see https://tailwindcss.com/docs/outline-color
-       */
-      "outline-color": [{
-        outline: scaleColor()
-      }],
-      // ---------------
-      // --- Effects ---
-      // ---------------
-      /**
-       * Box Shadow
-       * @see https://tailwindcss.com/docs/box-shadow
-       */
-      shadow: [{
-        shadow: [
-          // Deprecated since Tailwind CSS v4.0.0
-          "",
-          // Deprecated since Tailwind CSS v4.0.0
-          "inner",
-          "none",
-          themeShadow,
-          isArbitraryVariableShadow,
-          isArbitraryShadow
-        ]
-      }],
-      /**
-       * Box Shadow Color
-       * @see https://tailwindcss.com/docs/box-shadow#setting-the-shadow-color
-       */
-      "shadow-color": [{
-        shadow: scaleColor()
-      }],
-      /**
-       * Inset Box Shadow
-       * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-shadow
-       */
-      "inset-shadow": [{
-        "inset-shadow": ["none", themeInsetShadow, isArbitraryVariableShadow, isArbitraryShadow]
-      }],
-      /**
-       * Inset Box Shadow Color
-       * @see https://tailwindcss.com/docs/box-shadow#setting-the-inset-shadow-color
-       */
-      "inset-shadow-color": [{
-        "inset-shadow": scaleColor()
-      }],
-      /**
-       * Ring Width
-       * @see https://tailwindcss.com/docs/box-shadow#adding-a-ring
-       */
-      "ring-w": [{
-        ring: scaleBorderWidth()
-      }],
-      /**
-       * Ring Width Inset
-       * @see https://v3.tailwindcss.com/docs/ring-width#inset-rings
-       * @deprecated since Tailwind CSS v4.0.0
-       * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
-       */
-      "ring-w-inset": ["ring-inset"],
-      /**
-       * Ring Color
-       * @see https://tailwindcss.com/docs/box-shadow#setting-the-ring-color
-       */
-      "ring-color": [{
-        ring: scaleColor()
-      }],
-      /**
-       * Ring Offset Width
-       * @see https://v3.tailwindcss.com/docs/ring-offset-width
-       * @deprecated since Tailwind CSS v4.0.0
-       * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
-       */
-      "ring-offset-w": [{
-        "ring-offset": [isNumber, isArbitraryLength]
-      }],
-      /**
-       * Ring Offset Color
-       * @see https://v3.tailwindcss.com/docs/ring-offset-color
-       * @deprecated since Tailwind CSS v4.0.0
-       * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
-       */
-      "ring-offset-color": [{
-        "ring-offset": scaleColor()
-      }],
-      /**
-       * Inset Ring Width
-       * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-ring
-       */
-      "inset-ring-w": [{
-        "inset-ring": scaleBorderWidth()
-      }],
-      /**
-       * Inset Ring Color
-       * @see https://tailwindcss.com/docs/box-shadow#setting-the-inset-ring-color
-       */
-      "inset-ring-color": [{
-        "inset-ring": scaleColor()
-      }],
-      /**
-       * Text Shadow
-       * @see https://tailwindcss.com/docs/text-shadow
-       */
-      "text-shadow": [{
-        "text-shadow": ["none", themeTextShadow, isArbitraryVariableShadow, isArbitraryShadow]
-      }],
-      /**
-       * Text Shadow Color
-       * @see https://tailwindcss.com/docs/text-shadow#setting-the-shadow-color
-       */
-      "text-shadow-color": [{
-        "text-shadow": scaleColor()
-      }],
-      /**
-       * Opacity
-       * @see https://tailwindcss.com/docs/opacity
-       */
-      opacity: [{
-        opacity: [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Mix Blend Mode
-       * @see https://tailwindcss.com/docs/mix-blend-mode
-       */
-      "mix-blend": [{
-        "mix-blend": [...scaleBlendMode(), "plus-darker", "plus-lighter"]
-      }],
-      /**
-       * Background Blend Mode
-       * @see https://tailwindcss.com/docs/background-blend-mode
-       */
-      "bg-blend": [{
-        "bg-blend": scaleBlendMode()
-      }],
-      /**
-       * Mask Clip
-       * @see https://tailwindcss.com/docs/mask-clip
-       */
-      "mask-clip": [{
-        "mask-clip": ["border", "padding", "content", "fill", "stroke", "view"]
-      }, "mask-no-clip"],
-      /**
-       * Mask Composite
-       * @see https://tailwindcss.com/docs/mask-composite
-       */
-      "mask-composite": [{
-        mask: ["add", "subtract", "intersect", "exclude"]
-      }],
-      /**
-       * Mask Image
-       * @see https://tailwindcss.com/docs/mask-image
-       */
-      "mask-image-linear-pos": [{
-        "mask-linear": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      "mask-image-linear-from-pos": [{
-        "mask-linear-from": scaleMaskImagePosition()
-      }],
-      "mask-image-linear-to-pos": [{
-        "mask-linear-to": scaleMaskImagePosition()
-      }],
-      "mask-image-linear-from-color": [{
-        "mask-linear-from": scaleColor()
-      }],
-      "mask-image-linear-to-color": [{
-        "mask-linear-to": scaleColor()
-      }],
-      "mask-image-t-from-pos": [{
-        "mask-t-from": scaleMaskImagePosition()
-      }],
-      "mask-image-t-to-pos": [{
-        "mask-t-to": scaleMaskImagePosition()
-      }],
-      "mask-image-t-from-color": [{
-        "mask-t-from": scaleColor()
-      }],
-      "mask-image-t-to-color": [{
-        "mask-t-to": scaleColor()
-      }],
-      "mask-image-r-from-pos": [{
-        "mask-r-from": scaleMaskImagePosition()
-      }],
-      "mask-image-r-to-pos": [{
-        "mask-r-to": scaleMaskImagePosition()
-      }],
-      "mask-image-r-from-color": [{
-        "mask-r-from": scaleColor()
-      }],
-      "mask-image-r-to-color": [{
-        "mask-r-to": scaleColor()
-      }],
-      "mask-image-b-from-pos": [{
-        "mask-b-from": scaleMaskImagePosition()
-      }],
-      "mask-image-b-to-pos": [{
-        "mask-b-to": scaleMaskImagePosition()
-      }],
-      "mask-image-b-from-color": [{
-        "mask-b-from": scaleColor()
-      }],
-      "mask-image-b-to-color": [{
-        "mask-b-to": scaleColor()
-      }],
-      "mask-image-l-from-pos": [{
-        "mask-l-from": scaleMaskImagePosition()
-      }],
-      "mask-image-l-to-pos": [{
-        "mask-l-to": scaleMaskImagePosition()
-      }],
-      "mask-image-l-from-color": [{
-        "mask-l-from": scaleColor()
-      }],
-      "mask-image-l-to-color": [{
-        "mask-l-to": scaleColor()
-      }],
-      "mask-image-x-from-pos": [{
-        "mask-x-from": scaleMaskImagePosition()
-      }],
-      "mask-image-x-to-pos": [{
-        "mask-x-to": scaleMaskImagePosition()
-      }],
-      "mask-image-x-from-color": [{
-        "mask-x-from": scaleColor()
-      }],
-      "mask-image-x-to-color": [{
-        "mask-x-to": scaleColor()
-      }],
-      "mask-image-y-from-pos": [{
-        "mask-y-from": scaleMaskImagePosition()
-      }],
-      "mask-image-y-to-pos": [{
-        "mask-y-to": scaleMaskImagePosition()
-      }],
-      "mask-image-y-from-color": [{
-        "mask-y-from": scaleColor()
-      }],
-      "mask-image-y-to-color": [{
-        "mask-y-to": scaleColor()
-      }],
-      "mask-image-radial": [{
-        "mask-radial": [isArbitraryVariable, isArbitraryValue]
-      }],
-      "mask-image-radial-from-pos": [{
-        "mask-radial-from": scaleMaskImagePosition()
-      }],
-      "mask-image-radial-to-pos": [{
-        "mask-radial-to": scaleMaskImagePosition()
-      }],
-      "mask-image-radial-from-color": [{
-        "mask-radial-from": scaleColor()
-      }],
-      "mask-image-radial-to-color": [{
-        "mask-radial-to": scaleColor()
-      }],
-      "mask-image-radial-shape": [{
-        mask: ["circle", "ellipse"]
-      }],
-      "mask-image-radial-size": [{
-        "mask-radial": [{
-          closest: ["side", "corner"],
-          farthest: ["side", "corner"]
-        }]
-      }],
-      "mask-image-radial-pos": [{
-        "mask-radial-at": scalePositionWithArbitrary()
-      }],
-      "mask-image-conic-pos": [{
-        "mask-conic": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      "mask-image-conic-from-pos": [{
-        "mask-conic-from": scaleMaskImagePosition()
-      }],
-      "mask-image-conic-to-pos": [{
-        "mask-conic-to": scaleMaskImagePosition()
-      }],
-      "mask-image-conic-from-color": [{
-        "mask-conic-from": scaleColor()
-      }],
-      "mask-image-conic-to-color": [{
-        "mask-conic-to": scaleColor()
-      }],
-      /**
-       * Mask Mode
-       * @see https://tailwindcss.com/docs/mask-mode
-       */
-      "mask-mode": [{
-        mask: ["alpha", "luminance", "match"]
-      }],
-      /**
-       * Mask Origin
-       * @see https://tailwindcss.com/docs/mask-origin
-       */
-      "mask-origin": [{
-        "mask-origin": ["border", "padding", "content", "fill", "stroke", "view"]
-      }],
-      /**
-       * Mask Position
-       * @see https://tailwindcss.com/docs/mask-position
-       */
-      "mask-position": [{
-        mask: scaleBgPosition()
-      }],
-      /**
-       * Mask Repeat
-       * @see https://tailwindcss.com/docs/mask-repeat
-       */
-      "mask-repeat": [{
-        mask: scaleBgRepeat()
-      }],
-      /**
-       * Mask Size
-       * @see https://tailwindcss.com/docs/mask-size
-       */
-      "mask-size": [{
-        mask: scaleBgSize()
-      }],
-      /**
-       * Mask Type
-       * @see https://tailwindcss.com/docs/mask-type
-       */
-      "mask-type": [{
-        "mask-type": ["alpha", "luminance"]
-      }],
-      /**
-       * Mask Image
-       * @see https://tailwindcss.com/docs/mask-image
-       */
-      "mask-image": [{
-        mask: ["none", isArbitraryVariable, isArbitraryValue]
-      }],
-      // ---------------
-      // --- Filters ---
-      // ---------------
-      /**
-       * Filter
-       * @see https://tailwindcss.com/docs/filter
-       */
-      filter: [{
-        filter: [
-          // Deprecated since Tailwind CSS v3.0.0
-          "",
-          "none",
-          isArbitraryVariable,
-          isArbitraryValue
-        ]
-      }],
-      /**
-       * Blur
-       * @see https://tailwindcss.com/docs/blur
-       */
-      blur: [{
-        blur: scaleBlur()
-      }],
-      /**
-       * Brightness
-       * @see https://tailwindcss.com/docs/brightness
-       */
-      brightness: [{
-        brightness: [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Contrast
-       * @see https://tailwindcss.com/docs/contrast
-       */
-      contrast: [{
-        contrast: [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Drop Shadow
-       * @see https://tailwindcss.com/docs/drop-shadow
-       */
-      "drop-shadow": [{
-        "drop-shadow": [
-          // Deprecated since Tailwind CSS v4.0.0
-          "",
-          "none",
-          themeDropShadow,
-          isArbitraryVariableShadow,
-          isArbitraryShadow
-        ]
-      }],
-      /**
-       * Drop Shadow Color
-       * @see https://tailwindcss.com/docs/filter-drop-shadow#setting-the-shadow-color
-       */
-      "drop-shadow-color": [{
-        "drop-shadow": scaleColor()
-      }],
-      /**
-       * Grayscale
-       * @see https://tailwindcss.com/docs/grayscale
-       */
-      grayscale: [{
-        grayscale: ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Hue Rotate
-       * @see https://tailwindcss.com/docs/hue-rotate
-       */
-      "hue-rotate": [{
-        "hue-rotate": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Invert
-       * @see https://tailwindcss.com/docs/invert
-       */
-      invert: [{
-        invert: ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Saturate
-       * @see https://tailwindcss.com/docs/saturate
-       */
-      saturate: [{
-        saturate: [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Sepia
-       * @see https://tailwindcss.com/docs/sepia
-       */
-      sepia: [{
-        sepia: ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Filter
-       * @see https://tailwindcss.com/docs/backdrop-filter
-       */
-      "backdrop-filter": [{
-        "backdrop-filter": [
-          // Deprecated since Tailwind CSS v3.0.0
-          "",
-          "none",
-          isArbitraryVariable,
-          isArbitraryValue
-        ]
-      }],
-      /**
-       * Backdrop Blur
-       * @see https://tailwindcss.com/docs/backdrop-blur
-       */
-      "backdrop-blur": [{
-        "backdrop-blur": scaleBlur()
-      }],
-      /**
-       * Backdrop Brightness
-       * @see https://tailwindcss.com/docs/backdrop-brightness
-       */
-      "backdrop-brightness": [{
-        "backdrop-brightness": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Contrast
-       * @see https://tailwindcss.com/docs/backdrop-contrast
-       */
-      "backdrop-contrast": [{
-        "backdrop-contrast": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Grayscale
-       * @see https://tailwindcss.com/docs/backdrop-grayscale
-       */
-      "backdrop-grayscale": [{
-        "backdrop-grayscale": ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Hue Rotate
-       * @see https://tailwindcss.com/docs/backdrop-hue-rotate
-       */
-      "backdrop-hue-rotate": [{
-        "backdrop-hue-rotate": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Invert
-       * @see https://tailwindcss.com/docs/backdrop-invert
-       */
-      "backdrop-invert": [{
-        "backdrop-invert": ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Opacity
-       * @see https://tailwindcss.com/docs/backdrop-opacity
-       */
-      "backdrop-opacity": [{
-        "backdrop-opacity": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Saturate
-       * @see https://tailwindcss.com/docs/backdrop-saturate
-       */
-      "backdrop-saturate": [{
-        "backdrop-saturate": [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Backdrop Sepia
-       * @see https://tailwindcss.com/docs/backdrop-sepia
-       */
-      "backdrop-sepia": [{
-        "backdrop-sepia": ["", isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      // --------------
-      // --- Tables ---
-      // --------------
-      /**
-       * Border Collapse
-       * @see https://tailwindcss.com/docs/border-collapse
-       */
-      "border-collapse": [{
-        border: ["collapse", "separate"]
-      }],
-      /**
-       * Border Spacing
-       * @see https://tailwindcss.com/docs/border-spacing
-       */
-      "border-spacing": [{
-        "border-spacing": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Border Spacing X
-       * @see https://tailwindcss.com/docs/border-spacing
-       */
-      "border-spacing-x": [{
-        "border-spacing-x": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Border Spacing Y
-       * @see https://tailwindcss.com/docs/border-spacing
-       */
-      "border-spacing-y": [{
-        "border-spacing-y": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Table Layout
-       * @see https://tailwindcss.com/docs/table-layout
-       */
-      "table-layout": [{
-        table: ["auto", "fixed"]
-      }],
-      /**
-       * Caption Side
-       * @see https://tailwindcss.com/docs/caption-side
-       */
-      caption: [{
-        caption: ["top", "bottom"]
-      }],
-      // ---------------------------------
-      // --- Transitions and Animation ---
-      // ---------------------------------
-      /**
-       * Transition Property
-       * @see https://tailwindcss.com/docs/transition-property
-       */
-      transition: [{
-        transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Transition Behavior
-       * @see https://tailwindcss.com/docs/transition-behavior
-       */
-      "transition-behavior": [{
-        transition: ["normal", "discrete"]
-      }],
-      /**
-       * Transition Duration
-       * @see https://tailwindcss.com/docs/transition-duration
-       */
-      duration: [{
-        duration: [isNumber, "initial", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Transition Timing Function
-       * @see https://tailwindcss.com/docs/transition-timing-function
-       */
-      ease: [{
-        ease: ["linear", "initial", themeEase, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Transition Delay
-       * @see https://tailwindcss.com/docs/transition-delay
-       */
-      delay: [{
-        delay: [isNumber, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Animation
-       * @see https://tailwindcss.com/docs/animation
-       */
-      animate: [{
-        animate: ["none", themeAnimate, isArbitraryVariable, isArbitraryValue]
-      }],
-      // ------------------
-      // --- Transforms ---
-      // ------------------
-      /**
-       * Backface Visibility
-       * @see https://tailwindcss.com/docs/backface-visibility
-       */
-      backface: [{
-        backface: ["hidden", "visible"]
-      }],
-      /**
-       * Perspective
-       * @see https://tailwindcss.com/docs/perspective
-       */
-      perspective: [{
-        perspective: [themePerspective, isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Perspective Origin
-       * @see https://tailwindcss.com/docs/perspective-origin
-       */
-      "perspective-origin": [{
-        "perspective-origin": scalePositionWithArbitrary()
-      }],
-      /**
-       * Rotate
-       * @see https://tailwindcss.com/docs/rotate
-       */
-      rotate: [{
-        rotate: scaleRotate()
-      }],
-      /**
-       * Rotate X
-       * @see https://tailwindcss.com/docs/rotate
-       */
-      "rotate-x": [{
-        "rotate-x": scaleRotate()
-      }],
-      /**
-       * Rotate Y
-       * @see https://tailwindcss.com/docs/rotate
-       */
-      "rotate-y": [{
-        "rotate-y": scaleRotate()
-      }],
-      /**
-       * Rotate Z
-       * @see https://tailwindcss.com/docs/rotate
-       */
-      "rotate-z": [{
-        "rotate-z": scaleRotate()
-      }],
-      /**
-       * Scale
-       * @see https://tailwindcss.com/docs/scale
-       */
-      scale: [{
-        scale: scaleScale()
-      }],
-      /**
-       * Scale X
-       * @see https://tailwindcss.com/docs/scale
-       */
-      "scale-x": [{
-        "scale-x": scaleScale()
-      }],
-      /**
-       * Scale Y
-       * @see https://tailwindcss.com/docs/scale
-       */
-      "scale-y": [{
-        "scale-y": scaleScale()
-      }],
-      /**
-       * Scale Z
-       * @see https://tailwindcss.com/docs/scale
-       */
-      "scale-z": [{
-        "scale-z": scaleScale()
-      }],
-      /**
-       * Scale 3D
-       * @see https://tailwindcss.com/docs/scale
-       */
-      "scale-3d": ["scale-3d"],
-      /**
-       * Skew
-       * @see https://tailwindcss.com/docs/skew
-       */
-      skew: [{
-        skew: scaleSkew()
-      }],
-      /**
-       * Skew X
-       * @see https://tailwindcss.com/docs/skew
-       */
-      "skew-x": [{
-        "skew-x": scaleSkew()
-      }],
-      /**
-       * Skew Y
-       * @see https://tailwindcss.com/docs/skew
-       */
-      "skew-y": [{
-        "skew-y": scaleSkew()
-      }],
-      /**
-       * Transform
-       * @see https://tailwindcss.com/docs/transform
-       */
-      transform: [{
-        transform: [isArbitraryVariable, isArbitraryValue, "", "none", "gpu", "cpu"]
-      }],
-      /**
-       * Transform Origin
-       * @see https://tailwindcss.com/docs/transform-origin
-       */
-      "transform-origin": [{
-        origin: scalePositionWithArbitrary()
-      }],
-      /**
-       * Transform Style
-       * @see https://tailwindcss.com/docs/transform-style
-       */
-      "transform-style": [{
-        transform: ["3d", "flat"]
-      }],
-      /**
-       * Transform Box
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
-       */
-      "transform-box": [{
-        transform: ["content", "border", "fill", "stroke", "view"]
-      }],
-      /**
-       * Translate
-       * @see https://tailwindcss.com/docs/translate
-       */
-      translate: [{
-        translate: scaleTranslate()
-      }],
-      /**
-       * Translate X
-       * @see https://tailwindcss.com/docs/translate
-       */
-      "translate-x": [{
-        "translate-x": scaleTranslate()
-      }],
-      /**
-       * Translate Y
-       * @see https://tailwindcss.com/docs/translate
-       */
-      "translate-y": [{
-        "translate-y": scaleTranslate()
-      }],
-      /**
-       * Translate Z
-       * @see https://tailwindcss.com/docs/translate
-       */
-      "translate-z": [{
-        "translate-z": scaleTranslate()
-      }],
-      /**
-       * Translate None
-       * @see https://tailwindcss.com/docs/translate
-       */
-      "translate-none": ["translate-none"],
-      /**
-       * Translate 3D
-       * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
-       */
-      "translate-3d": ["translate-3d"],
-      /**
-       * Zoom
-       * @see https://tailwindcss.com/docs/zoom
-       */
-      zoom: [{
-        zoom: [isInteger, isArbitraryVariable, isArbitraryValue]
-      }],
-      // ---------------------
-      // --- Interactivity ---
-      // ---------------------
-      /**
-       * Accent Color
-       * @see https://tailwindcss.com/docs/accent-color
-       */
-      accent: [{
-        accent: scaleColor()
-      }],
-      /**
-       * Appearance
-       * @see https://tailwindcss.com/docs/appearance
-       */
-      appearance: [{
-        appearance: ["none", "auto"]
-      }],
-      /**
-       * Caret Color
-       * @see https://tailwindcss.com/docs/just-in-time-mode#caret-color-utilities
-       */
-      "caret-color": [{
-        caret: scaleColor()
-      }],
-      /**
-       * Color Scheme
-       * @see https://tailwindcss.com/docs/color-scheme
-       */
-      "color-scheme": [{
-        scheme: ["normal", "dark", "light", "light-dark", "only-dark", "only-light"]
-      }],
-      /**
-       * Cursor
-       * @see https://tailwindcss.com/docs/cursor
-       */
-      cursor: [{
-        cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", isArbitraryVariable, isArbitraryValue]
-      }],
-      /**
-       * Field Sizing
-       * @see https://tailwindcss.com/docs/field-sizing
-       */
-      "field-sizing": [{
-        "field-sizing": ["fixed", "content"]
-      }],
-      /**
-       * Pointer Events
-       * @see https://tailwindcss.com/docs/pointer-events
-       */
-      "pointer-events": [{
-        "pointer-events": ["auto", "none"]
-      }],
-      /**
-       * Resize
-       * @see https://tailwindcss.com/docs/resize
-       */
-      resize: [{
-        resize: ["none", "", "y", "x"]
-      }],
-      /**
-       * Scroll Behavior
-       * @see https://tailwindcss.com/docs/scroll-behavior
-       */
-      "scroll-behavior": [{
-        scroll: ["auto", "smooth"]
-      }],
-      /**
-       * Scrollbar Thumb Color
-       * @see https://tailwindcss.com/docs/scrollbar-color
-       */
-      "scrollbar-thumb-color": [{
-        "scrollbar-thumb": scaleColor()
-      }],
-      /**
-       * Scrollbar Track Color
-       * @see https://tailwindcss.com/docs/scrollbar-color
-       */
-      "scrollbar-track-color": [{
-        "scrollbar-track": scaleColor()
-      }],
-      /**
-       * Scrollbar Gutter
-       * @see https://tailwindcss.com/docs/scrollbar-gutter
-       */
-      "scrollbar-gutter": [{
-        "scrollbar-gutter": ["auto", "stable", "both"]
-      }],
-      /**
-       * Scrollbar Width
-       * @see https://tailwindcss.com/docs/scrollbar-width
-       */
-      "scrollbar-w": [{
-        scrollbar: ["auto", "thin", "none"]
-      }],
-      /**
-       * Scroll Margin
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-m": [{
-        "scroll-m": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Inline
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-mx": [{
-        "scroll-mx": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Block
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-my": [{
-        "scroll-my": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Inline Start
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-ms": [{
-        "scroll-ms": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Inline End
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-me": [{
-        "scroll-me": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Block Start
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-mbs": [{
-        "scroll-mbs": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Block End
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-mbe": [{
-        "scroll-mbe": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Top
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-mt": [{
-        "scroll-mt": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Right
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-mr": [{
-        "scroll-mr": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Bottom
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-mb": [{
-        "scroll-mb": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Margin Left
-       * @see https://tailwindcss.com/docs/scroll-margin
-       */
-      "scroll-ml": [{
-        "scroll-ml": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-p": [{
-        "scroll-p": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Inline
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-px": [{
-        "scroll-px": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Block
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-py": [{
-        "scroll-py": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Inline Start
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-ps": [{
-        "scroll-ps": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Inline End
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pe": [{
-        "scroll-pe": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Block Start
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pbs": [{
-        "scroll-pbs": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Block End
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pbe": [{
-        "scroll-pbe": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Top
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pt": [{
-        "scroll-pt": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Right
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pr": [{
-        "scroll-pr": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Bottom
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pb": [{
-        "scroll-pb": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Padding Left
-       * @see https://tailwindcss.com/docs/scroll-padding
-       */
-      "scroll-pl": [{
-        "scroll-pl": scaleUnambiguousSpacing()
-      }],
-      /**
-       * Scroll Snap Align
-       * @see https://tailwindcss.com/docs/scroll-snap-align
-       */
-      "snap-align": [{
-        snap: ["start", "end", "center", "align-none"]
-      }],
-      /**
-       * Scroll Snap Stop
-       * @see https://tailwindcss.com/docs/scroll-snap-stop
-       */
-      "snap-stop": [{
-        snap: ["normal", "always"]
-      }],
-      /**
-       * Scroll Snap Type
-       * @see https://tailwindcss.com/docs/scroll-snap-type
-       */
-      "snap-type": [{
-        snap: ["none", "x", "y", "both"]
-      }],
-      /**
-       * Scroll Snap Type Strictness
-       * @see https://tailwindcss.com/docs/scroll-snap-type
-       */
-      "snap-strictness": [{
-        snap: ["mandatory", "proximity"]
-      }],
-      /**
-       * Touch Action
-       * @see https://tailwindcss.com/docs/touch-action
-       */
-      touch: [{
-        touch: ["auto", "none", "manipulation"]
-      }],
-      /**
-       * Touch Action X
-       * @see https://tailwindcss.com/docs/touch-action
-       */
-      "touch-x": [{
-        "touch-pan": ["x", "left", "right"]
-      }],
-      /**
-       * Touch Action Y
-       * @see https://tailwindcss.com/docs/touch-action
-       */
-      "touch-y": [{
-        "touch-pan": ["y", "up", "down"]
-      }],
-      /**
-       * Touch Action Pinch Zoom
-       * @see https://tailwindcss.com/docs/touch-action
-       */
-      "touch-pz": ["touch-pinch-zoom"],
-      /**
-       * User Select
-       * @see https://tailwindcss.com/docs/user-select
-       */
-      select: [{
-        select: ["none", "text", "all", "auto"]
-      }],
-      /**
-       * Will Change
-       * @see https://tailwindcss.com/docs/will-change
-       */
-      "will-change": [{
-        "will-change": ["auto", "scroll", "contents", "transform", isArbitraryVariable, isArbitraryValue]
-      }],
-      // -----------
-      // --- SVG ---
-      // -----------
-      /**
-       * Fill
-       * @see https://tailwindcss.com/docs/fill
-       */
-      fill: [{
-        fill: ["none", ...scaleColor()]
-      }],
-      /**
-       * Stroke Width
-       * @see https://tailwindcss.com/docs/stroke-width
-       */
-      "stroke-w": [{
-        stroke: [isNumber, isArbitraryVariableLength, isArbitraryLength, isArbitraryNumber]
-      }],
-      /**
-       * Stroke
-       * @see https://tailwindcss.com/docs/stroke
-       */
-      stroke: [{
-        stroke: ["none", ...scaleColor()]
-      }],
-      // ---------------------
-      // --- Accessibility ---
-      // ---------------------
-      /**
-       * Forced Color Adjust
-       * @see https://tailwindcss.com/docs/forced-color-adjust
-       */
-      "forced-color-adjust": [{
-        "forced-color-adjust": ["auto", "none"]
-      }]
-    },
-    conflictingClassGroups: {
-      "container-named": ["container-type"],
-      overflow: ["overflow-x", "overflow-y"],
-      overscroll: ["overscroll-x", "overscroll-y"],
-      inset: ["inset-x", "inset-y", "inset-bs", "inset-be", "start", "end", "top", "right", "bottom", "left"],
-      "inset-x": ["start", "end", "right", "left"],
-      "inset-y": ["inset-bs", "inset-be", "top", "bottom"],
-      flex: ["basis", "grow", "shrink"],
-      gap: ["gap-x", "gap-y"],
-      "place-content": ["align-content", "justify-content"],
-      "place-items": ["align-items", "justify-items"],
-      "place-self": ["align-self", "justify-self"],
-      p: ["px", "py", "ps", "pe", "pbs", "pbe", "pt", "pr", "pb", "pl"],
-      px: ["ps", "pe", "pr", "pl"],
-      py: ["pbs", "pbe", "pt", "pb"],
-      m: ["mx", "my", "ms", "me", "mbs", "mbe", "mt", "mr", "mb", "ml"],
-      mx: ["ms", "me", "mr", "ml"],
-      my: ["mbs", "mbe", "mt", "mb"],
-      size: ["w", "h"],
-      // Kept for compatibility although Tailwind CSS v4 doesn't need it: font sizes without a line-height modifier don't override an earlier `leading-*` class (see `conflictingClassGroupModifiers` below). Removing it in v3.7.1 changed merge results that projects relied on, so it was restored and stays until the next major version. Overriding it with an empty array opts into the Tailwind CSS v4 behavior, see the configuration docs.
-      "font-size": ["leading"],
-      "fvn-normal": ["fvn-ordinal", "fvn-slashed-zero", "fvn-figure", "fvn-spacing", "fvn-fraction"],
-      "fvn-ordinal": ["fvn-normal"],
-      "fvn-slashed-zero": ["fvn-normal"],
-      "fvn-figure": ["fvn-normal"],
-      "fvn-spacing": ["fvn-normal"],
-      "fvn-fraction": ["fvn-normal"],
-      "line-clamp": ["display", "overflow"],
-      // Tailwind emits `truncate` before the `overflow`, `text-overflow` and `whitespace` utilities, so keeping an earlier `overflow-x-auto` or `whitespace-normal` undoes part of it. A later one is meant to override just its own property.
-      truncate: ["text-overflow", "overflow", "overflow-x", "overflow-y", "whitespace"],
-      // Tailwind emits these utilities after `sr-only`, so keeping an earlier `relative` or `p-4` undoes the hide. Removing them is safe because `not-sr-only` resets the same properties when the element is revealed.
-      // Border width and min/max sizes stay independent because `not-sr-only` doesn't reset them, so they still apply once the element is revealed. While hidden they don't undo the hide: the element is absolutely positioned and clipped away.
-      // `not-sr-only` only conflicts with `sr-only`: Tailwind emits these utilities after it too, so an earlier `relative` or `p-4` is meant to apply once the element is visible.
-      sr: ["not-sr", "position", "size", "w", "h", "p", "px", "py", "ps", "pe", "pbs", "pbe", "pt", "pr", "pb", "pl", "m", "mx", "my", "ms", "me", "mbs", "mbe", "mt", "mr", "mb", "ml", "overflow", "overflow-x", "overflow-y", "whitespace"],
-      "not-sr": ["sr"],
-      rounded: ["rounded-s", "rounded-e", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-ss", "rounded-se", "rounded-ee", "rounded-es", "rounded-tl", "rounded-tr", "rounded-br", "rounded-bl"],
-      "rounded-s": ["rounded-ss", "rounded-es"],
-      "rounded-e": ["rounded-se", "rounded-ee"],
-      "rounded-t": ["rounded-tl", "rounded-tr"],
-      "rounded-r": ["rounded-tr", "rounded-br"],
-      "rounded-b": ["rounded-br", "rounded-bl"],
-      "rounded-l": ["rounded-tl", "rounded-bl"],
-      "border-spacing": ["border-spacing-x", "border-spacing-y"],
-      "border-w": ["border-w-x", "border-w-y", "border-w-s", "border-w-e", "border-w-bs", "border-w-be", "border-w-t", "border-w-r", "border-w-b", "border-w-l"],
-      "border-w-x": ["border-w-s", "border-w-e", "border-w-r", "border-w-l"],
-      "border-w-y": ["border-w-bs", "border-w-be", "border-w-t", "border-w-b"],
-      "border-color": ["border-color-x", "border-color-y", "border-color-s", "border-color-e", "border-color-bs", "border-color-be", "border-color-t", "border-color-r", "border-color-b", "border-color-l"],
-      "border-color-x": ["border-color-s", "border-color-e", "border-color-r", "border-color-l"],
-      "border-color-y": ["border-color-bs", "border-color-be", "border-color-t", "border-color-b"],
-      "mask-image-x-from-pos": ["mask-image-r-from-pos", "mask-image-l-from-pos"],
-      "mask-image-x-to-pos": ["mask-image-r-to-pos", "mask-image-l-to-pos"],
-      "mask-image-x-from-color": ["mask-image-r-from-color", "mask-image-l-from-color"],
-      "mask-image-x-to-color": ["mask-image-r-to-color", "mask-image-l-to-color"],
-      "mask-image-y-from-pos": ["mask-image-t-from-pos", "mask-image-b-from-pos"],
-      "mask-image-y-to-pos": ["mask-image-t-to-pos", "mask-image-b-to-pos"],
-      "mask-image-y-from-color": ["mask-image-t-from-color", "mask-image-b-from-color"],
-      "mask-image-y-to-color": ["mask-image-t-to-color", "mask-image-b-to-color"],
-      translate: ["translate-x", "translate-y", "translate-none"],
-      "translate-none": ["translate", "translate-x", "translate-y", "translate-z", "translate-3d"],
-      "translate-x": ["translate-none"],
-      "translate-y": ["translate-none"],
-      "translate-z": ["translate-none"],
-      // `translate-3d` only switches the `translate` property to all three axis variables, so it composes with the axis utilities like `scale-3d` does with the scale ones. Only `translate-none` sets the property to something else.
-      "translate-3d": ["translate-none"],
-      "scroll-m": ["scroll-mx", "scroll-my", "scroll-ms", "scroll-me", "scroll-mbs", "scroll-mbe", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"],
-      "scroll-mx": ["scroll-ms", "scroll-me", "scroll-mr", "scroll-ml"],
-      "scroll-my": ["scroll-mbs", "scroll-mbe", "scroll-mt", "scroll-mb"],
-      "scroll-p": ["scroll-px", "scroll-py", "scroll-ps", "scroll-pe", "scroll-pbs", "scroll-pbe", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"],
-      "scroll-px": ["scroll-ps", "scroll-pe", "scroll-pr", "scroll-pl"],
-      "scroll-py": ["scroll-pbs", "scroll-pbe", "scroll-pt", "scroll-pb"],
-      contain: ["contain-size", "contain-layout", "contain-paint", "contain-style"],
-      "contain-size": ["contain"],
-      "contain-layout": ["contain"],
-      "contain-paint": ["contain"],
-      "contain-style": ["contain"],
-      touch: ["touch-x", "touch-y", "touch-pz"],
-      "touch-x": ["touch"],
-      "touch-y": ["touch"],
-      "touch-pz": ["touch"]
-    },
-    conflictingClassGroupModifiers: {
-      // Only a font size with a line-height modifier like `text-lg/7` sets `line-height` directly. Without a modifier, font sizes don't conflict with `leading-*` in Tailwind CSS v4: arbitrary ones only set `font-size`, and the theme ones set `line-height: var(--tw-leading, …)`, so an earlier `leading-*` keeps applying. This entry is what's left when the `font-size` conflict in `conflictingClassGroups` is removed.
-      "font-size": ["leading"]
-    },
-    postfixLookupClassGroups: ["container-type"],
-    orderSensitiveModifiers: ["*", "**", "after", "backdrop", "before", "details-content", "file", "first-letter", "first-line", "marker", "placeholder", "selection"]
-  };
-};
-var twMerge = /* @__PURE__ */ createTailwindMerge(getDefaultConfig);
-
-// ../../../packages/ui/src/lib/tw.ts
-function tw(...inputs) {
-  return twMerge(clsx(inputs));
-}
-
-// ../../studio/src/app/lib/const.ts
-var TEMPLATE_STYLE_FILE_NAME = "style.css";
-
-// ../../studio/src/app/lib/create-template.ts
-var currentDocumentData = null;
-var useDocumentData = () => {
-  if (currentDocumentData === null) {
-    throw new Error(
-      "useDocumentData() must be called during template page render."
-    );
-  }
-  return currentDocumentData;
-};
-var TemplateBuilder = class {
-  config;
-  styleOptions = [];
-  semesterOptions = [];
-  validators = [];
-  stylePresets = [];
-  constructor(config2) {
-    this.config = config2;
-  }
-  addValidator(validator) {
-    this.validators.push(validator);
-    return this;
-  }
-  addSemesterOption(name, option) {
-    const fullOption = {
-      ...option,
-      id: name
-    };
-    this.semesterOptions.push(fullOption);
-    return this;
-  }
-  addStyleOption(name, option) {
-    const fullOption = {
-      ...option,
-      id: name
-    };
-    this.styleOptions.push(fullOption);
-    return this;
-  }
-  addStylePreset(name, preset) {
-    const fullPreset = {
-      ...preset,
-      name,
-      styleOptions: preset.styleOptions
-    };
-    this.stylePresets.push(fullPreset);
-    return this;
-  }
-  getTemplateReleaseManifest() {
-    const templateName = this.config.name;
-    const stylePresets = this.stylePresets?.map((preset) => ({
-      ...preset,
-      name: preset.name
-    }));
-    return {
-      description: this.config.description,
-      displayName: this.config.displayName,
-      documentType: this.config.documentType,
-      name: templateName,
-      release: {
-        component: this.config.component ?? "document.tsx",
-        dir: "",
-        // this will be filled in by the template system
-        documentDataVersion: "v1",
-        name: templateName,
-        orientation: this.config.orientation ?? "portrait",
-        overflow: this.config.overflow ?? "hidden",
-        semesterOptions: this.semesterOptions,
-        state: this.config.germanState,
-        style: this.config.style ?? TEMPLATE_STYLE_FILE_NAME,
-        styleOptions: this.styleOptions,
-        stylePresets: stylePresets ?? [],
-        validations: this.validators,
-        validFrom: {
-          schoolYearId: this.config.validFromSemester.schoolYearId,
-          semesterIndex: this.config.validFromSemester.semesterIndex
-        }
-      }
-    };
-  }
-  toString() {
-    return JSON.stringify(this.getTemplateReleaseManifest(), null, 2);
-  }
-  createDocument(fn) {
-    return ((props) => {
-      currentDocumentData = props;
-      return fn(props);
-    });
-  }
-  useDocumentData = () => {
-    return useDocumentData();
-  };
-};
-var createTemplate = (config2) => {
-  return new TemplateBuilder(config2);
-};
-
 // ../api/src/library/services/document/create-page-styles.ts
 var createPageStyleName = (pageSize, orientation) => {
   return `${pageSize}_${orientation}`;
@@ -23913,10 +23913,428 @@ var Page = ({
   return /* @__PURE__ */ React.createElement("div", { ...props, "data-document-page": "", style });
 };
 
-// src/mv/lib/create-scope.ts
+// src/mv/report/template.config.ts
+var template_config_default = createTemplate({
+  description: "Ein Zeugnis Template f\xFCr Mecklenburg-Vorpommern gem\xE4\xDF der offiziellen Vorlage des Bildungsservers des Landes Mecklenburg-Vorpommern.",
+  displayName: "Zeugnis Mecklenburg-Vorpommern",
+  documentType: "report_card",
+  germanState: "MV",
+  name: "builtin.mv.report-card",
+  orientation: "portrait",
+  validFromSemester: {
+    schoolYearId: 2026,
+    semesterIndex: 0
+  }
+}).addSemesterOption("documentType", {
+  defaultValue: "default",
+  description: "W\xE4hlen Sie den Typ des Zeugnisses aus.",
+  label: "Zeugnistyp",
+  options: [
+    {
+      label: "Versetzungszeugnis",
+      value: "default"
+    },
+    {
+      label: "Abgangszeugnis",
+      value: "leaving"
+    },
+    {
+      label: "\xDCbergangszeugnis",
+      value: "transition"
+    },
+    {
+      label: "Abschlusszeugnis",
+      value: "graduation"
+    }
+  ],
+  type: "single-select"
+}).addSemesterOption("nextSchoolAfterTransition", {
+  defaultValue: "",
+  description: "Geben Sie die n\xE4chste Schule an, in die der Sch\xFCler \xFCbertritt, damit sie auf dem Zeugnis ausgewiesen werden kann.",
+  label: "N\xE4chste Schule",
+  required: true,
+  type: "text",
+  visibility: {
+    educationTracks: ["GYMNASIAL", "INTERMEDIATE_SECONDARY"],
+    gradeLevels: [6, 7, 8, 9, 10],
+    rules: [
+      {
+        when: {
+          eq: "transition",
+          path: "activeSemester.semesterOptions.documentType"
+        }
+      }
+    ],
+    semesterIndex: 0
+  }
+}).addSemesterOption("sportExemption", {
+  defaultValue: false,
+  description: "Aktivieren Sie diese Option, wenn der Sch\xFCler vom Sportunterricht befreit ist.",
+  label: "Befreiung vom Sportunterricht",
+  type: "boolean",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addSemesterOption("hasNotPassedProbationaryPeriod", {
+  defaultValue: false,
+  description: "Sch\xFCler hat Probezeit in Jahrgangsstufe 7 nicht bestanden",
+  label: "Probezeit bestanden",
+  type: "boolean",
+  visibility: {
+    educationTracks: ["GYMNASIAL"],
+    gradeLevels: [7]
+  }
+}).addSemesterOption("educationTrackRecommendation", {
+  defaultValue: "not_specified",
+  description: "Gib die Empfehlung f\xFCr den Bildungsgang an, damit sie auf dem Zeugnis ausgewiesen werden kann",
+  label: "Empfehlung f\xFCr den Bildungsgang",
+  options: [
+    {
+      label: "nicht festgelegt",
+      value: "not_specified"
+    },
+    {
+      label: "gymnasial",
+      value: "gymnasial"
+    },
+    {
+      label: "nichtgymnasial",
+      value: "non_gymnasial"
+    }
+  ],
+  type: "single-select",
+  visibility: {
+    gradeLevels: [6],
+    semesterIndex: 0
+  }
+}).addSemesterOption("hasReachedFirstForeignLanguageLevel", {
+  defaultValue: true,
+  description: "Der Sch\xFCler wurde durchgehend in der ersten Fremdsprache unterrichtet",
+  label: "Durchgehender Unterricht in der ersten Fremdsprache",
+  type: "boolean",
+  visibility: {
+    gradeLevels: [9, 10],
+    semesterIndex: 1
+  }
+}).addSemesterOption("hasReachedSecondForeignLanguageLevel", {
+  defaultValue: true,
+  description: "Der Sch\xFCler wurde durchgehend in der zweiten Fremdsprache unterrichtet",
+  label: "Durchgehender Unterricht in der zweiten Fremdsprache",
+  type: "boolean",
+  visibility: {
+    gradeLevels: [9, 10],
+    semesterIndex: 1
+  }
+}).addSemesterOption("hasMittlereReife", {
+  defaultValue: false,
+  description: "Der Sch\xFCler verl\xE4sst das Gymnasium und hat die mittlere Reife erworben",
+  label: "Mittlere Reife erworben",
+  type: "boolean",
+  visibility: {
+    educationTracks: ["GYMNASIAL"],
+    gradeLevels: [10, 11, 12, 13],
+    semesterIndex: 1
+  }
+}).addSemesterOption("reportOverallGrade", {
+  defaultValue: "",
+  description: "Die Gesamtnote, die auf dem Zeugnis ausgewiesen werden soll",
+  label: "Gesamtnote",
+  required: true,
+  type: "text",
+  visibility: {
+    educationTracks: [
+      "INTERMEDIATE_SECONDARY",
+      "LOWER_SECONDARY",
+      "GYMNASIAL"
+    ],
+    gradeLevels: [9, 10],
+    rules: [
+      {
+        when: {
+          eq: "graduation",
+          path: "activeSemester.semesterOptions.documentType"
+        }
+      }
+    ],
+    semesterIndex: 1
+  }
+}).addSemesterOption("hasSpecialEducationalNeeds", {
+  defaultValue: false,
+  description: "Der Sch\xFCler hat sonderp\xE4dagogische F\xF6rderbedarf im Bereich Lernen",
+  label: "F\xF6rderschwerpunkt Lernen",
+  type: "boolean",
+  visibility: {
+    gradeLevels: [9],
+    semesterIndex: 1
+  }
+}).addSemesterOption("behaviorAssessmentGradeFlei\xDF", {
+  defaultValue: "",
+  description: "Die Note f\xFCr das Arbeitsverhalten",
+  label: "Flei\xDF Note",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addSemesterOption("behaviorAssessmentGradeZuverl\xE4ssigkeit", {
+  defaultValue: "",
+  description: "Die Note f\xFCr die Zuverl\xE4ssigkeit",
+  label: "Zuverl\xE4ssigkeit Note",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addSemesterOption("behaviorAssessmentGradeUmgangsformen", {
+  defaultValue: "",
+  description: "Die Note f\xFCr die Umgangsformen",
+  label: "Umgangsformen Note",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addSemesterOption("behaviorAssessmentGradeTeamf\xE4higkeit", {
+  defaultValue: "",
+  description: "Die Note f\xFCr die Teamf\xE4higkeit",
+  label: "Teamf\xE4higkeit Note",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("isIntegratedComprehensiveSchool", {
+  defaultValue: false,
+  description: "Aktivieren Sie diese Option, wenn deine Schule eine integrierte Gesamtschule ist.",
+  label: "Integrierte Gesamtschule",
+  type: "boolean",
+  visibility: {
+    educationTracks: ["GYMNASIAL"],
+    gradeLevels: [5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("firstForeignLang", {
+  description: "Gib die erste Fremdsprache an, damit sie auf dem Zeugnis ausgewiesen werden kann",
+  label: "Erste Fremdsprache",
+  required: true,
+  type: "subjects",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("secondForeignLang", {
+  description: "Gib die zweite Fremdsprache an, damit sie auf dem Zeugnis ausgewiesen werden kann",
+  label: "Zweite Fremdsprache",
+  required: true,
+  type: "subjects",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("thirdForeignLang", {
+  description: "Gib die dritte Fremdsprache an, damit sie auf dem Zeugnis ausgewiesen werden kann",
+  label: "Dritte Fremdsprache",
+  type: "subjects",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("sport", {
+  description: "Sport-Unterricht f\xFCr die Anzeige von Sportbefreiungen auf dem Zeugnis",
+  label: "Sport",
+  required: true,
+  type: "subjects",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("flexibleLessons", {
+  description: "Flexible Stunden f\xFCr die Anzeige auf dem Zeugnis",
+  label: "Flexible Stunden",
+  type: "subjects",
+  visibility: {
+    gradeLevels: [5, 6, 7, 8, 9, 10]
+  }
+}).addSemesterOption("flexibleSubjectsOverallGrade", {
+  defaultValue: "",
+  description: "Gesamtnote f\xFCr die Angebote aus den flexiblen Stunden",
+  label: "GesamtNote f\xFCr flexible Stunden",
+  required: true,
+  type: "text",
+  visibility: {
+    gradeLevels: [7, 8, 9, 10],
+    rules: [
+      {
+        when: {
+          empty: false,
+          path: "activeSemester.styleOptions.flexibleLessons"
+        }
+      }
+    ]
+  }
+}).addSemesterOption("schoolNameOfIntroductoryPhase", {
+  defaultValue: "",
+  description: "Freilassen, wenn es sich dabei um diese Schule handelt",
+  label: "Name der Schule der Einf\xFChrungsphase",
+  persistence: "permanent",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [11, 12]
+  }
+}).addSemesterOption("dateOfIntroductoryPhase", {
+  defaultValue: null,
+  description: "Eintritt in die Einf\xFChrungsphase",
+  label: "Datum des Eintritts in die Einf\xFChrungsphase",
+  persistence: "permanent",
+  required: true,
+  type: "date",
+  visibility: {
+    gradeLevels: [11, 12]
+  }
+}).addSemesterOption("schoolNameOfQualificationPhase", {
+  defaultValue: "",
+  description: "Freilassen, wenn es sich dabei um diese Schule handelt",
+  label: "Name der Schule der Qualifikationsphase",
+  persistence: "permanent",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [12]
+  }
+}).addSemesterOption("dateOfQualificationPhase", {
+  defaultValue: null,
+  description: "Freilassen, um automatisch das Datum der Einf\xFChrungsphase zu ermitteln",
+  label: "Eintritt in die Qualifikationsphase",
+  persistence: "permanent",
+  required: true,
+  type: "date",
+  visibility: {
+    gradeLevels: [12]
+  }
+}).addSemesterOption("performanceComment", {
+  defaultValue: "",
+  description: "Bemerkung zu Leistung",
+  label: "Bemerkungstext unter den Leistungen des Semesters",
+  required: false,
+  type: "text",
+  visibility: {
+    gradeLevels: [11, 12]
+  }
+}).addStyleOption("hideCoatOfArms", {
+  defaultValue: false,
+  description: "Das Wappen von Mecklenburg-Vorpommern auf dem Zeugnis ausblenden, wenn es angezeigt werden w\xFCrde.",
+  label: "Wappen von MV immer ausblenden",
+  type: "boolean"
+}).addStyleOption("designs", {
+  defaultValue: "classic",
+  description: "W\xE4hle das Design f\xFCr das Zeugnis",
+  label: "Designs",
+  options: [
+    { label: "klassisch", value: "classic" },
+    { label: "modern", value: "modern" }
+  ],
+  type: "single-select"
+}).addStyleOption("behaviorAssessmentType", {
+  defaultValue: "numeric",
+  description: "W\xE4hle aus, wie das Arbeits- und Sozialverhalten auf dem Zeugnis dargestellt werden soll.",
+  label: "Arbeits- und Sozialverhalten",
+  options: [
+    { label: "Worturteil", value: "narrative" },
+    { label: "Kopfnoten", value: "numeric" }
+  ],
+  type: "single-select",
+  visibility: {
+    gradeLevels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+}).addStyleOption("body-font", {
+  defaultValue: "source-serif-4",
+  description: "Schriftart f\xFCr den Flie\xDFtext",
+  displayName: "Flie\xDFtext",
+  fontVarName: "--font-sans",
+  label: "Schriftart",
+  type: "font"
+}).addStyleOption("schoolSignatureType", {
+  defaultValue: "principal",
+  description: "W\xE4hle aus, welche Position auf dem Zeugnis unterschreiben soll.",
+  label: "Unterschrift",
+  options: [
+    { label: "Schulleiter/in", value: "principal" },
+    { label: "Koordinator/in", value: "coordinator" }
+  ],
+  type: "single-select"
+}).addStylePreset("modern", {
+  description: "Standard Template Preset",
+  displayName: "Standard",
+  styleOptions: {
+    "body-font": "source-serif-4",
+    designs: "modern"
+  }
+}).addValidator({
+  description: "Das Geburtsdatum muss f\xFCr dieses Zeugnis angegeben werden.",
+  level: "error",
+  title: "Geburtsdatum fehlt",
+  when: {
+    empty: true,
+    path: "student.birthDate"
+  }
+}).addValidator({
+  description: "Das Datum der Klassenkonferenzentscheidung muss angegeben werden.",
+  level: "error",
+  title: "Datum der Klassenkonferenzentscheidung fehlt",
+  when: {
+    empty: true,
+    path: "activeSemester.dateOfClassConferenceDecision"
+  }
+});
+
+// src/components/field.tsx
+var Root = ({ children, className, orientation = "horizontal", ...props }) => {
+  return /* @__PURE__ */ React.createElement(
+    "dl",
+    {
+      className: tw(
+        orientation === "horizontal" ? "flex gap-2 items-start" : "flex flex-col gap-1",
+        className
+      ),
+      ...props
+    },
+    children
+  );
+};
+var Label = ({
+  children,
+  className,
+  ...props
+}) => {
+  return /* @__PURE__ */ React.createElement(
+    "dt",
+    {
+      className: tw("shrink-0 flex-nowrap text-gray-600", className),
+      ...props
+    },
+    children
+  );
+};
+var Content = ({ children, className, showBorder, ...props }) => {
+  return /* @__PURE__ */ React.createElement(
+    "dd",
+    {
+      className: tw(
+        "min-h-lh",
+        showBorder && "border-b min-w-20 border-gray-400",
+        className
+      ),
+      ...props
+    },
+    children
+  );
+};
+var Field = {
+  Content,
+  Label,
+  Root
+};
+
+// src/lib/create-scope.ts
 var createScope = (defaultValue) => {
   let current = defaultValue ?? null;
-  const Root4 = ({
+  const Root5 = ({
     value,
     children
   }) => {
@@ -23929,10 +24347,10 @@ var createScope = (defaultValue) => {
     }
     return current;
   };
-  return [Root4, useValue];
+  return [Root5, useValue];
 };
 
-// src/mv/components/mv-report/helper/date.ts
+// src/mv/sek-0-1/components/mv-report/helper/date.ts
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("de-DE", {
     day: "2-digit",
@@ -23941,7 +24359,7 @@ function formatDate(dateStr) {
   });
 }
 
-// src/mv/components/mv-report/helper/parse-grade.ts
+// src/mv/sek-0-1/components/mv-report/helper/parse-grade.ts
 var parseGrade = (grade) => {
   const trimmedGrade = grade.trim();
   if (trimmedGrade === "") {
@@ -23961,7 +24379,7 @@ var isMittlereReifeQualified = (grade) => {
   return parsedGrade <= 1.4;
 };
 
-// src/mv/data/helper.ts
+// src/mv/sek-0-1/data/helper.ts
 var getTitle = (ctx) => {
   const { activeSemester } = ctx;
   const documentType = activeSemester.semesterOptions.documentType;
@@ -24106,7 +24524,7 @@ var getClassGroupTeachersDisplayName = (ctx) => {
   }) || [];
 };
 
-// src/mv/data/context.ts
+// src/mv/sek-0-1/data/context.ts
 var getIsSchoolEntryPhase = (documentData) => {
   const activeSemester = documentData.activeSemester;
   const currentGradeLevel = activeSemester.classGroup?.gradeLevel || 0;
@@ -24234,7 +24652,7 @@ var getReportContext = (documentData) => {
   };
 };
 
-// src/mv/data/get-comments.ts
+// src/mv/sek-0-1/data/get-comments.ts
 var getPromotionText = (ctx) => {
   const { activeSemester, student } = ctx;
   const { documentType } = ctx.activeSemester.semesterOptions;
@@ -24362,7 +24780,7 @@ var getStudentComment = (ctx) => {
   return comment;
 };
 
-// src/mv/components/mv-report/helper/grade-to-word.ts
+// src/mv/sek-0-1/components/mv-report/helper/grade-to-word.ts
 var gradeToWord = (grade) => {
   switch (grade) {
     case "1":
@@ -24382,7 +24800,7 @@ var gradeToWord = (grade) => {
   }
 };
 
-// src/mv/data/get-subject-table-entry.ts
+// src/mv/sek-0-1/data/get-subject-table-entry.ts
 var getSubjectSuffix = ({
   achievementLevel,
   isAchievementLevelVisible,
@@ -24521,13 +24939,13 @@ var getSubjectsForGradeTable = (reportContext) => {
   };
 };
 
-// src/mv/data/create-data.ts
-var createReportData = (data) => {
+// src/mv/sek-0-1/data/create-data.ts
+var createReportDataSek01 = (data) => {
   const birthDate = data.student.birthDate ? formatDate(data.student.birthDate) : "-";
   const reportContext = getReportContext(data);
   const title = getTitle(reportContext);
   const schoolYear = data.activeSemester.semester.schoolYearId;
-  const isCoatOfArmsVisible = getIsCoatOfArmsVisible(reportContext);
+  const isCoatOfArmsVisible2 = getIsCoatOfArmsVisible(reportContext);
   const isStudentBehaviorAssessmentVisible = getIsStudentBehaviorAssessmentVisible(reportContext);
   const isSealEmblemVisible = getIsSealEmblemVisible(reportContext);
   const studentComment = getStudentComment(reportContext);
@@ -24604,7 +25022,7 @@ var createReportData = (data) => {
       behaviorAssessmentType,
       isAbsenceVisible,
       isAchievementLevelVisible: reportContext.isAchievementLevelVisible,
-      isCoatOfArmsVisible,
+      isCoatOfArmsVisible: isCoatOfArmsVisible2,
       isCommentVisible: !reportContext.isSchoolEntryPhase,
       isGradeExplanationVisible: isGradeExplanationVisible(reportContext),
       isGradeTableVisible: !reportContext.isSchoolEntryPhase,
@@ -24615,80 +25033,33 @@ var createReportData = (data) => {
   };
 };
 
-// src/mv/data/use-report-data.tsx
-var [_ReportDataContextProvider, _useReportData] = createScope();
-var ReportProvider = ({ value, children }) => {
-  const reportData = createReportData(value);
-  return /* @__PURE__ */ React.createElement(_ReportDataContextProvider, { value: reportData }, children);
+// src/mv/sek-0-1/data/use-report-data.tsx
+var [_ReportDataSek01ContextProvider, _useReportData] = createScope();
+var ReportSek01Provider = ({ value, children }) => {
+  const reportData = createReportDataSek01(value);
+  return /* @__PURE__ */ React.createElement(_ReportDataSek01ContextProvider, { value: reportData }, children);
 };
-var useReportData = () => {
+var useReportDataSek01 = () => {
   return _useReportData();
 };
 
-// src/mv/components/article.tsx
-var Root = ({ children }) => {
+// src/mv/sek-0-1/components/article.tsx
+var Root2 = ({ children }) => {
   return /* @__PURE__ */ React.createElement("article", { className: "h-full overflow-hidden rounded-sm border border-gray-300 p-2" }, children);
 };
 var Header = ({ children }) => {
   return /* @__PURE__ */ React.createElement("h3", { className: "mb-2 font-semibold" }, children);
 };
-var Content = ({ children }) => {
+var Content2 = ({ children }) => {
   return /* @__PURE__ */ React.createElement("div", { className: "text-pretty whitespace-pre-line" }, children);
 };
 var Article = {
-  Content,
-  Header,
-  Root
-};
-
-// src/mv/components/field.tsx
-var Root2 = ({ children, className, orientation = "horizontal", ...props }) => {
-  return /* @__PURE__ */ React.createElement(
-    "dl",
-    {
-      className: tw(
-        orientation === "horizontal" ? "flex gap-2 items-start" : "flex flex-col gap-1",
-        className
-      ),
-      ...props
-    },
-    children
-  );
-};
-var Label = ({
-  children,
-  className,
-  ...props
-}) => {
-  return /* @__PURE__ */ React.createElement(
-    "dt",
-    {
-      className: tw("shrink-0 flex-nowrap text-gray-600", className),
-      ...props
-    },
-    children
-  );
-};
-var Content2 = ({ children, className, showBorder, ...props }) => {
-  return /* @__PURE__ */ React.createElement(
-    "dd",
-    {
-      className: tw(
-        showBorder && "border-b min-w-20 border-gray-400",
-        className
-      ),
-      ...props
-    },
-    children
-  );
-};
-var Field = {
   Content: Content2,
-  Label,
+  Header,
   Root: Root2
 };
 
-// src/mv/components/grade.tsx
+// src/mv/sek-0-1/components/grade.tsx
 var Grade = ({
   value,
   className,
@@ -24709,37 +25080,37 @@ var Grade = ({
   );
 };
 
-// src/mv/components/mv-report/footer.tsx
+// src/mv/sek-0-1/components/mv-report/footer.tsx
 var Footer = ({ children }) => {
   return /* @__PURE__ */ React.createElement("div", { className: "relative mt-auto border-t border-gray-300 text-base" }, /* @__PURE__ */ React.createElement("div", { className: "mt-2 text-xs text-gray-900" }, children));
 };
 var Page1Footer = () => {
-  const { document } = useReportData();
+  const { document } = useReportDataSek01();
   const { isFinalBerufsreifeReport } = document;
   const mittlereReifeReportState = document.mittlereReifeReportState;
   return /* @__PURE__ */ React.createElement(Footer, null, mittlereReifeReportState.isMittlereReifeReport && /* @__PURE__ */ React.createElement(React.Fragment, null, "Der Abschluss ist im Deutschen und Europ\xE4ischen Qualifikationsrahmen dem Niveau 3 zugeordnet."), isFinalBerufsreifeReport && /* @__PURE__ */ React.createElement(React.Fragment, null, "Der Abschluss ist im Deutschen und Europ\xE4ischen Qualifikationsrahmen dem Niveau 2 zugeordnet."));
 };
 var Page2Footer = () => {
-  const reportData = useReportData();
+  const reportData = useReportDataSek01();
   const { isAchievementLevelVisible, isGradeExplanationVisible: isGradeExplanationVisible2 } = reportData.style;
   const { isF\u00F6rderSchwerpunktLernenReport } = reportData.document;
   const isGymnasialTrack = reportData.student.educationTrack === "GYMNASIAL";
   return /* @__PURE__ */ React.createElement(Footer, null, isGradeExplanationVisible2 && /* @__PURE__ */ React.createElement(React.Fragment, null, "Notenstufen gem\xE4\xDF \xA7 62 SchulG M-V: sehr gut (1), gut (2), befriedigend (3), ausreichend (4), mangelhaft (5), ungen\xFCgend (6)"), isAchievementLevelVisible && /* @__PURE__ */ React.createElement("div", null, isGymnasialTrack ? /* @__PURE__ */ React.createElement("div", null, "*G = Gymnasialkurs") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", null, "*B = Anspruchsebene Berufsreife"), /* @__PURE__ */ React.createElement("div", null, "*M = Anspruchsebene Mittlere Reife"))), isF\u00F6rderSchwerpunktLernenReport && /* @__PURE__ */ React.createElement("div", null, "* Anspruchsebene der Schule mit dem F\xF6rderschwerpunkt Lernen"));
 };
 
-// src/mv/components/mv-report/header.tsx
+// src/mv/sek-0-1/components/mv-report/header.tsx
 var HeaderPage1 = () => {
-  const { school } = useReportData();
+  const { school } = useReportDataSek01();
   const schoolName = school.displayName;
   const city = school.address.city;
   return /* @__PURE__ */ React.createElement("div", { className: "border-t border-gray-300 pt-2 text-center text-sm" }, schoolName, " / ", city);
 };
 var HeaderPage2 = () => {
-  const { student } = useReportData();
+  const { student } = useReportDataSek01();
   return /* @__PURE__ */ React.createElement("div", { className: "flex items-start justify-between gap-10" }, /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement(Field.Root, { orientation: "horizontal" }, /* @__PURE__ */ React.createElement(Field.Label, null, "Vorname und Name:"), /* @__PURE__ */ React.createElement(Field.Content, null, student.firstName, " ", student.lastName))), /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "geb. am:"), /* @__PURE__ */ React.createElement(Field.Content, null, student.birthDate)));
 };
 
-// src/mv/components/subject-grades-table.tsx
+// src/mv/sek-0-1/components/subject-grades-table.tsx
 var SubjectGradesTable = ({ subjects, cols }) => {
   return /* @__PURE__ */ React.createElement(
     "ul",
@@ -24763,7 +25134,7 @@ var SubjectGradesTable = ({ subjects, cols }) => {
   );
 };
 
-// src/mv/components/mv-report/helper/sort-curriculum-items.ts
+// src/mv/sek-0-1/components/mv-report/helper/sort-curriculum-items.ts
 var reorderForNewspaper = (items) => {
   const half = Math.ceil(items.length / 2);
   return Array.from({ length: items.length }, (_, i) => {
@@ -24774,9 +25145,9 @@ var reorderForNewspaper = (items) => {
   }).filter((item) => item !== void 0);
 };
 
-// src/mv/components/mv-report/main-grade-table.tsx
+// src/mv/sek-0-1/components/mv-report/main-grade-table.tsx
 var MainGradeTable = () => {
-  const reportData = useReportData();
+  const reportData = useReportDataSek01();
   const { minor, major, flexible } = reportData.subjectGradeTableEntry;
   const { isGradeTableVisible } = reportData.style;
   if (!isGradeTableVisible) {
@@ -24791,7 +25162,7 @@ var MainGradeTable = () => {
   ), flexible.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "mt-10 space-y-4" }, /* @__PURE__ */ React.createElement("h3", { className: "font-medium" }, "Angebote aus den flexiblen Stunden"), /* @__PURE__ */ React.createElement(SubjectGradesTable, { cols: "1", subjects: flexible }), /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React.createElement("div", { className: "" }, "Gesamtnote f\xFCr die Angebote aus den flexiblen Stunden"), /* @__PURE__ */ React.createElement(Grade, { value: reportData.flexibleSubjectsOverallGrade }))));
 };
 
-// src/mv/components/render.tsx
+// src/mv/sek-0-1/components/render.tsx
 var Render = ({
   children,
   if: condition,
@@ -24803,7 +25174,7 @@ var Render = ({
   return /* @__PURE__ */ React.createElement(React.Fragment, null, children);
 };
 
-// src/mv/components/mv-report/student.tsx
+// src/mv/sek-0-1/components/mv-report/student.tsx
 var StudentArticle = ({ children, className }) => {
   return /* @__PURE__ */ React.createElement("article", { className: tw("mt-10 space-y-4 text-pretty", className) }, children);
 };
@@ -24819,7 +25190,7 @@ var StudentInfo = () => {
     school,
     nextSchoolAfterTransition,
     reportOverallGrade
-  } = useReportData();
+  } = useReportDataSek01();
   const {
     isFinalBerufsreifeReport,
     isExtraBerufsreifeReport,
@@ -24844,9 +25215,9 @@ Mecklenburg-Vorpommern und gem\xE4\xDF der Verordnung \xFCber den Erwerb von Sch
   ), document.type === "leaving" && semester.index === 0 && student.educationTrack === "INTERMEDIATE_SECONDARY" && /* @__PURE__ */ React.createElement(StudentArticle, null, /* @__PURE__ */ React.createElement("p", null, "wird nach Erf\xFCllung ihrer/seiner Pflicht zum neunj\xE4hrigen Besuch der allgemein bildenden Schule aus der Jahrgangsstufe", " ", classGroup.gradeLevel, " der Regionalen Schule entlassen.")), isFinalBerufsreifeReport && /* @__PURE__ */ React.createElement(StudentArticle, { className: "mt-20" }, /* @__PURE__ */ React.createElement("p", null, "hat erfolgreich am Unterricht der Jahrgangsstufe 9 teilgenommen und die"), /* @__PURE__ */ React.createElement(GraduationTitle, null, "Berufsreife"), /* @__PURE__ */ React.createElement("p", null, "mit dem Gesamtpr\xE4dikat", " ", /* @__PURE__ */ React.createElement("span", { className: "font-semibold" }, reportOverallGrade || "_"), " ", "erworben.")), isExtraBerufsreifeReport && /* @__PURE__ */ React.createElement(StudentArticle, { className: "mt-20" }, /* @__PURE__ */ React.createElement("p", null, "Sie/Er hat gem\xE4\xDF \xA7 16 Absatz 6 Satz 1 des Schulgesetzes des Landes Mecklenburg-Vorpommern mit dem erfolgreichen Besuch der Jahrgangsstufe 9 die"), /* @__PURE__ */ React.createElement(GraduationTitle, null, "Berufsreife"), /* @__PURE__ */ React.createElement("p", null, "erworben.")), isF\u00F6rderSchwerpunktLernenReport && /* @__PURE__ */ React.createElement(StudentArticle, { className: "mt-20" }, /* @__PURE__ */ React.createElement("p", null, "hat am gemeinsamen Unterricht der Jahrgangsstufe 9 gem\xE4\xDF \xA7 34 Absatz 6 des Schulgesetzes f\xFCr das Land Mecklenburg-Vorpommern teilgenommen und wurde unter Beachtung des individualisierten Zugangs zum Rahmenplan der allgemein bildenden Schule unterrichtet und bewertet. Es wurde der Abschluss der Schule mit dem"), /* @__PURE__ */ React.createElement(GraduationTitle, null, "F\xF6rderschwerpunkt Lernen"), /* @__PURE__ */ React.createElement("p", null, "erworben.")));
 };
 
-// src/mv/components/mv-report/student-comment.tsx
+// src/mv/sek-0-1/components/mv-report/student-comment.tsx
 var ReportComment = ({ className }) => {
-  const reportData = useReportData();
+  const reportData = useReportDataSek01();
   const { isCommentVisible } = reportData.style;
   if (!isCommentVisible) {
     return null;
@@ -24854,7 +25225,7 @@ var ReportComment = ({ className }) => {
   return /* @__PURE__ */ React.createElement("div", { className }, /* @__PURE__ */ React.createElement(Article.Root, null, /* @__PURE__ */ React.createElement(Article.Header, null, "Vermerke"), /* @__PURE__ */ React.createElement(Article.Content, null, reportData.studentComment || SYMBOLS.none)));
 };
 
-// src/mv/components/mv-report/coat-of-arms/coat_of_arms_mv_small.svg?react
+// src/mv/sek-0-1/components/mv-report/coat-of-arms/coat_of_arms_mv_small.svg?react
 var SvgCoatOfArmsMvSmall = (props) => /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 508 549", id: "svg254", "sodipodi:docname": "Coat_of_arms_of_Mecklenburg-Western_Pomerania_(small).svg", "inkscape:version": "1.2 (dc2aedaf03, 2022-05-15)", "xmlns:inkscape": "http://www.inkscape.org/namespaces/inkscape", "xmlns:sodipodi": "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd", xmlns: "http://www.w3.org/2000/svg", "xmlns:svg": "http://www.w3.org/2000/svg", ...props }, /* @__PURE__ */ React.createElement("defs", { id: "defs258" }), /* @__PURE__ */ React.createElement("sodipodi:namedview", { id: "namedview256", pagecolor: "#ffffff", bordercolor: "#666666", borderopacity: 1, "inkscape:showpageshadow": 2, "inkscape:pageopacity": 0, "inkscape:pagecheckerboard": 0, "inkscape:deskcolor": "#d1d1d1", showgrid: "false", "inkscape:zoom": 2.8284271, "inkscape:cx": 395.9798, "inkscape:cy": 260.03852, "inkscape:window-width": 1920, "inkscape:window-height": 1058, "inkscape:window-x": 1672, "inkscape:window-y": -8, "inkscape:window-maximized": 1, "inkscape:current-layer": "svg254" }), /* @__PURE__ */ React.createElement("path", { id: "white_side", fill: "#FFFFFF", d: "M252.703125,2.8525391h250.1494141v344.5532227    c-2.7314453,79.3603516-38.6201172,122.2207031-101.5107422,162.6757813    c-50.0214844,32.1660156-106.6884766,34.5302734-148.6386719,34.0273438" }), /* @__PURE__ */ React.createElement("path", { id: "yellow_side", fill: "#FFE013", d: "M252.9750977,2.8388672l-249.6875,0.0200195L2.8525391,343.7094727    c0.8564453,86.2509766,39.3813477,127.1943359,105.0581055,167.8535156    c49.2607422,30.4804688,103.128418,32.4238281,145.0644531,31.9072266V2.8388672z" }), /* @__PURE__ */ React.createElement("line", { id: "dividing_line", fill: "none", stroke: "#231F20", strokeWidth: 2, strokeMiterlimit: 3.8640001, x1: 252.4995117, y1: 2.8525391, x2: 252.4995117, y2: 542.6821289 }), /* @__PURE__ */ React.createElement("g", { id: "gryphon" }, /* @__PURE__ */ React.createElement("path", { fill: "#FFE013", d: "M383.7021484,354.0473633c0,0-2.7734375-1.7558594-5.4267578-1.5527344     c-2.6367188,0.2089844-4.5292969,1.6972656-5.0898438,2.5107422c-0.5390625,0.8115234-0.4052734,1.5634766,2.1142578,1.3535156     c2.5039063-0.2099609,3.1787109,0,3.9238281,1.2929688c0.7431641,1.2851563,0.9453125,3.7949219,0.9453125,3.7949219     s2.8417969-0.7431641,3.2666016-3.390625C383.8388672,355.4038086,383.7021484,354.0473633,383.7021484,354.0473633z", id: "path5" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 1.4717958, strokeMiterlimit: 3.8640001, d: "M383.7021484,354.0473633     c0,0-2.7734375-1.7558594-5.4267578-1.5527344c-2.6367188,0.2089844-4.5292969,1.6972656-5.0898438,2.5107422     c-0.5390625,0.8115234-0.4052734,1.5634766,2.1142578,1.3535156c2.5039063-0.2099609,3.1787109,0,3.9238281,1.2929688     c0.7431641,1.2851563,0.9453125,3.7949219,0.9453125,3.7949219s2.8417969-0.7431641,3.2666016-3.390625     C383.8388672,355.4038086,383.7021484,354.0473633,383.7021484,354.0473633z", id: "path7", style: {
   stroke: "#000000",
   strokeOpacity: 1
@@ -24988,26 +25359,26 @@ var SvgCoatOfArmsMvSmall = (props) => /* @__PURE__ */ React.createElement("svg",
 }, "sodipodi:nodetypes": "cccccccccccccccccccccccccccccccccscccccccccccccccccccccccccccccccccccccccccccsccccccccccccccccccccccccccccccccccccccccccccccccc" })), /* @__PURE__ */ React.createElement("g", { id: "bull_head" }, /* @__PURE__ */ React.createElement("path", { fill: "#231F20", d: "M129.2988281,239.390625c-33.9057617,1.137207-46.8813477,5.3364258-52.4702148,7.4868164     c-6.4501953-1.4428711-19.9941406,1.918457-19.9941406,1.918457s-11.3325195,1.3837891-15.6787109,6.8876953     c-13.7587891-3.0014648-13.4819336,1.1523438-13.4819336,1.1523438     c2.1191406,26.8266602,20.5151367,27.2026367,20.5151367,27.2026367     c15.402832,3.2861328,29.1455078-2.0664063,29.1455078-2.0664063l4.0239258,22.1738281l-5.5444336,13.921875     l1.0146484,12.8916016L53.7329102,357.262207c26.8720703,5.4609375,33.1538086,25.7763672,33.1538086,25.7763672     c14.2495117-13.6669922,28.6386719,1.5576172,28.6386719,1.5576172     c15.8632813-11.6240234,31.6474609,1.0214844,31.6474609,1.0214844     c10.1503906-17.34375,33.1699219-8.7597656,33.1699219-8.7597656     c1.8266602-23.2871094,22.6030273-23.2099609,22.6030273-23.2099609     c-4.0390625-22.5351563,14.5727539-32.4863281,14.5727539-32.4863281s-24.8149414-10.5488281-28.6391602-38.1425781     c30.5581055,7.9082031,39.6801758-10.3212891,39.6801758-10.3212891c3.5625-4.230957,4.5297852-20.6303711,4.5297852-20.6303711     c-9.3364258,4.7685547-16.5844727,1.0219727-16.5844727,1.0219727     c-14.0800781-9.2763672-33.7822266-7.9399414-33.7822266-7.9399414S145.8686523,239.0141602,129.2988281,239.390625z", id: "path142" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 0.503182, strokeMiterlimit: 3.8640001, d: "M129.2988281,239.390625     c-33.9057617,1.137207-46.8813477,5.3364258-52.4702148,7.4868164c-6.4501953-1.4428711-19.9941406,1.918457-19.9941406,1.918457     s-11.3325195,1.3837891-15.6787109,6.8876953c-13.7587891-3.0014648-13.4819336,1.1523438-13.4819336,1.1523438     c2.1191406,26.8266602,20.5151367,27.2026367,20.5151367,27.2026367     c15.402832,3.2861328,29.1455078-2.0664063,29.1455078-2.0664063l4.0239258,22.1738281l-5.5444336,13.921875     l1.0146484,12.8916016L53.7329102,357.262207c26.8720703,5.4609375,33.1538086,25.7763672,33.1538086,25.7763672     c14.2495117-13.6669922,28.6386719,1.5576172,28.6386719,1.5576172     c15.8632813-11.6240234,31.6474609,1.0214844,31.6474609,1.0214844     c10.1503906-17.34375,33.1699219-8.7597656,33.1699219-8.7597656     c1.8266602-23.2871094,22.6030273-23.2099609,22.6030273-23.2099609     c-4.0390625-22.5351563,14.5727539-32.4863281,14.5727539-32.4863281s-24.8149414-10.5488281-28.6391602-38.1425781     c30.5581055,7.9082031,39.6801758-10.3212891,39.6801758-10.3212891c3.5625-4.230957,4.5297852-20.6303711,4.5297852-20.6303711     c-9.3364258,4.7685547-16.5844727,1.0219727-16.5844727,1.0219727     c-14.0800781-9.2763672-33.7822266-7.9399414-33.7822266-7.9399414S145.8686523,239.0141602,129.2988281,239.390625z", id: "path144" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 1.257955, strokeMiterlimit: 3.8640001, d: "M73.296875,242.8999023     c49.7216797-15.9169922,112.5571289-1.1435547,112.5571289-1.1435547 M72.4667969,223.0756836     c58.6137695-15.6630859,114.2939453,0.890625,114.2939453,0.890625 M73.4648438,227.949707     c58.5981445-15.6616211,111.9916992,0.8764648,111.9916992,0.8764648 M76.8442383,237.1948242     c52.762207-12.6303711,105.6484375,0,105.6484375,0", id: "path146" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 0.9434662, strokeMiterlimit: 3.8640001, d: "M133.2763672,223.121582     l7.9082031,0.3613281c2.1044922,0.0917969,3.7470703,1.6508789,3.6699219,3.4697266     c-0.0761719,1.8266602-1.8422852,3.2255859-3.9306641,3.1328125l-7.9086914-0.3613281     c-2.1196289-0.0908203-3.7475586-1.6503906-3.6699219-3.4765625     C129.4213867,224.4267578,131.1875,223.0209961,133.2763672,223.121582z M175.0131836,231.644043     c0-1.75,1.3676758-3.1630859,3.0556641-3.1630859c1.7041016,0,3.0874023,1.4130859,3.0874023,3.1630859     c0,1.7421875-1.3833008,3.1557617-3.0874023,3.1557617C176.3808594,234.7998047,175.0131836,233.3862305,175.0131836,231.644043z      M94.1494141,228.3266602c0-1.75,1.3823242-3.1635742,3.0869141-3.1635742c1.7041016,0,3.0864258,1.4135742,3.0864258,3.1635742     c0,1.7431641-1.3823242,3.1552734-3.0864258,3.1552734C95.5317383,231.4819336,94.1494141,230.0698242,94.1494141,228.3266602z      M79.5913086,227.9672852l7.800293-1.4208984c2.0742188-0.3764648,3.9624023,0.5976563,4.2861328,2.4033203l0.0458984,0.1762695     c0.2910156,1.8115234-1.1362305,3.5712891-3.1938477,3.9311523l-7.8164063,1.4125977     c-2.0571289,0.3764648-4.0078125-0.7216797-4.3154297-2.6113281l0.015625,0.0400391     C76.1064453,230.1005859,77.534668,228.3427734,79.5913086,227.9672852z", id: "path148" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231f20", strokeWidth: 1.25845, strokeMiterlimit: 3.864, d: "m 69.012208,202.67627 c 3.638694,2.48731 7.800828,-0.18457 7.800828,-0.18457 0,0 -3.900902,5.62647 -3.424337,9.73535 2.041517,7.65381 15.738864,7.03955 15.738864,7.03955 10.488344,-1.24219 11.687077,-10.97022 11.687077,-10.97022 2.0425,9.09767 15.4166,8.28369 15.4166,8.28369 11.08698,-1.03613 14.51132,-17.55127 14.51132,-17.55127 0,0 -7.10991,-5.65917 -13.97372,-6.69482 7.67827,-0.82372 10.30377,-6.41845 10.30377,-6.41845 l 3.42385,-9.729 3.51711,9.729 c 0,0 2.61086,5.59473 10.28912,6.41845 -6.86478,1.03565 -13.97469,6.69482 -13.97469,6.69482 0,0 2.27346,16.30812 13.35995,17.32862 0,0 14.54159,1.03663 16.5543,-8.06104 0,0 1.21289,10.77979 11.70124,12.02296 0,0 10.82575,0.1914 14.03475,-7.89308 -0.79737,-6.61864 -1.71974,-9.93456 -1.71974,-9.93456 0,0 4.72953,0.78125 8.36871,-1.69775 m -111.223326,-7.28565 -2.579605,4.27588 c 0,0 3.05617,-7.60791 8.906791,-3.94531 3.592796,6.90185 -2.841325,8.65283 -2.841325,8.65283 4.868193,2.0415 4.237819,8.79004 0.229982,9.9956 -3.854027,1.18311 -8.306691,-1.30419 -8.306691,-1.30419 0,0 3.009295,4.56005 11.501046,4.15381 6.065465,-0.22266 7.278364,-5.8047 7.278364,-5.8047 -10.502016,-4.35497 -3.040546,-12.2163 1.199225,-9.12207 -4.239771,-6.00439 2.824236,-8.07617 2.824236,-8.07617 6.864293,0.21485 5.251983,6.63282 5.251983,6.63282 4.99026,-1.74219 9.47564,7.45605 0.99855,9.32958 2.62501,4.7588 8.89068,3.73975 8.89068,3.73975 10.08843,-0.77685 9.47466,-12.43994 9.47466,-12.43994 0,0 -3.62405,10.54981 -10.88776,5.98975 -2.62502,-6.21192 1.7964,-9.30762 1.7964,-9.30762 -6.43364,3.0957 -9.4732,-1.28907 -9.07525,-5.84912 2.41211,-7.65479 8.89116,-2.2334 8.89116,-2.2334 0,0 -3.56203,-6.00537 0.38428,-8.46191 4.28469,-2.18067 7.06352,0.80615 7.06352,0.80615 0,0 -4.60647,-4.01612 -1.16651,-7.53222 4.376,-2.67237 6.55668,1.15918 6.55668,1.15918 0,0 -5.82035,-5.91212 2.2422,-11.70948 8.07866,5.79736 2.05811,11.60108 2.05811,11.60108 0,0 2.04152,-3.50831 6.67876,-0.82031 3.19435,3.70019 -1.47364,7.30175 -1.47364,7.30175 0,0 3.96194,-2.86426 7.52495,-0.67627 4.06936,3.06348 -0.0459,8.33203 -0.0459,8.33203 0,0 6.43412,-5.80566 8.85942,1.87256 0.8296,4.80616 -2.61036,9.30566 -9.07427,6.20996 0,0 4.43703,3.0957 1.81153,9.30762 -6.67972,4.21435 -10.90241,-5.98975 -10.90241,-5.98975 0,0 -0.30859,11.64698 9.85798,12.29297 0,0 5.88187,1.16602 8.50689,-3.59278 -8.46099,-1.87353 -3.62405,-11.40184 1.01318,-9.32958 0,0 -1.61183,-6.41797 5.25248,-6.63282 0,0 7.06351,2.07178 2.82618,8.07617 4.23733,-3.09423 11.69978,4.7671 1.2129,9.12207 0,0 2.04152,5.75831 7.81694,6.0874 8.23003,0.34571 10.94734,-4.43651 10.94734,-4.43651 0,0 -4.91313,3.68456 -9.02935,1.04394 -2.24172,-1.60449 -4.08548,-7.66358 0.95215,-9.73535 0,0 -8.07769,-2.47314 -2.82473,-9.9209 5.84965,-1.46484 8.52154,5.61181 8.52154,5.61181 m -54.72787,-7.31089 c 0,3.99268 2.07228,7.23242 4.62308,7.23242 2.563,0 4.63577,-3.23974 4.63577,-7.23242 0,-3.99316 -2.07277,-7.21777 -4.63577,-7.2334 -2.5508,0 -4.62308,3.24024 -4.62308,7.2334 z", id: "path150", "sodipodi:nodetypes": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccssscs" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M94.1030273,256.2836914c0,0,3.793457-3.3330078,16.2163086-0.8378906     c9.4433594,1.3901367,14.3115234-2.2109375,14.3115234-2.2109375s1.9042969,4.7143555-8.921875,6.097168     c-3.7773438-1.1147461-11.3325195-3.0483398-16.1855469,0C92.2148438,258.2172852,94.1030273,256.2836914,94.1030273,256.2836914     ", id: "path152" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M144.0859375,253.5039063c2.2890625,1.8032227,7.21875,2.340332,7.21875,2.340332l15.4628906,0.4394531     l5.1274414,1.097168l-1.8867188,1.3896484c0,0-14.0366211,1.1132813-21.3305664-0.2675781     c-2.7182617-0.5537109-4.5917969-1.3911133-4.5917969-1.3911133S140.5703125,254.9003906,144.0859375,253.5039063", id: "path154" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M34.4306641,262.1025391c4.0380859-0.2841797,5.9267578-1.1210938,5.9267578-1.1210938     l7.0341797-1.6494141c0,0,26.1962891-3.0483398,28.6225586-0.8291016     c0.5375977,1.3808594-2.1650391,3.0473633-2.1650391,3.0473633s-11.0717773-1.3823242-19.9790039,0.2680664     c-4.590332,0-8.0917969,0.8295898-8.0917969,0.8295898S34.4306641,264.5976563,34.4306641,262.1025391", id: "path156" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M48.7421875,264.3144531l-11.8847656,2.2177734     c-1.0908203,1.9345703,1.8881836,1.9345703,1.8881836,1.9345703     C51.4448242,267.0859375,48.7421875,264.3144531,48.7421875,264.3144531", id: "path158" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M51.4448242,267.0859375c-0.5532227-1.3828125,4.8681641-3.3173828,4.8681641-3.3173828     s5.3901367-1.6660156,6.203125,0C63.8525391,263.2163086,50.8916016,269.5878906,51.4448242,267.0859375", id: "path160" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M60.6123047,268.9760742c-2.1499023-1.6074219,7.8310547-5.4916992,7.8310547-5.4916992     c2.4423828,0.5527344,2.4423828-0.5517578,0.2763672,2.503418c-2.1655273,0.8291016-5.6660156,2.7636719-5.6660156,2.7636719     L60.6123047,268.9760742", id: "path162" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M188.9121094,261.550293l9.7182617,2.7641602     c8.9375,1.3735352,16.7387695-0.5458984,16.7387695-0.5458984l8.6601563-2.2182617     c2.1655273,1.934082-4.9291992,4.4985352-8.921875,5.2666016c-0.1376953,0.0307617-10.6875,1.8115234-20.1464844-0.137207     C189.0175781,265.5722656,188.9121094,261.550293,188.9121094,261.550293", id: "path164" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M190.5229492,267.0859375c8.1074219,3.0478516,10.0117188,7.2163086,10.0117188,7.2163086     l-6.4804688-1.112793C194.0541992,273.1894531,189.4633789,270.4174805,190.5229492,267.0859375", id: "path166" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M201.0571289,269.0371094c8.9228516,0.5507813,11.3476563,4.6967773,11.3476563,4.6967773     s-7.8310547,0.5683594-10.2568359-2.4799805C202.4248047,272.3520508,201.0571289,269.0371094,201.0571289,269.0371094", id: "path168" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M212.1289063,268.7514648c7.3085938-0.8291016,8.6606445,2.2197266,8.6606445,2.2197266     l-3.2387695,0.2827148L212.1289063,268.7514648", id: "path170" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M98.1723633,268.2983398c4.3305664,12.4697266,12.9458008,0.5620117,12.9458008,0.5620117     c1.6279297-2.2114258,4.3305664-0.3935547,4.3305664-0.3935547s-3.8242188,12.0327148-15.4023438,8.8842773     c-4.7446289-1.5820313-6.6953125-6.9033203-6.6953125-6.9033203S92.859375,266.8168945,98.1723633,268.2983398", id: "path172" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M151.6416016,271.2539063c0,0,0.3989258,4.9213867,8.2319336,3.2563477     c4.2211914-1.5117188,5.8032227-6.8569336,5.8032227-6.8569336s2.1650391,0.4228516,2.1347656,3.109375     c-0.675293,4.699707-6.2348633,6.8891602-6.2348633,6.8891602s-11.2866211,4.4052734-14.8027344-4.746582     C148.1401367,270.4174805,151.6416016,271.2539063,151.6416016,271.2539063", id: "path174" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M90.3422852,265.987793c12.4067383-8.3227539,24.3076172-0.8364258,24.3076172-0.8364258     l-7.3100586,1.0976563c0,0-0.8139648,3.3388672-3.7773438,3.3388672c-2.6875-0.2836914-2.4262695-3.3388672-2.4262695-3.3388672     C98.4331055,263.7685547,91.4160156,267.9223633,90.3422852,265.987793", id: "path176" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M146.7739258,268.4667969c7.2939453-10.5175781,21.0678711-6.3642578,21.0678711-6.3642578     s2.4433594,1.6660156,0.5541992,3.6005859c-6.2202148-2.21875-9.4604492,0.284668-9.4604492,0.284668     s0.4150391,3.2016602-1.902832,3.8847656c-0.015625-0.0229492-2.71875,0.7988281-3.7631836-1.9501953     C151.918457,268.7514648,147.8481445,270.4174805,146.7739258,268.4667969", id: "path178" }), /* @__PURE__ */ React.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", fill: "#FFFFFF", d: "M71.0996094,342.4516602     c-13.2827148,12.1240234-9.75,13.6523438-9.75,13.6523438c10.0576172,0,15.3706055,5.1357422,15.3706055,5.1357422v-2.4199219     c0,0-3.5625-6.6630859-11.8085938-5.4560547C71.9755859,345.7827148,71.0996094,342.4516602,71.0996094,342.4516602", id: "path180" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M92.3828125,353.9770508c0,0-5.9111328,8.7900391-5.9111328,16.9677734     c0.2763672,2.7353516,3.5322266-0.5976563,3.5322266-0.5976563     C96.2070313,358.2231445,92.3828125,353.9770508,92.3828125,353.9770508", id: "path182" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M111.5639648,375.4936523c0,0-0.2929688-5.4628906,1.1821289-10.0068359     c0.5976563-4.2470703,3.2548828-4.5361328,3.2548828-4.5361328l-0.5986328,10.6083984     C114.8188477,379.7358398,111.5639648,375.4936523,111.5639648,375.4936523", id: "path184" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M114.8188477,379.7358398c0,0,0.875-5.4589844,19.1943359-5.1425781     c5.3125,0.2978516,2.3662109,2.1259766,2.3662109,2.1259766s-15.0654297-0.6142578-20.378418,4.5458984     C114.8188477,380.6499023,114.8188477,379.7358398,114.8188477,379.7358398", id: "path186" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M143.1650391,363.6821289c-0.2612305,6.3173828-0.8745117,9.9980469-0.8745117,9.9980469     c1.1826172,8.1777344,3.2402344,5.4570313,3.2402344,5.4570313s0.9360352-9.0048828,0.3378906-13.9189453     C145.3154297,361.9858398,143.1650391,363.6821289,143.1650391,363.6821289", id: "path188" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M149.3701172,375.8032227c2.0722656-6.3701172,14.4799805-7.2753906,14.4799805-7.2753906     c2.9482422,0.9052734,0,3.03125,0,3.03125s-7.9697266,0.2998047-12.1162109,4.5458984     C148.4775391,378.8227539,149.3701172,375.8032227,149.3701172,375.8032227", id: "path190" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M165.3237305,353.3637695c5.3129883,8.1914063,11.2250977,11.8212891,11.2250977,11.8212891     s3.8388672-9.0810547,9.1533203-8.7832031c0.3061523,1.8212891-6.4970703,12.1259766-6.4970703,12.1259766l-2.9477539,1.2050781     c0,0-9.7514648-5.7509766-12.1152344-12.125C162.6674805,354.8754883,165.3237305,353.3637695,165.3237305,353.3637695", id: "path192" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M183.3359375,325.784668c0,0,4.1464844,15.1552734,13.8979492,23.3408203     c-2.8105469,1.5957031-10.0131836-0.7919922-14.4350586-15.3339844     C181.6166992,327.1176758,183.3359375,325.784668,183.3359375,325.784668", id: "path194" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M191.9213867,306.081543c9.7348633,10.5957031,16.8139648,13.9511719,16.8139648,13.9511719     c-4.6835938,10.8798828-9.7514648,17.2617188-9.7514648,17.2617188s-4.2080078-0.3466797,0-8.4775391     c1.4902344,0.2988281,5.9116211-7.5800781,5.9116211-7.5800781L191.9213867,306.081543", id: "path196" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M89.7119141,372.7729492c8.8608398-7.5878906,16.230957-1.2138672,16.230957-1.2138672l1.78125,2.1210938     C99.4472656,370.347168,89.7119141,372.7729492,89.7119141,372.7729492", id: "path198" }), /* @__PURE__ */ React.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", fill: "#FFFFFF", d: "M120.4228516,264.2373047     c4.1459961-1.2055664,3.2397461,3.6469727,3.2397461,3.6469727c0,11.8164063-9.4428711,22.1279297-9.4428711,22.1279297     c10.9331055,1.2119141,15.6625977,3.3339844,15.6625977,3.3339844s-1.1826172,1.8261719-17.1362305,0.2978516     c-3.8398438,0.9130859-9.6904297,2.6103516-11.8095703,12.421875c-0.3686523,3.8720703-0.9829102,8.6162109,5.0063477,12.1376953     c23.6333008,9.0927734,44.6098633,3.6357422,44.6098633,3.6357422c6.2021484-1.5048828,9.8735352-2.6132813,13.1899414-6.5136719     c1.5039063-2.0585938,3.9003906-13.375-3.777832-18.3984375c-7.0791016-3.8349609-17.3979492-2.6669922-17.3979492-2.6669922     l1.4892578-2.4287109c4.1455078-2.1201172,10.9335938,0,10.9335938,0l-2.3652344-6.0654297l-1.7666016-4.2460938     l2.6567383-0.9130859c4.1318359,9.7041016,12.4077148,15.4785156,12.4077148,15.4785156     c2.0581055,4.5390625,4.7143555,11.8095703,2.3496094,19.3867188     c-4.7285156,12.1240234-33.3676758,13.0302734-33.3676758,13.0302734s-32.3398438-1.2753906-37.0693359-11.8857422     c-1.7817383-3.0332031-2.5195313-17.8144531,7.8320313-24.1865234     C108.3227539,290.3110352,121.6064453,280.3061523,120.4228516,264.2373047", id: "path200" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M82.3251953,250.3095703c2.3647461-0.6137695,3.2397461-1.8271484,2.9482422,1.8041992     c-5.8969727,13.6518555-6.4946289,21.5292969-6.4946289,21.5292969s-2.0585938,10.2958984,5.9111328,15.4550781     c9.4438477,6.3710938,9.1518555,8.6835938,7.3867188,8.4921875c1.1049805,4.2001953-2.0727539,1.8271484-2.0727539,1.8271484     c-4.4389648-5.1572266-5.3139648-6.3720703-7.6787109-6.9873047c-0.2915039,3.9453125,0,6.3720703,1.765625,10.0195313     c1.1826172,1.8037109,0,4.2333984,0,4.2333984s-7.3706055,4.8574219-6.4946289,13.6513672     c0.875,15.1542969,13.2822266,21.8173828,13.2822266,21.8173828     c7.0942383,8.7939453,25.4140625,11.2119141,25.4140625,11.2119141s-11.2255859,5.1591797-23.909668-3.9316406     c-3.5615234-2.4335938-11.1938477-7.1572266-16.6455078-17.3291016     c-4.4995117-13.2373047-1.4277344-21.1611328,3.0415039-26.9355469     c1.1816406-0.2988281-0.3076172-10.9072266-0.3076172-10.9072266S67.2612305,271.8144531,82.3251953,250.3095703z", id: "path202" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 1.257955, strokeMiterlimit: 3.8640001, d: "M82.3251953,250.3095703     c2.3647461-0.6137695,3.2397461-1.8271484,2.9482422,1.8041992c-5.8969727,13.6518555-6.4946289,21.5292969-6.4946289,21.5292969     s-2.0585938,10.2958984,5.9111328,15.4550781c9.4438477,6.3710938,9.1518555,8.6835938,7.3867188,8.4921875     c1.1049805,4.2001953-2.0727539,1.8271484-2.0727539,1.8271484c-4.4389648-5.1572266-5.3139648-6.3720703-7.6787109-6.9873047     c-0.2915039,3.9453125,0,6.3720703,1.765625,10.0195313c1.1826172,1.8037109,0,4.2333984,0,4.2333984     s-7.3706055,4.8574219-6.4946289,13.6513672c0.875,15.1542969,13.2822266,21.8173828,13.2822266,21.8173828     c7.0942383,8.7939453,25.4140625,11.2119141,25.4140625,11.2119141s-11.2255859,5.1591797-23.909668-3.9316406     c-3.5615234-2.4335938-11.1938477-7.1572266-16.6455078-17.3291016     c-4.4995117-13.2373047-1.4277344-21.1611328,3.0415039-26.9355469     c1.1816406-0.2988281-0.3076172-10.9072266-0.3076172-10.9072266S67.2612305,271.8144531,82.3251953,250.3095703z", id: "path204" }), /* @__PURE__ */ React.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", fill: "#FFFFFF", d: "M175.0751953,253.6411133     c-0.3061523-3.9453125,2.9487305-3.0322266,2.9487305-3.0322266c12.1147461,5.1523438,9.1518555,43.0351563,9.1518555,43.0351563     c-1.4736328,10.3193359-6.2041016,16.6855469-6.2041016,16.6855469     c-1.4741211,2.4179688-1.4741211,23.9443359-1.4741211,23.9443359     c-2.9487305,14.2519531-31.8935547,19.3896484-31.8935547,19.3896484c-2.9648438-0.5996094,0-3.0195313,0-3.0195313     c22.7402344-6.0644531,25.0908203-12.7363281,25.0908203-12.7363281     c4.7290039-3.03125,1.4741211-26.6650391,4.1630859-30.9130859c5.8945313-4.8603516,7.6601563-17.2832031,7.6601563-17.2832031     s-3.5463867,4.2460938-5.0205078,2.71875c2.3642578-3.6328125,2.65625-9.3837891,2.65625-9.3837891     S186.0083008,262.7324219,175.0751953,253.6411133", id: "path206" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M106.2490234,304.8686523c-1.4731445-2.1210938,1.7827148-3.3330078,1.7827148-3.3330078     c5.6049805-0.9111328,9.9033203,4.9863281,9.9033203,4.9863281c3.3637695,4.6425781-2.1958008,8.7109375-4.3916016,8.6660156     c-6.1884766-0.4306641-2.8554688-6.3886719-2.8554688-6.3886719c1.4736328,3.0419922,3.2397461,2.4433594,3.2397461,2.4433594     C117.3833008,309.1293945,112.1157227,304.6381836,106.2490234,304.8686523", id: "path208" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M145.237793,314.5737305c-2.9472656-6.9775391,3.7626953-10.8808594,3.7626953-10.8808594     c3.6542969-2.2636719,7.7543945-0.3457031,7.7543945-0.3457031c5.605957,3.0351563,1.1831055,8.4941406,1.1831055,8.4941406     c-3.8398438,4.5361328-5.0219727-0.3007813-5.0219727-0.3007813s3.5786133-0.5830078,2.0737305-3.9443359     c-1.7509766-2.2382813-4.1010742-0.6328125-4.1010742-0.6328125s-3.284668,2.1494141-1.8110352,5.7841797     C149.0776367,315.472168,145.237793,314.5737305,145.237793,314.5737305", id: "path210" }), /* @__PURE__ */ React.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", fill: "#FFFFFF", d: "M89.5576172,332.1557617     c0.3076172-1.5273438,3.3945313-7.4248047,3.3945313-7.4248047c9.7504883,7.4248047,26.1352539,10.1455078,26.1352539,10.1455078     l-2.2114258,8.1894531c-2.3652344,1.0664063-6.956543-1.2421875-6.956543-1.2421875l1.934082-6.0351563l-1.9638672,6.0957031     c-3.3637695,0.0292969-6.5878906-2.765625-6.5878906-2.765625l2.3652344-6.0712891l-2.3798828,6.1181641     c0,0-5.0839844-0.8212891-7.5410156-3.3769531c-0.5532227-0.3144531,2.5341797-5.4599609,2.5341797-5.4599609l-2.65625,5.1601563     C95.6240234,335.4887695,92.0766602,334.8764648,89.5576172,332.1557617z", id: "path212" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 0.6289775, strokeMiterlimit: 3.8640001, d: "M89.5576172,332.1557617     c0.3076172-1.5273438,3.3945313-7.4248047,3.3945313-7.4248047c9.7504883,7.4248047,26.1352539,10.1455078,26.1352539,10.1455078     l-2.2114258,8.1894531c-2.3652344,1.0664063-6.956543-1.2421875-6.956543-1.2421875l1.934082-6.0351563l-1.9638672,6.0957031     c-3.3637695,0.0292969-6.5878906-2.765625-6.5878906-2.765625l2.3652344-6.0712891l-2.3798828,6.1181641     c0,0-5.0839844-0.8212891-7.5410156-3.3769531c-0.5532227-0.3144531,2.5341797-5.4599609,2.5341797-5.4599609l-2.65625,5.1601563     C95.6240234,335.4887695,92.0766602,334.8764648,89.5576172,332.1557617z", id: "path214" }), /* @__PURE__ */ React.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", fill: "#FFFFFF", d: "M168.425293,332.9086914     c-0.3061523-1.5126953-3.3935547-6.3720703-3.3935547-6.3720703c-9.7504883,7.4248047-26.1362305,9.0908203-26.1362305,9.0908203     l2.2114258,8.1904297c2.65625,0.9150391,6.8803711-1.3828125,6.8803711-1.3828125l-1.8583984-5.8955078l1.8583984,5.8955078     c3.4550781,0.3154297,6.7104492-2.5615234,6.7104492-2.5615234l-2.3652344-6.0488281l2.1958008,5.9101563     c0,0,5.8203125-1.0673828,7.7705078-3.3486328c0-0.0664063-2.5957031-5.3046875-2.5957031-5.3046875l2.6577148,5.1601563     C162.3608398,336.2416992,165.9223633,335.6274414,168.425293,332.9086914z", id: "path216" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 0.6289775, strokeMiterlimit: 3.8640001, d: "M168.425293,332.9086914     c-0.3061523-1.5126953-3.3935547-6.3720703-3.3935547-6.3720703c-9.7504883,7.4248047-26.1362305,9.0908203-26.1362305,9.0908203     l2.2114258,8.1904297c2.65625,0.9150391,6.8803711-1.3828125,6.8803711-1.3828125l-1.8583984-5.8955078l1.8583984,5.8955078     c3.4550781,0.3154297,6.7104492-2.5615234,6.7104492-2.5615234l-2.3652344-6.0488281l2.1958008,5.9101563     c0,0,5.8203125-1.0673828,7.7705078-3.3486328c0-0.0664063-2.5957031-5.3046875-2.5957031-5.3046875l2.6577148,5.1601563     C162.3608398,336.2416992,165.9223633,335.6274414,168.425293,332.9086914z", id: "path218" }), /* @__PURE__ */ React.createElement("path", { fill: "#ED1C24", d: "M86.7016602,331.3178711c-2.2114258-1.4580078,6.4648438-10.15625,7.2631836-16.1611328     c0.921875,3.0029297,4.6992188,12.5,26.2275391,13.8837891c-1.0742188,1.0039063-3.6240234,5.8027344-25.8129883-5.5976563     c-4.0371094-1.4433594-5.8652344,6.6328125-5.8652344,6.6328125L86.7016602,331.3178711z", id: "path220" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#ED1C24", strokeWidth: 1.006364, strokeLinejoin: "round", strokeMiterlimit: 3.8640001, d: "     M86.7016602,331.3178711c-2.2114258-1.4580078,6.4648438-10.15625,7.2631836-16.1611328     c0.921875,3.0029297,4.6992188,12.5,26.2275391,13.8837891c-1.0742188,1.0039063-3.6240234,5.8027344-25.8129883-5.5976563     c-4.0371094-1.4433594-5.8652344,6.6328125-5.8652344,6.6328125L86.7016602,331.3178711z", id: "path222" }), /* @__PURE__ */ React.createElement("path", { fill: "#ED1C24", d: "M170.0844727,331.1958008c2.6254883-7.0458984-2.6552734-4.4375-3.4707031-10.4423828     c-8.2773438,9.9365234-27.640625,9.7285156-27.640625,9.7285156s2.0112305,6.4179688,25.0146484-4.5507813     C169.578125,323.6352539,170.0844727,331.1958008,170.0844727,331.1958008z", id: "path224" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#ED1C24", strokeWidth: 1.006364, strokeLinejoin: "round", strokeMiterlimit: 3.8640001, d: "     M170.0844727,331.1958008c2.6254883-7.0458984-2.6552734-4.4375-3.4707031-10.4423828     c-8.2773438,9.9365234-27.640625,9.7285156-27.640625,9.7285156s2.0112305,6.4179688,25.0146484-4.5507813     C169.578125,323.6352539,170.0844727,331.1958008,170.0844727,331.1958008z", id: "path226" }), /* @__PURE__ */ React.createElement("path", { fill: "#ED1C24", d: "M122.6191406,329.2475586c-8.4604492,26.5097656-1.7504883,31.703125-1.7504883,31.703125     c3.6391602,3.515625,8.2460938,3.2001953,8.2460938,3.2001953c8.5537109,0.7900391,9.9970703-6.0195313,9.9970703-6.0195313     c2.6259766-7.8613281-2.1499023-27.8476563-2.1499023-27.8476563h-4.8520508l-1.6137695,21.5429688     c-1.0126953,1.6523438-0.6137695,1.8496094-2.2260742,0.4052734c1.2133789-19.2626953,0.1845703-21.9482422,0.1845703-21.9482422     S126.2431641,330.0756836,122.6191406,329.2475586z", id: "path228" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#ED1C24", strokeWidth: 1.006364, strokeMiterlimit: 3.8640001, d: "M122.6191406,329.2475586     c-8.4604492,26.5097656-1.7504883,31.703125-1.7504883,31.703125c3.6391602,3.515625,8.2460938,3.2001953,8.2460938,3.2001953     c8.5537109,0.7900391,9.9970703-6.0195313,9.9970703-6.0195313c2.6259766-7.8613281-2.1499023-27.8476563-2.1499023-27.8476563     h-4.8520508l-1.6137695,21.5429688c-1.0126953,1.6523438-0.6137695,1.8496094-2.2260742,0.4052734     c1.2133789-19.2626953,0.1845703-21.9482422,0.1845703-21.9482422S126.2431641,330.0756836,122.6191406,329.2475586z", id: "path230" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M115.6489258,138.0493164c0,0-1.2602539,13.2758789-8.1860352,17.7216797     C95.1479492,163.4501953,61.1337891,173.4916992,54.5,180.4086914     c-24.769043,19.5952148-13.3740234,49.5229492-13.3740234,49.5229492     c6.0947266,18.1889648,19.7626953,17.6533203,19.7626953,17.6533203     c6.5878906-0.5151367,14.434082-0.5151367,14.434082-0.5151367c-1.4575195-1.9501953-2.0737305-3.762207-2.0737305-3.762207     s-1.4570313-3.2016602,3.5952148-6.112793c-4.3164063-7.5458984-6.081543-21.8432617-6.081543-21.8432617     c-6.7109375-2.1567383-7.4785156-7.0551758-7.4785156-7.0551758s-1.7045898-4.9765625,3.2861328-7.2568359     c-8.3686523-6.4414063-8.2612305-11.4482422-8.2612305-11.4482422s-1.121582-8.3295898,6.5566406-7.0849609     c6.8491211,1.8647461-0.4448242,7.7304688,1.4589844,8.3754883c3.0092773-7.8618164,5.9726563-5.3120117,6.449707-5.1743164     c5.6508789,2.6943359-2.0419922,8.6362305-0.3076172,9.6884766c5.559082-12.3759766,8.9990234-2.0874023,8.9990234-2.0874023     s24.2456055-10.9790039,34.6425781-20.0703125C134.8422852,155.5629883,115.6489258,138.0493164,115.6489258,138.0493164z", id: "path232" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 1.3365771, strokeMiterlimit: 3.8640001, d: "M115.6489258,138.0493164     c0,0-1.2602539,13.2758789-8.1860352,17.7216797C95.1479492,163.4501953,61.1337891,173.4916992,54.5,180.4086914     c-24.769043,19.5952148-13.3740234,49.5229492-13.3740234,49.5229492     c6.0947266,18.1889648,19.7626953,17.6533203,19.7626953,17.6533203     c6.5878906-0.5151367,14.434082-0.5151367,14.434082-0.5151367c-1.4575195-1.9501953-2.0737305-3.762207-2.0737305-3.762207     s-1.4570313-3.2016602,3.5952148-6.112793c-4.3164063-7.5458984-6.081543-21.8432617-6.081543-21.8432617     c-6.7109375-2.1567383-7.4785156-7.0551758-7.4785156-7.0551758s-1.7045898-4.9765625,3.2861328-7.2568359     c-8.3686523-6.4414063-8.2612305-11.4482422-8.2612305-11.4482422s-1.121582-8.3295898,6.5566406-7.0849609     c6.8491211,1.8647461-0.4448242,7.7304688,1.4589844,8.3754883c3.0092773-7.8618164,5.9726563-5.3120117,6.449707-5.1743164     c5.6508789,2.6943359-2.0419922,8.6362305-0.3076172,9.6884766c5.559082-12.3759766,8.9990234-2.0874023,8.9990234-2.0874023     s24.2456055-10.9790039,34.6425781-20.0703125C134.8422852,155.5629883,115.6489258,138.0493164,115.6489258,138.0493164z", id: "path234" }), /* @__PURE__ */ React.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", fill: "#FFFFFF", d: "M143.6723633,138.0493164     c0,0-1.3212891,10.6201172,8.1074219,17.7675781c15.9550781,9.9418945,46.4047852,17.6748047,53.0541992,24.5917969     c24.246582,17.5053711,15.1411133,48.0117188,15.1411133,48.0117188     c-6.4960938,15.2548828-20.0234375,18.1269531-20.0234375,18.1269531     c-6.0810547-1.3046875-15.2026367-1.7128906-15.2026367-1.7128906c1.1972656-0.5683594,1.2890625-1.9345703,1.2890625-1.9345703     s0.1386719-4.1987305-3.5454102-5.7050781c4.3149414-7.5458984,6.0644531-21.8432617,6.0644531-21.8432617     c5.6513672-0.0307617,7.0947266-7.2792969,7.0947266-7.2792969s1.2436523-5.1123047-3.0253906-7.2783203     c8.3242188-6.4960938,8.3076172-11.2026367,8.3076172-11.2026367s1.1674805-5.1811523-2.7939453-6.1269531     c-2.2895508-0.3911133-5.4833984-1.480957-4.4853516,7.0112305c-1.3198242,0.2827148-0.2456055-5.8969727-3.7001953-5.8056641     c-9.0131836,1.6821289-2.3178711,8.7158203-3.5629883,9.3305664c0,0-0.1992188-5.1762695-4.8359375-4.3613281     c-4.1767578,0.7592773-3.6245117,3.8691406-3.6245117,3.8691406s-24.3232422-11.1787109-34.7050781-20.2700195     C124.4770508,155.5629883,143.6723633,138.0493164,143.6723633,138.0493164z", id: "path236" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 1.3365771, strokeMiterlimit: 3.8640001, d: "M143.6723633,138.0493164     c0,0-1.3212891,10.6201172,8.1074219,17.7675781c15.9550781,9.9418945,46.4047852,17.6748047,53.0541992,24.5917969     c24.246582,17.5053711,15.1411133,48.0117188,15.1411133,48.0117188     c-6.4960938,15.2548828-20.0234375,18.1269531-20.0234375,18.1269531     c-6.0810547-1.3046875-15.2026367-1.7128906-15.2026367-1.7128906c1.1972656-0.5683594,1.2890625-1.9345703,1.2890625-1.9345703     s0.1386719-4.1987305-3.5454102-5.7050781c4.3149414-7.5458984,6.0644531-21.8432617,6.0644531-21.8432617     c5.6513672-0.0307617,7.0947266-7.2792969,7.0947266-7.2792969s1.2436523-5.1123047-3.0253906-7.2783203     c8.3242188-6.4960938,8.3076172-11.2026367,8.3076172-11.2026367s1.1674805-5.1811523-2.7939453-6.1269531     c-2.2895508-0.3911133-5.4833984-1.480957-4.4853516,7.0112305c-1.3198242,0.2827148-0.2456055-5.8969727-3.7001953-5.8056641     c-9.0131836,1.6821289-2.3178711,8.7158203-3.5629883,9.3305664c0,0-0.1992188-5.1762695-4.8359375-4.3613281     c-4.1767578,0.7592773-3.6245117,3.8691406-3.6245117,3.8691406s-24.3232422-11.1787109-34.7050781-20.2700195     C124.4770508,155.5629883,143.6723633,138.0493164,143.6723633,138.0493164z", id: "path238" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 0.9434662, strokeMiterlimit: 3.8640001, d: "M153.546875,227.6982422     c-0.1230469-1.7353516-1.581543-3.0556641-3.2871094-2.9257813c-1.7050781,0.1230469-2.9785156,1.6352539-2.8564453,3.3623047     c0.1240234,1.7426758,1.597168,3.0571289,3.3012695,2.9414063     C152.3793945,230.953125,153.668457,229.4404297,153.546875,227.6982422z M168.0874023,226.5917969l-7.8613281-1.1279297     c-2.0727539-0.3007813-3.9614258,0.9282227-4.2070313,2.7324219c-0.262207,1.8120117,1.2426758,3.5102539,3.315918,3.8081055     l7.8623047,1.1303711c2.0722656,0.2983398,3.9628906-0.9306641,4.2080078-2.7338867     C171.6499023,228.5966797,170.1621094,226.8916016,168.0874023,226.5917969z M120.1923828,226.8613281     c0.1225586-1.7275391,1.5966797-3.0327148,3.2856445-2.9272461c1.6904297,0.1308594,2.980957,1.6357422,2.8422852,3.387207     c-0.1083984,1.7270508-1.581543,3.0478516-3.2719727,2.925293     C121.359375,230.1166992,120.0864258,228.6113281,120.1923828,226.8613281z M105.5273438,224.034668l7.8935547-0.5664063     c2.0888672-0.1386719,3.9013672,1.2114258,4.0239258,3.0307617c0.1220703,1.8276367-1.4741211,3.418457-3.5791016,3.5708008     l-7.8920898,0.5532227c-2.1040039,0.1547852-3.9008789-1.2128906-4.0234375-3.0253906     C101.8276367,225.7783203,103.4091797,224.1738281,105.5273438,224.034668z", id: "path240" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFE013", d: "M195.5146484,210.3535156c1.7651367-3.5551758,1.1210938-8.5688477-2.1665039-9.3139648     c-1.7045898-0.3759766-4.3305664,1.4370117-6.0947266,4.9902344c-1.7670898,3.5483398-1.3520508,7.4013672,0.9345703,8.6005859     C190.4614258,215.8208008,193.7475586,213.9082031,195.5146484,210.3535156z", id: "path242" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231F20", strokeWidth: 1.257955, strokeMiterlimit: 3.8640001, d: "M195.5146484,210.3535156     c1.7651367-3.5551758,1.1210938-8.5688477-2.1665039-9.3139648c-1.7045898-0.3759766-4.3305664,1.4370117-6.0947266,4.9902344     c-1.7670898,3.5483398-1.3520508,7.4013672,0.9345703,8.6005859     C190.4614258,215.8208008,193.7475586,213.9082031,195.5146484,210.3535156z", id: "path244" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFE013", d: "M63.5449219,210.5078125c-1.796875-3.6010742-1.5048828-7.4482422,0.6757813-8.5854492     c2.1645508-1.128418,5.3745117,0.8833008,7.1713867,4.4838867c1.7807617,3.6010742,1.4897461,7.4335938-0.6762695,8.5688477     C68.534668,216.1035156,65.3266602,214.1079102,63.5449219,210.5078125z", id: "path246" }), /* @__PURE__ */ React.createElement("path", { fill: "none", stroke: "#231f20", strokeWidth: 1.25238, strokeMiterlimit: 3.864, d: "m 63.544689,210.00688 c -1.796788,-3.60109 -1.504811,-7.44825 0.675748,-8.58546 2.164446,-1.12842 5.37425,0.8833 7.171039,4.48389 1.780674,3.60107 1.489673,7.4336 -0.676237,8.56885 -2.181047,1.12842 -5.388899,-0.86719 -7.17055,-4.46728 z", id: "path248" }), /* @__PURE__ */ React.createElement("path", { fill: "#FFFFFF", d: "M191.9213867,306.081543c9.7348633,10.5957031,16.8139648,13.9511719,16.8139648,13.9511719     c-4.6835938,10.8798828-9.7514648,17.2617188-9.7514648,17.2617188s-4.2080078-0.3466797,0-8.4775391     c1.4902344,0.2988281,5.8818359-7.640625,5.8818359-7.640625S194.4233398,316.9458008,191.9213867,306.081543", id: "path250" })), /* @__PURE__ */ React.createElement("path", { id: "shield_border", fill: "none", stroke: "#231F20", strokeWidth: 5.7052779, strokeMiterlimit: 3.8640001, d: "    M2.8525391,2.8525391V341.644043c0,137.5498047,123.987793,202.0302734,249.2119141,202.4921875    c125.3740234,0.4482422,250.7470703-64.9423828,250.7880859-201.1601563V2.8525391H2.8525391z" }));
 var coat_of_arms_mv_small_default = SvgCoatOfArmsMvSmall;
 
-// src/mv/components/mv-report/coat-of-arms/index.tsx
+// src/mv/sek-0-1/components/mv-report/coat-of-arms/index.tsx
 var CoatOfArmsMVsmall = (props) => {
   return /* @__PURE__ */ React.createElement(coat_of_arms_mv_small_default, { alt: "Wappen von Mecklenburg-Vorpommern", ...props });
 };
 
-// src/mv/components/mv-report/title.tsx
+// src/mv/sek-0-1/components/mv-report/title.tsx
 var MainTitle = ({ children, subtitle }) => {
   return /* @__PURE__ */ React.createElement("h1", { className: "text-5xl font-medium" }, /* @__PURE__ */ React.createElement("div", null, children), subtitle && /* @__PURE__ */ React.createElement("div", { className: "text-xl font-medium" }, subtitle));
 };
 var Page1Title = () => {
-  const reportData = useReportData();
+  const reportData = useReportDataSek01();
   const title = reportData.document.title;
   const { isSchoolEntryPhase } = reportData;
-  const { isCoatOfArmsVisible } = reportData.style;
-  return /* @__PURE__ */ React.createElement("div", { className: "mt-10 text-center" }, /* @__PURE__ */ React.createElement(MainTitle, { subtitle: title.subtitle }, title.mainTitle.main, title.mainTitle.subtitle && /* @__PURE__ */ React.createElement("br", null), title.mainTitle.subtitle), /* @__PURE__ */ React.createElement(Render, { if: isSchoolEntryPhase }, /* @__PURE__ */ React.createElement("div", { className: "mt-4 text-2xl font-medium" }, "Schuleingangsphase")), /* @__PURE__ */ React.createElement(Render, { if: isCoatOfArmsVisible }, /* @__PURE__ */ React.createElement("div", { className: "absolute top-30 right-20 w-[20mm]" }, /* @__PURE__ */ React.createElement(CoatOfArmsMVsmall, null))), /* @__PURE__ */ React.createElement("div", { className: "mt-4 text-xl" }, title.schoolYearText));
+  const { isCoatOfArmsVisible: isCoatOfArmsVisible2 } = reportData.style;
+  return /* @__PURE__ */ React.createElement("div", { className: "mt-10 text-center" }, /* @__PURE__ */ React.createElement(MainTitle, { subtitle: title.subtitle }, title.mainTitle.main, title.mainTitle.subtitle && /* @__PURE__ */ React.createElement("br", null), title.mainTitle.subtitle), /* @__PURE__ */ React.createElement(Render, { if: isSchoolEntryPhase }, /* @__PURE__ */ React.createElement("div", { className: "mt-4 text-2xl font-medium" }, "Schuleingangsphase")), /* @__PURE__ */ React.createElement(Render, { if: isCoatOfArmsVisible2 }, /* @__PURE__ */ React.createElement("div", { className: "absolute top-30 right-20 w-[20mm]" }, /* @__PURE__ */ React.createElement(CoatOfArmsMVsmall, null))), /* @__PURE__ */ React.createElement("div", { className: "mt-4 text-xl" }, title.schoolYearText));
 };
 
-// src/mv/components/mv-report/index.tsx
+// src/mv/sek-0-1/components/mv-report/index.tsx
 var Root3 = ({ children, data }) => {
-  return /* @__PURE__ */ React.createElement(ReportProvider, { value: data }, /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement(ReportSek01Provider, { value: data }, /* @__PURE__ */ React.createElement(
     Page,
     {
       orientation: "portrait",
@@ -25018,7 +25389,7 @@ var Root3 = ({ children, data }) => {
   ));
 };
 var Attendance = () => {
-  const { absence, style } = useReportData();
+  const { absence, style } = useReportDataSek01();
   const { isAbsenceVisible } = style;
   if (!isAbsenceVisible) {
     return null;
@@ -25026,7 +25397,7 @@ var Attendance = () => {
   return /* @__PURE__ */ React.createElement("div", { className: "flex items-start gap-6" }, /* @__PURE__ */ React.createElement("div", { className: "" }, /* @__PURE__ */ React.createElement(Field.Root, { orientation: "horizontal" }, /* @__PURE__ */ React.createElement(Field.Label, null, "Fehltage:"), /* @__PURE__ */ React.createElement(Field.Content, { className: "min-w-8 text-center font-medium" }, absence.total || SYMBOLS.none))), /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "davon entschuldigt: "), /* @__PURE__ */ React.createElement(Field.Content, { className: "min-w-8 text-center font-medium" }, absence.totalExcused || SYMBOLS.none)));
 };
 var Signature = () => {
-  const { school, style, document, classGroup } = useReportData();
+  const { school, style, document, classGroup } = useReportDataSek01();
   const { isSealEmblemVisible } = style;
   return /* @__PURE__ */ React.createElement("div", { className: "space-y-14" }, /* @__PURE__ */ React.createElement("h2", { className: "font-medium" }, school.address.city, ", ", document.dateOfIssue || SYMBOLS.none), /* @__PURE__ */ React.createElement("div", { className: "flex justify-between gap-10" }, /* @__PURE__ */ React.createElement("div", { className: "w-2/5" }, /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical" }, /* @__PURE__ */ React.createElement(Field.Content, { className: "w-60", showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, { className: "text-sm" }, /* @__PURE__ */ React.createElement("div", null, school.principale.title), /* @__PURE__ */ React.createElement("div", null, school.principale.displayName)))), /* @__PURE__ */ React.createElement("div", { className: "w-1/5 text-center text-sm" }, isSealEmblemVisible ? "Stempel/Siegel" : "Stempel"), /* @__PURE__ */ React.createElement("div", { className: "flex w-2/5 gap-10" }, classGroup.teachers?.map((teacher) => {
     return /* @__PURE__ */ React.createElement(
@@ -25042,13 +25413,13 @@ var Signature = () => {
   }))));
 };
 var Confirmation = () => {
-  const { isGymnasialLevel2 } = useReportData();
+  const { isGymnasialLevel2 } = useReportDataSek01();
   return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "mb-6 text-sm" }, "Empfangsbest\xE4tigung"), /* @__PURE__ */ React.createElement("div", { className: "flex items-start justify-between gap-20" }, /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical" }, /* @__PURE__ */ React.createElement(Field.Content, { className: "w-60", showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, null, "Ort, Datum")), /* @__PURE__ */ React.createElement(Field.Root, { orientation: "vertical" }, /* @__PURE__ */ React.createElement(Field.Content, { className: "min-w-60", showBorder: true }), /* @__PURE__ */ React.createElement(Field.Label, null, "Erziehungsberechtigte/Erziehungsberechtigter", isGymnasialLevel2 && /* @__PURE__ */ React.createElement("div", null, "vollj\xE4hrige Sch\xFClerin/vollj\xE4hriger Sch\xFCler")))));
 };
 var BehaviorAssessmentTitle = (props) => /* @__PURE__ */ React.createElement("h2", { className: "mb-8 text-lg font-bold", ...props });
 var BehaviorAssessmentDetail = ({ grade, term }) => /* @__PURE__ */ React.createElement("dl", { className: "mb-4 flex items-center justify-between pl-10" }, /* @__PURE__ */ React.createElement("dt", null, term), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement(Grade, { value: grade })));
 var BehaviorAssessment = () => {
-  const reportData = useReportData();
+  const reportData = useReportDataSek01();
   const { behaviorAssessment } = reportData;
   const { isStudentBehaviorAssessmentVisible, behaviorAssessmentType } = reportData.style;
   if (!isStudentBehaviorAssessmentVisible) {
@@ -25084,7 +25455,7 @@ var BehaviorAssessment = () => {
   ))));
 };
 var IntegratedComprehensiveSchoolBanner = () => {
-  const reportData = useReportData();
+  const reportData = useReportDataSek01();
   const isAchievementLevelVisible = reportData.style.isAchievementLevelVisible;
   if (!isAchievementLevelVisible) {
     return null;
@@ -25109,299 +25480,595 @@ var ReportMV = {
   StudentInfo
 };
 
-// src/mv/zeugnis/template.config.ts
-var template_config_default = createTemplate({
-  description: "Ein Zeugnis Template f\xFCr Mecklenburg-Vorpommern gem\xE4\xDF der offiziellen Vorlage des Bildungsservers des Landes Mecklenburg-Vorpommern.",
-  displayName: "Zeugnis Mecklenburg-Vorpommern",
-  documentType: "report_card",
-  germanState: "MV",
-  name: "builtin.mv.report-card",
-  orientation: "portrait",
-  validFromSemester: {
-    schoolYearId: 2026,
-    semesterIndex: 0
-  }
-}).addSemesterOption("documentType", {
-  defaultValue: "default",
-  description: "W\xE4hlen Sie den Typ des Zeugnisses aus.",
-  label: "Zeugnistyp",
-  options: [
-    {
-      label: "Versetzungszeugnis",
-      value: "default"
-    },
-    {
-      label: "Abgangszeugnis",
-      value: "leaving"
-    },
-    {
-      label: "\xDCbergangszeugnis",
-      value: "transition"
-    },
-    {
-      label: "Abschlusszeugnis",
-      value: "graduation"
-    }
-  ],
-  type: "single-select"
-}).addSemesterOption("nextSchoolAfterTransition", {
-  defaultValue: "",
-  description: "Geben Sie die n\xE4chste Schule an, in die der Sch\xFCler \xFCbertritt, damit sie auf dem Zeugnis ausgewiesen werden kann.",
-  label: "N\xE4chste Schule",
-  required: true,
-  type: "text",
-  visibility: {
-    educationTracks: ["GYMNASIAL", "INTERMEDIATE_SECONDARY"],
-    rules: [
-      {
-        when: {
-          eq: "transition",
-          path: "activeSemester.semesterOptions.documentType"
-        }
-      }
-    ],
-    semesterIndex: 0
-  }
-}).addSemesterOption("sportExemption", {
-  defaultValue: false,
-  description: "Aktivieren Sie diese Option, wenn der Sch\xFCler vom Sportunterricht befreit ist.",
-  label: "Befreiung vom Sportunterricht",
-  type: "boolean"
-}).addSemesterOption("hasNotPassedProbationaryPeriod", {
-  defaultValue: false,
-  description: "Sch\xFCler hat Probezeit in Jahrgangsstufe 7 nicht bestanden",
-  label: "Probezeit bestanden",
-  type: "boolean",
-  visibility: {
-    educationTracks: ["GYMNASIAL"],
-    gradeLevels: [7]
-  }
-}).addSemesterOption("educationTrackRecommendation", {
-  defaultValue: "not_specified",
-  description: "Gib die Empfehlung f\xFCr den Bildungsgang an, damit sie auf dem Zeugnis ausgewiesen werden kann",
-  label: "Empfehlung f\xFCr den Bildungsgang",
-  options: [
-    {
-      label: "nicht festgelegt",
-      value: "not_specified"
-    },
-    {
-      label: "gymnasial",
-      value: "gymnasial"
-    },
-    {
-      label: "nichtgymnasial",
-      value: "non_gymnasial"
-    }
-  ],
-  type: "single-select",
-  visibility: {
-    gradeLevels: [6],
-    semesterIndex: 0
-  }
-}).addSemesterOption("hasReachedFirstForeignLanguageLevel", {
-  defaultValue: true,
-  description: "Der Sch\xFCler wurde durchgehend in der ersten Fremdsprache unterrichtet",
-  label: "Durchgehender Unterricht in der ersten Fremdsprache",
-  type: "boolean",
-  visibility: {
-    gradeLevels: [9, 10],
-    semesterIndex: 1
-  }
-}).addSemesterOption("hasReachedSecondForeignLanguageLevel", {
-  defaultValue: true,
-  description: "Der Sch\xFCler wurde durchgehend in der zweiten Fremdsprache unterrichtet",
-  label: "Durchgehender Unterricht in der zweiten Fremdsprache",
-  type: "boolean",
-  visibility: {
-    gradeLevels: [9, 10],
-    semesterIndex: 1
-  }
-}).addSemesterOption("hasMittlereReife", {
-  defaultValue: false,
-  description: "Der Sch\xFCler verl\xE4sst das Gymnasium und hat die mittlere Reife erworben",
-  label: "Mittlere Reife erworben",
-  type: "boolean",
-  visibility: {
-    educationTracks: ["GYMNASIAL"],
-    gradeLevels: [10, 11, 12, 13],
-    semesterIndex: 1
-  }
-}).addSemesterOption("reportOverallGrade", {
-  defaultValue: "",
-  description: "Die Gesamtnote, die auf dem Zeugnis ausgewiesen werden soll",
-  label: "Gesamtnote",
-  required: true,
-  type: "text",
-  visibility: {
-    educationTracks: [
-      "INTERMEDIATE_SECONDARY",
-      "LOWER_SECONDARY",
-      "GYMNASIAL"
-    ],
-    gradeLevels: [9, 10, 11, 12, 13],
-    rules: [
-      {
-        when: {
-          eq: "graduation",
-          path: "activeSemester.semesterOptions.documentType"
-        }
-      }
-    ],
-    semesterIndex: 1
-  }
-}).addSemesterOption("hasSpecialEducationalNeeds", {
-  defaultValue: false,
-  description: "Der Sch\xFCler hat sonderp\xE4dagogische F\xF6rderbedarf im Bereich Lernen",
-  label: "F\xF6rderschwerpunkt Lernen",
-  type: "boolean",
-  visibility: {
-    gradeLevels: [9],
-    semesterIndex: 1
-  }
-}).addSemesterOption("behaviorAssessmentGradeFlei\xDF", {
-  defaultValue: "",
-  description: "Die Note f\xFCr das Arbeitsverhalten",
-  label: "Flei\xDF Note",
-  required: false,
-  type: "text"
-}).addSemesterOption("behaviorAssessmentGradeZuverl\xE4ssigkeit", {
-  defaultValue: "",
-  description: "Die Note f\xFCr die Zuverl\xE4ssigkeit",
-  label: "Zuverl\xE4ssigkeit Note",
-  required: false,
-  type: "text"
-}).addSemesterOption("behaviorAssessmentGradeUmgangsformen", {
-  defaultValue: "",
-  description: "Die Note f\xFCr die Umgangsformen",
-  label: "Umgangsformen Note",
-  required: false,
-  type: "text"
-}).addSemesterOption("behaviorAssessmentGradeTeamf\xE4higkeit", {
-  defaultValue: "",
-  description: "Die Note f\xFCr die Teamf\xE4higkeit",
-  label: "Teamf\xE4higkeit Note",
-  required: false,
-  type: "text"
-}).addStyleOption("isIntegratedComprehensiveSchool", {
-  defaultValue: false,
-  description: "Aktivieren Sie diese Option, wenn deine Schule eine integrierte Gesamtschule ist.",
-  label: "Integrierte Gesamtschule",
-  type: "boolean",
-  visibility: {
-    educationTracks: ["GYMNASIAL"]
-  }
-}).addStyleOption("firstForeignLang", {
-  description: "Gib die erste Fremdsprache an, damit sie auf dem Zeugnis ausgewiesen werden kann",
-  label: "Erste Fremdsprache",
-  required: true,
-  type: "subjects"
-}).addStyleOption("secondForeignLang", {
-  description: "Gib die zweite Fremdsprache an, damit sie auf dem Zeugnis ausgewiesen werden kann",
-  label: "Zweite Fremdsprache",
-  required: true,
-  type: "subjects"
-}).addStyleOption("thirdForeignLang", {
-  description: "Gib die dritte Fremdsprache an, damit sie auf dem Zeugnis ausgewiesen werden kann",
-  label: "Dritte Fremdsprache",
-  type: "subjects"
-}).addStyleOption("sport", {
-  description: "Sport-Unterricht f\xFCr die Anzeige von Sportbefreiungen auf dem Zeugnis",
-  label: "Sport",
-  required: true,
-  type: "subjects"
-}).addStyleOption("flexibleLessons", {
-  description: "Flexible Stunden f\xFCr die Anzeige auf dem Zeugnis",
-  label: "Flexible Stunden",
-  type: "subjects"
-}).addSemesterOption("flexibleSubjectsOverallGrade", {
-  defaultValue: "",
-  description: "Gesamtnote f\xFCr die Angebote aus den flexiblen Stunden",
-  label: "GesamtNote f\xFCr flexible Stunden",
-  required: true,
-  type: "text",
-  visibility: {
-    gradeLevels: [7, 8, 9, 10],
-    rules: [
-      {
-        when: {
-          empty: false,
-          path: "activeSemester.styleOptions.flexibleLessons"
-        }
-      }
-    ]
-  }
-}).addStyleOption("hideCoatOfArms", {
-  defaultValue: false,
-  description: "Das Wappen von Mecklenburg-Vorpommern auf dem Zeugnis ausblenden, wenn es angezeigt werden w\xFCrde.",
-  label: "Wappen von MV immer ausblenden",
-  type: "boolean"
-}).addStyleOption("designs", {
-  defaultValue: "classic",
-  description: "W\xE4hle das Design f\xFCr das Zeugnis",
-  label: "Designs",
-  options: [
-    { label: "klassisch", value: "classic" },
-    { label: "modern", value: "modern" }
-  ],
-  type: "single-select"
-}).addStyleOption("behaviorAssessmentType", {
-  defaultValue: "numeric",
-  description: "W\xE4hle aus, wie das Arbeits- und Sozialverhalten auf dem Zeugnis dargestellt werden soll.",
-  label: "Arbeits- und Sozialverhalten",
-  options: [
-    { label: "Worturteil", value: "narrative" },
-    { label: "Kopfnoten", value: "numeric" }
-  ],
-  type: "single-select"
-}).addStyleOption("logo", {
-  description: "Logo f\xFCr das Zeugnis",
-  label: "Logo",
-  type: "image"
-}).addStyleOption("body-font", {
-  defaultValue: "source-serif-4",
-  description: "Schriftart f\xFCr den Flie\xDFtext",
-  displayName: "Flie\xDFtext",
-  fontVarName: "--font-sans",
-  label: "Schriftart",
-  type: "font"
-}).addStylePreset("modern", {
-  description: "Standard Template Preset",
-  displayName: "Standard",
-  styleOptions: {
-    "body-font": "source-serif-4",
-    designs: "modern"
-  }
-}).addValidator({
-  description: "Das Geburtsdatum muss f\xFCr dieses Zeugnis angegeben werden.",
-  level: "error",
-  title: "Geburtsdatum fehlt",
-  when: {
-    empty: true,
-    path: "student.birthDate"
-  }
-}).addValidator({
-  description: "Das Datum der Klassenkonferenzentscheidung muss angegeben werden.",
-  level: "error",
-  title: "Datum der Klassenkonferenzentscheidung fehlt",
-  when: {
-    empty: true,
-    path: "activeSemester.dateOfClassConferenceDecision"
-  }
-});
-
-// src/mv/zeugnis/page1.tsx
-var Page1 = template_config_default.createDocument((props) => {
+// src/mv/sek-0-1/page1.tsx
+var Sek01Page1 = template_config_default.createDocument((props) => {
   return /* @__PURE__ */ React.createElement(ReportMV.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportMV.HeaderPage1, null), /* @__PURE__ */ React.createElement(ReportMV.Page1Title, null), /* @__PURE__ */ React.createElement("div", { className: "mt-20" }, /* @__PURE__ */ React.createElement(ReportMV.StudentInfo, null)), /* @__PURE__ */ React.createElement("div", { className: "mt-5 mb-6 flex-1" }, /* @__PURE__ */ React.createElement(ReportMV.BehaviorAssessment, null)), /* @__PURE__ */ React.createElement(ReportMV.Comment, { className: "mt-auto mb-6 h-[60mm]" }), /* @__PURE__ */ React.createElement(ReportMV.Page1Footer, null));
 });
 
-// src/mv/zeugnis/page2.tsx
-var Page2 = template_config_default.createDocument((props) => {
+// src/mv/sek-0-1/page2.tsx
+var Sek01Page2 = template_config_default.createDocument((props) => {
   return /* @__PURE__ */ React.createElement(ReportMV.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportMV.HeaderPage2, null), /* @__PURE__ */ React.createElement(ReportMV.IntegratedComprehensiveSchoolBanner, null), /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement(ReportMV.MainGradeTable, null)), /* @__PURE__ */ React.createElement("div", { className: "mt-auto mb-6 space-y-10" }, /* @__PURE__ */ React.createElement(ReportMV.Attendance, null), /* @__PURE__ */ React.createElement(ReportMV.Signature, null), /* @__PURE__ */ React.createElement(ReportMV.Confirmation, null)), /* @__PURE__ */ React.createElement(ReportMV.Page2Footer, null));
 });
 
-// src/mv/zeugnis/Component.tsx
-var Component_default = template_config_default.createDocument((props) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Page1, { ...props }), /* @__PURE__ */ React.createElement(Page2, { ...props })));
+// src/components/sup.tsx
+var Sup = ({ children }) => {
+  return /* @__PURE__ */ React.createElement("sup", { className: "font-light" }, children);
+};
+
+// src/mv/sek2/data/bilingual.ts
+var BILINGUAL_DISPLAY_NAMES = {
+  en: {
+    longName: "Englisch",
+    shortName: "Eng"
+  },
+  es: {
+    longName: "Spanisch",
+    shortName: "Spa"
+  },
+  fr: {
+    longName: "Franz\xF6sisch",
+    shortName: "Frz"
+  },
+  pl: {
+    longName: "Polnisch",
+    shortName: "Poln"
+  },
+  ru: {
+    longName: "Russisch",
+    shortName: "Russ"
+  },
+  sv: {
+    longName: "Schwedisch",
+    shortName: "Schwed"
+  }
+};
+
+// src/mv/sek2/data/helper.ts
+var getClassGroupTeachersDisplayName2 = (documentData) => {
+  return documentData.activeSemester.classGroup?.classGroupTeachers?.map(
+    (teacher) => {
+      const firstLetter = teacher.firstName?.[0] ?? "";
+      const classGroupTeachersDisplayName = `${firstLetter}. ${teacher.lastName}`;
+      const title = teacher.salutation === "ms" ? "Tutorin" : "Tutor";
+      return {
+        displayName: classGroupTeachersDisplayName,
+        id: teacher.id,
+        title
+      };
+    }
+  ) || [];
+};
+var isCoatOfArmsVisible = (documentData) => {
+  if (documentData.activeSemester.semesterOptions.documentType === "graduation" || documentData.activeSemester.semesterOptions.documentType === "leaving") {
+    return true;
+  }
+  return false;
+};
+var getTtitle = (documentData) => {
+  const activeSemester = documentData.activeSemester;
+  if (activeSemester.semesterOptions.documentType === "graduation") {
+    return {
+      main: "Zeugnis",
+      subtitle: "der allgemeinen Hochschulreife"
+    };
+  }
+  if (activeSemester.semesterOptions.documentType === "leaving") {
+    return {
+      main: "Abgangszeugnis",
+      subtitle: ""
+    };
+  }
+  return {
+    main: "Studienbuch",
+    subtitle: ""
+  };
+};
+var getComments = (data) => {
+  const studentComment = data.activeSemester.narrativeEvaluation || SYMBOLS.none;
+  const performanceComment = data.activeSemester.semesterOptions.performanceComment || SYMBOLS.none;
+  return {
+    performance: performanceComment,
+    student: studentComment
+  };
+};
+var getLegalAgeDate = (data) => {
+  if (!data.student.birthDate) {
+    return null;
+  }
+  const birthDate = new Date(data.student.birthDate);
+  const year = birthDate.getFullYear() + 18;
+  const month = birthDate.getMonth();
+  const day = birthDate.getDate();
+  const legalAgeDate = new Date(year, month, day);
+  if (month === 1 && day === 29 && legalAgeDate.getMonth() !== 1) {
+    legalAgeDate.setDate(0);
+  }
+  return formatDate(legalAgeDate.toISOString());
+};
+var getSemesterInfo = (data) => {
+  const activeSemester = data.activeSemester;
+  if (activeSemester.classGroup?.gradeLevel === 12) {
+    return {
+      displayNumber: activeSemester.semester.index + 3
+    };
+  }
+  return {
+    displayNumber: activeSemester.semester.index + 1
+  };
+};
+var getOrganizationData = (data) => {
+  const defaultSchoolName = data.activeSemester.school.displayName;
+  const defaultQualificationPhaseEntryDate = data.semesters.find(
+    (semester) => semester.classGroup?.gradeLevel === 11 && semester.semester.index === 0
+  )?.semester.startDate;
+  const introductoryPhaseSchoolName = data.activeSemester.semesterOptions.schoolNameOfIntroductoryPhase;
+  const qualificationPhaseEntrySchoolName = data.activeSemester.semesterOptions.schoolNameOfQualificationPhase;
+  const introductoryPhaseEntryDate = data.activeSemester.semesterOptions.dateOfIntroductoryPhase || null;
+  const qualificationPhaseEntryDate = data.activeSemester.semesterOptions.dateOfQualificationPhase || defaultQualificationPhaseEntryDate || null;
+  return {
+    introductoryPhase: {
+      entryDate: introductoryPhaseEntryDate ? formatDate(introductoryPhaseEntryDate) : SYMBOLS.none,
+      schoolName: defaultSchoolName || introductoryPhaseSchoolName || ""
+    },
+    qualificationPhase: {
+      entryDate: qualificationPhaseEntryDate ? formatDate(qualificationPhaseEntryDate) : SYMBOLS.none,
+      schoolName: defaultSchoolName || qualificationPhaseEntrySchoolName || ""
+    }
+  };
+};
+var getSubjectGradeTableEntries = (data) => {
+  const entries = {
+    advanced: [],
+    languageArt: [],
+    none: [],
+    social: [],
+    stem: []
+  };
+  data.activeSemester.curriculumItems.forEach((curriculumItem) => {
+    const bilingual = curriculumItem.subject?.bilingual ? BILINGUAL_DISPLAY_NAMES[curriculumItem.subject.bilingual].shortName : "";
+    const entry = {
+      bilingual,
+      currentSemester: {
+        description: curriculumItem.subject?.description || "",
+        reportGradeValue: curriculumItem.subject?.reportGrade.value.padStart(2, "0") || ""
+      },
+      curriculumItemId: curriculumItem.id,
+      displayName: curriculumItem.subject?.displayName || "",
+      semesterGradeValues: data.semesters.map((semester) => {
+        const semesterCurriculumItem = semester.curriculumItems.find(
+          (item) => item.id === curriculumItem.id
+        );
+        const reportGradeValue = semesterCurriculumItem?.subject?.reportGrade.value || "";
+        return {
+          excluded: semesterCurriculumItem?.subject?.excluded || false,
+          reportGradeValue: reportGradeValue ? reportGradeValue.padStart(2, "0") : "",
+          semesterId: semester.semester.id
+        };
+      }),
+      subjectArea: curriculumItem.subjectArea?.displayName || ""
+    };
+    if (curriculumItem.subject?.achievementLevel === "extended") {
+      entries.advanced.push(entry);
+    } else if (curriculumItem.subjectArea.name === "LANGUAGE_ART") {
+      entries.languageArt.push(entry);
+    } else if (curriculumItem.subjectArea.name === "SOCIAL") {
+      entries.social.push(entry);
+    } else if (curriculumItem.subjectArea.name === "STEM") {
+      entries.stem.push(entry);
+    } else {
+      entries.none.push(entry);
+    }
+  });
+  return entries;
+};
+var getSignatureInfo = (data) => {
+  const signatureType = data.activeSemester.styleOptions.schoolSignatureType;
+  if (signatureType === "coordinator" && data.activeSemester.school.sec2Coordinator.displayName) {
+    const title2 = data.activeSemester.school.sec2Coordinator.salutation === "ms" ? "Schulfachliche Koordinatorin" : "Schulfachlicher Koordinator";
+    return {
+      displayName: data.activeSemester.school.sec2Coordinator.displayName,
+      title: `${title2} gymnasiale Oberstufe`,
+      type: "coordinator"
+    };
+  }
+  const title = data.activeSemester.school.principale.salutation === "ms" ? "Schulleiterin" : "Schulleiter";
+  return {
+    displayName: data.activeSemester.school.principale.displayName,
+    title,
+    type: "principal"
+  };
+};
+
+// src/mv/sek2/data/create-data.ts
+var createReportDataSek2 = (data) => {
+  const birthDate = data.student.birthDate ? formatDate(data.student.birthDate) : SYMBOLS.none;
+  const legalAgeDate = getLegalAgeDate(data) || SYMBOLS.none;
+  const currentGradeLevel = data.activeSemester.classGroup?.gradeLevel || 11;
+  const classGroupTeachers = getClassGroupTeachersDisplayName2(data);
+  const title = getTtitle(data);
+  const comments = getComments(data);
+  const schoolYear = data.activeSemester.semester.schoolYearId;
+  const semesterInfo = getSemesterInfo(data);
+  const organizationData = getOrganizationData(data);
+  const subjectGradeTableEntries = getSubjectGradeTableEntries(data);
+  const signatureInfo = getSignatureInfo(data);
+  return {
+    classGroup: {
+      displayName: data.activeSemester.classGroup?.displayName || "",
+      gradeLevel: currentGradeLevel,
+      teachers: classGroupTeachers
+    },
+    document: {
+      dateOfIssue: data.activeSemester.dateOfIssue ? formatDate(data.activeSemester.dateOfIssue) : "",
+      fachhochschulReifeState: {
+        isMittlereReifeReport: false
+      },
+      signature: signatureInfo,
+      title,
+      type: data.activeSemester.semesterOptions.documentType
+    },
+    graduation: {
+      researchPaper: {
+        grade: "",
+        subject: "",
+        topic: ""
+      },
+      specialLearningAchievement: {
+        grade: "",
+        subject: "",
+        topic: ""
+      }
+    },
+    introductoryPhase: {
+      entryDate: organizationData.introductoryPhase.entryDate,
+      schoolName: organizationData.introductoryPhase.schoolName
+    },
+    performanceComment: comments.performance,
+    qualificationPhase: {
+      entryDate: organizationData.qualificationPhase.entryDate,
+      schoolName: organizationData.qualificationPhase.schoolName
+    },
+    school: {
+      address: {
+        city: data.activeSemester.school.address.city
+      },
+      displayName: data.activeSemester.school.displayName,
+      principale: {
+        displayName: data.activeSemester.school.principale.displayName,
+        title: data.activeSemester.school.principale.salutation === "ms" ? "Schulleiterin" : "Schulleiter"
+      }
+    },
+    schoolYear: {
+      displayName: `${schoolYear} / ${schoolYear + 1}`,
+      schoolYearId: data.activeSemester.semester.schoolYearId
+    },
+    semester: {
+      displayNumber: semesterInfo.displayNumber,
+      index: data.activeSemester.semester.index
+    },
+    student: {
+      birthCountry: data.student.birthCountry.displayName,
+      birthDate,
+      birthPlace: data.student.birthPlace,
+      firstName: data.student.firstName,
+      firstNameShort: data.student.firstNameShort,
+      lastName: data.student.lastName,
+      legalAgeDate,
+      nationality: data.student.nationality.displayName
+    },
+    studentComment: comments.student,
+    style: {
+      isCoatOfArmsVisible: isCoatOfArmsVisible(data)
+    },
+    subjectGradeTableEntries
+  };
+};
+
+// src/mv/sek2/data/use-report-data.tsx
+var [_ReportDataSek2ContextProvider, _useReportData2] = createScope();
+var ReportSek2Provider = ({ value, children }) => {
+  const reportData = createReportDataSek2(value);
+  return /* @__PURE__ */ React.createElement(_ReportDataSek2ContextProvider, { value: reportData }, children);
+};
+var useReportDataSek2 = () => {
+  return _useReportData2();
+};
+
+// src/mv/sek2/components/grade-table.tsx
+var LEFT_COLUMN_WIDTH = 156;
+var SUBJECT_AREA_COLUMN_WIDTH = 108;
+var RIGHT_COLUMN_WIDTH = 88;
+var SEMESTER_LABELS = [
+  "1. Schulhalbjahr",
+  "2. Schulhalbjahr",
+  "3. Schulhalbjahr",
+  "4. Schulhalbjahr"
+];
+var Table = ({ allSemesters = false, children }) => {
+  return /* @__PURE__ */ React.createElement("table", { className: "w-full table-fixed border-collapse" }, /* @__PURE__ */ React.createElement("colgroup", null, /* @__PURE__ */ React.createElement("col", { style: { width: `${SUBJECT_AREA_COLUMN_WIDTH}px` } }), /* @__PURE__ */ React.createElement("col", { style: { width: `${LEFT_COLUMN_WIDTH}px` } }), allSemesters ? SEMESTER_LABELS.map((label) => /* @__PURE__ */ React.createElement("col", { key: label })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("col", null), /* @__PURE__ */ React.createElement("col", { style: { width: `${RIGHT_COLUMN_WIDTH}px` } }))), children);
+};
+var Entry = ({ entry, advanced, allSemesters, subjectArea, rowSpan }) => {
+  const semesterGrades = Array.from(
+    { length: SEMESTER_LABELS.length },
+    (_, index) => entry.semesterGradeValues[index]
+  );
+  const bilingualInfo = entry.bilingual ? /* @__PURE__ */ React.createElement("div", { className: "text-xs text-gray-600" }, "(bilingual ", entry.bilingual, /* @__PURE__ */ React.createElement(Sup, null, "3"), ")") : null;
+  return /* @__PURE__ */ React.createElement("tr", null, rowSpan !== void 0 && /* @__PURE__ */ React.createElement(
+    "td",
+    {
+      rowSpan,
+      className: tw(
+        "border align-middle",
+        subjectArea ? "border-gray-500" : "border-transparent border-r-gray-500"
+      )
+    },
+    /* @__PURE__ */ React.createElement("div", { className: "max-h-30 rotate-180 p-1 text-center [writing-mode:vertical-rl]" }, subjectArea)
+  ), /* @__PURE__ */ React.createElement(
+    "td",
+    {
+      colSpan: advanced ? 2 : void 0,
+      className: "h-5 border border-gray-500 px-2 align-middle"
+    },
+    advanced ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", null, "Leistungskurs eA", /* @__PURE__ */ React.createElement(Sup, null, "2"), ": ", entry.displayName), bilingualInfo) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", null, entry.displayName), bilingualInfo)
+  ), allSemesters ? semesterGrades.map((grade, index) => {
+    const gradeValue = grade?.reportGradeValue;
+    const displayGrade = gradeValue && grade?.excluded ? `(${gradeValue})` : gradeValue;
+    return /* @__PURE__ */ React.createElement(
+      "td",
+      {
+        key: SEMESTER_LABELS[index],
+        className: tw(
+          "h-5 border border-gray-500 px-1 text-center align-middle",
+          grade?.excluded && gradeValue && "text-gray-500"
+        )
+      },
+      displayGrade
+    );
+  }) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("td", { className: "h-full border border-gray-500 px-2 align-middle text-xs" }, entry.currentSemester.description), /* @__PURE__ */ React.createElement("td", { className: "h-5 border border-gray-500 px-2 text-center align-middle" }, entry.currentSemester.reportGradeValue)));
+};
+var ensureElementCount = (el, totalCount) => {
+  const currentCount = el.length;
+  if (currentCount < totalCount) {
+    const emptyEntries = Array.from(
+      { length: totalCount - currentCount },
+      () => ({
+        bilingual: "",
+        currentSemester: {
+          description: "",
+          reportGradeValue: ""
+        },
+        curriculumItemId: "",
+        displayName: "",
+        semesterGradeValues: [],
+        subjectArea: ""
+      })
+    );
+    return [...el, ...emptyEntries];
+  }
+  return el;
+};
+var SubjectAreaTable = ({ subjectArea, entries, minimumEntries, allSemesters }) => {
+  const rows = ensureElementCount(entries, minimumEntries);
+  return /* @__PURE__ */ React.createElement(Table, { allSemesters }, /* @__PURE__ */ React.createElement("tbody", null, rows.map((entry, index) => /* @__PURE__ */ React.createElement(
+    Entry,
+    {
+      key: entry.curriculumItemId || `empty-${index}`,
+      entry,
+      allSemesters,
+      subjectArea,
+      rowSpan: index === 0 ? rows.length : void 0
+    }
+  ))));
+};
+var SubjectGradeTable = ({ mode }) => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("div", { className: "space-y-2 text-sm" }, /* @__PURE__ */ React.createElement(Table, { allSemesters: mode === "all-semesters" }, /* @__PURE__ */ React.createElement("thead", null, mode === "all-semesters" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement(
+    "th",
+    {
+      rowSpan: 2,
+      colSpan: 2,
+      className: "h-5 border border-gray-500 px-2 text-left align-middle"
+    },
+    "Unterrichtsf\xE4cher"
+  ), /* @__PURE__ */ React.createElement(
+    "th",
+    {
+      colSpan: 4,
+      className: "h-5 border border-gray-500 px-2 text-center align-middle"
+    },
+    "Bewertung",
+    /* @__PURE__ */ React.createElement("div", { className: "font-normal" }, "Punktzahlen in einfacher Wertung")
+  )), /* @__PURE__ */ React.createElement("tr", null, SEMESTER_LABELS.map((label) => /* @__PURE__ */ React.createElement(
+    "th",
+    {
+      key: label,
+      className: "h-5 border border-gray-500 px-1 text-center align-middle"
+    },
+    label
+  )))) : /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement(
+    "th",
+    {
+      colSpan: 2,
+      className: "h-5 border border-gray-500 px-2 text-left align-middle"
+    },
+    "Unterrichtsf\xE4cher",
+    /* @__PURE__ */ React.createElement(Sup, null, "1")
+  ), /* @__PURE__ */ React.createElement("th", { className: "h-5 border border-gray-500 px-2 text-left align-middle" }, "Unterrichtsthema"), /* @__PURE__ */ React.createElement("th", { className: "h-5 border border-gray-500 px-2 text-left align-middle" }, "Bewertung")))), /* @__PURE__ */ React.createElement(Table, { allSemesters: mode === "all-semesters" }, /* @__PURE__ */ React.createElement("tbody", null, reportData.subjectGradeTableEntries.advanced.map((entry) => /* @__PURE__ */ React.createElement(
+    Entry,
+    {
+      key: entry.curriculumItemId,
+      entry,
+      advanced: true,
+      allSemesters: mode === "all-semesters"
+    }
+  )))), /* @__PURE__ */ React.createElement(
+    SubjectAreaTable,
+    {
+      subjectArea: "sprachlich - literarisch - k\xFCnstlerisches Aufgabenfeld",
+      entries: reportData.subjectGradeTableEntries.languageArt,
+      minimumEntries: 5,
+      allSemesters: mode === "all-semesters"
+    }
+  ), /* @__PURE__ */ React.createElement(
+    SubjectAreaTable,
+    {
+      subjectArea: "gesellschafts - wissenschaftliches Aufgabenfeld",
+      entries: reportData.subjectGradeTableEntries.social,
+      minimumEntries: 6,
+      allSemesters: mode === "all-semesters"
+    }
+  ), /* @__PURE__ */ React.createElement(
+    SubjectAreaTable,
+    {
+      subjectArea: "mathematisch \u2013 natur-wissenschaftlich - technisches Aufgabenfeld",
+      entries: reportData.subjectGradeTableEntries.stem,
+      minimumEntries: 5,
+      allSemesters: mode === "all-semesters"
+    }
+  ), /* @__PURE__ */ React.createElement(
+    SubjectAreaTable,
+    {
+      subjectArea: "",
+      entries: reportData.subjectGradeTableEntries.none,
+      minimumEntries: 2,
+      allSemesters: mode === "all-semesters"
+    }
+  ));
+};
+
+// src/mv/sek2/components/index.tsx
+var Root4 = ({ children, data }) => {
+  return /* @__PURE__ */ React.createElement(ReportSek2Provider, { value: data }, /* @__PURE__ */ React.createElement(
+    Page,
+    {
+      orientation: "portrait",
+      size: "A4",
+      className: "flex h-full flex-col p-10 text-base"
+    },
+    children
+  ));
+};
+var Header2 = ({ showBorder = false }) => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("header", { className: "flex flex-col items-center pb-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-center text-xs italic" }, reportData.school.displayName, ", ", reportData.school.address.city), showBorder && /* @__PURE__ */ React.createElement("div", { className: "my-10 h-px w-1/2 bg-gray-300" }));
+};
+var Page1Title2 = () => {
+  const reportData = useReportDataSek2();
+  const title = reportData.document.title.main;
+  const subtitle = reportData.document.title.subtitle;
+  return /* @__PURE__ */ React.createElement("h1", { className: "mt-6 flex justify-center" }, /* @__PURE__ */ React.createElement("div", { className: "text-xl font-semibold tracking-widest uppercase" }, title), subtitle && /* @__PURE__ */ React.createElement("div", null, subtitle));
+};
+var LABEL_CLASSNAME = tw("w-40");
+var Headline = ({
+  children,
+  className
+}) => {
+  return /* @__PURE__ */ React.createElement("h2", { className: tw("mb-4 font-semibold", className) }, children);
+};
+var Organization = ({ title, entryDate, schoolName }) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "mt-4 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ React.createElement("div", { className: "w-4/5 font-semibold" }, title), /* @__PURE__ */ React.createElement("div", { className: "w-1/5" }, /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "Datum:"), /* @__PURE__ */ React.createElement(Field.Content, { className: "w-full" }, entryDate)))), /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "Schule:"), /* @__PURE__ */ React.createElement(Field.Content, { className: "w-full" }, schoolName)));
+};
+var StudentInfo2 = () => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("article", { className: "mt-10" }, /* @__PURE__ */ React.createElement(Headline, null, "1. Grunddaten"), /* @__PURE__ */ React.createElement("div", { className: "mt-4 space-y-2" }, /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Vorname, Name:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.firstName, ", ", reportData.student.lastName)), /* @__PURE__ */ React.createElement(Field.Root, { className: "w-1/2" }, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Geburtsdatum:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.birthDate)), /* @__PURE__ */ React.createElement("div", { className: "flex items-start gap-4" }, /* @__PURE__ */ React.createElement(Field.Root, { className: "w-3/5" }, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Geburtsort / Staat:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.birthPlace, " /", " ", reportData.student.birthCountry)), /* @__PURE__ */ React.createElement(Field.Root, { className: "w-2/5" }, /* @__PURE__ */ React.createElement(Field.Label, null, "Staatsangeh\xF6rigkeit:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.nationality))), /* @__PURE__ */ React.createElement(Field.Root, { className: "w-1/2" }, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Vollj\xE4hrig am:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.legalAgeDate)))), /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement(Headline, { className: "mt-10" }, "2. Organisationsdaten"), /* @__PURE__ */ React.createElement("div", { className: "space-y-8" }, /* @__PURE__ */ React.createElement(
+    Organization,
+    {
+      title: "Eintritt in die Einf\xFChrungsphase",
+      entryDate: reportData.introductoryPhase.entryDate,
+      schoolName: reportData.introductoryPhase.schoolName
+    }
+  ), /* @__PURE__ */ React.createElement(
+    Organization,
+    {
+      title: "Eintritt in die Qualifikationsphase",
+      entryDate: reportData.qualificationPhase.entryDate,
+      schoolName: reportData.qualificationPhase.schoolName
+    }
+  ))));
+};
+var StudentInfoShort = () => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("article", { className: "" }, /* @__PURE__ */ React.createElement("div", { className: "mt-4" }, /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Vorname, Name:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.firstName, ", ", reportData.student.lastName)), /* @__PURE__ */ React.createElement(Field.Root, { className: "w-1/2" }, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Geburtsdatum:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.birthDate)), /* @__PURE__ */ React.createElement("div", { className: "flex items-start gap-4" }, /* @__PURE__ */ React.createElement(Field.Root, { className: "w-5/8" }, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Geburtsort / Staat:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.birthPlace, " /", " ", reportData.student.birthCountry)), /* @__PURE__ */ React.createElement(Field.Root, { className: "w-3/8" }, /* @__PURE__ */ React.createElement(Field.Label, null, "Staatsangeh\xF6rigkeit:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.student.nationality))), /* @__PURE__ */ React.createElement("div", { className: "flex justify-between gap-2" }, /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, { className: LABEL_CLASSNAME }, "Qualifikationsphase:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.semester.displayNumber, ". Schulhalbjahr")), /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "Schuljahr"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.schoolYear.displayName)), /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "Klasse/Lerngruppe:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.classGroup.displayName)))));
+};
+var StudentComment = () => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("article", { className: "mt-10 mb-2 h-full" }, /* @__PURE__ */ React.createElement(Headline, null, "Bemerkungen"), reportData.studentComment);
+};
+var PerformanceComment = () => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("article", { className: "my-4 h-full text-sm" }, /* @__PURE__ */ React.createElement(Field.Root, { className: "" }, /* @__PURE__ */ React.createElement(Field.Label, null, "Bemerkungen:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.performanceComment)));
+};
+var StudyBookInfo = () => {
+  return /* @__PURE__ */ React.createElement("article", { className: "text-xs" }, "Das Studienbuch ist bei der Meldung zur Abiturpr\xFCfung vorzulegen. Nur ein ordnungsgem\xE4\xDF gef\xFChrtes Studienbuch gem\xE4\xDF der Verwaltungsvorschrift \u201EDie Zeugnisse der Qualifikationsphase der gymnasialen Oberstufe, der Abendgymnasien und der Beruflichen Gymnasien\u201C wird als Nachweis anerkannt.");
+};
+var GradeInfo = () => {
+  return /* @__PURE__ */ React.createElement(Footer2, null, /* @__PURE__ */ React.createElement("article", { className: "mt-10 text-xxs" }, /* @__PURE__ */ React.createElement("h2", { className: "mb-1" }, " F\xFCr die Umsetzung der Noten in Punkte gilt:"), /* @__PURE__ */ React.createElement("table", { className: "w-full border-collapse border border-gray-400 text-center" }, /* @__PURE__ */ React.createElement("tbody", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { rowSpan: 2, className: "border border-gray-400 p-0.5" }, "Noten"), /* @__PURE__ */ React.createElement("th", { colSpan: 3, className: "border border-gray-400 p-0.5" }, "sehr gut"), /* @__PURE__ */ React.createElement("th", { colSpan: 3, className: "border border-gray-400 p-0.5" }, "gut"), /* @__PURE__ */ React.createElement("th", { colSpan: 3, className: "border border-gray-400 p-0.5" }, "befriedigend"), /* @__PURE__ */ React.createElement("th", { colSpan: 3, className: "border border-gray-400 p-0.5" }, "ausreichend"), /* @__PURE__ */ React.createElement("th", { colSpan: 3, className: "border border-gray-400 p-0.5" }, "mangelhaft"), /* @__PURE__ */ React.createElement("th", { className: "border border-gray-400 p-0.5" }, "ungen\xFCgend")), /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "1+"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "1"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "1\u2212"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "2+"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "2"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "2\u2212"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "3+"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "3"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "3\u2212"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "4+"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "4"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "4\u2212"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "5+"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "5"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "5\u2212"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "6")), /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "border border-gray-400 p-0.5" }, "Punkte"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "15"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "14"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "13"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "12"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "11"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "10"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "09"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "08"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "07"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "06"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "05"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "04"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "03"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "02"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "01"), /* @__PURE__ */ React.createElement("td", { className: "border border-gray-400 p-0.5" }, "00"))))));
+};
+var GradeTable = () => {
+  return /* @__PURE__ */ React.createElement("article", { className: "mt-3 space-y-2" }, /* @__PURE__ */ React.createElement("h1", { className: "text-center text-lg font-medium tracking-widest uppercase" }, "Leistungen"), /* @__PURE__ */ React.createElement(SubjectGradeTable, { mode: "current-semester" }));
+};
+var AllSemesterGradeTable = () => {
+  return /* @__PURE__ */ React.createElement("article", { className: "mt-4 space-y-2" }, /* @__PURE__ */ React.createElement(SubjectGradeTable, { mode: "all-semesters" }));
+};
+var Signature2 = () => {
+  const reportData = useReportDataSek2();
+  return /* @__PURE__ */ React.createElement("article", { className: "flex justify-between gap-8 border-t border-gray-300 pt-4 pb-2 text-sm" }, /* @__PURE__ */ React.createElement("div", { className: "w-5/8" }, /* @__PURE__ */ React.createElement(Field.Root, null, /* @__PURE__ */ React.createElement(Field.Label, null, "Ort und Datum:"), /* @__PURE__ */ React.createElement(Field.Content, null, reportData.school.address.city, ", ", reportData.document.dateOfIssue)), /* @__PURE__ */ React.createElement("div", { className: "mt-4 flex justify-between gap-8 text-xxs" }, reportData.classGroup.teachers.map((t) => /* @__PURE__ */ React.createElement(Field.Root, { key: t.id, className: "w-full flex-col" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true, className: "w-full" }), /* @__PURE__ */ React.createElement(Field.Label, { className: "w-full text-center" }, /* @__PURE__ */ React.createElement("div", null, t.displayName), /* @__PURE__ */ React.createElement("div", null, "Tutorin/ Tutor")))), /* @__PURE__ */ React.createElement(Field.Root, { className: "w-full flex-col" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true, className: "w-full" }), /* @__PURE__ */ React.createElement(Field.Label, { className: "w-full text-center" }, /* @__PURE__ */ React.createElement("div", null, reportData.document.signature.displayName), /* @__PURE__ */ React.createElement("div", null, reportData.document.signature.title))))), /* @__PURE__ */ React.createElement("div", { className: "w-3/8 shrink-0" }, /* @__PURE__ */ React.createElement("div", { className: "text-center" }, "Kenntnis genommen:"), /* @__PURE__ */ React.createElement("div", { className: "mt-4 text-xxs" }, /* @__PURE__ */ React.createElement(Field.Root, { className: "flex-col" }, /* @__PURE__ */ React.createElement(Field.Content, { showBorder: true, className: "w-full" }), /* @__PURE__ */ React.createElement(Field.Label, { className: "w-full text-center" }, /* @__PURE__ */ React.createElement("div", null, "Erziehungsberechtigte / Erziehungsberechtigter bzw."), /* @__PURE__ */ React.createElement("div", null, "vollj\xE4hrige Sch\xFClerin / vollj\xE4hriger Sch\xFCler"))))));
+};
+var Footer2 = ({ children }) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "relative mt-auto text-base" }, /* @__PURE__ */ React.createElement("div", { className: "mt-2 text-justify text-xxs hyphens-auto text-gray-900" }, children));
+};
+var PerformanceFooter = () => {
+  return /* @__PURE__ */ React.createElement(Footer2, null, /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement(Sup, null, "1"), " Grundkurse (neu beginnende Fremdsprache, Niederdeutsch und Griechisch = 4 Wochenstunden (Wst) / Mathematik 11. Jahrgangsstufe = 4 Wst, 12. Jahrgangsstufe = 3 Wst / Deutsch, fortgef\xFChrte Fremdsprache, Geschichte, Biologie, Chemie, Physik, Informatik = 3 Wst / sonstige F\xE4cher = 2 Wst)"), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement(Sup, null, "2"), " Leistungskurse = 5 Wst"), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement(Sup, null, "3"), " durchgehend fremdsprachlich erteilter Sachfachunterricht (", Object.values(BILINGUAL_DISPLAY_NAMES).map((bilingual) => `${bilingual.shortName}: ${bilingual.longName}`).join(", "), ")")));
+};
+var ReportSek2 = {
+  AllSemesterGradeTable,
+  GradeInfo,
+  GradeTable,
+  Header: Header2,
+  Page1Title: Page1Title2,
+  PerformanceComment,
+  PerformanceFooter,
+  Root: Root4,
+  Signature: Signature2,
+  StudentComment,
+  StudentInfo: StudentInfo2,
+  StudentInfoShort,
+  StudyBookInfo
+};
+
+// src/mv/sek2/graduation-pages/page1.tsx
+var AbiturPage1 = template_config_default.createDocument((props) => {
+  return /* @__PURE__ */ React.createElement(ReportSek2.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportSek2.Header, { showBorder: true }), /* @__PURE__ */ React.createElement(ReportSek2.Page1Title, null), /* @__PURE__ */ React.createElement(ReportSek2.StudentInfo, null), /* @__PURE__ */ React.createElement(ReportSek2.StudentComment, null), /* @__PURE__ */ React.createElement(ReportSek2.StudyBookInfo, null), /* @__PURE__ */ React.createElement(ReportSek2.GradeInfo, null));
+});
+
+// src/mv/sek2/graduation-pages/page2.tsx
+var AbiturPage2 = template_config_default.createDocument((props) => {
+  return /* @__PURE__ */ React.createElement(ReportSek2.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportSek2.Header, null), /* @__PURE__ */ React.createElement(ReportSek2.StudentInfoShort, null), /* @__PURE__ */ React.createElement(ReportSek2.AllSemesterGradeTable, null));
+});
+
+// src/mv/sek2/studybook-pages/page1.tsx
+var StudyBookPage1 = template_config_default.createDocument((props) => {
+  return /* @__PURE__ */ React.createElement(ReportSek2.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportSek2.Header, null), /* @__PURE__ */ React.createElement(ReportSek2.Page1Title, null), /* @__PURE__ */ React.createElement(ReportSek2.StudentInfo, null), /* @__PURE__ */ React.createElement(ReportSek2.StudentComment, null), /* @__PURE__ */ React.createElement(ReportSek2.StudyBookInfo, null), /* @__PURE__ */ React.createElement(ReportSek2.GradeInfo, null));
+});
+
+// src/mv/sek2/studybook-pages/page2.tsx
+var StudyBookPage2 = template_config_default.createDocument((props) => {
+  return /* @__PURE__ */ React.createElement(ReportSek2.Root, { data: props }, /* @__PURE__ */ React.createElement(ReportSek2.Header, null), /* @__PURE__ */ React.createElement(ReportSek2.StudentInfoShort, null), /* @__PURE__ */ React.createElement(ReportSek2.GradeTable, null), /* @__PURE__ */ React.createElement(ReportSek2.PerformanceComment, null), /* @__PURE__ */ React.createElement(ReportSek2.Signature, null), /* @__PURE__ */ React.createElement(ReportSek2.PerformanceFooter, null));
+});
+
+// src/mv/report/Component.tsx
+var Component_default = template_config_default.createDocument((props) => {
+  const { activeSemester } = props;
+  const gradeLevel = activeSemester.classGroup?.gradeLevel ?? 0;
+  const documentType = activeSemester.semesterOptions.documentType;
+  if (gradeLevel === 12 && documentType === "graduation" || documentType === "leaving") {
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(AbiturPage1, { ...props }), /* @__PURE__ */ React.createElement(AbiturPage2, { ...props }));
+  }
+  if (gradeLevel >= 11) {
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(StudyBookPage1, { ...props }), /* @__PURE__ */ React.createElement(StudyBookPage2, { ...props }));
+  }
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Sek01Page1, { ...props }), /* @__PURE__ */ React.createElement(Sek01Page2, { ...props }));
+});
 export {
   Component_default as default
 };

@@ -23906,7 +23906,7 @@ var Page = ({
   return /* @__PURE__ */ React.createElement("div", { ...props, "data-document-page": "", style });
 };
 
-// src/mv/components/field.tsx
+// src/components/field.tsx
 var Root = ({ children, className, orientation = "horizontal", ...props }) => {
   return /* @__PURE__ */ React.createElement(
     "dl",
@@ -23939,6 +23939,7 @@ var Content = ({ children, className, showBorder, ...props }) => {
     "dd",
     {
       className: tw(
+        "min-h-lh",
         showBorder && "border-b min-w-20 border-gray-400",
         className
       ),
@@ -23953,7 +23954,7 @@ var Field = {
   Root
 };
 
-// src/mv/components/mv-report/helper/date.ts
+// src/mv/sek-0-1/components/mv-report/helper/date.ts
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("de-DE", {
     day: "2-digit",

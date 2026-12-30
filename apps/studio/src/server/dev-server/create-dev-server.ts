@@ -70,7 +70,7 @@ export const createDevServer = async ({
       c.req.path,
       `
       <!doctype html>
-      <html>
+      <html lang="de">
         <head>
           <title>FinalGrade Studio</title>
         </head>

@@ -20,6 +20,8 @@ export const SemesterSettingsSchema = z.object({
   school_displayName: NameSchema,
   school_principal_displayName: NameSchema,
   school_principal_salutation: SalutationSchema,
+  school_sec2Coordinator_displayName: NameSchema,
+  school_sec2Coordinator_salutation: SalutationSchema,
 })
 
 export type SemesterSettings = z.infer<typeof SemesterSettingsSchema>
@@ -39,4 +41,6 @@ export const DEFAULT_SEMESTER_SETTINGS = SemesterSettingsSchema.decode({
   school_displayName: '',
   school_principal_displayName: '',
   school_principal_salutation: 'none',
+  school_sec2Coordinator_displayName: '',
+  school_sec2Coordinator_salutation: 'none',
 })

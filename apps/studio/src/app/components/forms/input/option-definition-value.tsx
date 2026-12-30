@@ -1,5 +1,6 @@
 import type { Font } from '@repo/api/library/entites/font/font.js'
 import type { OptionDefinition } from '@repo/api/library/entites/templates/options/definitions/index.js'
+import { DatePicker } from '@repo/ui/components/forms/inputs/date-picker.jsx'
 import { NumberInput } from '@repo/ui/components/forms/inputs/number.js'
 import { SelectInput } from '@repo/ui/components/forms/inputs/select.js'
 import { Switch } from '@repo/ui/components/forms/inputs/switch.js'
@@ -57,6 +58,17 @@ export const OptionDefinitionValueInput: FC<{
       >
         <NumberInput.Input />
       </NumberInput.Root>
+    )
+  }
+
+  if (optionDefinition.type === 'date') {
+    return (
+      <DatePicker
+        id={id}
+        onChange={(val) => onChange(val)}
+        disabled={disabled}
+        value={(value as string) || optionDefinition.defaultValue}
+      />
     )
   }
 

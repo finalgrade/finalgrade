@@ -366,13 +366,13 @@ export const CourseConfig = ({
             semesterId: Semester['id']
             studentId: Student['id']
           }> = teachingGroup
-              ? Array.from(nextStudentSubjectAssignments.values()).map(
+            ? Array.from(nextStudentSubjectAssignments.values()).map(
                 (assignment) => ({
                   semesterId: assignment.semesterId,
                   studentId: assignment.studentId,
                 })
               )
-              : defaultStudentsOfGroup.flatMap((student) => {
+            : defaultStudentsOfGroup.flatMap((student) => {
                 return {
                   semesterId: student.semester.semesterId,
                   studentId: student.student.id,
@@ -386,8 +386,8 @@ export const CourseConfig = ({
             const studentAchievementLevel = !hasAchievementLevel
               ? null
               : value.studentsAchievementLevel.studentAchievementLevels?.[
-              assignment.studentId
-              ]?.[assignment.semesterId] || null
+                  assignment.studentId
+                ]?.[assignment.semesterId] || null
 
             const studentSubjectSemesterId = createStudentSubjectSemesterId({
               semesterId: assignment.semesterId,
@@ -538,11 +538,10 @@ export const CourseConfig = ({
                   return (
                     <Field.Root orientation="vertical">
                       <Field.Content>
-                        <Field.Label>
-                          Themen
-                        </Field.Label>
+                        <Field.Label>Themen</Field.Label>
                         <Field.Description>
-                          Die Themen-Beschreibung der Halbjahre für die Abitur-Zeugnisse
+                          Die Themen-Beschreibung der Halbjahre für die
+                          Abitur-Zeugnisse
                         </Field.Description>
                       </Field.Content>
                       <Field.Input className="flex flex-col gap-4">
@@ -569,6 +568,7 @@ export const CourseConfig = ({
                                   })
                                 }}
                                 className="w-full"
+                                maxLength={50}
                               />
                             </div>
                           )

@@ -70,7 +70,7 @@ export const ExamGradeSelector = withFieldGroup({
         <Cell label="Vornote">
           <Focus.Field x={0} y={studentIndex} id={`${studentId}-yearlyGrade`}>
             <GradeInput
-              value={studentGradesValue?.grades.yearlyGrade.value ?? ''}
+              value={studentGradesValue?.grades?.yearlyGrade.value ?? ''}
               onChange={(nextValue) => {
                 handleGradeChange({
                   yearlyGrade: {
@@ -84,7 +84,7 @@ export const ExamGradeSelector = withFieldGroup({
         <Cell label="Schriftliche Prüfung">
           <Focus.Field x={1} y={studentIndex} id={`${studentId}-writtenExam`}>
             <GradeInput
-              value={studentGradesValue?.grades.writtenExam.value ?? ''}
+              value={studentGradesValue?.grades?.writtenExam.value ?? ''}
               onChange={(nextValue) => {
                 handleGradeChange({
                   writtenExam: {
@@ -98,7 +98,7 @@ export const ExamGradeSelector = withFieldGroup({
         <Cell label="Mündliche Prüfung">
           <Focus.Field x={2} y={studentIndex} id={`${studentId}-oralExam`}>
             <GradeInput
-              value={studentGradesValue?.grades.oralExam.value ?? ''}
+              value={studentGradesValue?.grades?.oralExam.value ?? ''}
               onChange={(nextValue) => {
                 handleGradeChange({
                   oralExam: {
@@ -112,7 +112,7 @@ export const ExamGradeSelector = withFieldGroup({
         <Cell label="Abschlussnote">
           <Focus.Field x={3} y={studentIndex} id={`${studentId}-finalGrade`}>
             <GradeInput
-              value={studentGradesValue?.grades.finalGrade.value ?? ''}
+              value={studentGradesValue?.grades?.finalGrade.value ?? ''}
               onChange={(nextValue) => {
                 handleGradeChange({
                   finalGrade: {

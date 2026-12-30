@@ -183,6 +183,7 @@ export type MinimalSubjectSemester = Pick<
   | 'semesterId'
   | 'educationTrack'
   | 'gradeLevel'
+  | 'bilingual'
   | 'active'
   | 'calculationSettingsId'
   | 'reportComment'
@@ -722,6 +723,7 @@ export const getClassGroupsDocumentData = ({
                           }
                         }
                       ),
+                      bilingual: subject.subjectSemester.bilingual,
                       description: subjectSemesterDescription,
                       displayName: subject.subject.displayName,
                       enabledAchievementLevel:
@@ -764,6 +766,10 @@ export const getClassGroupsDocumentData = ({
           principale: {
             displayName: semesterSettings.school_principal_displayName,
             salutation: semesterSettings.school_principal_salutation,
+          },
+          sec2Coordinator: {
+            displayName: semesterSettings.school_sec2Coordinator_displayName,
+            salutation: semesterSettings.school_sec2Coordinator_salutation,
           },
         },
         semester: {

@@ -57,7 +57,11 @@ const OptionField = ({
 
   const setTemplateOption = useSetTemplateOption()
 
-  const orientation: 'horizontal' | 'vertical' = 'horizontal'
+  let orientation: 'horizontal' | 'vertical' = 'vertical'
+
+  if (option.type === 'boolean') {
+    orientation = 'horizontal'
+  }
 
   const canReset = value !== undefined
 
@@ -68,25 +72,29 @@ const OptionField = ({
       description={option.description}
       orientation={orientation}
     >
-      <OptionDefinitionValueInput
-        id={id}
-        optionDefinition={option}
-        value={value}
-        onChange={(val) => {
-          setTemplateOption(type, option.id, val)
-        }}
-      />
+      <div className="flex w-full items-center gap-1">
+        <div className="flex-1">
+          <OptionDefinitionValueInput
+            id={id}
+            optionDefinition={option}
+            value={value}
+            onChange={(val) => {
+              setTemplateOption(type, option.id, val)
+            }}
+          />
+        </div>
 
-      <IconButton
-        label="reset"
-        onClick={() => {
-          setTemplateOption(type, option.id, undefined)
-        }}
-        size="sm"
-        disabled={!canReset}
-      >
-        <PiArrowClockwise />
-      </IconButton>
+        <IconButton
+          label="reset"
+          onClick={() => {
+            setTemplateOption(type, option.id, undefined)
+          }}
+          size="sm"
+          disabled={!canReset}
+        >
+          <PiArrowClockwise />
+        </IconButton>
+      </div>
     </Field>
   )
 }

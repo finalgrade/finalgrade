@@ -294,15 +294,15 @@ export const toDocumentDataV1 = (
           ? null
           : {
               ...item.subject,
+              excluded: semester.excludedStudentSubjectSemesters.includes(
+                createStudentSubjectSemesterId({
+                  semesterId: semester.semester.id,
+                  studentId: documentData.student.id,
+                  subjectId: item.subject.id,
+                })
+              ),
               reportGrade: {
                 ...item.subject.reportGrade,
-                excluded: semester.excludedStudentSubjectSemesters.includes(
-                  createStudentSubjectSemesterId({
-                    semesterId: semester.semester.id,
-                    studentId: documentData.student.id,
-                    subjectId: item.subject.id,
-                  })
-                ),
               },
             },
         subjectArea: {

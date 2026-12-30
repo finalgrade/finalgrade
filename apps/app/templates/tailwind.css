@@ -7,6 +7,7 @@
 
 	/* ===== TYPOGRAPHY ===== */
 
+	--text-xxs: 7pt;
 	--text-xs: 9pt;
 	--text-sm: 10pt;
 	--text-base: 11pt;
@@ -16,6 +17,8 @@
 	--text-3xl: 18pt;
 	--text-4xl: 20pt;
 	--text-5xl: 24pt;
+
+	--tracking-widest: 0.3em;
 
 	/* ===== RADIUS ===== */
 

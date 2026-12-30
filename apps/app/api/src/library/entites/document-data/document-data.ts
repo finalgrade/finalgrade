@@ -17,6 +17,7 @@ import { ReportGradeTypeSchema } from '../student-subject-semester/final-grade-t
 import { AchievementLevelSchema } from '../student-subject-semester/student-subject-semester.js'
 import { StudentSubjectSemesterIdSchema } from '../student-subject-semester/student-subject-semester-id.js'
 import { SubjectIdSchema } from '../subject/subject.js'
+import { BilingualSchema } from '../subject-semester/bilingual.js'
 import { TeacherIdSchema } from '../teacher/teacher.js'
 import { OptionDefinitionSchema } from '../templates/options/definitions/index.js'
 import { OptionValueOverrideMapSchema } from '../templates/options/option-override.js'
@@ -89,6 +90,7 @@ export const SemesterData = z.object({
               id: AssessmentIdSchema,
             })
           ),
+          bilingual: BilingualSchema,
           description: z.string(),
           displayName: NameSchema,
           enabledAchievementLevel: z.boolean(), // true if the achievement level is enabled for this subject in this semester
@@ -124,6 +126,10 @@ export const SemesterData = z.object({
     displayName: NameSchema,
     educationTracks: EducationTrackSchema.array(),
     principale: z.object({
+      displayName: NameSchema,
+      salutation: SalutationSchema,
+    }),
+    sec2Coordinator: z.object({
       displayName: NameSchema,
       salutation: SalutationSchema,
     }),

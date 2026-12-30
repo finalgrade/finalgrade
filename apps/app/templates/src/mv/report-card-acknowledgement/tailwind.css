@@ -1,3 +1,7 @@
 @import "../../../tailwind.css";
+@source "../../../tailwind.css";
 @source ".";
-@source "../components/field.tsx";
+@source "../../components";
+@source "../report";
+@source "../sek-0-1";
+@source "../sek2";

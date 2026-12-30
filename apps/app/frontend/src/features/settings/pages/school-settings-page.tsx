@@ -7,6 +7,7 @@ import {
 } from '@repo/api/library/entites/settings/education-tracks.js'
 import type { GermanState } from '@repo/api/library/entites/settings/german-states.js'
 import { SelectField } from '@repo/ui/components/forms/fields/select.jsx'
+import { Render } from '@repo/ui/components/render.jsx'
 import { Section } from '@repo/ui/components/section.js'
 import { useSelector } from '@tanstack/react-store'
 import { useCallback } from 'react'
@@ -59,6 +60,11 @@ export const SchoolSettingsPage = () => {
       principal_displayName: get('school_principal_displayName') || '',
       principal_salutation: get('school_principal_salutation') ?? 'ms',
 
+      sec2Coordinator_displayName:
+        get('school_sec2Coordinator_displayName') || '',
+      sec2Coordinator_salutation:
+        get('school_sec2Coordinator_salutation') ?? 'ms',
+
       state: get('school_address_state') || 'MV',
 
       street: get('school_address_street') || '',
@@ -79,6 +85,8 @@ export const SchoolSettingsPage = () => {
         school_displayName: value.displayName,
         school_principal_displayName: value.principal_displayName,
         school_principal_salutation: value.principal_salutation,
+        school_sec2Coordinator_displayName: value.sec2Coordinator_displayName,
+        school_sec2Coordinator_salutation: value.sec2Coordinator_salutation,
       }
 
       const upsertSemesterTx = createSemesterTransaction()
@@ -101,6 +109,10 @@ export const SchoolSettingsPage = () => {
 
   const maxGradeLevel = useSelector(form.store, (state) => {
     return Math.max(...(state.values.gradeLevels || [0])) as GradeLevel
+  })
+
+  const isGymnasial = useSelector(form.store, (state) => {
+    return state.values.educationTracks?.includes('GYMNASIAL') ?? false
   })
 
   return (
@@ -251,7 +263,33 @@ export const SchoolSettingsPage = () => {
               </form.AppField>
             </Line>
 
-            {maxGradeLevel >= 12 && (
+            <Render if={isGymnasial}>
+              <Line>
+                <form.AppField name="sec2Coordinator_salutation">
+                  {(field) => (
+                    <field.Select
+                      label="Anrede"
+                      options={salutationOptions}
+                      orientation="vertical"
+                      placeholder="Anrede"
+                      required
+                      className="w-30"
+                    />
+                  )}
+                </form.AppField>
+                <form.AppField name="sec2Coordinator_displayName">
+                  {(field) => (
+                    <field.TextInput
+                      label="Name der Sekundarstufe 2 Koordination"
+                      placeholder="Name"
+                      className="w-full"
+                    />
+                  )}
+                </form.AppField>
+              </Line>
+            </Render>
+
+            <Render if={maxGradeLevel >= 12}>
               <form.AppField name="abitur_examCommitteeChair">
                 {(field) => (
                   <field.TextInput
@@ -261,7 +299,7 @@ export const SchoolSettingsPage = () => {
                   />
                 )}
               </form.AppField>
-            )}
+            </Render>
           </Section.Body>
         </Section.Root>
 

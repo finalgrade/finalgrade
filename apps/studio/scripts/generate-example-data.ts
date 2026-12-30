@@ -10,8 +10,8 @@ import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel
 import type { SchoolYearId } from '@repo/api/library/entites/semester/school-year-id.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { Student } from '@repo/api/library/entites/student/student.js'
-import type { AchievementLevel } from '@repo/api/library/entites/student-subject-semester/student-subject-semester.js'
 import type { Subject } from '@repo/api/library/entites/subject/subject.js'
+import type { Bilingual } from '@repo/api/library/entites/subject-semester/bilingual.js'
 import type { Template } from '@repo/api/library/entites/templates/template.js'
 import type { DocumentText } from '@repo/api/library/entites/text-template/document-text.js'
 import { STUDIO_ROOT_DIR } from '@repo/repo-utils/paths.js'
@@ -22,6 +22,69 @@ const createBaseExampleDocumentData = (): DocumentData => {
   const semester1Id = createNanoId<Semester['id']>()
   const semester2Id = createNanoId<Semester['id']>()
   const classGroupId = createNanoId<ClassGroup['id']>()
+  const subjectIds = new Map<
+    string,
+    { curriculumItemId: CurriculumItem['id']; subjectId: Subject['id'] }
+  >()
+
+  const semesterDescriptions: Record<string, [string, string]> = {
+    Biologie: [
+      'Zellbiologie, Genetik und Stoffwechsel',
+      'Ökologie, Evolution und Biodiversität',
+    ],
+    Chemie: [
+      'Organische Chemie und Reaktionen',
+      'Elektrochemie, Kinetik und Gleichgewichte',
+    ],
+    Deutsch: [
+      'Literarische Epochen und Textanalyse',
+      'Gegenwartsliteratur, Medien und Schreiben',
+    ],
+    Englisch: [
+      'Identität, Gesellschaft und anglophone Medien',
+      'Globale Herausforderungen und Literatur',
+    ],
+    Französisch: [
+      'Alltagskommunikation und frankophone Kultur',
+      'Gesellschaft, Politik, Literatur und Medien',
+    ],
+    Geografie: [
+      'Geofaktoren, Bevölkerung und Mobilität',
+      'Globalisierung, Klimawandel und Raumentwicklung',
+    ],
+    Geschichte: [
+      'Industrialisierung und Nationenbildung',
+      'Weltkriege, deutsche Teilung und Europa',
+    ],
+    'Informatik und Medienbildung': [
+      'Algorithmen, Datenstrukturen und Software',
+      'Datenanalyse, Netzwerke und digitale Medien',
+    ],
+    'Kunst und Gestaltung': [
+      'Kunstgeschichte, Bildanalyse und Gestaltung',
+      'Zeitgenössische Kunst, Medien und Gestaltung',
+    ],
+    Mathematik: [
+      'Funktionen, Ableitungen und Kurvendiskussion',
+      'Stochastik, Vektoren und analytische Geometrie',
+    ],
+    Musik: [
+      'Musikgeschichte, Stile und Höranalyse',
+      'Musik und Medien; Komposition und Interpretation',
+    ],
+    'Philosophieren mit Kindern': [
+      'Philosophische Fragen und ethisches Denken',
+      'Selbst, Gesellschaft und Werte',
+    ],
+    Physik: [
+      'Mechanik, Energie und Elektrizität',
+      'Wellen, Elektromagnetismus und Quantenphysik',
+    ],
+    Sport: [
+      'Bewegung, Training und Sportarten',
+      'Gesundheit, Prävention und Fairness',
+    ],
+  }
 
   const createAssessments = (
     subject: string,
@@ -50,38 +113,54 @@ const createBaseExampleDocumentData = (): DocumentData => {
     grades: string[],
     subjectArea: SubjectArea,
     isMajorSubject = false
-  ): DocumentData['semesters'][0]['curriculumItems'][0] => ({
-    category: isMajorSubject ? 'major' : 'minor',
-    description: '',
-    displayName: '',
-    id: createNanoId<CurriculumItem['id']>(),
-    isMandatory: true,
-    subject: {
-      achievementLevel: isMajorSubject
-        ? faker.helpers.arrayElement([
-            'basic',
-            'extended',
-          ] as AchievementLevel[])
-        : null,
-      assessments: createAssessments(
-        displayName,
-        grades,
-        isMajorSubject ? 'Klassenarbeiten' : 'sonstige Noten'
-      ),
+  ): DocumentData['semesters'][0]['curriculumItems'][0] => {
+    let ids = subjectIds.get(displayName)
+
+    if (!ids) {
+      ids = {
+        curriculumItemId: createNanoId<CurriculumItem['id']>(),
+        subjectId: createNanoId<Subject['id']>(),
+      }
+      subjectIds.set(displayName, ids)
+    }
+
+    return {
+      category: isMajorSubject ? 'major' : 'minor',
       description: '',
-      displayName,
-      enabledAchievementLevel: isMajorSubject,
-      id: createNanoId<Subject['id']>(),
-      isCancelled: false,
-      isEpochal: false,
-      isEpochalActive: false,
-      reportGrade: {
-        type: 'REGULAR',
-        value: reportGrade,
+      displayName: '',
+      id: ids.curriculumItemId,
+      isMandatory: true,
+      subject: {
+        achievementLevel: isMajorSubject ? 'extended' : null,
+        assessments: createAssessments(
+          displayName,
+          grades,
+          isMajorSubject ? 'Klassenarbeiten' : 'sonstige Noten'
+        ),
+        bilingual: faker.helpers.arrayElement([
+          'fr',
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+        ] as Bilingual[]),
+        description: '',
+        displayName,
+        enabledAchievementLevel: isMajorSubject,
+        id: ids.subjectId,
+        isCancelled: false,
+        isEpochal: false,
+        isEpochalActive: false,
+        reportGrade: {
+          type: 'REGULAR',
+          value: reportGrade,
+        },
       },
-    },
-    subjectArea,
-  })
+      subjectArea,
+    }
+  }
 
   const semester1Subjects = [
     createCurriculumSubject(
@@ -181,6 +260,12 @@ const createBaseExampleDocumentData = (): DocumentData => {
 
     createCurriculumSubject('Musik', '3', ['2', '3', '3', '4'], 'LANGUAGE_ART'),
     createCurriculumSubject(
+      'Kunst und Gestaltung',
+      '3',
+      ['2', '3', '3'],
+      'LANGUAGE_ART'
+    ),
+    createCurriculumSubject(
       'Informatik und Medienbildung',
       '3',
       ['2', '3', '3'],
@@ -196,6 +281,26 @@ const createBaseExampleDocumentData = (): DocumentData => {
       'SOCIAL'
     ),
   ]
+
+  const applySemesterDescriptions = (
+    subjects: DocumentData['semesters'][0]['curriculumItems'],
+    semesterIndex: number
+  ) => {
+    subjects.forEach((curriculumItem) => {
+      const subject = curriculumItem.subject
+      if (!subject) {
+        return
+      }
+
+      const descriptions = semesterDescriptions[subject.displayName]
+      if (descriptions) {
+        subject.description = descriptions[semesterIndex]
+      }
+    })
+  }
+
+  applySemesterDescriptions(semester1Subjects, 0)
+  applySemesterDescriptions(semester2Subjects, 1)
 
   const text = (str: string): DocumentText => str as DocumentText
 
@@ -213,6 +318,10 @@ const createBaseExampleDocumentData = (): DocumentData => {
     principale: {
       displayName: 'Dr. Martina Hoffmann',
       salutation: 'ms',
+    },
+    sec2Coordinator: {
+      displayName: 'Tobias Schneider',
+      salutation: 'mr',
     },
   }
 
@@ -251,8 +360,8 @@ const createBaseExampleDocumentData = (): DocumentData => {
               selectedTemplates: [],
             },
           },
-          displayName: '3b',
-          gradeLevel: 3 as GradeLevel,
+          displayName: '12b',
+          gradeLevel: 12 as GradeLevel,
           id: classGroupId,
           index: 1,
           selectedStylePreset: null,
@@ -334,8 +443,8 @@ const createBaseExampleDocumentData = (): DocumentData => {
               selectedTemplates: [],
             },
           },
-          displayName: '3b',
-          gradeLevel: 3 as GradeLevel,
+          displayName: '12b',
+          gradeLevel: 12 as GradeLevel,
           id: classGroupId,
           index: 1,
           selectedStylePreset: null,
