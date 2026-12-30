@@ -24,8 +24,8 @@ import { AssessmentGradesDialog } from './assessments-grades-dialog/index.jsx'
 import { EditCourseConfigSheet } from './course-config-sheet/index.jsx'
 import { SemesterReportGradesDialog } from './course-table/report-grades-dialog/index.jsx'
 import { CourseTable } from './course-table/root.jsx'
-import { ExamDialog } from './exam-dialog/index.jsx'
-import { useExamDialog } from './exam-dialog/use-dialog.js'
+import { ExamDialog } from './dep_exam-dialog/index.jsx'
+import { useExamDialog } from './dep_exam-dialog/use-dialog.js'
 import {
   useCourseGroup,
   useCourseParams,

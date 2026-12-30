@@ -2113,11 +2113,11 @@ const seedStudentSubjectSemesters = async (
           data: StudentSubjectSemesterDataSchema.currentSchema.decode({
             achievementLevel: null,
             grades: {
-              exam: null,
               reportGrade: {
                 type: 'REGULAR',
                 value: getRandomGrade(),
               },
+              researchPaper: null,
             },
           }),
           semesterId: semester.id,

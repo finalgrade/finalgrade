@@ -19,6 +19,9 @@ import { semesterRouter } from './semester-router.js'
 import { sessionRouter } from './session-router.js'
 import { settingsRouter } from './settings-router.js'
 import { snapshotRouter } from './snapshot-router.js'
+import { studentExamComponentRouter } from './student-exam-component-router.js'
+import { studentExamRouter } from './student-exam-router.js'
+import { studentExamSubjectRouter } from './student-exam-subject-router.js'
 import { studentRouter } from './student-router.js'
 import { studentSemesterRouter } from './student-semester-membership-router.js'
 import { studentSubjectAssignmentRouter } from './student-subject-assignment-router.js'
@@ -54,6 +57,9 @@ export const appRouter = t.router({
   sessions: sessionRouter,
   settings: settingsRouter,
   snapshots: snapshotRouter,
+  studentExamComponents: studentExamComponentRouter,
+  studentExamSubjects: studentExamSubjectRouter,
+  studentExams: studentExamRouter,
   studentSemesters: studentSemesterRouter,
   studentSubjectAssignments: studentSubjectAssignmentRouter,
   studentSubjectSemesters: studentSubjectSemesterRouter,

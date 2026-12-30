@@ -22,6 +22,9 @@ import { createPasswordResetTokenStore } from './password-reset-token-store.js'
 import { createSemesterStore } from './semester-store.js'
 import { createSessionStore } from './session-store.js'
 import { createSettingsStore } from './settings-store.js'
+import { createStudentExamComponentStore } from './student-exam-component-store.js'
+import { createStudentExamStore } from './student-exam-store.js'
+import { createStudentExamSubjectStore } from './student-exam-subject-store.js'
 import { createStudentSemesterStore } from './student-semester-store.js'
 import { createStudentStore } from './student-store.js'
 import { createStudentSubjectAssignmentStore } from './student-subject-assignment-store.js'
@@ -68,6 +71,9 @@ export const createStoreContext = async (
     sessions: createSessionStore(connection),
     settings: createSettingsStore(connection),
     snapshots: createSnapshotFileStore(systemCtx),
+    studentExamComponents: createStudentExamComponentStore(connection),
+    studentExamSubjects: createStudentExamSubjectStore(connection),
+    studentExams: createStudentExamStore(connection),
     studentSemesters: createStudentSemesterStore(connection),
     studentSubjectAssignments: createStudentSubjectAssignmentStore(connection),
     studentSubjectSemesters: createStudentSubjectSemesterStore(connection),

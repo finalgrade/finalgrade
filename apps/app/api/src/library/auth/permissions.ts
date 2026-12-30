@@ -84,6 +84,20 @@ export const appPermissions = createPermission((ctx) => {
       studentAssessmentService: {
         list: true,
       },
+      studentExamComponentService: {
+        delete: true,
+        list: true,
+        upsert: true,
+      },
+      studentExamService: {
+        list: true,
+        upsert: true,
+      },
+      studentExamSubjectService: {
+        delete: true,
+        list: true,
+        upsert: true,
+      },
       studentSemesterService: {
         list: true,
         upsert: true,

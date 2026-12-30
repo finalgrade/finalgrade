@@ -399,6 +399,54 @@ export const up = async (db: Kysely<any>): Promise<void> => {
     .column('teachingGroupId')
     .execute()
 
+  await db.schema
+    .createTable('student_exams')
+    .addColumn('id', 'text', (col) => col.primaryKey().notNull())
+    .addColumn('studentId', 'text', (col) =>
+      col.references('students.id').onDelete('cascade').notNull()
+    )
+    .addColumn('semesterId', 'text', (col) =>
+      col.references('semesters.id').onDelete('cascade').notNull()
+    )
+    .addColumn('graduationType', 'text', (col) => col.notNull())
+    .addColumn('attempt', 'integer', (col) => col.notNull())
+    .addColumn('data', 'text', (col) => col.notNull())
+    .addColumn('createdAt', 'integer', (col) => col.notNull())
+    .addColumn('updatedAt', 'integer', (col) => col.notNull())
+    .addUniqueConstraint('student_exam_attempt_unique', [
+      'studentId',
+      'semesterId',
+      'graduationType',
+      'attempt',
+    ])
+    .execute()
+
+  await db.schema
+    .createTable('student_exam_subjects')
+    .addColumn('id', 'text', (col) => col.primaryKey().notNull())
+    .addColumn('examId', 'text', (col) =>
+      col.references('student_exams.id').onDelete('cascade').notNull()
+    )
+    .addColumn('subjectId', 'text', (col) =>
+      col.references('subjects.id').onDelete('cascade').notNull()
+    )
+    .addColumn('data', 'text', (col) => col.notNull())
+    .addColumn('createdAt', 'integer', (col) => col.notNull())
+    .addColumn('updatedAt', 'integer', (col) => col.notNull())
+    .addUniqueConstraint('student_exam_subject_unique', ['examId', 'subjectId'])
+    .execute()
+
+  await db.schema
+    .createTable('student_exam_components')
+    .addColumn('id', 'text', (col) => col.primaryKey().notNull())
+    .addColumn('examSubjectId', 'text', (col) =>
+      col.references('student_exam_subjects.id').onDelete('cascade').notNull()
+    )
+    .addColumn('data', 'text', (col) => col.notNull())
+    .addColumn('createdAt', 'integer', (col) => col.notNull())
+    .addColumn('updatedAt', 'integer', (col) => col.notNull())
+    .execute()
+
   // student_subject_semesters
   // ----------------------------------------------------------------
   await db.schema

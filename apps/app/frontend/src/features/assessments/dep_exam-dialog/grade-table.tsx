@@ -1,26 +1,23 @@
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
+import type { Subject } from '@repo/api/library/entites/subject/subject.js'
 import { Badge } from '@repo/ui/components/badge.js'
 import { Focus } from '@/components/focus/index.jsx'
 import { withFieldGroup } from '@/components/forms/form.jsx'
 import { Cell, Row } from '../course-table/table/base.jsx'
-import {
-  useCalculationConfigByGradeLevelAndEducationTrack,
-  useCourseStudents,
-} from '../hooks.js'
+import { useCourseStudents } from '../hooks.js'
 import { StudentAverage } from '../student-average.jsx'
-import { examFormOpts } from './form.js'
+import { type ExamWithSubjects, examFormOpts } from './form.js'
 import { ExamGradeSelector } from './grade-selector.jsx'
 
 export const ExamGradeTable = withFieldGroup({
   defaultValues: examFormOpts.defaultValues,
-  props: {
-    lastSemesterId: '' as Semester['id'],
+  props: {} as {
+    lastSemesterId: Semester['id']
+    subjectId: Subject['id']
+    exams: ExamWithSubjects[]
   },
-  render: ({ group, lastSemesterId }) => {
+  render: ({ group, lastSemesterId, subjectId, exams }) => {
     const courseStudents = useCourseStudents()
-
-    const calculationConfigByGradeLevelAndEducationTrack =
-      useCalculationConfigByGradeLevelAndEducationTrack()
 
     return (
       <div className="space-y-4 px-4">
@@ -71,29 +68,22 @@ export const ExamGradeTable = withFieldGroup({
           <div className="w-full">
             <Focus.Root groupId="student-grade-selector">
               <ul>
-                {courseStudents.map((student, index) => {
-                  const gradeLevel = student.classGroup.gradeLevel
-                  const educationTrack = student.educationTrack
-                  const cat =
-                    calculationConfigByGradeLevelAndEducationTrack.find(
-                      (c) =>
-                        c.gradeLevel === gradeLevel &&
-                        c.educationTrack === educationTrack
-                    )
-
-                  return (
-                    <Row key={student.id} asChild>
-                      <li>
-                        <ExamGradeSelector
-                          studentId={student.id}
-                          studentIndex={index}
-                          form={group}
-                          fields={{ grades: 'grades' }}
-                        />
-                      </li>
-                    </Row>
-                  )
-                })}
+                {courseStudents.map((student, index) => (
+                  <Row key={student.id} asChild>
+                    <li>
+                      <ExamGradeSelector
+                        studentId={student.id}
+                        studentIndex={index}
+                        gradeLevel={student.classGroup.gradeLevel}
+                        educationTrack={student.educationTrack}
+                        subjectId={subjectId}
+                        exams={exams}
+                        form={group}
+                        fields={{ grades: 'grades' }}
+                      />
+                    </li>
+                  </Row>
+                ))}
               </ul>
             </Focus.Root>
           </div>

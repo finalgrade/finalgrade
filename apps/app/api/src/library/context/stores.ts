@@ -19,6 +19,9 @@ import type { EducationTrack } from '../entites/settings/education-tracks.js'
 import type { Settings } from '../entites/settings/settings.js'
 import type { Snapshot } from '../entites/snapshot/snapshot.js'
 import type { Student } from '../entites/student/student.js'
+import type { StudentExam } from '../entites/student-exam/student-exam.js'
+import type { StudentExamComponent } from '../entites/student-exam-component/student-exam-component.js'
+import type { StudentExamSubject } from '../entites/student-exam-subject/student-exam-subject.js'
 import type { StudentSemester } from '../entites/student-semester/student-semester.js'
 import type { StudentSubjectAssignment } from '../entites/student-subject-assignment/subject-assignment.js'
 import type { StudentSubjectSemester } from '../entites/student-subject-semester/student-subject-semester.js'
@@ -49,6 +52,9 @@ export interface StoreContext {
   sessions: SessionStore
   settings: SettingsStore
   students: StudentStore
+  studentExams: StudentExamStore
+  studentExamSubjects: StudentExamSubjectStore
+  studentExamComponents: StudentExamComponentStore
   studentSubjectAssignments: StudentSubjectAssignmentStore
   studentSemesters: StudentSemesterStore
   curriculumItemSemesters: CurriculumItemSemesterStore
@@ -70,6 +76,34 @@ export interface StoreContext {
   snapshots: SnapshotStore
   audits: AuditStore
   checkDatabaseConnection: () => Promise<boolean>
+}
+
+export interface StudentExamStore {
+  getAll: (input?: {
+    ids?: StudentExam['id'][]
+    semesterIds?: Semester['id'][]
+    studentIds?: Student['id'][]
+  }) => Promise<StudentExam[]>
+  upsert: (input: MaybeArray<StudentExam>) => Promise<StudentExam[]>
+}
+
+export interface StudentExamSubjectStore {
+  getAll: (input?: {
+    ids?: StudentExamSubject['id'][]
+    examIds?: StudentExam['id'][]
+    subjectIds?: Subject['id'][]
+  }) => Promise<StudentExamSubject[]>
+  upsert: (input: MaybeArray<StudentExamSubject>) => Promise<StudentExamSubject[]>
+  delete: (input: MaybeArray<StudentExamSubject['id']>) => Promise<void>
+}
+
+export interface StudentExamComponentStore {
+  getAll: (input?: {
+    ids?: StudentExamComponent['id'][]
+    examSubjectIds?: StudentExamSubject['id'][]
+  }) => Promise<StudentExamComponent[]>
+  upsert: (input: MaybeArray<StudentExamComponent>) => Promise<StudentExamComponent[]>
+  delete: (input: MaybeArray<StudentExamComponent['id']>) => Promise<void>
 }
 
 export interface AssessmentStore {

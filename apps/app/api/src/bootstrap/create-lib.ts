@@ -22,6 +22,9 @@ import { SessionService } from '../library/services/sessions/session-service.js'
 import { SettingsService } from '../library/services/settings/settings-service.js'
 import { SnapshotService } from '../library/services/snapshot/snapshot-service.js'
 import { StudentService } from '../library/services/student/student-service.js'
+import { StudentExamService } from '../library/services/student-exam/student-exam-service.js'
+import { StudentExamComponentService } from '../library/services/student-exam-component/student-exam-component-service.js'
+import { StudentExamSubjectService } from '../library/services/student-exam-subject/student-exam-subject-service.js'
 import { StudentSemesterService } from '../library/services/student-semester/student-semester-service.js'
 import { StudentSubjectAssignmentService } from '../library/services/student-subject-assigments/student-subject-assignment-service.js'
 import { StudentSubjectSemesterService } from '../library/services/student-subject-semester/student-subject-semester-service.js'
@@ -60,6 +63,9 @@ export const createLibrary = async (ctx: Context): Promise<Library> => {
   const curriculumItemSemesterService = new CurriculumItemSemesterService(ctx)
   const subjectService = new SubjectService(ctx)
   const studentService = new StudentService(ctx)
+  const studentExamService = new StudentExamService(ctx)
+  const studentExamComponentService = new StudentExamComponentService(ctx)
+  const studentExamSubjectService = new StudentExamSubjectService(ctx)
   const studentSemesterService = new StudentSemesterService(ctx)
   const studentSubjectAssignmentService = new StudentSubjectAssignmentService(
     ctx
@@ -98,6 +104,9 @@ export const createLibrary = async (ctx: Context): Promise<Library> => {
     sessionService,
     settingsService,
     snapshotService,
+    studentExamComponentService,
+    studentExamService,
+    studentExamSubjectService,
     studentSemesterService,
     studentService,
     studentSubjectAssignmentService,

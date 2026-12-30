@@ -19,6 +19,9 @@ import type { SessionService } from './sessions/session-service.js'
 import type { SettingsService } from './settings/settings-service.js'
 import type { SnapshotService } from './snapshot/snapshot-service.js'
 import type { StudentService } from './student/student-service.js'
+import type { StudentExamService } from './student-exam/student-exam-service.js'
+import type { StudentExamComponentService } from './student-exam-component/student-exam-component-service.js'
+import type { StudentExamSubjectService } from './student-exam-subject/student-exam-subject-service.js'
 import type { StudentSemesterService } from './student-semester/student-semester-service.js'
 import type { StudentSubjectAssignmentService } from './student-subject-assigments/student-subject-assignment-service.js'
 import type { StudentSubjectSemesterService } from './student-subject-semester/student-subject-semester-service.js'
@@ -56,6 +59,9 @@ export interface Library {
   curriculumItemSemesterService: CurriculumItemSemesterService
   subjectService: SubjectService
   studentService: StudentService
+  studentExamService: StudentExamService
+  studentExamComponentService: StudentExamComponentService
+  studentExamSubjectService: StudentExamSubjectService
   studentSemesterService: StudentSemesterService
   studentSubjectAssignmentService: StudentSubjectAssignmentService
   courseConfigService: CourseConfigService

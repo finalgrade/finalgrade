@@ -163,6 +163,34 @@ export interface SqliteSettings {
   updatedAt: number;
 }
 
+export interface SqliteStudentExamComponents {
+  createdAt: number;
+  data: string;
+  examSubjectId: string;
+  id: string;
+  updatedAt: number;
+}
+
+export interface SqliteStudentExams {
+  attempt: number;
+  createdAt: number;
+  data: string;
+  graduationType: string;
+  id: string;
+  semesterId: string;
+  studentId: string;
+  updatedAt: number;
+}
+
+export interface SqliteStudentExamSubjects {
+  createdAt: number;
+  data: string;
+  examId: string;
+  id: string;
+  subjectId: string;
+  updatedAt: number;
+}
+
 export interface SqliteStudents {
   active: Generated<number>;
   birthDate: string | null;
@@ -326,6 +354,9 @@ export interface SqliteDB {
   semesters: SqliteSemesters;
   sessions: SqliteSessions;
   settings: SqliteSettings;
+  student_exam_components: SqliteStudentExamComponents;
+  student_exam_subjects: SqliteStudentExamSubjects;
+  student_exams: SqliteStudentExams;
   student_semesters: SqliteStudentSemesters;
   student_subject_assignments: SqliteStudentSubjectAssignments;
   student_subject_semesters: SqliteStudentSubjectSemesters;

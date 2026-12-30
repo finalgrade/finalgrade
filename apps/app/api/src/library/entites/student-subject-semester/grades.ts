@@ -2,26 +2,16 @@ import z from 'zod'
 import { ReportGradeTypeSchema } from './final-grade-type.js'
 
 export const StudentSubjectSemesterGradesSchema = z.object({
-  exam: z
-    .object({
-      finalGrade: z.object({
-        value: z.string(),
-      }),
-      oralExam: z.object({
-        value: z.string(),
-      }),
-      writtenExam: z.object({
-        value: z.string(),
-      }),
-      yearlyGrade: z.object({
-        value: z.string(),
-      }),
-    })
-    .nullable(),
   reportGrade: z.object({
     type: ReportGradeTypeSchema,
     value: z.string(),
   }),
+  researchPaper: z
+    .object({
+      grade: z.object({ value: z.string() }),
+      topic: z.string(),
+    })
+    .nullable(),
 })
 
 export type StudentSubjectSemesterGrades = z.infer<
@@ -30,9 +20,9 @@ export type StudentSubjectSemesterGrades = z.infer<
 
 export const STUDENT_SUBJECT_SEMESTER_GRADES_DEFAULTS =
   StudentSubjectSemesterGradesSchema.decode({
-    exam: null,
     reportGrade: {
       type: 'REGULAR',
       value: '',
     },
+    researchPaper: null,
   })
