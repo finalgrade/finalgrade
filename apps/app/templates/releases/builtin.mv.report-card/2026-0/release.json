@@ -526,13 +526,6 @@
           }
         },
         {
-          "defaultValue": false,
-          "type": "boolean",
-          "description": "Das Wappen von Mecklenburg-Vorpommern auf dem Zeugnis ausblenden, wenn es angezeigt werden würde.",
-          "id": "hideCoatOfArms",
-          "label": "Wappen von MV immer ausblenden"
-        },
-        {
           "defaultValue": "classic",
           "options": [
             {

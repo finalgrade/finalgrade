@@ -213,11 +213,17 @@
   .relative {
     position: relative;
   }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
   .top-30 {
     top: calc(var(--spacing) * 30);
   }
   .right-20 {
     right: calc(var(--spacing) * 20);
+  }
+  .bottom-0 {
+    bottom: 0px;
   }
   .my-4 {
     margin-block: calc(var(--spacing) * 4);
@@ -225,11 +231,11 @@
   .my-10 {
     margin-block: calc(var(--spacing) * 10);
   }
+  .-mt-1 {
+    margin-top: calc(var(--spacing) * -1);
+  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
-  }
-  .mt-3 {
-    margin-top: calc(var(--spacing) * 3);
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
@@ -239,6 +245,9 @@
   }
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
   }
   .mt-10 {
     margin-top: calc(var(--spacing) * 10);
@@ -263,6 +272,9 @@
   }
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
+  }
+  .ml-4 {
+    margin-left: calc(var(--spacing) * 4);
   }
   .flex {
     display: flex;
@@ -360,6 +372,9 @@
   .rotate-180 {
     rotate: 180deg;
   }
+  .list-decimal {
+    list-style-type: decimal;
+  }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -409,6 +424,11 @@
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
   }
   :where(.space-y-4 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -487,8 +507,14 @@
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
   .p-10 {
     padding: calc(var(--spacing) * 10);
+  }
+  .p-20 {
+    padding: calc(var(--spacing) * 20);
   }
   .px-1 {
     padding-inline: var(--spacing);
@@ -592,6 +618,10 @@
     -webkit-hyphens: auto;
     hyphens: auto;
   }
+  .hyphens-none {
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
   .whitespace-pre-line {
     white-space: pre-line;
   }
@@ -617,6 +647,10 @@
   }
   .\[writing-mode\:vertical-rl\] {
     writing-mode: vertical-rl;
+  }
+  .\[\&_th\]\:font-normal th {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
   }
 }
 @property --tw-space-y-reverse {

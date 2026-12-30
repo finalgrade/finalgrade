@@ -23954,7 +23954,7 @@ var Field = {
   Root
 };
 
-// src/mv/sek-0-1/components/mv-report/helper/date.ts
+// src/mv/helper/date.ts
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("de-DE", {
     day: "2-digit",
