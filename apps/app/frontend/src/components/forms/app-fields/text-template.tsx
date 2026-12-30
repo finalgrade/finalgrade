@@ -1,6 +1,6 @@
 import type { Template } from '@repo/api/library/entites/templates/template.js'
 import type { TextFieldProps } from '@repo/ui/components/forms/fields/text.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 import { TextTemplateSelectorField } from '../fields/text-template-selector.js'
 
@@ -20,6 +20,7 @@ export const TextTemplateSelectorAppField: FC<{
   placeholder,
 }) => {
   const field = useFieldContext<Template['name'] | Template['name'][]>()
+  const id = useId()
 
   const error =
     field.getMeta().errors.length > 0
@@ -28,7 +29,7 @@ export const TextTemplateSelectorAppField: FC<{
 
   return (
     <TextTemplateSelectorField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       error={error}

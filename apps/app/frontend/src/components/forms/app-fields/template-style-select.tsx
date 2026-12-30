@@ -3,7 +3,7 @@ import type { TemplateStylePresetIdentifier } from '@repo/api/library/entites/te
 import type { Template } from '@repo/api/library/entites/templates/template.js'
 import { Field } from '@repo/ui/components/forms/field/index.jsx'
 import type { SelectFieldProps } from '@repo/ui/components/forms/fields/select.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 import { TemplateStylePresetSelect } from '../inputs/template-preset-select.jsx'
 
@@ -24,7 +24,7 @@ export const TemplateStylePresetSelectAppField: FC<{
 }) => {
   const field = useFieldContext<TemplateStylePresetIdentifier>()
 
-  const id = field.name
+  const id = `${field.name}-${useId()}`
 
   return (
     <Field.Root orientation={orientation}>

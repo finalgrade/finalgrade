@@ -1,5 +1,5 @@
 import { NumberInputField } from '@repo/ui/components/forms/fields/number.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const NumberAppField: FC<{
@@ -12,6 +12,7 @@ export const NumberAppField: FC<{
   step?: number
 }> = ({ label, description, placeholder, className, min, max, step }) => {
   const field = useFieldContext<number>()
+  const id = useId()
 
   const error =
     field.getMeta().errors.length > 0
@@ -20,7 +21,7 @@ export const NumberAppField: FC<{
 
   return (
     <NumberInputField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       error={error}

@@ -1,6 +1,6 @@
 import type { SelectFieldProps } from '@repo/ui/components/forms/fields/select.js'
 import { ToggleGroupField } from '@repo/ui/components/forms/fields/toggle-group.jsx'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const ToggleGroupAppField: FC<{
@@ -22,10 +22,11 @@ export const ToggleGroupAppField: FC<{
   multiple = false,
 }) => {
   const field = useFieldContext<string[]>()
+  const id = useId()
 
   return (
     <ToggleGroupField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       value={field.state.value}

@@ -1,6 +1,6 @@
 import { DOCUMENT_TEXT_VARIABLES_INFO } from '@repo/api/library/entites/text-template/document-text.js'
 import { TextDialogWithInputField } from '@repo/ui/components/forms/fields/text-dialog-with-input.jsx'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const DocumentCommentInfo = () => {
@@ -33,10 +33,11 @@ export const DocumentCommentAppField: FC<{
   disabled?: boolean
 }> = ({ label, description, subtitle, placeholder, disabled }) => {
   const field = useFieldContext<string>()
+  const id = useId()
 
   return (
     <TextDialogWithInputField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       title={label}
       subtitle={subtitle}

@@ -78,7 +78,7 @@ export const SelectInput: FC<SelectInputProps> = ({
   const select = useSelect({
     collection,
     disabled,
-    id,
+    ...(id !== undefined && { id, ids: { trigger: id } }),
     multiple,
     onValueChange: handleValueChange,
     required,

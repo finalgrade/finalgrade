@@ -2,7 +2,7 @@ import {
   SelectField,
   type SelectFieldProps,
 } from '@repo/ui/components/forms/fields/select.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const SelectAppField: FC<{
@@ -25,10 +25,11 @@ export const SelectAppField: FC<{
   className,
 }) => {
   const field = useFieldContext<string | string[]>()
+  const id = useId()
 
   return (
     <SelectField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       value={field.state.value}

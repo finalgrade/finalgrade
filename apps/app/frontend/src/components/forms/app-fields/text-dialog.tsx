@@ -1,5 +1,5 @@
 import { TextDialogWithInputField } from '@repo/ui/components/forms/fields/text-dialog-with-input.jsx'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const TextDialogAppField: FC<{
@@ -11,10 +11,11 @@ export const TextDialogAppField: FC<{
   disabled?: boolean
 }> = ({ label, description, subtitle, placeholder, info, disabled }) => {
   const field = useFieldContext<string>()
+  const id = useId()
 
   return (
     <TextDialogWithInputField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       title={label}
       subtitle={subtitle}

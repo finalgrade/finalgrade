@@ -1,6 +1,6 @@
 import { DatePickerField } from '@repo/ui/components/forms/fields/date-picker.js'
 import { DatePicker } from '@repo/ui/components/forms/inputs/date-picker.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const DatePickerAppField: FC<{
@@ -10,11 +10,12 @@ export const DatePickerAppField: FC<{
   orientation?: 'horizontal' | 'vertical'
 }> = ({ label, description, disabled, orientation }) => {
   const field = useFieldContext<string | null>()
+  const id = `${field.name}-${useId()}`
 
   if (!label) {
     return (
       <DatePicker
-        id={field.name}
+        id={id}
         value={field.state.value}
         onChange={field.setValue}
         disabled={disabled}
@@ -24,7 +25,7 @@ export const DatePickerAppField: FC<{
 
   return (
     <DatePickerField
-      id={field.name}
+      id={id}
       label={label}
       description={description}
       value={field.state.value}

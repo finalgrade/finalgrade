@@ -1,5 +1,5 @@
 import { TextAreaField } from '@repo/ui/components/forms/fields/textarea.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const TextAreaAppField: FC<{
@@ -7,10 +7,11 @@ export const TextAreaAppField: FC<{
   description?: string
 }> = ({ label, description }) => {
   const field = useFieldContext<string>()
+  const id = useId()
 
   return (
     <TextAreaField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       value={field.state.value}

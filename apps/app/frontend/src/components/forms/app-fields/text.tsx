@@ -2,7 +2,7 @@ import {
   TextField,
   type TextFieldProps,
 } from '@repo/ui/components/forms/fields/text.js'
-import type { FC, HTMLInputTypeAttribute } from 'react'
+import { type FC, type HTMLInputTypeAttribute, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const TextAppField: FC<{
@@ -21,6 +21,7 @@ export const TextAppField: FC<{
   ...props
 }) => {
   const field = useFieldContext<string>()
+  const id = useId()
 
   const error =
     field.state.meta.errors.length > 0
@@ -29,7 +30,7 @@ export const TextAppField: FC<{
 
   return (
     <TextField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       error={error}

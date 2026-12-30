@@ -1,6 +1,6 @@
 import type { SelectFieldProps } from '@repo/ui/components/forms/fields/select.js'
 import { TagSelectorField } from '@repo/ui/components/forms/fields/tag-selector.jsx'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const MultiSelectAppField: FC<{
@@ -12,10 +12,11 @@ export const MultiSelectAppField: FC<{
   orientation?: SelectFieldProps['orientation']
 }> = ({ options, label, description, placeholder, orientation, className }) => {
   const field = useFieldContext<string[]>()
+  const id = useId()
 
   return (
     <TagSelectorField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       value={field.state.value}

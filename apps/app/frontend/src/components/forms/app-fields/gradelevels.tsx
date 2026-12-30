@@ -1,5 +1,5 @@
 import type { GradeLevel } from '@repo/api/library/entites/gradelevel/gradelevel.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 import {
   MultipleGradeLevelField,
@@ -13,10 +13,11 @@ export const MultiGradeLevelAppField: FC<{
   gradeLevels?: GradeLevel[]
 }> = ({ label, description, required, gradeLevels }) => {
   const field = useFieldContext<number[]>()
+  const id = useId()
 
   return (
     <MultipleGradeLevelField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       value={field.state.value}
@@ -34,10 +35,11 @@ export const SingleGradeLevelAppField: FC<{
   gradeLevels?: GradeLevel[]
 }> = ({ label, description, gradeLevels }) => {
   const field = useFieldContext<number>()
+  const id = useId()
 
   return (
     <SingleGradeLevelField
-      id={field.name}
+      id={`${field.name}-${id}`}
       label={label}
       description={description}
       value={field.state.value}

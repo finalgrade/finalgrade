@@ -4,7 +4,7 @@ import {
   type TextFieldProps,
 } from '@repo/ui/components/forms/fields/text.js'
 import { PasswordValidator } from '@repo/ui/components/password-validator.jsx'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const PasswordAppField: FC<{
@@ -22,6 +22,7 @@ export const PasswordAppField: FC<{
   ...props
 }) => {
   const field = useFieldContext<string>()
+  const id = useId()
 
   const error =
     field.getMeta().errors.length > 0
@@ -31,7 +32,7 @@ export const PasswordAppField: FC<{
   return (
     <>
       <TextField
-        id={field.name}
+        id={`${field.name}-${id}`}
         label={label}
         description={description}
         error={error}

@@ -4,7 +4,7 @@ import type { OptionValueOverrideMap } from '@repo/api/library/entites/templates
 import { Field } from '@repo/ui/components/forms/field/index.js'
 import { getByKey } from '@repo/utils'
 import { produce } from 'immer'
-import { type FC, useCallback } from 'react'
+import { type FC, useCallback, useId } from 'react'
 import { type OptionVisibilityValues, optionIsVisble } from './helper.js'
 import { TemplateOptionValueInput } from './template-option-input.jsx'
 
@@ -74,6 +74,8 @@ export const TemplateOptionMapField: FC<{
   disabled = false,
   visibilityFilterValues,
 }) => {
+  const instanceId = useId()
+
   const handleChange = useCallback(
     (id: OptionId, val: unknown, action: 'set' | 'delete' = 'set') => {
       const nextValues: OptionValueOverrideMap = produce(value, (draft) => {
@@ -103,7 +105,7 @@ export const TemplateOptionMapField: FC<{
         return (
           <li key={option.id} className={isVisible ? '' : 'hidden'}>
             <TemplateOptionField
-              id={option.id}
+              id={`${instanceId}-${option.id}`}
               optionDefinition={option}
               value={optionValue}
               defaultValue={defaultOptionValue}

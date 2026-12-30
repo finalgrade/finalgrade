@@ -1,6 +1,6 @@
 import { SwitchField } from '@repo/ui/components/forms/fields/switch.js'
 import { Switch } from '@repo/ui/components/forms/inputs/switch.js'
-import type { FC } from 'react'
+import { type FC, useId } from 'react'
 import { useFieldContext } from '../context.js'
 
 export const SwitchAppField: FC<{
@@ -9,11 +9,12 @@ export const SwitchAppField: FC<{
   disabled?: boolean
 }> = ({ label, description, ...props }) => {
   const field = useFieldContext<boolean>()
+  const id = `${field.name}-${useId()}`
 
   if (!label) {
     return (
       <Switch
-        id={field.name}
+        id={id}
         value={field.state.value}
         onChange={field.setValue}
         {...props}
@@ -23,7 +24,7 @@ export const SwitchAppField: FC<{
 
   return (
     <SwitchField
-      id={field.name}
+      id={id}
       label={label}
       description={description}
       value={field.state.value}
