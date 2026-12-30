@@ -55,6 +55,7 @@ import {
   TextTemplateVariantParser,
 } from '../../text-template/text-template-variant-parser.js'
 import { type DocumentData, DocumentDataSchema } from '../document-data.js'
+import { resolveStudentDocumentSemesters } from './resolve-student-document-semesters.js'
 
 export type MinimalSemester = Pick<
   Semester,
@@ -223,7 +224,7 @@ type MinimalClassGroupTeacher = Pick<
 
 export const getClassGroupsDocumentData = ({
   calculationSettings,
-  classGroup,
+  classGroups,
   subjects,
   curriculumItemSemesters,
   subjectSemesters,
@@ -246,7 +247,7 @@ export const getClassGroupsDocumentData = ({
   semesters: MinimalSemester[]
   students: MinimalStudent[]
   teachers: MinimalTeacher[]
-  classGroup: MinimalClassGroup
+  classGroups: MinimalClassGroup[]
   classGroupTeachers: MinimalClassGroupTeacher[]
   subjects: MinimalSubject[]
   curriculumItems: MinimalCurriculumItem[]
@@ -380,9 +381,10 @@ export const getClassGroupsDocumentData = ({
 
   const curriculumItemsMap = new Map(curriculumItems.map((ci) => [ci.id, ci]))
 
-  const gradeLevelCurriculumItemMap = new Map<
-    CurriculumItem['id'],
-    GradeLevelSubject[]
+  // semesterId-gradeLevel --> Map<curriculumItemId, GradeLevelSubject[]>
+  const curriculumItemsBySemesterIdAndGradeLevel = new Map<
+    string,
+    Map<CurriculumItem['id'], GradeLevelSubject[]>
   >()
 
   const semesterIds = new Set(semesters.map((semester) => semester.id))
@@ -390,7 +392,6 @@ export const getClassGroupsDocumentData = ({
   curriculumItemSemesters.forEach((curriculumItemSemester) => {
     if (
       !curriculumItemSemester.active ||
-      curriculumItemSemester.gradeLevel !== classGroup.gradeLevel ||
       !semesterIds.has(curriculumItemSemester.semesterId)
     ) {
       return
@@ -409,7 +410,11 @@ export const getClassGroupsDocumentData = ({
         return
       }
 
-      gradeLevelCurriculumItemMap
+      curriculumItemsBySemesterIdAndGradeLevel
+        .getOrInsert(
+          `${curriculumItemSemester.semesterId}-${curriculumItemSemester.gradeLevel}`,
+          new Map<CurriculumItem['id'], GradeLevelSubject[]>()
+        )
         .getOrInsert(curriculumItemSemester.curriculumItemId, [])
         .push({
           curriculumItemId: curriculumItemSemester.curriculumItemId,
@@ -420,129 +425,193 @@ export const getClassGroupsDocumentData = ({
     })
   })
 
+  // studentId + subjectId --> reportGrade
   const dominantReportGradeMap = new Map<
     string,
     StudentSubjectSemesterGrades['reportGrade']
-  >() // studentId + subjectId --> reportGrade
+  >()
+
+  const classGroupsById = new Map(
+    classGroups.map((classGroup) => [classGroup.id, classGroup])
+  )
+
+  const studentDocumentSemesterMap = resolveStudentDocumentSemesters({
+    activeSemesterId,
+    classGroups,
+    semesters,
+    studentSemesters,
+  })
 
   const rawDocumentData = students.sort(sortStudents).map((student) => {
     const studentFirstNameShort = shortenHumanFirstName(student.firstName)
 
-    const semesterData = semesters.map((semester) => {
-      const studentSemesterId = createStudentSemesterId({
-        semesterId: semester.id,
-        studentId: student.id,
-      })
+    const resolvedSemesters = (
+      studentDocumentSemesterMap.get(student.id) ?? []
+    ).flatMap(({ semester, classGroupId, gradeLevel }) => {
+      const classGroup = classGroupsById.get(classGroupId)
 
-      const studentSemester = studentSemesterMap.get(studentSemesterId)
+      return classGroup ? [{ classGroup, gradeLevel, semester }] : []
+    })
 
-      const studentSemesterConfig: StudentSemesterConfig =
-        studentSemester?.config || DEFAULT_STUDENT_SEMESTER_CONFIG
+    const semesterData = resolvedSemesters.map(
+      ({ semester, classGroup, gradeLevel }) => {
+        const studentSemesterId = createStudentSemesterId({
+          semesterId: semester.id,
+          studentId: student.id,
+        })
 
-      const isLastSemester = semester.index === semesters.length - 1
+        const gradeLevelCurriculumItemMap =
+          curriculumItemsBySemesterIdAndGradeLevel.get(
+            `${semester.id}-${gradeLevel}`
+          ) ?? new Map<CurriculumItem['id'], GradeLevelSubject[]>()
 
-      const semesterExcused = studentSemesterConfig.absenceExcused || 0
-      const semesterUnexcused = studentSemesterConfig.absenceUnexcused || 0
+        const studentSemester = studentSemesterMap.get(studentSemesterId)
 
-      const studentCurriculumItems: StudentCurriculumItem[] = Array.from(
-        gradeLevelCurriculumItemMap.entries()
-      ).flatMap(([curriculumItemId, curriculumItemSubjects]) => {
-        const studentSubjectAssignment = studentSubjectAssignmentsMap.get(
-          createStudentSubjectAssignmentId({
-            curriculumItemId,
-            semesterId: semester.id,
-            studentId: student.id,
-          })
+        const studentSemesterConfig: StudentSemesterConfig =
+          studentSemester?.config || DEFAULT_STUDENT_SEMESTER_CONFIG
+
+        const semesterExcused = studentSemesterConfig.absenceExcused || 0
+        const semesterUnexcused = studentSemesterConfig.absenceUnexcused || 0
+
+        const studentCurriculumItems: StudentCurriculumItem[] = Array.from(
+          gradeLevelCurriculumItemMap.entries()
+        ).flatMap(([curriculumItemId, curriculumItemSubjects]) => {
+          const studentSubjectAssignment = studentSubjectAssignmentsMap.get(
+            createStudentSubjectAssignmentId({
+              curriculumItemId,
+              semesterId: semester.id,
+              studentId: student.id,
+            })
+          )
+
+          const curriculumItemSubject =
+            curriculumItemSubjects.find((s) => {
+              // the student only takes subjects of their own education track
+              if (
+                s.curriculumItemSemester.educationTrack !==
+                studentSemesterConfig.educationTrack
+              ) {
+                return false
+              }
+
+              if (s.curriculumItemSemester.groupingMode === 'group') {
+                // we have to check if the student is assigned to this subject in this semester
+                return studentSubjectAssignment?.subjectId === s.subject.id
+              }
+
+              // if the grouping mode is classGroup, we just take the first subject
+              return s
+            }) || null
+
+          const curriculumItem = curriculumItemsMap.get(curriculumItemId)
+
+          if (!curriculumItem) {
+            return []
+          }
+
+          return {
+            curriculumItem,
+            subject: curriculumItemSubject,
+          } as StudentCurriculumItem
+        })
+
+        const performanceComments: string[] = []
+
+        const classGroupSemesterConfig: ClassGroupSemesterConfig =
+          mergeDefaults(
+            DEFAULT_CLASS_GROUP_SEMESTER_CONFIG,
+            classGroup.semesterConfig[semester.id]
+          )
+
+        studentCurriculumItems.forEach(({ subject }) => {
+          if (subject?.curriculumItemSemester.reportComment) {
+            performanceComments.push(
+              subject.curriculumItemSemester.reportComment
+            )
+          }
+
+          if (subject?.subjectSemester.reportComment) {
+            performanceComments.push(subject.subjectSemester.reportComment)
+          }
+        })
+
+        const semesterOfGradeLevel = getSemesterOfGradeLevel({
+          educationTrack: studentSemesterConfig.educationTrack,
+          gradeLevel,
+          semester,
+        })
+
+        const semesterOptions =
+          getByKey(
+            studentSemesterConfig.templateSemesterOptionsOverrideMap,
+            template.name
+          ) || {}
+
+        const parsedSemesterOptions = validateOptionOverrideMap(
+          semesterOptions,
+          template.release.semesterOptionDefinitions
         )
 
-        const curriculumItemSubject =
-          curriculumItemSubjects.find((s) => {
-            // the student only takes subjects of their own education track
-            if (
-              s.curriculumItemSemester.educationTrack !==
-              studentSemesterConfig.educationTrack
-            ) {
-              return false
-            }
-
-            if (s.curriculumItemSemester.groupingMode === 'group') {
-              // we have to check if the student is assigned to this subject in this semester
-              return studentSubjectAssignment?.subjectId === s.subject.id
-            }
-
-            // if the grouping mode is classGroup, we just take the first subject
-            return s
-          }) || null
-
-        const curriculumItem = curriculumItemsMap.get(curriculumItemId)
-
-        if (!curriculumItem) {
-          return []
-        }
+        const semesterClassGroupTeachers =
+          classGroupTeachersByClassGroupId.get(classGroup.id) || []
 
         return {
-          curriculumItem,
-          subject: curriculumItemSubject,
-        } as StudentCurriculumItem
-      })
-
-      const performanceComments: string[] = []
-
-      const classGroupSemesterConfig: ClassGroupSemesterConfig = mergeDefaults(
-        DEFAULT_CLASS_GROUP_SEMESTER_CONFIG,
-        classGroup.semesterConfig[semester.id]
-      )
-
-      studentCurriculumItems.forEach(({ subject }) => {
-        if (subject?.curriculumItemSemester.reportComment) {
-          performanceComments.push(subject.curriculumItemSemester.reportComment)
-        }
-
-        if (subject?.subjectSemester.reportComment) {
-          performanceComments.push(subject.subjectSemester.reportComment)
-        }
-      })
-
-      const semesterOfGradeLevel = getSemesterOfGradeLevel({
-        educationTrack: studentSemesterConfig.educationTrack,
-        gradeLevel: classGroup.gradeLevel,
-        semester,
-      })
-
-      const semesterOptions =
-        getByKey(
-          studentSemesterConfig.templateSemesterOptionsOverrideMap,
-          template.name
-        ) || {}
-
-      const parsedSemesterOptions = validateOptionOverrideMap(
-        semesterOptions,
-        template.release.semesterOptionDefinitions
-      )
-
-      const semesterClassGroupTeachers =
-        classGroupTeachersByClassGroupId.get(classGroup.id) || []
-
-      return {
-        absence: {
-          semesterExcused,
-          semesterUnexcused,
-        },
-        classGroup: {
-          classGroupTeachers: semesterClassGroupTeachers.map((teacher) => ({
-            firstName: teacher.firstName,
-            id: teacher.id,
-            lastName: teacher.lastName,
-            salutation: teacher.salutation,
-          })),
+          absence: {
+            semesterExcused,
+            semesterUnexcused,
+          },
+          classGroup: {
+            classGroupTeachers: semesterClassGroupTeachers.map((teacher) => ({
+              firstName: teacher.firstName,
+              id: teacher.id,
+              lastName: teacher.lastName,
+              salutation: teacher.salutation,
+            })),
+            comments: {
+              performance: {
+                additionalComment: [
+                  ...performanceComments,
+                  classGroupSemesterConfig.comments.performance
+                    .additionalComment,
+                ].join(' ') as DocumentText,
+                selectedTemplates:
+                  classGroupSemesterConfig.comments.performance.selectedTemplates.map(
+                    (t) =>
+                      textTemplateVariantParser.getContent(
+                        t.templateId,
+                        t.variantIds
+                      )
+                  ),
+              },
+              student: {
+                additionalComment:
+                  classGroupSemesterConfig.comments.student.additionalComment,
+                selectedTemplates:
+                  classGroupSemesterConfig.comments.student.selectedTemplates.map(
+                    (t) =>
+                      textTemplateVariantParser.getContent(
+                        t.templateId,
+                        t.variantIds
+                      )
+                  ),
+              },
+            },
+            displayName: createClassGroupDisplayName({
+              gradeLevel,
+              index: classGroup.index,
+            }),
+            gradeLevel,
+            id: classGroup.id,
+            index: classGroup.index,
+            selectedStylePreset: classGroupSemesterConfig.stylePreset,
+            semesterOptions: {},
+          },
           comments: {
             performance: {
-              additionalComment: [
-                ...performanceComments,
-                classGroupSemesterConfig.comments.performance.additionalComment,
-              ].join(' ') as DocumentText,
+              additionalComment:
+                studentSemesterConfig.comments.performance.additionalComment,
               selectedTemplates:
-                classGroupSemesterConfig.comments.performance.selectedTemplates.map(
+                studentSemesterConfig.comments.performance.selectedTemplates.map(
                   (t) =>
                     textTemplateVariantParser.getContent(
                       t.templateId,
@@ -552,9 +621,9 @@ export const getClassGroupsDocumentData = ({
             },
             student: {
               additionalComment:
-                classGroupSemesterConfig.comments.student.additionalComment,
+                studentSemesterConfig.comments.student.additionalComment,
               selectedTemplates:
-                classGroupSemesterConfig.comments.student.selectedTemplates.map(
+                studentSemesterConfig.comments.student.selectedTemplates.map(
                   (t) =>
                     textTemplateVariantParser.getContent(
                       t.templateId,
@@ -563,226 +632,197 @@ export const getClassGroupsDocumentData = ({
                 ),
             },
           },
-          displayName: createClassGroupDisplayName({
-            gradeLevel: classGroup.gradeLevel,
-            index: classGroup.index,
-          }),
-          gradeLevel: classGroup.gradeLevel,
-          id: classGroup.id,
-          index: classGroup.index,
-          selectedStylePreset: classGroupSemesterConfig.stylePreset,
-          semesterOptions: {},
-        },
-        comments: {
-          performance: {
-            additionalComment:
-              studentSemesterConfig.comments.performance.additionalComment,
-            selectedTemplates:
-              studentSemesterConfig.comments.performance.selectedTemplates.map(
-                (t) =>
-                  textTemplateVariantParser.getContent(
-                    t.templateId,
-                    t.variantIds
-                  )
-              ),
-          },
-          student: {
-            additionalComment:
-              studentSemesterConfig.comments.student.additionalComment,
-            selectedTemplates:
-              studentSemesterConfig.comments.student.selectedTemplates.map(
-                (t) =>
-                  textTemplateVariantParser.getContent(
-                    t.templateId,
-                    t.variantIds
-                  )
-              ),
-          },
-        },
-        curriculumItems: studentCurriculumItems.map(
-          ({ subject, curriculumItem }) => {
-            const subjectId = subject?.subject.id || ('' as Subject['id'])
+          curriculumItems: studentCurriculumItems.map(
+            ({ subject, curriculumItem }) => {
+              const subjectId = subject?.subject.id || ('' as Subject['id'])
 
-            const studentSubjectAssignment = studentSubjectAssignmentsMap.get(
-              createStudentSubjectAssignmentId({
-                curriculumItemId: curriculumItem.id,
-                semesterId: semester.id,
-                studentId: student.id,
-              })
-            )
+              const studentSubjectAssignment = studentSubjectAssignmentsMap.get(
+                createStudentSubjectAssignmentId({
+                  curriculumItemId: curriculumItem.id,
+                  semesterId: semester.id,
+                  studentId: student.id,
+                })
+              )
 
-            const studentSubjectSemester = studentSubjectSemesterMap.get(
-              createStudentSubjectSemesterId({
-                semesterId: semester.id,
-                studentId: student.id,
-                subjectId,
-              })
-            )
+              const studentSubjectSemester = studentSubjectSemesterMap.get(
+                createStudentSubjectSemesterId({
+                  semesterId: semester.id,
+                  studentId: student.id,
+                  subjectId,
+                })
+              )
 
-            const groupId =
-              subject?.curriculumItemSemester.groupingMode === 'group'
-                ? studentSubjectAssignment?.teachingGroupId || null
-                : classGroup.id
-
-            const courseConfigId = createCourseConfigId({
-              groupId: groupId || ('' as ClassGroup['id']),
-              schoolYearId: semester.schoolYearId,
-              subjectId,
-              type:
+              const groupId =
                 subject?.curriculumItemSemester.groupingMode === 'group'
-                  ? 'teachingGroup'
-                  : 'classGroup',
-            })
+                  ? studentSubjectAssignment?.teachingGroupId || null
+                  : classGroup.id
 
-            const courseConfig = courseConfigsMap.get(courseConfigId)
-
-            const assessmentsOfThisSubjectConfig =
-              assessmentsBySubjectIdMap.get(
-                `${semester.id}-${subjectId}` || ''
-              ) || []
-
-            const isCancelled = courseConfig?.settings.cancelled || false
-            const isEpochal = !!courseConfig?.settings.epochalSemesterId
-            const isEpochalActive =
-              courseConfig?.settings.epochalSemesterId === semester.id
-
-            const subjectSemesterDescription =
-              getByKey(
-                courseConfig?.settings.semesterDescriptions,
-                semester.id
-              ) || ''
-
-            const semesterReportGrade: StudentSubjectSemesterGrades['reportGrade'] =
-              // ensure empty reportGrade on cancelled courses
-              isCancelled
-                ? {
-                    type: 'REGULAR',
-                    value: '',
-                  }
-                : studentSubjectSemester?.grades.reportGrade || {
-                    type: 'REGULAR',
-                    value: '',
-                  }
-
-            if (isEpochalActive) {
-              dominantReportGradeMap.set(`${student.id}-${subjectId}`, {
-                ...semesterReportGrade,
+              const courseConfigId = createCourseConfigId({
+                groupId: groupId || ('' as ClassGroup['id']),
+                schoolYearId: semester.schoolYearId,
+                subjectId,
+                type:
+                  subject?.curriculumItemSemester.groupingMode === 'group'
+                    ? 'teachingGroup'
+                    : 'classGroup',
               })
-            }
 
-            const reportGrade: StudentSubjectSemesterGrades['reportGrade'] =
-              isEpochal
-                ? dominantReportGradeMap.get(`${student.id}-${subjectId}`) ||
-                  semesterReportGrade
-                : semesterReportGrade
+              const courseConfig = courseConfigsMap.get(courseConfigId)
 
-            return {
-              category: subject?.curriculumItemSemester.category || 'minor',
-              description: curriculumItem.description,
-              displayName: curriculumItem.displayName,
-              id: curriculumItem.id,
-              isMandatory: subject?.curriculumItemSemester.isMandatory ?? true,
-              subject:
-                !subject || !groupId
-                  ? null
-                  : ({
-                      achievementLevel: courseConfig?.settings
-                        .enabledAchievementLevel
-                        ? studentSubjectSemester?.achievementLevel || null
-                        : null,
-                      assessments: assessmentsOfThisSubjectConfig.map(
-                        (assessment) => {
-                          const gradesForAssessment =
-                            gradesByAssessmentIdMap.get(assessment.id) || []
+              const assessmentsOfThisSubjectConfig =
+                assessmentsBySubjectIdMap.get(
+                  `${semester.id}-${subjectId}` || ''
+                ) || []
 
-                          const calculationSetting = calculationSettingsMap.get(
-                            subject.subjectSemester.calculationSettingsId ||
-                              ('' as CalculationSetting['id'])
-                          )
+              const isCancelled = courseConfig?.settings.cancelled || false
+              const isEpochal = !!courseConfig?.settings.epochalSemesterId
+              const isEpochalActive =
+                courseConfig?.settings.epochalSemesterId === semester.id
 
-                          const calculationSettingConfig =
-                            calculationSetting?.config
+              const subjectSemesterDescription =
+                getByKey(
+                  courseConfig?.settings.semesterDescriptions,
+                  semester.id
+                ) || ''
 
-                          const categoryDisplayName = calculationSettingConfig
-                            ? getByKey(
-                                calculationSettingConfig.categories,
-                                assessment.type
-                              )?.displayName ||
-                              ASSESSMENT_TYPE_DISPLAY_NAME_MAP[assessment.type]
-                            : 'unbekannte Kategorie'
+              const semesterReportGrade: StudentSubjectSemesterGrades['reportGrade'] =
+                // ensure empty reportGrade on cancelled courses
+                isCancelled
+                  ? {
+                      type: 'REGULAR',
+                      value: '',
+                    }
+                  : studentSubjectSemester?.grades.reportGrade || {
+                      type: 'REGULAR',
+                      value: '',
+                    }
 
-                          const assessmentGrade = gradesForAssessment.find(
-                            (g) => g.studentId === student.id
-                          )
+              if (isEpochalActive) {
+                dominantReportGradeMap.set(`${student.id}-${subjectId}`, {
+                  ...semesterReportGrade,
+                })
+              }
 
-                          return {
-                            categoryDisplayName,
-                            displayName: assessment.displayName,
-                            grade: assessmentGrade?.value || null,
-                            id: assessment.id,
+              const reportGrade: StudentSubjectSemesterGrades['reportGrade'] =
+                isEpochal
+                  ? dominantReportGradeMap.get(`${student.id}-${subjectId}`) ||
+                    semesterReportGrade
+                  : semesterReportGrade
+
+              return {
+                category: subject?.curriculumItemSemester.category || 'minor',
+                description: curriculumItem.description,
+                displayName: curriculumItem.displayName,
+                id: curriculumItem.id,
+                isMandatory:
+                  subject?.curriculumItemSemester.isMandatory ?? true,
+                subject:
+                  !subject || !groupId
+                    ? null
+                    : ({
+                        achievementLevel: courseConfig?.settings
+                          .enabledAchievementLevel
+                          ? studentSubjectSemester?.achievementLevel || null
+                          : null,
+                        assessments: assessmentsOfThisSubjectConfig.map(
+                          (assessment) => {
+                            const gradesForAssessment =
+                              gradesByAssessmentIdMap.get(assessment.id) || []
+
+                            const calculationSetting =
+                              calculationSettingsMap.get(
+                                subject.subjectSemester.calculationSettingsId ||
+                                  ('' as CalculationSetting['id'])
+                              )
+
+                            const calculationSettingConfig =
+                              calculationSetting?.config
+
+                            const categoryDisplayName = calculationSettingConfig
+                              ? getByKey(
+                                  calculationSettingConfig.categories,
+                                  assessment.type
+                                )?.displayName ||
+                                ASSESSMENT_TYPE_DISPLAY_NAME_MAP[
+                                  assessment.type
+                                ]
+                              : 'unbekannte Kategorie'
+
+                            const assessmentGrade = gradesForAssessment.find(
+                              (g) => g.studentId === student.id
+                            )
+
+                            return {
+                              categoryDisplayName,
+                              displayName: assessment.displayName,
+                              grade: assessmentGrade?.value || null,
+                              id: assessment.id,
+                            }
                           }
-                        }
-                      ),
-                      bilingual: subject.subjectSemester.bilingual,
-                      description: subjectSemesterDescription,
-                      displayName: subject.subject.displayName,
-                      enabledAchievementLevel:
-                        courseConfig?.settings.enabledAchievementLevel || false,
-                      id: subject.subject.id,
-                      isCancelled,
-                      isEpochal,
-                      isEpochalActive,
-                      reportGrade: {
-                        ...reportGrade,
-                      },
-                    } satisfies DocumentData['semesters'][number]['curriculumItems'][number]['subject']),
-              subjectArea:
-                subject?.curriculumItemSemester.subjectArea || 'NONE',
+                        ),
+                        bilingual: subject.subjectSemester.bilingual,
+                        description: subjectSemesterDescription,
+                        displayName: subject.subject.displayName,
+                        enabledAchievementLevel:
+                          courseConfig?.settings.enabledAchievementLevel ||
+                          false,
+                        id: subject.subject.id,
+                        isCancelled,
+                        isEpochal,
+                        isEpochalActive,
+                        reportGrade: {
+                          ...reportGrade,
+                        },
+                      } satisfies DocumentData['semesters'][number]['curriculumItems'][number]['subject']),
+                subjectArea:
+                  subject?.curriculumItemSemester.subjectArea || 'NONE',
+              }
             }
-          }
-        ),
-        dateOfConferenceDecision:
-          classGroupSemesterConfig.dateOfConferenceDecision,
-        dateOfReportIssue:
-          studentSemesterConfig.dateOfReportIssue ||
-          semesterOfGradeLevel.dateOfReportIssue,
-        educationTrack: studentSemesterConfig.educationTrack,
-        excludedStudentSubjectSemesters:
-          studentSemesterConfig.excludedStudentSubjectSemesters,
-        hasPromotionRisk: studentSemesterConfig.hasPromotionRisk,
-        isPromoted: studentSemesterConfig.isPromoted,
-        narrativeEvaluation: studentSemesterConfig.narrativeEvaluation,
-        school: {
-          abiturExamCommitteeChair: semesterSettings.abitur_examCommitteeChair,
-          address: {
-            city: semesterSettings.school_address_city,
-            country: semesterSettings.school_address_country,
-            postalCode: semesterSettings.school_address_postalCode,
-            state: semesterSettings.school_address_state,
-            street: semesterSettings.school_address_street,
+          ),
+          dateOfConferenceDecision:
+            classGroupSemesterConfig.dateOfConferenceDecision,
+          dateOfReportIssue:
+            studentSemesterConfig.dateOfReportIssue ||
+            semesterOfGradeLevel.dateOfReportIssue,
+          educationTrack: studentSemesterConfig.educationTrack,
+          excludedStudentSubjectSemesters:
+            studentSemesterConfig.excludedStudentSubjectSemesters,
+          hasPromotionRisk: studentSemesterConfig.hasPromotionRisk,
+          isPromoted: studentSemesterConfig.isPromoted,
+          narrativeEvaluation: studentSemesterConfig.narrativeEvaluation,
+          school: {
+            abiturExamCommitteeChair:
+              semesterSettings.abitur_examCommitteeChair,
+            address: {
+              city: semesterSettings.school_address_city,
+              country: semesterSettings.school_address_country,
+              postalCode: semesterSettings.school_address_postalCode,
+              state: semesterSettings.school_address_state,
+              street: semesterSettings.school_address_street,
+            },
+            displayName: semesterSettings.school_displayName,
+            educationTracks: semesterSettings.educationTracks,
+            principale: {
+              displayName: semesterSettings.school_principal_displayName,
+              salutation: semesterSettings.school_principal_salutation,
+            },
+            sec2Coordinator: {
+              displayName: semesterSettings.school_sec2Coordinator_displayName,
+              salutation: semesterSettings.school_sec2Coordinator_salutation,
+            },
           },
-          displayName: semesterSettings.school_displayName,
-          educationTracks: semesterSettings.educationTracks,
-          principale: {
-            displayName: semesterSettings.school_principal_displayName,
-            salutation: semesterSettings.school_principal_salutation,
+          semester: {
+            displayName: semesterOfGradeLevel.displayName,
+            endDate: semesterOfGradeLevel.endsAt,
+            id: semesterOfGradeLevel.id,
+            index: semester.index,
+            schoolYearId: semester.schoolYearId,
+            startDate: semesterOfGradeLevel.startsAt,
           },
-          sec2Coordinator: {
-            displayName: semesterSettings.school_sec2Coordinator_displayName,
-            salutation: semesterSettings.school_sec2Coordinator_salutation,
-          },
-        },
-        semester: {
-          displayName: semesterOfGradeLevel.displayName,
-          endDate: semesterOfGradeLevel.endsAt,
-          id: semesterOfGradeLevel.id,
-          index: semester.index,
-          schoolYearId: semester.schoolYearId,
-          startDate: semesterOfGradeLevel.startsAt,
-        },
-        semesterOptions: parsedSemesterOptions,
-      } satisfies DocumentData['semesters'][number]
-    }) satisfies DocumentData['semesters']
+          semesterOptions: parsedSemesterOptions,
+        } satisfies DocumentData['semesters'][number]
+      }
+    )
 
     const templateSemesterConfig =
       templateSemesters.find(

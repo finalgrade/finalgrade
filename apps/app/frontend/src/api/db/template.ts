@@ -41,13 +41,13 @@ export const templateCollection = createCollection(
         meta?.loadSubsetOptions?.where
       )
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId ?? []
 
-      if (!schoolYearId) {
+      if (!schoolYearIds.length) {
         throw new Error('schoolYearId is required to query template')
       }
 
-      const response = await trpc.templates.list.query(schoolYearId)
+      const response = await trpc.templates.list.query(schoolYearIds)
       return response as TemplateOutput[]
     },
     queryKey: (ctx) => {
@@ -57,13 +57,11 @@ export const templateCollection = createCollection(
 
       const where = parseComparsions<TemplateOutput>(ctx.where)
 
-      const schoolYearId = where.schoolYearId?.[0]
-
-      if (!schoolYearId) {
+      if (!where.schoolYearId?.length) {
         return ['templates']
       }
 
-      return ['templates', schoolYearId]
+      return ['templates', where.schoolYearId]
     },
     schema: TemplateOutputSchema,
     staleTime: STALE_TIME.long,

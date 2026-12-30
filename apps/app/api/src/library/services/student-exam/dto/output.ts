@@ -6,7 +6,7 @@ import { GraduationTypeSchema } from '#api/library/entites/student-exam/graduati
 import { StudentExamIdSchema } from '#api/library/entites/student-exam/student-exam.js'
 
 export const ListStudentExamArgsSchema = z.object({
-  schoolYearId: SchoolYearIdSchema,
+  schoolYearIds: SchoolYearIdSchema.array(),
   studentIds: StudentIdSchema.array(),
 })
 

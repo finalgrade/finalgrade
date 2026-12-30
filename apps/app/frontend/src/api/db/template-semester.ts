@@ -46,14 +46,15 @@ export const templateSemesterCollection = createCollection(
         meta?.loadSubsetOptions?.where
       )
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId ?? []
 
-      if (!schoolYearId) {
+      if (!schoolYearIds.length) {
         throw new Error('schoolYearId is required to query template semesters')
       }
 
-      const response = await trpc.templateSemesters.list.query(schoolYearId)
-      return response as TemplateSemesterOutput[]
+      return trpc.templateSemesters.list.query(schoolYearIds) as Promise<
+        TemplateSemesterOutput[]
+      >
     },
     queryKey: (ctx) => {
       if (!ctx.where) {
@@ -62,13 +63,11 @@ export const templateSemesterCollection = createCollection(
 
       const where = parseComparsions<TemplateSemesterOutput>(ctx.where)
 
-      const schoolYearId = where.schoolYearId?.[0]
-
-      if (!schoolYearId) {
+      if (!where.schoolYearId?.length) {
         return ['templateSemesters']
       }
 
-      return ['templateSemesters', schoolYearId]
+      return ['templateSemesters', where.schoolYearId]
     },
     schema: TemplateSemesterOutputSchema,
     staleTime: STALE_TIME.long,

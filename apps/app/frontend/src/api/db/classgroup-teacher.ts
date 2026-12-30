@@ -69,17 +69,13 @@ export const classGroupTeacherCollection = createCollection(
         meta?.loadSubsetOptions?.where
       )
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId ?? []
 
-      if (!schoolYearId) {
+      if (!schoolYearIds.length) {
         throw new Error('schoolYearId is required')
       }
 
-      const response = await trpc.classGroupTeachers.list.query({
-        schoolYearId,
-      })
-
-      return response
+      return trpc.classGroupTeachers.list.query({ schoolYearIds })
     },
     queryKey: (ctx) => {
       const where = parseComparsions<ClassGroupTeacherOutput>(ctx.where)

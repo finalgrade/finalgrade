@@ -13,7 +13,7 @@ export class CourseConfigService {
     input: ListCourseConfigArgs
   ): Promise<CourseConfigOutput[]> {
     const courseConfigs = await this.ctx.store.courseConfigs.getAll({
-      schoolYearIds: [input.schoolYearId],
+      schoolYearIds: input.schoolYearIds,
     })
 
     return courseConfigs.map((courseConfig) => ({

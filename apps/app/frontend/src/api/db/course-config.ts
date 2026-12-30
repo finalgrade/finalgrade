@@ -50,7 +50,7 @@ export const courseConfigCollection = createCollection(
     onInsert: mutationFn,
     onUpdate: mutationFn,
     queryClient,
-    queryFn: (ctx) => {
+    queryFn: async (ctx) => {
       const where = parseComparsions<CourseConfigOutput>(
         ctx.meta?.loadSubsetOptions?.where
       )
@@ -63,7 +63,7 @@ export const courseConfigCollection = createCollection(
       }
 
       return trpc.courseConfigs.list.query({
-        schoolYearId: where.schoolYearId[0],
+        schoolYearIds: where.schoolYearId,
       })
     },
     queryKey: (ctx) => {
@@ -73,7 +73,7 @@ export const courseConfigCollection = createCollection(
         return ['courseConfigs']
       }
 
-      return ['courseConfigs', where.schoolYearId[0]]
+      return ['courseConfigs', where.schoolYearId]
     },
     schema: CourseConfigOutputSchema,
     staleTime: STALE_TIME.medium,

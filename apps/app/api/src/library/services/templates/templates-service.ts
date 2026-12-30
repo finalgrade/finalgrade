@@ -78,9 +78,9 @@ export class TemplateService extends Service {
     await this.ctx.store.templates.upsert(nextTemplates)
   }
 
-  public async list(schoolYearId: SchoolYearId): Promise<TemplateOutput[]> {
+  public async list(schoolYearIds: SchoolYearId[]): Promise<TemplateOutput[]> {
     const semesters = await getIndexedSemesters(this.ctx.store, {
-      schoolYearIds: [schoolYearId],
+      schoolYearIds,
     })
 
     const templates = await this.ctx.store.templates.getAll()
@@ -88,7 +88,7 @@ export class TemplateService extends Service {
     return templates.flatMap((template) => {
       return semesters.flatMap((semester) => {
         const templateRelease = getTemplateReleaseBySemester({
-          schoolYearId,
+          schoolYearId: semester.schoolYearId,
           semesterIndex: semester.index,
           templateReleases: template.releases,
         })

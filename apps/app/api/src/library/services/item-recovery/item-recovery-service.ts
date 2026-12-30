@@ -10,7 +10,7 @@ export class ItemRecoveryService {
   }
 
   public async list(
-    schoolYearId: SchoolYearId
+    schoolYearIds: SchoolYearId[]
   ): Promise<ListRecoveryItemsOutput> {
     const [
       calculationSettings,
@@ -27,7 +27,7 @@ export class ItemRecoveryService {
       }),
       this.ctx.store.classGroups.getAll({
         includeDeleted: true,
-        schoolYearIds: [schoolYearId],
+        schoolYearIds,
       }),
       this.ctx.store.curriculumItems.getAll({
         includeDeleted: true,
@@ -35,7 +35,7 @@ export class ItemRecoveryService {
       this.ctx.store.subjects.getAll(),
       this.ctx.store.semesters.getAll({
         includeDeleted: true,
-        schoolYearIds: [schoolYearId],
+        schoolYearIds,
       }),
       this.ctx.store.students.getAll({
         includeDeleted: true,

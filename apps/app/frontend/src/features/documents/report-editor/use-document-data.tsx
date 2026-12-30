@@ -1,16 +1,19 @@
 import type { ClassGroup } from '@repo/api/library/entites/class-group/class-group.js'
 import type { DocumentData } from '@repo/api/library/entites/document-data/document-data.js'
 import { getClassGroupsDocumentData } from '@repo/api/library/entites/document-data/output/create-document-data.js'
+import { getDocumentSchoolYearIds } from '@repo/api/library/entites/document-data/output/resolve-student-document-semesters.js'
 import type { Semester } from '@repo/api/library/entites/semester/semester.js'
 import type { Template } from '@repo/api/library/entites/templates/template.js'
 import { and, eq, inArray, useLiveQuery } from '@tanstack/react-db'
 import { useMemo } from 'react'
 import { assessmentCollection } from '@/api/db/assessment.js'
+import { classGroupCollection } from '@/api/db/class-group.js'
 import { classGroupTeacherCollection } from '@/api/db/classgroup-teacher.js'
 import { courseConfigCollection } from '@/api/db/course-config.js'
 import { curriculumItemCollection } from '@/api/db/curriculum-item.js'
 import { curriculumItemSemesterCollection } from '@/api/db/curriculum-item-semesters.js'
 import { gradeCollection } from '@/api/db/grade.js'
+import { semesterCollection } from '@/api/db/semester.js'
 import { studentCollection } from '@/api/db/student.js'
 import { studentSemesterCollection } from '@/api/db/student-semester.js'
 import { studentSubjectAssignmentCollection } from '@/api/db/student-subject-assignment.js'
@@ -40,9 +43,34 @@ export const useClassGroupsDocumentData = ({
 } => {
   const activeSchoolYear = useActiveSchoolYear()
 
-  const semesters = activeSchoolYear.semesters
+  const windowSchoolYearIds = useMemo(
+    () => getDocumentSchoolYearIds(activeSchoolYear.schoolYearId),
+    [activeSchoolYear.schoolYearId]
+  )
+
+  const { data: semesters = [] } = useLiveQuery({
+    query: (q) =>
+      q
+        .from({ semester: semesterCollection })
+        .where(({ semester }) =>
+          inArray(semester.schoolYearId, windowSchoolYearIds)
+        )
+        .orderBy(({ semester }) => semester.startsAt, 'asc'),
+  })
 
   const { data: classGroup } = useClassGroup()
+
+  const { data: classGroups = [] } = useLiveQuery({
+    query: (q) =>
+      q
+        .from({ cg: classGroupCollection })
+        .where(({ cg }) => inArray(cg.schoolYearId, windowSchoolYearIds)),
+  })
+
+  const windowClassGroupIds = useMemo(
+    () => classGroups.map((windowClassGroup) => windowClassGroup.id),
+    [classGroups]
+  )
 
   const { data: calculationSettings = [] } = useCalculationSettingList()
 
@@ -61,7 +89,7 @@ export const useClassGroupsDocumentData = ({
 
       return q
         .from({ ts: templateSemesterCollection })
-        .where(({ ts }) => eq(ts.schoolYearId, activeSchoolYear.schoolYearId))
+        .where(({ ts }) => inArray(ts.schoolYearId, windowSchoolYearIds))
     },
   })
 
@@ -85,7 +113,7 @@ export const useClassGroupsDocumentData = ({
 
       return q
         .from({ ss: subjectSemesterCollection })
-        .where(({ ss }) => eq(ss.schoolYearId, activeSchoolYear.schoolYearId))
+        .where(({ ss }) => inArray(ss.schoolYearId, windowSchoolYearIds))
     },
   })
 
@@ -99,16 +127,16 @@ export const useClassGroupsDocumentData = ({
         .from({ cis: curriculumItemSemesterCollection })
         .where(({ cis }) =>
           and(
-            eq(cis.schoolYearId, activeSchoolYear.schoolYearId),
+            inArray(cis.schoolYearId, windowSchoolYearIds),
             eq(cis.active, true)
           )
         )
     },
   })
 
-  const { data: studentSemesters = [] } = useLiveQuery({
+  const { data: windowStudentSemesters = [] } = useLiveQuery({
     query: (q) => {
-      if (!activeSchoolYear || !classGroupId) {
+      if (!classGroupId || !windowClassGroupIds.length) {
         return undefined
       }
 
@@ -116,8 +144,8 @@ export const useClassGroupsDocumentData = ({
         .from({ ss: studentSemesterCollection })
         .where(({ ss }) =>
           and(
-            eq(ss.schoolYearId, activeSchoolYear.schoolYearId),
-            eq(ss.classGroupId, classGroupId)
+            inArray(ss.schoolYearId, windowSchoolYearIds),
+            inArray(ss.classGroupId, windowClassGroupIds)
           )
         )
     },
@@ -125,11 +153,24 @@ export const useClassGroupsDocumentData = ({
 
   const classGroupStudentIds = useMemo(
     () =>
-      studentSemesters
+      windowStudentSemesters
+        .filter(
+          (studentSemester) =>
+            studentSemester.schoolYearId === activeSchoolYear.schoolYearId &&
+            studentSemester.classGroupId === classGroupId
+        )
         .map((studentSemester) => studentSemester.studentId)
         .sort(),
-    [studentSemesters]
+    [activeSchoolYear.schoolYearId, classGroupId, windowStudentSemesters]
   )
+
+  const studentSemesters = useMemo(() => {
+    const classGroupStudentIdSet = new Set(classGroupStudentIds)
+
+    return windowStudentSemesters.filter((studentSemester) =>
+      classGroupStudentIdSet.has(studentSemester.studentId)
+    )
+  }, [classGroupStudentIds, windowStudentSemesters])
 
   const { data: teachers = [] } = useTeachers()
 
@@ -143,8 +184,8 @@ export const useClassGroupsDocumentData = ({
         .from({ cgt: classGroupTeacherCollection })
         .where(({ cgt }) =>
           and(
-            eq(cgt.schoolYearId, activeSchoolYear.schoolYearId),
-            eq(cgt.classGroupId, classGroupId)
+            inArray(cgt.schoolYearId, windowSchoolYearIds),
+            inArray(cgt.classGroupId, windowClassGroupIds)
           )
         )
     },
@@ -168,7 +209,7 @@ export const useClassGroupsDocumentData = ({
         .from({ s: studentSubjectAssignmentCollection })
         .where(({ s }) =>
           and(
-            eq(s.schoolYearId, activeSchoolYear.schoolYearId),
+            inArray(s.schoolYearId, windowSchoolYearIds),
             inArray(s.studentId, classGroupStudentIds)
           )
         )
@@ -215,7 +256,7 @@ export const useClassGroupsDocumentData = ({
 
       return q.from({ g: courseConfigCollection }).where(({ g }) =>
         and(
-          eq(g.schoolYearId, activeSchoolYear.schoolYearId),
+          inArray(g.schoolYearId, windowSchoolYearIds),
           // todo: propper filtering
           // or(eq(g.classGroupId, classGroupId), eq(g.classGroupId, null)),
           // or(
@@ -241,8 +282,8 @@ export const useClassGroupsDocumentData = ({
         .from({ a: assessmentCollection })
         .where(({ a }) =>
           and(
-            eq(a.schoolYearId, activeSchoolYear.schoolYearId),
-            eq(a.classGroupId, classGroupId)
+            inArray(a.schoolYearId, windowSchoolYearIds),
+            inArray(a.classGroupId, windowClassGroupIds)
           )
         )
     },
@@ -280,7 +321,7 @@ export const useClassGroupsDocumentData = ({
       activeSemesterId: semesterId,
       assessments,
       calculationSettings,
-      classGroup,
+      classGroups,
       classGroupTeachers,
       courseConfigs,
       curriculumItemSemesters,
@@ -315,6 +356,7 @@ export const useClassGroupsDocumentData = ({
     curriculumItems,
     curriculumItemSemesters,
     classGroup,
+    classGroups,
     grades,
     semesters,
     studentSemesters,

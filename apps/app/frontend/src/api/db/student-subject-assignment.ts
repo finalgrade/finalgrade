@@ -61,17 +61,13 @@ export const studentSubjectAssignmentCollection = createCollection(
         meta?.loadSubsetOptions?.where
       )
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId ?? []
 
-      if (!schoolYearId) {
+      if (!schoolYearIds.length) {
         throw new Error('schoolYearId is required')
       }
 
-      const response = await trpc.studentSubjectAssignments.list.query({
-        schoolYearId,
-      })
-
-      return response
+      return trpc.studentSubjectAssignments.list.query({ schoolYearIds })
     },
     queryKey: (ctx) => {
       const where = parseComparsions<StudentSubjectAssignmentOutput>(ctx.where)

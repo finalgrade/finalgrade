@@ -11,7 +11,7 @@ export class StudentExamService extends Service {
     }
 
     const semesters = await this.ctx.store.semesters.getAll({
-      schoolYearIds: [input.schoolYearId],
+      schoolYearIds: input.schoolYearIds,
     })
 
     if (!semesters.length) {
@@ -23,12 +23,24 @@ export class StudentExamService extends Service {
       studentIds: input.studentIds,
     })
 
-    return exams.map((exam) => ({
-      ...exam,
-      createdAt: exam.createdAt.toISOString(),
-      schoolYearId: input.schoolYearId,
-      updatedAt: exam.updatedAt.toISOString(),
-    }))
+    const schoolYearBySemesterId = new Map(
+      semesters.map((semester) => [semester.id, semester.schoolYearId])
+    )
+
+    return exams.flatMap((exam) => {
+      const schoolYearId = schoolYearBySemesterId.get(exam.semesterId)
+
+      if (!schoolYearId) {
+        return []
+      }
+
+      return {
+        ...exam,
+        createdAt: exam.createdAt.toISOString(),
+        schoolYearId,
+        updatedAt: exam.updatedAt.toISOString(),
+      }
+    })
   }
 
   public async upsert(input: StudentExamInput[]): Promise<StudentExam['id'][]> {

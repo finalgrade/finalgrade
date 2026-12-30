@@ -8,7 +8,7 @@ import { SubjectIdSchema } from '#api/library/entites/subject/subject.js'
 import { TeachingGroupIdSchema } from '#api/library/entites/teaching-groups/teaching-group.js'
 
 export const ListStudentSubjectAssignmentArgsSchema = z.object({
-  schoolYearId: SchoolYearIdSchema,
+  schoolYearIds: SchoolYearIdSchema.array(),
 })
 
 export type ListStudentSubjectAssignmentArgs = z.infer<

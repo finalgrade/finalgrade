@@ -10,17 +10,27 @@ import type { TemplateSemesterOutput } from './dto/output.js'
 
 export class TemplateSemesterService extends Service {
   public async list(
-    schoolYearId: SchoolYearId
+    schoolYearIds: SchoolYearId[]
   ): Promise<TemplateSemesterOutput[]> {
     const semesters = await this.ctx.store.semesters.getAll({
-      schoolYearIds: [schoolYearId],
+      schoolYearIds,
     })
+
+    const schoolYearBySemesterId = new Map(
+      semesters.map((semester) => [semester.id, semester.schoolYearId])
+    )
 
     const templateSemesters = await this.ctx.store.templateSemesters.getAll({
       semesterIds: semesters.map((s) => s.id),
     })
 
-    return templateSemesters.map((templateSemester) => {
+    return templateSemesters.flatMap((templateSemester) => {
+      const schoolYearId = schoolYearBySemesterId.get(templateSemester.semesterId)
+
+      if (!schoolYearId) {
+        return []
+      }
+
       return {
         config: mergeDefaults(
           DEFAULT_TEMPLATE_SEMESTER_CONFIG,

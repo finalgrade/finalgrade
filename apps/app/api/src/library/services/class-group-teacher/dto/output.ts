@@ -6,7 +6,7 @@ import { SemesterIdSchema } from '#api/library/entites/semester/semester.js'
 import { TeacherIdSchema } from '#api/library/entites/teacher/teacher.js'
 
 export const GetClassGroupTeachersArgsSchema = z.object({
-  schoolYearId: SchoolYearIdSchema,
+  schoolYearIds: SchoolYearIdSchema.array(),
 })
 
 export type GetClassGroupTeachersArgs = z.infer<

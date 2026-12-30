@@ -6,7 +6,7 @@ import { t } from '../trpc.js'
 
 export const itemRecoveryRouter = t.router({
   list: publicProcedure
-    .input(SchoolYearIdSchema)
+    .input(SchoolYearIdSchema.array())
     .output(ListRecoveryItemsOutputSchema)
     .query(async ({ ctx, input }) => {
       const { lib } = ctx

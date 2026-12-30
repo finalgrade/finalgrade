@@ -35,14 +35,12 @@ export const studentExamCollection = createCollection(
         ctx.meta?.loadSubsetOptions?.where
       )
 
-      const schoolYearIds = where.schoolYearId
-
-      if (schoolYearIds?.length !== 1) {
-        throw new Error('Exactly one schoolYearId is required')
+      if (!where.schoolYearId?.length) {
+        throw new Error('schoolYearId is required')
       }
 
       return trpc.studentExams.list.query({
-        schoolYearId: schoolYearIds[0],
+        schoolYearIds: where.schoolYearId,
         studentIds: where.studentId ?? [],
       })
     },

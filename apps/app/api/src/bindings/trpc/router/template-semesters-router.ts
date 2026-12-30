@@ -7,7 +7,7 @@ import { t } from '../trpc.js'
 
 export const templateSemestersRouter = t.router({
   list: publicProcedure
-    .input(SchoolYearIdSchema)
+    .input(SchoolYearIdSchema.array())
     .output(TemplateSemesterOutputSchema.array())
     .query(async ({ ctx, input }) => {
       const { lib } = ctx

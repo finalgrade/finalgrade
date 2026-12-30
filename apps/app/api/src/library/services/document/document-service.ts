@@ -13,6 +13,7 @@ import type { Context } from '#api/library/context/index.js'
 import type { DocumentDataV1 } from '#api/library/contracts/document-data/v1/document-data-schema.js'
 import type { ClassGroup } from '#api/library/entites/class-group/class-group.js'
 import { getClassGroupsDocumentData } from '#api/library/entites/document-data/output/create-document-data.js'
+import { getDocumentSchoolYearIds } from '#api/library/entites/document-data/output/resolve-student-document-semesters.js'
 import { toDocumentDataVersion } from '#api/library/entites/document-data/output/to-document-data-version.js'
 import type { DocumentDataOfAnyVersion } from '#api/library/entites/document-data/output/types.js'
 import type { Font } from '#api/library/entites/font/font.js'
@@ -64,10 +65,10 @@ export class DocumentService {
     template: { name: Template['name']; release: TemplateRelease }
     activeSemesterId: Semester['id']
   }): Promise<DocumentData[]> {
-    const previousSchoolYearId = (schoolYearId - 1) as SchoolYearId
+    const schoolYearIds = getDocumentSchoolYearIds(schoolYearId)
 
     const semesters = await getIndexedSemesters(this.ctx.store, {
-      schoolYearIds: [schoolYearId, previousSchoolYearId],
+      schoolYearIds,
     })
 
     if (semesters.length === 0) {
@@ -76,18 +77,34 @@ export class DocumentService {
 
     const semesterIds = semesters.map((s) => s.id)
 
-    const classGroup = await this.ctx.store.classGroups.getById(classGroupId)
-
-    if (!classGroup) {
-      return []
-    }
-
     const students = await this.ctx.store.students.getByClassGroupId({
       groupIds: [classGroupId],
-      semesterIds,
+      semesterIds: [activeSemesterId],
     })
 
     const studentIds = students.map((s) => s.id)
+
+    const studentSemesters = await this.ctx.store.studentSemesters.getAll({
+      semesterIds,
+      studentIds,
+    })
+
+    const classGroupIds = Array.from(
+      new Set([
+        classGroupId,
+        ...studentSemesters.flatMap((ss) =>
+          ss.classGroupId ? [ss.classGroupId] : []
+        ),
+      ])
+    )
+
+    const classGroups = await this.ctx.store.classGroups.getAll({
+      ids: classGroupIds,
+    })
+
+    if (!classGroups.some((cg) => cg.id === classGroupId)) {
+      return []
+    }
 
     const [
       curriculumItems,
@@ -100,7 +117,6 @@ export class DocumentService {
       studentSubjectSemesters,
       assessments,
       studentSubjectAssignments,
-      studentSemesters,
       courseConfigs,
       teachers,
       classGroupTeachers,
@@ -127,16 +143,12 @@ export class DocumentService {
         semesterIds,
         studentIds,
       }),
-      this.ctx.store.studentSemesters.getAll({
-        semesterIds,
-        studentIds,
-      }),
       this.ctx.store.courseConfigs.getAll({
-        schoolYearIds: [schoolYearId],
+        schoolYearIds,
       }),
       this.ctx.store.teachers.getAll(),
       this.ctx.store.classGroupTeachers.getAll({
-        classGroupIds: [classGroupId],
+        classGroupIds,
         semesterIds,
       }),
     ])
@@ -156,7 +168,7 @@ export class DocumentService {
       activeSemesterId,
       assessments,
       calculationSettings,
-      classGroup,
+      classGroups,
       classGroupTeachers,
       courseConfigs,
       curriculumItemSemesters,

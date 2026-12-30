@@ -55,15 +55,15 @@ export const studentSemesterCollection = createCollection(
         meta?.loadSubsetOptions?.where
       )
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId ?? []
 
-      if (!schoolYearId) {
+      if (!schoolYearIds.length) {
         throw new Error('schoolYearId is required')
       }
 
       const response = await trpc.studentSemesters.list.query({
         classGroupIds: where.classGroupId,
-        schoolYearId,
+        schoolYearIds,
       })
 
       return response as StudentSemesterOutput[]

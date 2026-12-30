@@ -9,3 +9,4 @@
 - Feat: settings are now semester based, and can be set for each semester individually
 - Feat: add abitur abiturExamCommitteeChair, excludedStudentSubjectSemesters and coordinator of sek2 settings
 - Feat: add dynamic page count per template
+- Fix: load multiple semesters in document data

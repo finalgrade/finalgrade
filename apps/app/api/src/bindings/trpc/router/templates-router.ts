@@ -19,7 +19,7 @@ export const templatesRouter = t.router({
       return lib.templateService.getTemplateContent(input)
     }),
   list: publicProcedure
-    .input(SchoolYearIdSchema)
+    .input(SchoolYearIdSchema.array())
     .output(TemplateOutputSchema.array())
     .query(async ({ ctx, input }) => {
       const { lib } = ctx

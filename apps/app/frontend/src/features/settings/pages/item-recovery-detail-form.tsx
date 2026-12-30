@@ -89,7 +89,7 @@ export const ItemRecoveryDetailPage = () => {
       await trpc.itemRecovery.recover.mutate(input)
 
       const invalidatePromise = queryClient.invalidateQueries({
-        queryKey: queryKeys.itemRecovery.list(activeSchoolYearId.schoolYearId)
+        queryKey: queryKeys.itemRecovery.list([activeSchoolYearId.schoolYearId])
           .queryKey,
       })
 

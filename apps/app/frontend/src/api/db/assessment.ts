@@ -68,19 +68,19 @@ export const assessmentCollection = createCollection(
         })
       }
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId ?? []
 
-      if (!schoolYearId) {
+      if (!schoolYearIds.length) {
         throw new Error('schoolYearId is required')
       }
 
       if (where.classGroupId) {
         return trpc.assessments.list.query({
           group: {
-            groupIds: where.classGroupId || [],
+            groupIds: where.classGroupId,
             groupType: 'classGroup',
           },
-          schoolYearId,
+          schoolYearIds,
           subjectIds: where.subjectId || [],
         })
       }
@@ -88,17 +88,17 @@ export const assessmentCollection = createCollection(
       if (where.teachingGroupId) {
         return trpc.assessments.list.query({
           group: {
-            groupIds: where.teachingGroupId || [],
+            groupIds: where.teachingGroupId,
             groupType: 'teachingGroup',
           },
-          schoolYearId,
+          schoolYearIds,
           subjectIds: where.subjectId || [],
         })
       }
 
       return trpc.assessments.list.query({
         group: null,
-        schoolYearId,
+        schoolYearIds,
         subjectIds: where.subjectId || [],
       })
     },
@@ -109,7 +109,7 @@ export const assessmentCollection = createCollection(
         return ['assessments', 'ids', [...where.id].sort()]
       }
 
-      const schoolYearId = where.schoolYearId?.[0]
+      const schoolYearIds = where.schoolYearId
 
       const subjectId = where.subjectId
 
@@ -117,11 +117,11 @@ export const assessmentCollection = createCollection(
         ? where.classGroupId
         : where.teachingGroupId
 
-      if (!schoolYearId && !subjectId && !groupId) {
+      if (!schoolYearIds?.length && !subjectId && !groupId) {
         return ['assessments']
       }
 
-      return ['assessments', where.schoolYearId?.[0], where.subjectId, groupId]
+      return ['assessments', schoolYearIds, where.subjectId, groupId]
     },
     schema: AssessmentOutputSchema,
     staleTime: STALE_TIME.medium,

@@ -8,7 +8,7 @@ import { StudentSemesterConfigSchema } from '#api/library/entites/student-semest
 
 export const GetStudentSemestersArgsSchema = z.object({
   classGroupIds: ClassGroupIdSchema.array().optional(),
-  schoolYearId: SchoolYearIdSchema,
+  schoolYearIds: SchoolYearIdSchema.array(),
 })
 
 export type GetStudentSemestersArgs = z.infer<

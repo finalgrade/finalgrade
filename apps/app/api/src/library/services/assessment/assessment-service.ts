@@ -60,7 +60,7 @@ export class AssessmentService extends Service {
     }
 
     const semesters = await this.ctx.store.semesters.getAll({
-      schoolYearIds: [input.schoolYearId],
+      schoolYearIds: input.schoolYearIds,
     })
 
     const semesterIds = semesters.map((s) => s.id)

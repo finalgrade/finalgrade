@@ -17,7 +17,7 @@ export class StudentSemesterService extends Service {
     input: GetStudentSemestersArgs
   ): Promise<StudentSemesterOutput[]> {
     const semesters = await this.ctx.store.semesters.getAll({
-      schoolYearIds: [input.schoolYearId],
+      schoolYearIds: input.schoolYearIds,
     })
 
     const semesterIds = semesters.map((s) => s.id)

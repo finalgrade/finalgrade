@@ -27,22 +27,9 @@ export const ListAssessmentArgsSchema = z
           })
         )
         .nullable(),
-      schoolYearId: SchoolYearIdSchema,
+      schoolYearIds: SchoolYearIdSchema.array(),
       subjectIds: SubjectIdSchema.array(),
     })
-    // .and(
-    //   z
-    //     .object({
-    //       groupId: ClassGroupIdSchema.array().min(1),
-    //       groupType: z.literal('classGroup'),
-    //     })
-    //     .or(
-    //       z.object({
-    //         groupId: TeachingGroupIdSchema.array().min(1),
-    //         groupType: z.literal('teachingGroup'),
-    //       })
-    //     )
-    // )
   )
 
 export type ListAssessmentArgs = z.infer<typeof ListAssessmentArgsSchema>

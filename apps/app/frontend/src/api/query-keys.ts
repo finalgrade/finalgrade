@@ -3,19 +3,16 @@ import type { SchoolYearId } from '@repo/api/library/entites/semester/school-yea
 import type { ListRecoveryItemsOutput } from '@repo/api/library/services/item-recovery/dto/output.js'
 import type { SessionOutput } from '@repo/api/library/services/sessions/dto/output.js'
 import type { PublicSettingsOutput } from '@repo/api/library/services/settings/output/settings.js'
-import type {
-  CheckForUpdateOutput,
-  LicenseOutput,
-} from '@repo/api/library/services/system/dto/output.js'
+import type { LicenseOutput } from '@repo/api/library/services/system/dto/output.js'
 import { trpc } from './adapters/trpc.js'
 
 export const queryKeys = createQueryKeyStore({
   itemRecovery: {
-    list: (schoolYearId: SchoolYearId) => ({
+    list: (schoolYearIds: SchoolYearId[]) => ({
       queryFn: async (): Promise<ListRecoveryItemsOutput> => {
-        return trpc.itemRecovery.list.query(schoolYearId)
+        return trpc.itemRecovery.list.query(schoolYearIds)
       },
-      queryKey: ['item-recovery', schoolYearId],
+      queryKey: ['item-recovery', schoolYearIds],
     }),
   },
   session: {

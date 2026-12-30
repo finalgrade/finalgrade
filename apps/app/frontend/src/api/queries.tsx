@@ -386,7 +386,7 @@ export const useIsAdmin = (): boolean => {
 
 export const useItemRecoveryList = (schoolYearId: SchoolYearId) => {
   return useQuery({
-    ...queryKeys.itemRecovery.list(schoolYearId),
+    ...queryKeys.itemRecovery.list([schoolYearId]),
     enabled: !!schoolYearId,
   })
 }
