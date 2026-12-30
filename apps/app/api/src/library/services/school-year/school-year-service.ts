@@ -575,8 +575,8 @@ export class SchoolYearService {
               classGroupId: newClassGroup.id,
               config: mergeDefaults(
                 DEFAULT_STUDENT_SEMESTER_CONFIG,
-                studentSemester.config,
                 {
+                  educationTrack: studentSemester.config.educationTrack,
                   templateSemesterOptionsOverrideMap,
                   templateStylePresetMap:
                     studentSemester.config.templateStylePresetMap,

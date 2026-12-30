@@ -56,12 +56,12 @@ export const useDocumentPageParams = (): {
 
   const activeSchoolYear = useActiveSchoolYear()
 
-  if (
-    semester?.schoolYearId &&
-    activeSchoolYear.schoolYearId !== semester?.schoolYearId
-  ) {
-    throw new Error('Semester does not belong to the active school year')
-  }
+  // if (
+  //   semester?.schoolYearId &&
+  //   activeSchoolYear.schoolYearId !== semester?.schoolYearId
+  // ) {
+  //   throw new Error('Semester does not belong to the active school year')
+  // }
 
   return {
     activeBatchDialogTab,

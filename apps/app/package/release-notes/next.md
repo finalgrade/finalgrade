@@ -10,3 +10,4 @@
 - Feat: add abitur abiturExamCommitteeChair, excludedStudentSubjectSemesters and coordinator of sek2 settings
 - Feat: add dynamic page count per template
 - Fix: load multiple semesters in document data
+- Fix: transfer only relevant information to the next school year
